@@ -8,7 +8,7 @@
 
 ChatGPT, Claude, Copilot, Cursor… Savez-vous **quelle IA peut lire tous les fichiers de votre ordinateur**, **où traînent des clés d'accès écrites en clair**, **quel agent agit sans vous demander**, et **quelles données personnelles sont déjà parties** dans vos conversations ?
 
-Cet outil gratuit vous le dit en quelques minutes, **sans que rien ne quitte votre ordinateur**.
+Cet outil gratuit vous le dit en quelques minutes, **sans que rien ne quitte votre ordinateur**. Site : **[iaaisafe.com](https://iaaisafe.com)**.
 
 ### ⬇️ [Télécharger la revue de mon poste](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/revue-locale.zip)
 
