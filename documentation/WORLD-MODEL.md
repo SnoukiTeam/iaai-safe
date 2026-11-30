@@ -1,6 +1,6 @@
 # iaai safe — World model
 
-*État au 30 novembre 2026 (version publiée v0.2.0). À lire en premier avant toute modification.*
+*État au 30 novembre 2026 (version publiée v0.3.0). À lire en premier avant toute modification.*
 
 Ce document décrit **ce qui dépend de quoi** : les composants, les formats de données qui circulent entre eux, les invariants à ne jamais casser, et pour chaque modification courante, **ce qu'il faut mettre à jour et quel test le vérifie**. Il complète [`ARCHITECTURE.md`](../ARCHITECTURE.md) (la cible et les principes) et [`SECURITE.md`](../SECURITE.md) (les garanties données aux utilisateurs).
 
@@ -26,6 +26,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 | Preuves | `moteur/preuve.js` | Empreinte SHA-256 d'un document joint (jamais son contenu) | dossier de preuves |
 | Page | `page/app.js`, `page/textes.json` (FR/EN), `page/style.css`, `page/modele.html` | Interface hors ligne ; 12 écrans (accueil, revue, questions, résultat, direction, mobile, preuves, **synthèse de parc**…) | `dist/diagnostic.html` (un seul fichier, CSP par empreintes) |
 | App Mac signée | `outils/mac/lanceur.applescript`, `outils/signer-mac.sh`, `outils/mac/SIGNATURE.md` | App « Lancer la revue iaai safe » : plan, accord, revue, page ; signée Developer ID **snouki (AV96FHDKV5)**, notarisée par Apple | `dist/mac/iaai-safe-mac.dmg` (hors dépôt, publié dans les versions) |
+| Page de résultats prête | `outils/mac/integrer.sh`, lanceurs `.command` / `.sh`, mode `--guide` du `.ps1` | Après la collecte, copie `diagnostic.html` en `revue.html` avec l'inventaire intégré (`<script type="application/json" id="inventaire-integre">`, jamais exécuté) ; la page démarre directement sur la revue | `revue.html` |
 | Lanceurs | `lanceurs/Lancer la revue - Mac.command`, `Lancer la revue - Windows.cmd`, `lancer-revue-linux.sh` | Double-clic : plan, accord, revue, ouverture de la page | `inventaire.json` à côté |
 | Skill | `skill/SKILL.md`, `skill/format-saisie.md` | Conduite par un agent IA (Claude Code et autres) | `dist/skill/iaai-safe/` |
 | Kit entreprise | `parc/DEPLOIEMENT.md`, `parc/modeles/` (note salariés, consultation CSE, organisation.json) | Déploiement Jamf / Intune / GPO | `dist/parc/` |
@@ -90,12 +91,12 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 | GitHub (dépôt, Actions, Releases, Pages) | code, tests, téléchargements, site | indisponibilité ; renommer le dépôt casse la redirection si un dépôt reprend l'ancien nom |
 | OVH | domaines iaaisafe.com / .net, DNS, courriel | renouvellement novembre 2027 |
 | Matomo (stats.taomillesimes.com, site **3**, sur le NAS via tunnel Cloudflare) | audience du **site** iaaisafe.com uniquement (`site/stats.js`) : sans cookie, IP tronquées (2 octets), « Ne pas me suivre » respecté, téléchargements .dmg/.zip comptés | ne jamais l'ajouter à `diagnostic.html` ni aux collecteurs (invariant « rien ne sort ») ; CSP du site à garder alignée |
-| VirusTotal | analyse des fichiers publiés (v0.2.0 : revue-locale.zip 0/65, parc.zip et skill sans alerte) ; le lien figure sur le site, le README et `llms.txt` | **à refaire à chaque nouvelle version, puis mettre à jour le lien partout** (les empreintes changent) |
+| VirusTotal | analyse des fichiers publiés (v0.3.0 : revue-locale.zip 0/65, iaai-safe-mac.zip et parc.zip sans alerte) ; le lien figure sur le site, le README et `llms.txt` | **à refaire à chaque nouvelle version, puis mettre à jour le lien partout** (les empreintes changent) |
 | Aucune bibliothèque | — | le code n'a aucune dépendance npm ni pip |
 
 ## 8. Ce qui reste ouvert
 
-- Signature Mac : **faite** pour v0.2.0. Certificat Developer ID Application « snouki » (AV96FHDKV5, expire le 30/12/2027) dans le trousseau ; notarisation par clé d'API App Store Connect (profil `iaai-safe-notarisation`, clé QDSSUNF32U, fichier rangé dans `/Volumes/docker/secrets/iaai-safe/`). `iaai-safe-mac.dmg` servi par **iaaisafe.com/telecharger/** (Chrome bloque comme « non confirmé » un .dmg venu du serveur de stockage de GitHub) et publié dans la version v0.2.0 et sur le NAS (`/Volumes/docker/iaaisafe/versions/`). À chaque version : `npm run construire && bash outils/signer-mac.sh`, puis `gh release upload`. Reste à sauvegarder la clé privée du certificat (export .p12 depuis Trousseaux). Windows : certificat à acheter pour signer le `.ps1` (le `.cmd` ne peut pas être signé).
+- Signature Mac : **faite** pour v0.2.0. Certificat Developer ID Application « snouki » (AV96FHDKV5, expire le 30/12/2027) dans le trousseau ; notarisation par clé d'API App Store Connect (profil `iaai-safe-notarisation`, clé QDSSUNF32U, fichier rangé dans `/Volumes/docker/secrets/iaai-safe/`). `iaai-safe-mac.zip` servi par **iaaisafe.com/telecharger/** (et `.dmg` dans les versions) (Chrome bloque comme « non confirmé » un .dmg venu du serveur de stockage de GitHub) et publié dans la version v0.2.0 et sur le NAS (`/Volumes/docker/iaaisafe/versions/`). À chaque version : `npm run construire && bash outils/signer-mac.sh`, puis `gh release upload`. Reste à sauvegarder la clé privée du certificat (export .p12 depuis Trousseaux). Windows : certificat à acheter pour signer le `.ps1` (le `.cmd` ne peut pas être signé).
 - Redirection `iaaisafe.net` à vérifier ; dépôt de marque « iaai safe » (INPI) à décider ; logo : le « © » est encore un caractère de police (à vectoriser pour un usage imprimé).
 - Essai par double-clic sur un vrai Mac et un vrai PC ; publication LinkedIn (texte prêt, hors dépôt).
 - Relecture juridique des packs : écartée pour l'instant.

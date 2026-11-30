@@ -13,7 +13,7 @@ L'outil examine une liste fermée et publiée d'emplacements, ne relève que des
 ## Documentation
 - [Présentation et utilisation](https://github.com/SnoukiTeam/iaai-safe#readme)
 - [Guide de déploiement en entreprise](https://github.com/SnoukiTeam/iaai-safe/blob/main/parc/DEPLOIEMENT.md): prérequis, clé de pseudonymisation, Jamf, Intune, GPO, synthèse du parc, cadre juridique (CSE, information des salariés).
-- [Analyse VirusTotal de la version publiée](https://www.virustotal.com/gui/file/a27ffe43084c57f4dff5824f6946b229381a0c7a58372ec96e461cf58931163c): 0 antivirus sur 65 ne signale de problème (v0.2.0).
+- [Analyse VirusTotal de la version publiée](https://www.virustotal.com/gui/file/7b1282a2d2825927810a318a5a479f1a28ae6f3868d59cdee79939fca2877d16): 0 antivirus sur 65 ne signale de problème (v0.3.0).
 - [Sécurité](https://github.com/SnoukiTeam/iaai-safe/blob/main/SECURITE.md): ce que lisent les scripts, ce qu'ils ne font jamais, vérification des empreintes.
 - [Liste des emplacements examinés](https://github.com/SnoukiTeam/iaai-safe/blob/main/referentiel/chemins-poste.json)
 - [Les 14 contrôles automatiques](https://github.com/SnoukiTeam/iaai-safe/blob/main/referentiel/coeur/controles.json)
