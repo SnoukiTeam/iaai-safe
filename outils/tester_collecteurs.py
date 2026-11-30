@@ -61,11 +61,25 @@ class TestCollecteurPoste(unittest.TestCase):
         self.tmp.cleanup()
 
     def lancer(self):
+        sauvegarde = {k: os.environ.get(k) for k in ("LC_ALL", "LC_CTYPE", "LANG")}
+        for k in sauvegarde:
+            os.environ.pop(k, None)
+        os.environ["LANG"] = "fr_FR.UTF-8"
         os.environ["OPENAI_API_KEY"] = SECRET
         try:
             return collecte_poste.collecter(self.home, "linux", collecte_poste.charger_liste())
         finally:
             del os.environ["OPENAI_API_KEY"]
+            for k, v in sauvegarde.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+    def test_pays_propose(self):
+        inv = self.lancer()
+        self.assertEqual(inv["region_systeme"], "FR")
+        self.assertEqual(inv["region_source"], "LANG")
 
     def test_rien_de_secret_ne_sort(self):
         texte = json.dumps(self.lancer(), ensure_ascii=False)

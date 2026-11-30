@@ -107,19 +107,30 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
     });
   }
   const pack = REF.packs[r.pack.id];
+  const titreAnalyse = pack.libelle_analyse ? L(pack.libelle_analyse) : t.obligations_resultat_titre;
   if (!r.profil.pays) {
-    l.push(`## ${t.obligations_resultat_titre}`, '', t.pays_manquant, '');
+    l.push(`## ${titreAnalyse}`, '', t.pays_manquant, '');
   } else {
-  l.push(`## ${t.obligations_resultat_titre} — ${L(pack.libelle)}`, '');
-  l.push(`_${f('maturite', { m: L(REF.packs.index.maturites[r.pack.maturite]) })}_`, '');
-  if (r.pack.aVenir) l.push(`> ${L(REF.packs.index.message_a_venir)}`, '');
-  if (!r.pack.obligations.length) l.push(`> ${L(pack.avertissement)}`, '');
-  r.pack.obligations.forEach((o) => {
-    const q = pack.questions.find((x) => x.id === o.id);
-    l.push(`- [${o.gravite ? g[o.gravite] : t.sans_reponse}] ${L(q.texte)} _(${q.reference})_`);
-    if (o.gravite !== 'vert' && o.gravite !== 'na') l.push(`  - ${L(q.action)}`);
-  });
-  l.push('');
+    l.push(`## ${titreAnalyse} — ${L(pack.libelle)}`, '');
+    let nomPays = r.profil.pays;
+    try { nomPays = new Intl.DisplayNames([langue], { type: 'region' }).of(r.profil.pays) || r.profil.pays; } catch (e) { /* code ISO à défaut */ }
+    l.push(f('pays_affiche', { p: nomPays }) + (r.profil.paysDeduit ? ' ' + t.pays_deduit : ''), '');
+    l.push(`_${f('maturite', { m: L(REF.packs.index.maturites[r.pack.maturite]) })}. ${L(pack.avertissement)}_`, '');
+    if (r.pack.aVenir) l.push(`> ${L(REF.packs.index.message_a_venir)}`, '');
+    const q = (o) => pack.questions.find((x) => x.id === o.id);
+    const declenchees = r.pack.obligations.filter((o) => o.declenchee || o.gravite === 'rouge' || o.gravite === 'orange');
+    const autres = r.pack.obligations.filter((o) => !declenchees.includes(o) && o.gravite !== 'vert' && o.gravite !== 'na');
+    if (declenchees.length) {
+      l.push(`**${f('obligations_declenchees', { n: declenchees.length })}**`, '');
+      declenchees.forEach((o) => {
+        const x = q(o);
+        l.push(`- [${o.gravite ? g[o.gravite] : t.a_verifier}] **${x.reference}** — ${L(x.texte)}`);
+        if (o.declenchee && x.motif) l.push(`  - ${t.pourquoi} ${L(x.motif)}`);
+        if (o.gravite !== 'vert') l.push(`  - ${t.a_faire} ${L(x.action)}`);
+      });
+      l.push('');
+    }
+    if (autres.length) l.push(`${f('obligations_a_verifier', { n: autres.length })} ${autres.map((o) => q(o).reference).join(' · ')}`, '');
   }
   l.push(`_${f('couverture', { r: r.couverture.repondues, t: r.couverture.questions, u: r.couverture.usages })}_`);
   l.push(`_${f('referentiel', { v: r.referentiel, statut: L(REF.meta.statut) })}_`);

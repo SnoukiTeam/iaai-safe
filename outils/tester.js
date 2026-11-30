@@ -192,6 +192,24 @@ test('couverture suffisante : niveau attribué', () => {
   assert.strictEqual(r.partiel, false);
   assert.strictEqual(r.niveau, 'solide');
 });
+test('France déduite du poste et obligations RGPD déclenchées par les preuves', () => {
+  const inv = Object.assign({}, INVENTAIRE, { region_systeme: 'FR' });
+  const r = Moteur.evaluer(ref, { inventaire: inv, analyseExport: ANALYSE });
+  assert.strictEqual(r.profil.pays, 'FR');
+  assert.strictEqual(r.profil.paysDeduit, true);
+  assert.strictEqual(r.pack.id, 'ue');
+  const dec = r.pack.obligations.filter((o) => o.declenchee).map((o) => o.id);
+  for (const id of ['UE-01', 'UE-02', 'UE-03', 'UE-04', 'UE-05', 'UE-07', 'UE-08']) assert.ok(dec.includes(id), 'non déclenchée : ' + id);
+  assert.ok(!dec.includes('UE-10'), 'clients non recherchés');
+  assert.ok(r.pack.obligations.some((o) => o.id === 'UE-FR-01'), 'CSE listé pour la France');
+  assert.strictEqual(r.pack.obligations[0].declenchee, true, 'déclenchées en premier');
+});
+test('pays indiqué par l\'utilisateur prioritaire sur le poste', () => {
+  const inv = Object.assign({}, INVENTAIRE, { region_systeme: 'FR' });
+  const r = Moteur.evaluer(ref, { profil: { pays: 'CA' }, inventaire: inv });
+  assert.strictEqual(r.profil.pays, 'CA');
+  assert.strictEqual(r.profil.paysDeduit, false);
+});
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
   assert.strictEqual(r.automatique.poste, false);

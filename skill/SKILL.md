@@ -42,14 +42,14 @@ Wait for an explicit yes for the computer review, and separately for the export 
 Present the review's findings **as computed** in the summary: each danger with its evidence count (for example "2 MCP servers with secrets in plain text", "9 of 40 conversations contain personal data") and one line on why it matters. Then point the user to `diagnostic-ia/revue.md`, where each finding lists exactly **which file, which server, which variable, which conversation**, where to rotate each key, and the steps to fix it. Ask whether anything is wrong or must be excluded; if so, re-run step 4.
 
 ### 6. At most 5 key questions
-Load `references/questions-cles-fr.md` or `references/questions-cles-en.md`. Ask the country, then the 5 questions in one message; the user may skip any. These cover what no scan can see (data rule, contracts, personal accounts, human review, training). Write `diagnostic-ia/saisie.json` following `references/format-saisie.md` (profile and answers only, exact codes).
+Load `references/questions-cles-fr.md` or `references/questions-cles-en.md`. The review proposes a country from the computer's settings (shown in the summary as "inferred, to be confirmed"): ask the user to confirm or correct it, because it decides which law applies (EU: GDPR and AI Act). Then ask the 5 questions in one message; the user may skip any. These cover what no scan can see (data rule, contracts, personal accounts, human review, training). Write `diagnostic-ia/saisie.json` following `references/format-saisie.md` (profile and answers only, exact codes).
 
 ### 7. Final report
 `node scripts/rapport.js diagnostic-ia/saisie.json --inventaire diagnostic-ia/inventaire.json --analyse diagnostic-ia/analyse-export.json --langue fr --resultat diagnostic-ia/resultat.json --rapport diagnostic-ia/rapport.md`
 
 If Node is missing: tell the user to open `assets/diagnostic.html`, click "Start the review", and load `inventaire.json` (and the export) there.
 
-Present: the score and level, the cap explanation if any, the **three priority actions**, then offer the full plan. Remind the user that `diagnostic-ia/` holds sensitive information about their organisation, and suggest re-running in 30 days to measure progress. End: decision aid, not legal advice or certification.
+Present: the score and level (or "partial result" and what would complete it), the cap explanation if any, the priority actions, the **GDPR / AI Act obligations triggered by the review** with their article and reason, then offer the full plan. Remind the user that `diagnostic-ia/` holds sensitive information about their organisation, and suggest re-running in 30 days to measure progress. End: decision aid, not legal advice or certification.
 
 ### Going further (only if the user asks)
 The full questionnaire (`references/questionnaire-fr.md` / `-en.md`, 36 questions), the AI uses as molecules (`references/usages.md`) and the EU obligations (`references/pack-ue.md`) are optional, for a DPO or consultant who wants depth. Add answers to `saisie.json` and re-run step 7.

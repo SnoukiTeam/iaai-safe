@@ -358,5 +358,16 @@
     "XAI_API_KEY",
     "OPENROUTER_API_KEY",
     "TOGETHER_API_KEY"
-  ]
+  ],
+  "region": {
+    "_lisez_moi": "Pour proposer le pays (à confirmer par l'utilisateur) : variables de langue du système, puis sur macOS la seule clé AppleLocale du fichier de préférences globales. Rien d'autre n'est lu dans ce fichier.",
+    "variables": [
+      "LC_ALL",
+      "LC_CTYPE",
+      "LANG"
+    ],
+    "macos": [
+      "{HOME}/Library/Preferences/.GlobalPreferences.plist"
+    ]
+  }
 }

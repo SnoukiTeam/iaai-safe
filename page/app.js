@@ -529,28 +529,40 @@
       });
     }
 
-    // Obligations du pack
+    // Analyse RGPD / droit du territoire : obligations déclenchées par la revue, puis les autres.
     var packDef = REF.packs[r.pack.id];
-    section.appendChild(h('h3', { texte: t('obligations_resultat_titre') + (r.profil.pays ? ' — ' + L(packDef.libelle) : '') }));
-    if (!r.profil.pays) section.appendChild(h('p', null, [t('pays_manquant') + ' ',
-      h('button', { type: 'button', classe: 'lien', texte: t('cles_titre'), onclick: function () { aller(7); } })]));
-    else {
-    section.appendChild(h('p', { classe: 'discret', texte: tf('maturite', { m: L(REF.packs.index.maturites[r.pack.maturite]) }) }));
-    if (r.pack.aVenir) section.appendChild(h('p', { classe: 'avertissement', texte: L(REF.packs.index.message_a_venir) }));
-    var aucuneReponse = r.pack.obligations.every(function (o) { return !o.gravite; });
-    if (!r.pack.obligations.length) section.appendChild(h('p', { classe: 'avertissement', texte: L(packDef.avertissement) }));
-    else if (aucuneReponse) section.appendChild(h('p', null, [
-      tf('obligations_a_verifier', { n: r.pack.obligations.length }) + ' ',
-      h('span', { classe: 'discret', texte: r.pack.obligations.map(function (o) { return o.reference; }).join(' · ') }), ' ',
-      h('button', { type: 'button', classe: 'lien', texte: t('approfondir'), onclick: function () { aller(4); } })
-    ]));
-    else section.appendChild(h('ul', { classe: 'constats' }, r.pack.obligations.map(function (o) {
-      var q = packDef.questions.filter(function (x) { return x.id === o.id; })[0];
-      return h('li', null, [o.gravite ? pastille(o.gravite) : h('span', { classe: 'pastille aucune', texte: t('sans_reponse') }), ' ',
-        h('span', { texte: L(q.texte) }), h('span', { classe: 'discret', texte: ' — ' + q.reference }),
-        (o.gravite === 'rouge' || o.gravite === 'orange' || !o.gravite) ? h('p', { texte: L(q.action) }) : null]);
-    })));
-
+    section.appendChild(h('h3', { texte: (packDef.libelle_analyse ? L(packDef.libelle_analyse) : t('obligations_resultat_titre')) + (r.profil.pays ? ' — ' + L(packDef.libelle) : '') }));
+    if (!r.profil.pays) {
+      section.appendChild(h('p', null, [t('pays_manquant') + ' ',
+        h('button', { type: 'button', classe: 'lien', texte: t('cles_titre'), onclick: function () { aller(7); } })]));
+    } else {
+      section.appendChild(h('p', null, [
+        tf('pays_affiche', { p: nomPays(r.profil.pays) }) + (r.profil.paysDeduit ? ' ' + t('pays_deduit') + ' ' : ' '),
+        r.profil.paysDeduit ? h('button', { type: 'button', classe: 'lien', texte: t('modifier_pays'), onclick: function () { aller(7); } }) : null
+      ]));
+      section.appendChild(h('p', { classe: 'discret', texte: tf('maturite', { m: L(REF.packs.index.maturites[r.pack.maturite]) }) + '. ' + L(packDef.avertissement) }));
+      if (r.pack.aVenir) section.appendChild(h('p', { classe: 'avertissement', texte: L(REF.packs.index.message_a_venir) }));
+      var declenchees = r.pack.obligations.filter(function (o) { return o.declenchee || o.gravite === 'rouge' || o.gravite === 'orange'; });
+      var autres = r.pack.obligations.filter(function (o) { return declenchees.indexOf(o) === -1 && o.gravite !== 'vert' && o.gravite !== 'na'; });
+      var question = function (o) { return packDef.questions.filter(function (x) { return x.id === o.id; })[0]; };
+      if (declenchees.length) {
+        section.appendChild(h('p', { classe: 'detail-sous-titre', texte: tf('obligations_declenchees', { n: declenchees.length }) }));
+        section.appendChild(h('ul', { classe: 'constats' }, declenchees.map(function (o) {
+          var q = question(o);
+          return h('li', null, [
+            o.gravite ? pastille(o.gravite) : h('span', { classe: 'pastille orange', texte: t('a_verifier') }), ' ',
+            h('strong', { texte: q.reference }), ' — ', h('span', { texte: L(q.texte) }),
+            o.declenchee && q.motif ? h('p', { classe: 'discret', texte: t('pourquoi') + ' ' + L(q.motif) }) : null,
+            o.gravite !== 'vert' ? h('p', { texte: t('a_faire') + ' ' + L(q.action) }) : null
+          ]);
+        })));
+      }
+      if (autres.length) section.appendChild(h('p', null, [
+        tf('obligations_a_verifier', { n: autres.length }) + ' ',
+        h('span', { classe: 'discret', texte: autres.map(function (o) { return question(o).reference; }).join(' · ') }), ' ',
+        h('button', { type: 'button', classe: 'lien', texte: t('approfondir'), onclick: function () { aller(4); } })
+      ]));
+      if (!r.pack.obligations.length) section.appendChild(h('p', { classe: 'avertissement', texte: L(packDef.avertissement) }));
     }
     section.appendChild(h('p', { classe: 'discret', texte: tf('couverture', { r: r.couverture.repondues, t: r.couverture.questions, u: r.couverture.usages }) }));
     section.appendChild(h('p', { classe: 'discret', texte: tf('referentiel', { v: r.referentiel, statut: L(REF.meta.statut) }) }));
@@ -684,6 +696,9 @@
   // ---------- 7. questions clés ----------
   function vueQuestionsCles() {
     var p = etat.saisie.profil;
+    // Pays proposé d'après le poste : l'utilisateur le confirme ou le change ici.
+    var inv = etat.saisie.inventaire;
+    if (!p.pays && inv && /^[A-Z]{2}$/.test(String(inv.region_systeme || ''))) p.pays = inv.region_systeme;
     var pays = PAYS.map(function (c) { return { v: c, l: nomPays(c) }; })
       .sort(function (a, b) { return a.l.localeCompare(b.l, etat.langue); });
     pays.push({ v: 'ZZ', l: etat.langue === 'fr' ? 'Autre pays' : 'Other country' });

@@ -323,6 +323,12 @@
     var nbPrio = ref.meta.plan.actions_prioritaires;
 
     // 7. Pack pays (hors score)
+    // Pays : celui indiqué, sinon celui déduit des réglages du poste (à confirmer).
+    var paysDeduit = false;
+    if (!profil.pays && saisie.inventaire && saisie.inventaire.format === 'inventaire-poste/1' && /^[A-Z]{2}$/.test(String(saisie.inventaire.region_systeme || ''))) {
+      profil = Object.assign({}, profil, { pays: saisie.inventaire.region_systeme });
+      paysDeduit = true;
+    }
     var pack = choisirPack(ref, profil.pays);
     var packDef = ref.packs[pack.id];
     var obligations = [];
@@ -334,12 +340,15 @@
         for (var i = 0; i < q.reponses.length; i++) if (q.reponses[i].code === code) rep = q.reponses[i];
         if (!rep) erreurs.push({ id: q.id, message: 'Réponse inconnue : ' + code });
       }
-      obligations.push({ id: q.id, reference: q.reference, gravite: rep ? rep.gravite : null, reponse: rep ? code : null });
+      obligations.push({ id: q.id, reference: q.reference, gravite: rep ? rep.gravite : null, reponse: rep ? code : null,
+        declenchee: q.declenche_si ? evaluerCondition(q.declenche_si, faits) : false });
     });
+
+    obligations.sort(function (a, b) { return (b.declenchee ? 1 : 0) - (a.declenchee ? 1 : 0); });
 
     return {
       referentiel: ref.meta.version,
-      profil: { pays: String(profil.pays || '').toUpperCase() || null, taille: profil.taille || null, secteur: profil.secteur || null },
+      profil: { pays: String(profil.pays || '').toUpperCase() || null, paysDeduit: paysDeduit, taille: profil.taille || null, secteur: profil.secteur || null },
       score: final,
       scoreBrut: brut,
       niveau: niveau,

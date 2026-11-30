@@ -168,7 +168,7 @@
     "vers_questions_cles": "Continuer : 5 questions",
     "cles_titre": "5 questions clés",
     "cles_intro": "Ce qu'aucune analyse ne peut voir sur un ordinateur. Répondez à ce que vous savez ; le reste est facultatif.",
-    "obligations_a_verifier": "{n} obligations propres à votre territoire restent à vérifier :",
+    "obligations_a_verifier": "Autres obligations à vérifier si vous êtes concerné ({n}) :",
     "champs": {
       "outil": "Outil",
       "fichier": "Fichier",
@@ -198,7 +198,14 @@
     "copier": "Copier",
     "copie": "Copié",
     "pour_completer": "Pour compléter le résultat :",
-    "pays_manquant": "Pays non renseigné : indiquez-le pour voir les obligations propres à votre territoire."
+    "pays_manquant": "Pays non renseigné : indiquez-le pour voir les obligations propres à votre territoire.",
+    "pays_affiche": "Pays : {p}.",
+    "pays_deduit": "(déduit des réglages de votre poste, à confirmer)",
+    "modifier_pays": "Modifier",
+    "obligations_declenchees": "{n} obligation(s) déclenchée(s) par ce que la revue a trouvé :",
+    "a_verifier": "À vérifier",
+    "pourquoi": "Pourquoi :",
+    "a_faire": "À faire :"
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -369,7 +376,7 @@
     "vers_questions_cles": "Continue: 5 questions",
     "cles_titre": "5 key questions",
     "cles_intro": "What no analysis can see on a computer. Answer what you know; the rest is optional.",
-    "obligations_a_verifier": "{n} obligations specific to your territory remain to be checked:",
+    "obligations_a_verifier": "Other obligations to check if they apply to you ({n}):",
     "champs": {
       "outil": "Tool",
       "fichier": "File",
@@ -399,6 +406,13 @@
     "copier": "Copy",
     "copie": "Copied",
     "pour_completer": "To complete the result:",
-    "pays_manquant": "Country not set: add it to see the obligations specific to your territory."
+    "pays_manquant": "Country not set: add it to see the obligations specific to your territory.",
+    "pays_affiche": "Country: {p}.",
+    "pays_deduit": "(inferred from your computer's settings, to be confirmed)",
+    "modifier_pays": "Change",
+    "obligations_declenchees": "{n} obligation(s) triggered by what the review found:",
+    "a_verifier": "To check",
+    "pourquoi": "Why:",
+    "a_faire": "To do:"
   }
 }

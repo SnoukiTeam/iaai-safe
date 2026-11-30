@@ -18,6 +18,7 @@ import getpass
 import json
 import os
 import platform
+import plistlib
 import re
 import shutil
 import sys
@@ -196,6 +197,32 @@ def lire_toml_serveurs(texte):
         return {n.strip('"'): {} for n in noms}
 
 
+def region_depuis(texte):
+    """« fr_FR.UTF-8 » ou « fr-FR » -> « FR » ; sinon None."""
+    m = re.match(r"^[a-z]{2,3}[_-]([A-Z]{2})\b", str(texte or ""))
+    return m.group(1) if m else None
+
+
+def detecter_region(home, sys_id, liste, rempl):
+    """Pays proposé d'après les réglages du système. Renvoie (code, source)."""
+    reg = liste.get("region") or {}
+    for v in reg.get("variables", []):
+        r = region_depuis(os.environ.get(v))
+        if r:
+            return r, v
+    for modele in reg.get(sys_id, []):
+        chemin = developper(modele, rempl)
+        if os.path.isfile(chemin):
+            try:
+                with open(chemin, "rb") as f:
+                    r = region_depuis(plistlib.load(f).get("AppleLocale"))
+                if r:
+                    return r, "AppleLocale"
+            except Exception:
+                pass
+    return None, None
+
+
 def collecter(home, sys_id, liste):
     masque = Masque(home)
     rempl = dossiers(home)
@@ -258,6 +285,11 @@ def collecter(home, sys_id, liste):
             except Exception as e:  # fichier illisible : on le signale sans le recopier
                 resultat["erreurs"].append({"configuration": conf["id"], "erreur": type(e).__name__})
 
+    region, source = detecter_region(home, sys_id, liste, rempl)
+    resultat["region_systeme"] = region
+    resultat["region_source"] = source
+    resultat["elements_regardes"].append("region:" + (source or "aucune"))
+
     for nom in liste["variables_cles"]:
         if os.environ.get(nom):
             resultat["variables_cles"].append(nom)
@@ -281,6 +313,10 @@ def plan(home, sys_id, liste):
             lignes.append("  - " + developper(m, rempl).replace(home, "~"))
     lignes.append("")
     lignes.append("Variables d'environnement (présence du nom seulement) : " + ", ".join(liste["variables_cles"]))
+    reg = liste.get("region") or {}
+    lignes.append("")
+    lignes.append("Pays proposé (à confirmer) : variables " + ", ".join(reg.get("variables", []))
+                  + "".join(", et la seule clé AppleLocale de " + developper(m, rempl).replace(home, "~") for m in reg.get(sys_id, [])))
     lignes.append("")
     lignes.append("Jamais lus : profils de navigateur, historiques, mots de passe, valeurs des clés, autres dossiers.")
     return "\n".join(lignes)
