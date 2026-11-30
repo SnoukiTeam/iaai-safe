@@ -7,9 +7,9 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "valider": "node outils/valider.js",
-    "test": "node outils/tester.js",
-    "construire": "node outils/construire.js",
+    "test": "node outils/tester.js && python3 outils/tester_collecteurs.py",
+    "construire": "node outils/construire.js && node outils/construire-skill.js",
     "securite": "node outils/controle-securite.js",
-    "tout": "node outils/valider.js && node outils/tester.js && node outils/construire.js && node outils/controle-securite.js"
+    "tout": "npm run valider && npm test && npm run construire && npm run securite"
   }
 }

@@ -76,7 +76,30 @@
     "question": "Question",
     "gravite_titre": { "rouge": "Danger", "orange": "À surveiller", "vert": "Maîtrisé", "na": "Non concerné" },
     "colonne_decision": "Décision",
-    "etapes_label": "Étapes du diagnostic"
+    "etapes_label": "Étapes du diagnostic",
+    "f_titre": "Ce que l'IA sait déjà",
+    "f_accroche": "Mesurez les données personnelles que vous avez déjà données à ChatGPT, Claude ou Gemini, à partir de l'export de vos conversations. L'analyse se fait dans cette page ; le fichier n'est envoyé nulle part.",
+    "f_ouvrir": "Analyser mon export de conversations",
+    "f_explication": "Cette page compte, dans les messages que vous avez écrits ou les fichiers que vous avez déposés, les adresses, téléphones, IBAN, numéros de carte, numéros de sécurité sociale, clés techniques et le vocabulaire de santé ou RH. Seuls des comptes s'affichent : aucune valeur trouvée n'est montrée ni conservée.",
+    "f_exporter_titre": "Obtenir l'export",
+    "f_exporter": [
+      "ChatGPT : Paramètres › Contrôles des données › Exporter. Décompressez l'archive reçue et choisissez conversations.json.",
+      "Claude : Paramètres › Confidentialité › Exporter les données. Choisissez conversations.json.",
+      "Gemini : Google Takeout, « Activité Gemini Apps » au format JSON."
+    ],
+    "f_mots": "Noms de clients ou de projets à rechercher (facultatif)",
+    "f_mots_aide": "Un par ligne. Ils restent dans cette page et ne sont jamais affichés dans le résultat.",
+    "f_fichier": "Fichier d'export (JSON)",
+    "f_trop_gros": "Ce fichier dépasse 200 Mo : utilisez plutôt le script analyse_export.py.",
+    "f_analyse_en_cours": "Analyse en cours, dans votre navigateur…",
+    "f_illisible": "Ce fichier n'est pas un JSON lisible. Pour ChatGPT, décompressez d'abord l'archive.",
+    "f_conversations_avec": "conversations contiennent des données personnelles ou sensibles",
+    "f_categorie": "Catégorie",
+    "f_nb_conversations": "Conversations",
+    "f_nb_occurrences": "Occurrences",
+    "f_mots_fournis": "Noms de clients ou de projets",
+    "f_note": "Détection automatique : quelques faux positifs (dates prises pour des téléphones, mots de santé employés au sens figuré) sont possibles. Les valeurs ne sont jamais affichées.",
+    "f_reporter": "Reporter ce résultat dans le diagnostic"
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -155,6 +178,29 @@
     "question": "Question",
     "gravite_titre": { "rouge": "Danger", "orange": "Watch", "vert": "Under control", "na": "Not applicable" },
     "colonne_decision": "Decision",
-    "etapes_label": "Diagnostic steps"
+    "etapes_label": "Diagnostic steps",
+    "f_titre": "What AI already knows",
+    "f_accroche": "Measure the personal data you have already given to ChatGPT, Claude or Gemini, from your conversation export. The analysis runs in this page; the file is sent nowhere.",
+    "f_ouvrir": "Analyse my conversation export",
+    "f_explication": "This page counts, in the messages you wrote or files you uploaded, email addresses, phone numbers, IBANs, card numbers, social security numbers, technical keys and health or HR vocabulary. Only counts are shown: no value found is displayed or kept.",
+    "f_exporter_titre": "Getting the export",
+    "f_exporter": [
+      "ChatGPT: Settings › Data controls › Export. Unzip the archive you receive and choose conversations.json.",
+      "Claude: Settings › Privacy › Export data. Choose conversations.json.",
+      "Gemini: Google Takeout, 'Gemini Apps Activity' in JSON format."
+    ],
+    "f_mots": "Client or project names to look for (optional)",
+    "f_mots_aide": "One per line. They stay in this page and are never shown in the result.",
+    "f_fichier": "Export file (JSON)",
+    "f_trop_gros": "This file is over 200 MB: use the analyse_export.py script instead.",
+    "f_analyse_en_cours": "Analysing, in your browser…",
+    "f_illisible": "This file is not readable JSON. For ChatGPT, unzip the archive first.",
+    "f_conversations_avec": "conversations contain personal or sensitive data",
+    "f_categorie": "Category",
+    "f_nb_conversations": "Conversations",
+    "f_nb_occurrences": "Occurrences",
+    "f_mots_fournis": "Client or project names",
+    "f_note": "Automatic detection: a few false positives (dates read as phone numbers, health words used figuratively) are possible. Values are never displayed.",
+    "f_reporter": "Add this result to the diagnostic"
   }
 }

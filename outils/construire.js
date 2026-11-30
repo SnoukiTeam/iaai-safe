@@ -22,7 +22,9 @@ const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 const script = [
   lire('moteur/moteur.js'),
+  lire('moteur/detecteurs.js'),
   'window.REFERENTIEL = ' + json(ref) + ';',
+  'window.DETECTEURS = ' + json(JSON.parse(lire('referentiel/detecteurs.json'))) + ';',
   'window.TEXTES = ' + json(JSON.parse(lire('page/textes.json'))) + ';',
   lire('page/app.js')
 ].join('\n');

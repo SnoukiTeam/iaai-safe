@@ -1,0 +1,34 @@
+# Format of `saisie.json`
+
+```json
+{
+  "format": "diagnostic-ia/1",
+  "saisie": {
+    "profil": { "pays": "FR", "taille": "pme", "secteur": "services" },
+    "reponses": { "FUITE-01": "non", "FUITE-02": "oui" },
+    "usages": [
+      {
+        "id": "courriers",
+        "nom": "Courriers clients",
+        "outil": "ChatGPT",
+        "offre": "grand-public",
+        "donnees": "orange",
+        "compte": "perso",
+        "entrainement": "inconnu",
+        "contenuExterne": false,
+        "sortieExterne": true,
+        "controleHumain": true,
+        "plafondBudget": false
+      }
+    ],
+    "packReponses": { "UE-02": "non" }
+  }
+}
+```
+
+- `pays`: ISO 3166 two-letter code (FR, DE, US, CA, JP…).
+- `taille`: `particulier`, `independant`, `tpe` (<10), `pme` (10–249), `eti` (250–4 999), `grande-entreprise` (5 000+).
+- `secteur`: `services`, `industrie`, `commerce`, `logiciel`, `sante`, `droit-chiffre`, `public`, `education`, `association`, `autre`.
+- `reponses`: question ID → exact answer code from the questionnaire. Leave out unknown answers.
+- `usages`: see `usages.md`. Booleans are `true` / `false`. A missing field is treated cautiously (for example, an unknown plan is treated as external).
+- `packReponses`: territory question ID → exact answer code (EU pack only in this version).

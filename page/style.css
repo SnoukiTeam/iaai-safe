@@ -89,6 +89,8 @@ legend { font-weight: 600; padding: 0 4px; }
 .option { display: flex; align-items: center; gap: 8px; }
 .option input { width: 20px; height: 20px; flex: none; }
 .oui-non .option { display: inline-flex; margin-right: 18px; }
+.encart { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--bord); }
+textarea { font: inherit; width: 100%; padding: 10px; border: 1px solid var(--bord); border-radius: 8px; background: var(--surface); color: var(--texte); }
 .formulaire-usage { border-top: 1px solid var(--bord); margin-top: 16px; padding-top: 16px; }
 .erreur { color: var(--rouge); font-weight: 600; }
 .avertissement { background: var(--orange-fond); border-left: 4px solid var(--orange); padding: 10px 12px; border-radius: 6px; }

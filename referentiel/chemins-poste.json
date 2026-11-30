@@ -1,0 +1,47 @@
+{
+  "_lisez_moi": "Liste fermée et publique de tout ce que le collecteur du poste peut regarder. Rien d'autre n'est lu. {HOME}, {APPDATA} et {LOCALAPPDATA} sont remplacés par les dossiers de l'utilisateur. Les applications ne sont que constatées (présence), jamais ouvertes. Dans les fichiers de configuration, seuls sont extraits : le nom des serveurs MCP, leur type, le nom de la commande et le NOM des variables d'environnement (jamais leur valeur).",
+  "applications": [
+    { "id": "chatgpt", "nom": "ChatGPT", "macos": ["/Applications/ChatGPT.app", "{HOME}/Applications/ChatGPT.app"], "windows": ["{LOCALAPPDATA}/Programs/ChatGPT"] },
+    { "id": "claude", "nom": "Claude", "macos": ["/Applications/Claude.app", "{HOME}/Applications/Claude.app"], "windows": ["{LOCALAPPDATA}/AnthropicClaude"] },
+    { "id": "copilot", "nom": "Microsoft Copilot", "macos": ["/Applications/Microsoft Copilot.app", "/Applications/Copilot.app"], "windows": [] },
+    { "id": "perplexity", "nom": "Perplexity", "macos": ["/Applications/Perplexity.app"], "windows": ["{LOCALAPPDATA}/Programs/Perplexity"] },
+    { "id": "cursor", "nom": "Cursor", "macos": ["/Applications/Cursor.app"], "windows": ["{LOCALAPPDATA}/Programs/cursor"] },
+    { "id": "windsurf", "nom": "Windsurf", "macos": ["/Applications/Windsurf.app"], "windows": ["{LOCALAPPDATA}/Programs/Windsurf"] },
+    { "id": "lm-studio", "nom": "LM Studio", "macos": ["/Applications/LM Studio.app"], "windows": ["{LOCALAPPDATA}/Programs/LM Studio"] },
+    { "id": "ollama", "nom": "Ollama", "macos": ["/Applications/Ollama.app"], "windows": ["{LOCALAPPDATA}/Programs/Ollama"] },
+    { "id": "jan", "nom": "Jan", "macos": ["/Applications/Jan.app"], "windows": ["{LOCALAPPDATA}/Programs/jan"] }
+  ],
+  "commandes": [
+    { "id": "claude-code", "nom": "Claude Code", "commande": "claude" },
+    { "id": "codex", "nom": "Codex CLI", "commande": "codex" },
+    { "id": "gemini-cli", "nom": "Gemini CLI", "commande": "gemini" },
+    { "id": "ollama-cli", "nom": "Ollama", "commande": "ollama" },
+    { "id": "aider", "nom": "Aider", "commande": "aider" },
+    { "id": "lm-studio-cli", "nom": "LM Studio", "commande": "lms" }
+  ],
+  "configurations": [
+    { "id": "claude-desktop", "outil": "Claude Desktop", "format": "json", "cle": "mcpServers",
+      "macos": ["{HOME}/Library/Application Support/Claude/claude_desktop_config.json"],
+      "windows": ["{APPDATA}/Claude/claude_desktop_config.json"],
+      "linux": ["{HOME}/.config/Claude/claude_desktop_config.json"] },
+    { "id": "claude-code", "outil": "Claude Code", "format": "json", "cle": "mcpServers", "aussi_dans_projets": true,
+      "tous": ["{HOME}/.claude.json"] },
+    { "id": "cursor", "outil": "Cursor", "format": "json", "cle": "mcpServers",
+      "tous": ["{HOME}/.cursor/mcp.json"] },
+    { "id": "windsurf", "outil": "Windsurf", "format": "json", "cle": "mcpServers",
+      "tous": ["{HOME}/.codeium/windsurf/mcp_config.json"] },
+    { "id": "vscode", "outil": "Visual Studio Code", "format": "json", "cle": "servers",
+      "macos": ["{HOME}/Library/Application Support/Code/User/mcp.json"],
+      "windows": ["{APPDATA}/Code/User/mcp.json"],
+      "linux": ["{HOME}/.config/Code/User/mcp.json"] },
+    { "id": "gemini-cli", "outil": "Gemini CLI", "format": "json", "cle": "mcpServers",
+      "tous": ["{HOME}/.gemini/settings.json"] },
+    { "id": "codex", "outil": "Codex CLI", "format": "toml", "cle": "mcp_servers",
+      "tous": ["{HOME}/.codex/config.toml"] }
+  ],
+  "variables_cles": [
+    "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY", "MISTRAL_API_KEY",
+    "COHERE_API_KEY", "GROQ_API_KEY", "HF_TOKEN", "HUGGINGFACE_API_KEY", "AZURE_OPENAI_API_KEY",
+    "DEEPSEEK_API_KEY", "PERPLEXITY_API_KEY", "XAI_API_KEY", "OPENROUTER_API_KEY", "TOGETHER_API_KEY"
+  ]
+}

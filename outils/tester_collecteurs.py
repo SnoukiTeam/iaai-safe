@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Tests des collecteurs Python, sur un poste fictif créé dans un dossier temporaire.
+
+Vérifie surtout ce qui ne doit JAMAIS sortir : valeurs des clés, chemins personnels,
+adresses électroniques, contenu des conversations.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RACINE, "collecteurs"))
+
+# Les scripts lisent leurs fichiers de données à côté d'eux : on les y copie pour les tests.
+for nom in ("chemins-poste.json", "detecteurs.json"):
+    with open(os.path.join(RACINE, "referentiel", nom), encoding="utf-8") as src:
+        contenu = src.read()
+    with open(os.path.join(RACINE, "collecteurs", nom), "w", encoding="utf-8") as dst:
+        dst.write(contenu)
+
+import analyse_export  # noqa: E402
+import collecte_poste  # noqa: E402
+
+SECRET = "sk-ceci-est-une-valeur-secrete-qui-ne-doit-jamais-sortir-123456"
+
+
+def nir_valide():
+    corps = "1850578006084"
+    return corps + "%02d" % (97 - int(corps) % 97)
+
+
+def ecrire(chemin, contenu):
+    os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    with open(chemin, "w", encoding="utf-8") as f:
+        f.write(contenu if isinstance(contenu, str) else json.dumps(contenu))
+
+
+class TestCollecteurPoste(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.home = os.path.join(self.tmp.name, "jean.dupont")
+        ecrire(os.path.join(self.home, ".config/Claude/claude_desktop_config.json"), {
+            "mcpServers": {
+                "notion-jean.dupont@exemple.fr": {"command": os.path.join(self.home, "bin/notion-mcp"), "args": ["--token", SECRET], "env": {"NOTION_TOKEN": SECRET}},
+                "recherche": {"url": "https://exemple.invalid/mcp", "headers": {"Authorization": "Bearer " + SECRET}},
+            }
+        })
+        ecrire(os.path.join(self.home, ".claude.json"), {
+            "oauthAccount": {"emailAddress": "jean.dupont@exemple.fr"},
+            "mcpServers": {"fichiers": {"command": "npx", "args": ["-y", "serveur-fichiers", self.home]}},
+            "projects": {os.path.join(self.home, "secret-projet"): {"mcpServers": {"base": {"command": "uvx", "env": {"DB_PASSWORD": SECRET}}}}},
+        })
+        ecrire(os.path.join(self.home, ".codex/config.toml"), '[mcp_servers.docs]\ncommand = "docs-mcp"\n[mcp_servers.docs.env]\nAPI_KEY = "' + SECRET + '"\n')
+        ecrire(os.path.join(self.home, ".cursor/mcp.json"), "{ ceci n'est pas du JSON " + SECRET)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def lancer(self):
+        os.environ["OPENAI_API_KEY"] = SECRET
+        try:
+            return collecte_poste.collecter(self.home, "linux", collecte_poste.charger_liste())
+        finally:
+            del os.environ["OPENAI_API_KEY"]
+
+    def test_rien_de_secret_ne_sort(self):
+        texte = json.dumps(self.lancer(), ensure_ascii=False)
+        self.assertNotIn(SECRET, texte)
+        self.assertNotIn("Bearer", texte)
+        self.assertNotIn(self.home, texte)
+        self.assertNotIn("jean.dupont@exemple.fr", texte)
+        self.assertNotIn("secret-projet", texte)
+        self.assertNotIn("serveur-fichiers", texte)  # les arguments ne sortent jamais
+
+    def test_inventaire_utile(self):
+        inv = self.lancer()
+        confs = {c["id"]: c for c in inv["configurations"]}
+        self.assertEqual(confs["claude-desktop"]["nb_serveurs"], 2)
+        self.assertEqual(confs["claude-desktop"]["nb_distants"], 1)
+        self.assertEqual(confs["claude-desktop"]["nb_avec_secrets"], 2)
+        noms = [s["nom"] for s in confs["claude-desktop"]["serveurs"]]
+        self.assertIn("[courriel]", noms)  # le nom contenait une adresse : masqué en entier
+        self.assertEqual(confs["claude-code"]["nb_serveurs"], 2)  # global + projet
+        base = [s for s in confs["claude-code"]["serveurs"] if s["nom"] == "base"][0]
+        self.assertEqual(base["variables"], ["DB_PASSWORD"])
+        self.assertEqual(confs["codex"]["nb_serveurs"], 1)
+        self.assertIn("OPENAI_API_KEY", inv["variables_cles"])
+        self.assertEqual(inv["erreurs"], [{"configuration": "cursor", "erreur": "JSONDecodeError"}])
+
+    def test_plan_ne_lit_rien(self):
+        texte = collecte_poste.plan(self.home, "linux", collecte_poste.charger_liste())
+        self.assertIn("~/.claude.json", texte)
+        self.assertNotIn(self.home, texte)
+
+    def test_ligne_de_commande(self):
+        sortie = os.path.join(self.tmp.name, "inventaire.json")
+        r = subprocess.run([sys.executable, "-I", os.path.join(RACINE, "collecteurs", "collecte_poste.py"),
+                            "--home", self.home, "--systeme", "linux", "--sortie", sortie], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        with open(sortie, encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["format"], "inventaire-poste/1")
+
+
+class TestAnalyseExport(unittest.TestCase):
+    def setUp(self):
+        self.cats = analyse_export.charger_detecteurs(["Durand Industries"])
+
+    def chatgpt(self):
+        def conv(textes_user, texte_assistant="ok"):
+            mapping = {}
+            for i, t in enumerate(textes_user):
+                mapping["u%d" % i] = {"message": {"author": {"role": "user"}, "content": {"parts": [t]}}}
+            mapping["a"] = {"message": {"author": {"role": "assistant"}, "content": {"parts": [texte_assistant]}}}
+            return {"title": "x", "mapping": mapping}
+        return [
+            conv(["Écris à marie.martin@exemple.fr au 06 12 34 56 78"]),
+            conv(["Mon IBAN FR14 2004 1010 0505 0001 3M02 606 et ma carte 4111 1111 1111 1111"]),
+            conv(["Résume le dossier médical du patient, NIR " + nir_valide()]),
+            conv(["Prépare la réunion avec Durand Industries"]),
+            conv(["Bonjour, une recette de crêpes ?"], texte_assistant="Écrivez à chef@exemple.fr"),
+            conv(["Faux numéro de carte 4111 1111 1111 1112 et faux IBAN FR14 2004 1010 0505 0001 3M02 607"]),
+        ]
+
+    def test_chatgpt(self):
+        r = analyse_export.analyser(self.chatgpt(), self.cats)
+        self.assertEqual(r["source"], "chatgpt")
+        self.assertEqual(r["conversations"], 6)
+        self.assertEqual(r["conversations_avec_donnees"], 4)  # l'assistant ne compte pas ; les faux numéros non plus
+        c = r["categories"]
+        self.assertEqual(c["courriel"]["conversations"], 1)
+        self.assertEqual(c["telephone"]["conversations"], 1)
+        self.assertEqual(c["iban"]["occurrences"], 1)
+        self.assertEqual(c["carte"]["occurrences"], 1)
+        self.assertEqual(c["nir"]["occurrences"], 1)
+        self.assertGreaterEqual(c["sante"]["occurrences"], 2)
+        self.assertEqual(c["mots-fournis"]["conversations"], 1)
+        self.assertEqual(r["suggestion"]["FUITE-02"], "oui")
+
+    def test_aucune_valeur_ne_sort(self):
+        texte = json.dumps(analyse_export.analyser(self.chatgpt(), self.cats), ensure_ascii=False)
+        for v in ("marie.martin", "4111", "FR14", "Durand", nir_valide()):
+            self.assertNotIn(v, texte)
+
+    def test_claude_et_pieces_jointes(self):
+        export = [{"name": "x", "chat_messages": [
+            {"sender": "human", "text": "voici le fichier", "attachments": [{"extracted_content": "Contact : paul@exemple.fr"}]},
+            {"sender": "assistant", "text": "Écrivez à autre@exemple.fr"}]}]
+        r = analyse_export.analyser(export, self.cats)
+        self.assertEqual(r["source"], "claude")
+        self.assertEqual(r["categories"]["courriel"]["occurrences"], 1)
+
+    def test_rien_trouve(self):
+        r = analyse_export.analyser([{"mapping": {}}], self.cats)
+        self.assertEqual(r["suggestion"]["FUITE-02"], "non-verifie")
+
+    def test_archive_zip(self):
+        with tempfile.TemporaryDirectory() as d:
+            z = os.path.join(d, "export.zip")
+            with zipfile.ZipFile(z, "w") as f:
+                f.writestr("conversations.json", json.dumps(self.chatgpt()))
+            self.assertEqual(len(analyse_export.lire_export(z)), 6)
+
+    def test_parite_avec_javascript(self):
+        """Le mode F de la page (JavaScript) doit donner exactement le même résultat."""
+        with tempfile.TemporaryDirectory() as d:
+            chemin = os.path.join(d, "conversations.json")
+            ecrire(chemin, self.chatgpt())
+            script = ("const D=require(%s);const def=require(%s);"
+                      "const r=D.analyser(require(%s),D.compiler(def,['Durand Industries']));"
+                      "process.stdout.write(JSON.stringify(r));") % (
+                json.dumps(os.path.join(RACINE, "moteur", "detecteurs.js")),
+                json.dumps(os.path.join(RACINE, "referentiel", "detecteurs.json")),
+                json.dumps(chemin))
+            r = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            js = json.loads(r.stdout)
+            py = analyse_export.analyser(self.chatgpt(), self.cats)
+            js.pop("note"); py.pop("note")
+            self.assertEqual(js, py)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -11,13 +11,30 @@ Un diagnostic gratuit et ouvert des usages de l'IA dans une organisation. Il **r
 
 Chaque usage de l'IA est traité comme une **molécule** : une tâche, un outil, des données. Le diagnostic signale en particulier les usages qui réunissent les **trois éléments d'une fuite** : données internes, contenu venu de l'extérieur et possibilité d'envoyer vers l'extérieur.
 
-### Utiliser
+### Utiliser : trois portes d'entrée
 
-Ouvrez [`dist/diagnostic.html`](dist/diagnostic.html) dans n'importe quel navigateur, sur ordinateur ou smartphone. C'est un seul fichier, qui fonctionne hors ligne.
+**1. La page web, partout.** Ouvrez [`dist/diagnostic.html`](dist/diagnostic.html) dans n'importe quel navigateur, sur ordinateur ou smartphone. Un seul fichier, hors ligne.
 
 - **Rien ne quitte la page** : aucun envoi, aucun compte, aucun traceur. Une politique de sécurité (CSP) intégrée interdit toute connexion sortante.
+- **« Ce que l'IA sait déjà »** : chargez l'export de vos conversations ChatGPT, Claude ou Gemini ; la page compte les données personnelles et sensibles qu'il contient, sans jamais afficher les valeurs.
 - Le diagnostic peut être enregistré dans un fichier sur votre poste, puis rouvert.
-- Il ne certifie pas la conformité et ne remplace pas un juriste.
+
+**2. Le skill, pour un agent IA sur votre poste.** Le dossier [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) suit le format ouvert SKILL.md. Copiez-le dans le dossier de skills de votre outil (pour Claude Code : `~/.claude/skills/`), puis demandez « fais le diagnostic de mes usages de l'IA ». L'agent :
+
+1. dit ce qu'il fait et ne fait pas ;
+2. propose les modes possibles : questionnaire, analyse du poste, analyse de l'export des conversations ;
+3. **affiche la liste exacte de ce qu'il regardera, sans rien lire**, et attend votre accord ;
+4. lance les scripts locaux, qui ne lisent que la [liste fermée publiée](referentiel/chemins-poste.json) et ne renvoient que des noms et des comptes, jamais de valeurs ;
+5. vous montre l'inventaire avant de s'en servir ;
+6. pose les questions, en proposant des réponses tirées des preuves ;
+7. fait calculer le score par le moteur, jamais par l'IA ;
+8. remet le rapport.
+
+Python 3.8+ pour l'analyse du poste et de l'export, Node.js pour le rapport en ligne de commande (sinon, la page fait le calcul).
+
+**3. Le prompt universel, pour tout assistant en ligne.** Collez [`dist/prompt-universel-fr.md`](dist/prompt-universel-fr.md) (ou [`-en`](dist/prompt-universel-en.md)) dans ChatGPT, Claude, Gemini, Le Chat ou Copilot. L'assistant pose les questions et vous remet un bloc de réponses à ouvrir dans la page, qui calcule le score.
+
+Le diagnostic ne certifie pas la conformité et ne remplace pas un juriste.
 
 ### Principes
 
@@ -38,21 +55,22 @@ Les packs par territoire n'entrent pas dans le score, qui reste comparable d'un 
 
 ### Développer
 
-Node.js 18 ou plus, aucune dépendance à installer.
+Node.js 18 ou plus et Python 3.8 ou plus, aucune dépendance à installer.
 
 ```bash
 npm run valider     # cohérence du référentiel
-npm test            # banc d'essai : 10 entreprises fictives dans 5 pays, et propriétés du moteur
-npm run construire  # fabrique dist/diagnostic.html et son empreinte SHA-256
-npm run securite    # aucun appel réseau, aucun code dynamique, CSP stricte
+npm test            # moteur (10 entreprises fictives, 5 pays) + collecteurs sur un poste fictif + parité JS/Python
+npm run construire  # fabrique la page, le skill et les prompts universels
+npm run securite    # aucun appel réseau, aucun code dynamique, liste fermée, CSP stricte
 npm run tout        # les quatre à la suite
 ```
 
 ### État
 
-Phase 0 : référentiel du cœur (36 questions, 7 règles d'usage, 38 actions), pack UE, moteur, banc d'essai, page web hors ligne en français et en anglais.
+- **Phase 0** : référentiel du cœur (36 questions, 7 règles d'usage, 38 actions), pack UE, moteur, banc d'essai, page web hors ligne en français et en anglais.
+- **Phase 1 (en cours)** : skill, collecteur du poste, analyse locale de l'export des conversations (script et page), rapport en ligne de commande, prompts universels.
 
-À venir : skill pour agents IA et collecteur local du poste, analyse locale de l'export des conversations IA, packs États-Unis, Royaume-Uni, Suisse et Canada, relecture juridique, audit d'accessibilité, signature des versions.
+À venir : packs États-Unis, Royaume-Uni, Suisse et Canada ; essais du skill avec plusieurs agents et systèmes ; relecture juridique ; audit d'accessibilité ; signature des versions et analyse VirusTotal.
 
 ### Licences
 

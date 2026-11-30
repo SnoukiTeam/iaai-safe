@@ -62,7 +62,7 @@
     racine.appendChild(entete());
     racine.appendChild(fil());
     var main = h('main', { id: 'contenu', tabindex: '-1' });
-    var vues = [vueAccueil, vueProfil, vueQuestions, vueUsages, vueObligations, vueResultat];
+    var vues = [vueAccueil, vueProfil, vueQuestions, vueUsages, vueObligations, vueResultat, vueModeF];
     main.appendChild(vues[etat.etape]());
     racine.appendChild(main);
   }
@@ -73,7 +73,7 @@
     rendre();
     var main = document.getElementById('contenu');
     if (main) main.focus();
-    annonce.textContent = t('etapes')[etape];
+    annonce.textContent = etape === 6 ? t('f_titre') : t('etapes')[etape];
     window.scrollTo(0, 0);
   }
 
@@ -92,7 +92,7 @@
   function fil() {
     var ol = h('ol', { classe: 'fil' });
     t('etapes').forEach(function (nom, i) {
-      ol.appendChild(h('li', { classe: i === etat.etape ? 'actif' : (i < etat.etape ? 'fait' : ''), 'aria-current': i === etat.etape ? 'step' : null, texte: nom }));
+      ol.appendChild(h('li', { classe: etat.etape === 6 ? '' : (i === etat.etape ? 'actif' : (i < etat.etape ? 'fait' : '')), 'aria-current': i === etat.etape ? 'step' : null, texte: nom }));
     });
     return h('nav', { 'aria-label': t('etapes_label') }, [ol]);
   }
@@ -115,6 +115,11 @@
       h('div', { classe: 'navigation' }, [
         h('label', { 'for': 'import', classe: 'bouton secondaire', texte: t('importer') }), fichier,
         h('button', { type: 'button', classe: 'principal', texte: t('commencer'), onclick: function () { aller(1); } })
+      ]),
+      h('div', { classe: 'encart' }, [
+        h('h2', { texte: t('f_titre') }),
+        h('p', { texte: t('f_accroche') }),
+        h('button', { type: 'button', classe: 'secondaire', texte: t('f_ouvrir'), onclick: function () { aller(6); } })
       ]),
       h('p', { classe: 'discret', texte: tf('referentiel', { v: REF.meta.version, statut: L(REF.meta.statut) }) })
     ]);
@@ -441,6 +446,74 @@
       } })
     ]));
     return section;
+  }
+
+  // ---------- 6. mode F : ce que l'IA sait déjà ----------
+  var TAILLE_MAX_F = 200 * 1024 * 1024;
+  function vueModeF() {
+    var DEF = window.DETECTEURS;
+    var zoneResultat = h('div', { 'aria-live': 'polite' });
+    var mots = h('textarea', { id: 'f-mots', rows: '3', autocomplete: 'off', spellcheck: 'false' });
+    var fichier = h('input', { type: 'file', id: 'f-fichier', accept: 'application/json,.json', onchange: function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      zoneResultat.textContent = '';
+      if (f.size > TAILLE_MAX_F) { zoneResultat.appendChild(h('p', { classe: 'erreur', texte: t('f_trop_gros') })); return; }
+      zoneResultat.appendChild(h('p', { texte: t('f_analyse_en_cours') }));
+      var lecteur = new FileReader();
+      lecteur.onload = function () {
+        zoneResultat.textContent = '';
+        var donnees;
+        try { donnees = JSON.parse(String(lecteur.result)); }
+        catch (e) { zoneResultat.appendChild(h('p', { classe: 'erreur', texte: t('f_illisible') })); return; }
+        var listeMots = String(mots.value || '').split(/\r?\n/).map(function (m) { return m.trim(); }).filter(Boolean);
+        var res = Detecteurs.analyser(donnees, Detecteurs.compiler(DEF, listeMots));
+        lecteur = null; donnees = null; // on ne garde rien du contenu
+        afficherResultatF(zoneResultat, res, DEF);
+      };
+      lecteur.readAsText(f);
+    } });
+    return h('section', { classe: 'carte' }, [
+      h('h2', { texte: t('f_titre') }),
+      h('p', { texte: t('f_explication') }),
+      h('h3', { texte: t('f_exporter_titre') }),
+      h('ul', null, t('f_exporter').map(function (x) { return h('li', { texte: x }); })),
+      h('div', { classe: 'champ' }, [h('label', { 'for': 'f-mots', texte: t('f_mots') }), h('p', { classe: 'aide', texte: t('f_mots_aide') }), mots]),
+      h('div', { classe: 'champ' }, [h('label', { 'for': 'f-fichier', texte: t('f_fichier') }), fichier]),
+      zoneResultat,
+      h('div', { classe: 'navigation' }, [h('button', { type: 'button', classe: 'secondaire', texte: t('precedent'), onclick: function () { aller(0); } })])
+    ]);
+  }
+
+  function afficherResultatF(zone, res, DEF) {
+    var libelles = {};
+    DEF.categories.forEach(function (c) { libelles[c.id] = { lib: L(c.libelle), couleur: c.couleur }; });
+    libelles['mots-fournis'] = { lib: t('f_mots_fournis'), couleur: 'rouge' };
+    zone.appendChild(h('div', { classe: 'score-bloc ' + (res.conversations_avec_donnees ? 'niveau-expose' : 'niveau-solide') }, [
+      h('p', { classe: 'score-valeur' }, [h('span', { classe: 'nombre', texte: String(res.conversations_avec_donnees) }), h('span', { classe: 'sur', texte: ' / ' + res.conversations })]),
+      h('p', { classe: 'score-niveau', texte: t('f_conversations_avec') })
+    ]));
+    var cles = Object.keys(res.categories);
+    if (cles.length) {
+      var tbl = h('table', null, [h('thead', null, [h('tr', null, [
+        h('th', { scope: 'col', texte: t('f_categorie') }), h('th', { scope: 'col', texte: t('f_nb_conversations') }), h('th', { scope: 'col', texte: t('f_nb_occurrences') })])])]);
+      var tb = h('tbody');
+      cles.forEach(function (k) {
+        var c = libelles[k] || { lib: k, couleur: 'orange' };
+        tb.appendChild(h('tr', null, [h('th', { scope: 'row' }, [h('span', { classe: 'pastille ' + c.couleur, texte: t('gravite_titre')[c.couleur] }), ' ' + c.lib]),
+          h('td', { texte: String(res.categories[k].conversations) }), h('td', { texte: String(res.categories[k].occurrences) })]));
+      });
+      tbl.appendChild(tb);
+      zone.appendChild(tbl);
+    }
+    zone.appendChild(h('p', { classe: 'discret', texte: t('f_note') }));
+    var suggestion = res.suggestion['FUITE-02'];
+    zone.appendChild(h('div', { classe: 'navigation actions' }, [
+      h('button', { type: 'button', classe: 'principal', texte: t('f_reporter'), onclick: function () {
+        etat.saisie.reponses['FUITE-02'] = suggestion;
+        aller(etat.saisie.profil.pays ? 2 : 1);
+      } })
+    ]));
   }
 
   function exporter() {

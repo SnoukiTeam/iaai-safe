@@ -1,5 +1,9 @@
 # Document de cadrage interne : stratégie, marque, modèle économique. Non publié.
 CADRAGE.md
 .DS_Store
+__pycache__/
+# Copies de données créées par les tests à côté des scripts
+collecteurs/chemins-poste.json
+collecteurs/detecteurs.json
 node_modules/
 *.log

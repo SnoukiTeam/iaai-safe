@@ -2,7 +2,8 @@
 
 *Version de travail du 30 novembre 2026. Le nom du projet n'est pas encore choisi.*
 
-> **État de la phase 0.** Construits : référentiel du cœur et pack UE, moteur, banc d'essai, page web (mode A), contrôles. Écarts avec la cible ci-dessous : le référentiel est écrit directement en JSON (sans dépendance) plutôt qu'en YAML ; la validation est un script maison plutôt que des schémas JSON ; le moteur est un fichier `moteur.js` qui fonctionne dans le navigateur et dans Node. Pas encore construits : skill, collecteurs, mode F, CLI, MCP, signature.
+> **État.** Phase 0 : référentiel du cœur et pack UE, moteur, banc d'essai, page web (mode A), contrôles. Phase 1 : collecteur du poste (`collecteurs/collecte_poste.py`, liste fermée `referentiel/chemins-poste.json`), mode F en Python et dans la page (`moteur/detecteurs.js`, motifs partagés `referentiel/detecteurs.json`, parité testée), rapport en ligne de commande (`moteur/rapport.js`), skill et prompts universels générés (`outils/construire-skill.js`).
+> Écarts avec la cible ci-dessous : le référentiel est écrit directement en JSON (sans dépendance) plutôt qu'en YAML ; la validation est un script maison plutôt que des schémas JSON ; les fichiers sont en `.js` (CommonJS) plutôt qu'en `.mjs`. Pas encore construits : packs hors UE, serveur MCP, signature, évaluation multi-IA automatisée.
 
 ## 1. Les principes qui commandent tout
 

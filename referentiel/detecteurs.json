@@ -1,0 +1,50 @@
+{
+  "_lisez_moi": "Motifs de données sensibles recherchés localement dans l'export des conversations (mode F). Les motifs sont écrits pour fonctionner à l'identique en JavaScript et en Python. Seuls des comptes sortent ; les valeurs trouvées ne sont jamais affichées ni enregistrées.",
+  "categories": [
+    {
+      "id": "courriel", "couleur": "orange",
+      "libelle": { "fr": "Adresses électroniques", "en": "Email addresses" },
+      "motifs": ["[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"]
+    },
+    {
+      "id": "telephone", "couleur": "orange",
+      "libelle": { "fr": "Numéros de téléphone", "en": "Phone numbers" },
+      "motifs": ["(?:\\+|00)[1-9][0-9]{0,2}[ .-]?(?:\\(0\\))?[0-9](?:[ .-]?[0-9]{2}){4}", "\\b0[1-9](?:[ .-]?[0-9]{2}){4}\\b", "\\(\\d{3}\\) ?\\d{3}-\\d{4}"]
+    },
+    {
+      "id": "iban", "couleur": "rouge", "validation": "iban",
+      "libelle": { "fr": "IBAN (comptes bancaires)", "en": "IBANs (bank accounts)" },
+      "motifs": ["\\b[A-Z]{2}[0-9]{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,4})?\\b"]
+    },
+    {
+      "id": "carte", "couleur": "rouge", "validation": "luhn",
+      "libelle": { "fr": "Numéros de carte bancaire", "en": "Payment card numbers" },
+      "motifs": ["\\b(?:[0-9][ -]?){12,18}[0-9]\\b"]
+    },
+    {
+      "id": "nir", "couleur": "rouge", "validation": "nir",
+      "libelle": { "fr": "Numéros de sécurité sociale (France)", "en": "Social security numbers (France)" },
+      "motifs": ["\\b[12] ?[0-9]{2} ?(?:0[1-9]|1[0-2]|[2-9][0-9]) ?(?:[0-9]{2}|2A|2B) ?[0-9]{3} ?[0-9]{3} ?[0-9]{2}\\b"]
+    },
+    {
+      "id": "ssn", "couleur": "rouge",
+      "libelle": { "fr": "Numéros de sécurité sociale (États-Unis)", "en": "Social Security numbers (US)" },
+      "motifs": ["\\b(?!000|666|9[0-9]{2})[0-9]{3}-(?!00)[0-9]{2}-(?!0000)[0-9]{4}\\b"]
+    },
+    {
+      "id": "cle-api", "couleur": "rouge",
+      "libelle": { "fr": "Clés d'API et secrets techniques", "en": "API keys and technical secrets" },
+      "motifs": ["\\bsk-[A-Za-z0-9_-]{20,}", "\\bAKIA[0-9A-Z]{16}\\b", "\\bghp_[A-Za-z0-9]{36}\\b", "\\bAIza[0-9A-Za-z_-]{35}\\b", "-----BEGIN [A-Z ]*PRIVATE KEY-----"]
+    },
+    {
+      "id": "sante", "couleur": "rouge", "mots": true,
+      "libelle": { "fr": "Vocabulaire de santé", "en": "Health vocabulary" },
+      "motifs": ["\\b(?:diagnostic|ordonnance|pathologie|maladie|patiente?|arrêt maladie|traitement médical|antécédents médicaux|dossier médical|diagnosis|prescription|medical record|medical history|patient|illness|sick leave)\\b"]
+    },
+    {
+      "id": "rh", "couleur": "rouge", "mots": true,
+      "libelle": { "fr": "Vocabulaire RH sensible", "en": "Sensitive HR vocabulary" },
+      "motifs": ["\\b(?:licenciement|rupture conventionnelle|entretien annuel|sanction disciplinaire|fiche de paie|bulletin de salaire|salaire de|dismissal|disciplinary|performance review|payslip|salary of)\\b"]
+    }
+  ]
+}
