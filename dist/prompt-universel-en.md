@@ -281,7 +281,8 @@ Rules applied to each use:
         "plafondBudget": false
       }
     ],
-    "packReponses": { "UE-02": "non" }
+    "packReponses": { "UE-02": "non" },
+    "iaWeb": [{ "id": "chatgpt", "compte": "perso-gratuit" }, { "id": "claude", "compte": "pro" }]
   }
 }
 ```
@@ -292,4 +293,5 @@ Rules applied to each use:
 - `reponses`: question ID → exact answer code from the questionnaire. Leave out unknown answers.
 - `usages`: see `usages.md`. Booleans are `true` / `false`. A missing field is treated cautiously (for example, an unknown plan is treated as external).
 - `packReponses`: territory question ID → exact answer code (EU pack only in this version).
+- `iaWeb`: AIs the user uses **in a browser window**, which the local review cannot see (it never reads the browser). Ask the user once: « Which AIs do you use in your browser, and with which account? » `id` is one of `chatgpt`, `claude`, `gemini`, `copilot`, `le-chat`, `perplexity`, `deepseek`, `autre`; `compte` is `perso-gratuit`, `perso-payant` or `pro`. Use `[]` if they use none; leave the field out if they do not answer. This does not count as one of the 5 key questions.
 - The review files (`inventaire.json`, `analyse-export.json`) are **not** copied into `saisie.json`: pass them to `rapport.js` with `--inventaire` and `--analyse`, which reads them as they are. In the short flow, `saisie.json` holds only `profil` and the answers to the 5 key questions; `usages` and `packReponses` are optional.

@@ -186,7 +186,10 @@
       "types_cles": "Type de clé",
       "ou": "Où la renouveler",
       "portee": "Portée",
-      "chemins": "Dossiers autorisés"
+      "chemins": "Dossiers autorisés",
+      "compte": "Compte",
+      "entrainement": "Entraînement sur vos données",
+      "export": "Exporter vos conversations"
     },
     "roles": {
       "donnees-privees": "données privées",
@@ -224,7 +227,8 @@
     "acces_types": {
       "application": "Application",
       "agent": "Agent",
-      "modele-local": "Modèle local"
+      "modele-local": "Modèle local",
+      "web": "Dans le navigateur"
     },
     "acces_fichiers": {
       "aucun": "Aucun",
@@ -479,7 +483,12 @@
       "prioritaires_ecran": "Postes à corriger en priorité (10 premiers)",
       "fichier_illisible": "Fichier illisible : {f}"
     },
-    "poste_integre": "✅ Votre poste vient d'être analysé par le lanceur. Les dangers trouvés s'affichent ci-dessous ; vous pouvez ensuite ajouter l'analyse de vos conversations, puis répondre aux questions clés."
+    "poste_integre": "✅ Votre poste vient d'être analysé par le lanceur. Les dangers trouvés s'affichent ci-dessous ; vous pouvez ensuite ajouter l'analyse de vos conversations, puis répondre aux questions clés.",
+    "web_titre": "IA utilisées dans votre navigateur",
+    "web_intro": "La revue ne voit pas les IA que vous utilisez dans une fenêtre du navigateur (ChatGPT, Claude, Gemini…) : elle ne lit jamais votre navigateur. Cochez celles que vous utilisez et le type de compte : elles entrent dans le tableau des accès, avec ce qu'il faut régler.",
+    "web_aucune": "Je n'utilise aucune IA dans mon navigateur",
+    "web_garantie": "Rien n'est envoyé : ces réponses restent dans cette page.",
+    "web_compte_pour": "Type de compte pour {ia}"
   },
   "en": {
     "titre": "iaai safe",
@@ -668,7 +677,10 @@
       "types_cles": "Key type",
       "ou": "Where to rotate it",
       "portee": "Scope",
-      "chemins": "Allowed folders"
+      "chemins": "Allowed folders",
+      "compte": "Account",
+      "entrainement": "Training on your data",
+      "export": "Export your conversations"
     },
     "roles": {
       "donnees-privees": "private data",
@@ -706,7 +718,8 @@
     "acces_types": {
       "application": "App",
       "agent": "Agent",
-      "modele-local": "Local model"
+      "modele-local": "Local model",
+      "web": "In the browser"
     },
     "acces_fichiers": {
       "aucun": "None",
@@ -961,6 +974,11 @@
       "prioritaires_ecran": "Computers to fix first (top 10)",
       "fichier_illisible": "Unreadable file: {f}"
     },
-    "poste_integre": "✅ Your computer has just been reviewed by the launcher. The dangers found are shown below; you can then add the analysis of your conversations and answer the key questions."
+    "poste_integre": "✅ Your computer has just been reviewed by the launcher. The dangers found are shown below; you can then add the analysis of your conversations and answer the key questions.",
+    "web_titre": "AIs used in your browser",
+    "web_intro": "The review cannot see the AIs you use in a browser window (ChatGPT, Claude, Gemini…): it never reads your browser. Tick the ones you use and the account type: they join the access table, with what to set.",
+    "web_aucune": "I don't use any AI in my browser",
+    "web_garantie": "Nothing is sent: these answers stay in this page.",
+    "web_compte_pour": "Account type for {ia}"
   }
 }

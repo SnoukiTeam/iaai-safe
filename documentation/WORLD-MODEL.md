@@ -14,7 +14,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 
 | Composant | Fichiers | Rôle | Sorties |
 |---|---|---|---|
-| Référentiel (source unique de vérité) | `referentiel/` : `meta.json`, `coeur/*.json` (fuite, donnees, autres, usages, controles, actions, carte, pilotage), `packs/*.json` (ue, us, uk, ch, ca, generique, index), `chemins-poste.json`, `detecteurs.json`, `perimetre.json`, `renouvellement.json`, `fournisseurs.json`, `livrables.json`, `mobile.json`, `correspondances.json` | Questions, 14 contrôles automatiques, actions, packs juridiques, liste fermée des emplacements, motifs de détection | compilé par `outils/compiler.js` |
+| Référentiel (source unique de vérité) | `referentiel/` : `meta.json`, `ia-web.json` (IA du navigateur, réglages d'entraînement, export), `coeur/*.json` (fuite, donnees, autres, usages, controles, actions, carte, pilotage), `packs/*.json` (ue, us, uk, ch, ca, generique, index), `chemins-poste.json`, `detecteurs.json`, `perimetre.json`, `renouvellement.json`, `fournisseurs.json`, `livrables.json`, `mobile.json`, `correspondances.json` | Questions, 14 contrôles automatiques, actions, packs juridiques, liste fermée des emplacements, motifs de détection | compilé par `outils/compiler.js` |
 | Collecteur macOS | `collecteurs/collecte_poste_macos.js` (JavaScript pour `osascript`) | Inventaire du poste, sans rien installer | `inventaire-poste/1` |
 | Collecteur Windows | `collecteurs/collecte_poste_windows.ps1` (PowerShell 5.1, UTF-8 avec BOM) | Idem ; mode guidé `--guide` ; arrêt expliqué (code 3) en mode restreint | `inventaire-poste/1` |
 | Collecteur Linux / référence | `collecteurs/collecte_poste.py` (Python 3.8+) | Idem ; **implémentation de référence** pour la parité | `inventaire-poste/1` |
@@ -40,7 +40,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 |---|---|---|---|
 | `inventaire-poste/1` | les 3 collecteurs | moteur, page, `rapport.js`, `parc-synthese.js` | **Identique** entre les 3 collecteurs (tests de parité). Ne contient que des noms et des nombres. `nom_poste` = nom court ; `null` en mode parc. Champs : `applications`, `commandes`, `configurations[].serveurs[]` (catégories, lanceur, version_epinglee, paquet, hote, portee_fichiers, chemins_autorises, variables, entetes), `reglages_agents`, `variables_cles`, `elements_regardes`, `erreurs` (`"illisible"`), `region_systeme`, `id_poste`, `mode`. |
 | `analyse-export/1` | `analyse_export.py`, `detecteurs.js` | moteur, page | Comptes par catégorie ; détails = titre masqué, date, identifiant, jamais la valeur. |
-| saisie (`diagnostic-ia/1` à l'export) | page, skill | moteur | `profil` (pays, taille, secteur), `reponses`, `usages`, `packReponses`. |
+| saisie (`diagnostic-ia/1` à l'export) | page, skill | moteur | `profil` (pays, taille, secteur), `reponses`, `usages`, `packReponses`, `iaWeb` (IA du navigateur déclarées : `id` de `referentiel/ia-web.json`, `compte` perso-gratuit / perso-payant / pro ; absent = non renseigné, `[]` = aucune). |
 | `parc/1` | `parc-synthese.js` | page (évolution), `parc.js --precedent` | Aucun nom de poste ; identifiants `P-xxxxxxxxxxxx`. |
 | Identifiant de parc | les 3 collecteurs | équipe sécurité (avec la clé) | `"P-" + HMAC-SHA256(clé, (nomCourt + "\n" + utilisateur).lower())[:12]` ; nom court = avant le premier `.` ; utilisateur = LOGNAME, USER, LNAME, USERNAME. |
 
@@ -90,6 +90,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 |---|---|---|
 | GitHub (dépôt, Actions, Releases, Pages) | code, tests, téléchargements, site | indisponibilité ; renommer le dépôt casse la redirection si un dépôt reprend l'ancien nom |
 | OVH | domaines iaaisafe.com / .net, DNS, courriel | renouvellement novembre 2027 |
+| Google Search Console (compte Google de l'éditeur) | propriété de domaine iaaisafe.com, validée par l'entrée DNS TXT `google-site-verification` chez OVH ; `site/sitemap.xml`, `site/robots.txt` | ne pas supprimer l'entrée TXT (sinon la propriété est perdue) |
 | Matomo (stats.taomillesimes.com, site **3**, sur le NAS via tunnel Cloudflare) | audience du **site** iaaisafe.com uniquement (`site/stats.js`) : sans cookie, IP tronquées (2 octets), « Ne pas me suivre » respecté, téléchargements .dmg/.zip comptés | ne jamais l'ajouter à `diagnostic.html` ni aux collecteurs (invariant « rien ne sort ») ; CSP du site à garder alignée |
 | VirusTotal | analyse des fichiers publiés (v0.3.0 : revue-locale.zip 0/65, iaai-safe-mac.zip et parc.zip sans alerte) ; le lien figure sur le site, le README et `llms.txt` | **à refaire à chaque nouvelle version, puis mettre à jour le lien partout** (les empreintes changent) |
 | Aucune bibliothèque | — | le code n'a aucune dépendance npm ni pip |

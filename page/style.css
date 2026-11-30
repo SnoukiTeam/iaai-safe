@@ -251,3 +251,6 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88rem; backgroun
 .preuve { padding: 10px 0; }
 .liste-preuves { margin: 6px 0; padding-left: 18px; font-size: .9rem; }
 .bouton.petit { min-height: 36px; padding: 6px 12px; font-size: .88rem; margin-top: 6px; }
+.choix-web { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.choix-web li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.choix-web select { max-width: 100%; }

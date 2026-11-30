@@ -98,6 +98,119 @@
         "{LOCALAPPDATA}/Programs/jan"
       ],
       "modele_local": true
+    },
+    {
+      "id": "web-chatgpt",
+      "nom": "ChatGPT (app web)",
+      "macos": [
+        "{HOME}/Applications/Chrome Apps.localized/ChatGPT.app",
+        "{HOME}/Applications/Edge Apps.localized/ChatGPT.app",
+        "{HOME}/Applications/Brave Browser Apps.localized/ChatGPT.app"
+      ],
+      "windows": [
+        "{APPDATA}/Microsoft/Windows/Start Menu/Programs/Chrome Apps/ChatGPT.lnk"
+      ],
+      "grand_public": true,
+      "_app_web": true
+    },
+    {
+      "id": "web-claude",
+      "nom": "Claude (app web)",
+      "macos": [
+        "{HOME}/Applications/Chrome Apps.localized/Claude.app",
+        "{HOME}/Applications/Edge Apps.localized/Claude.app",
+        "{HOME}/Applications/Brave Browser Apps.localized/Claude.app"
+      ],
+      "windows": [
+        "{APPDATA}/Microsoft/Windows/Start Menu/Programs/Chrome Apps/Claude.lnk"
+      ],
+      "grand_public": true,
+      "_app_web": true
+    },
+    {
+      "id": "web-gemini",
+      "nom": "Gemini (app web)",
+      "macos": [
+        "{HOME}/Applications/Chrome Apps.localized/Gemini.app",
+        "{HOME}/Applications/Edge Apps.localized/Gemini.app",
+        "{HOME}/Applications/Brave Browser Apps.localized/Gemini.app",
+        "{HOME}/Applications/Chrome Apps.localized/Google Gemini.app",
+        "{HOME}/Applications/Edge Apps.localized/Google Gemini.app",
+        "{HOME}/Applications/Brave Browser Apps.localized/Google Gemini.app",
+        "{HOME}/Applications/Gemini.app"
+      ],
+      "windows": [
+        "{APPDATA}/Microsoft/Windows/Start Menu/Programs/Chrome Apps/Gemini.lnk",
+        "{APPDATA}/Microsoft/Windows/Start Menu/Programs/Chrome Apps/Google Gemini.lnk"
+      ],
+      "grand_public": true,
+      "_app_web": true
+    },
+    {
+      "id": "web-copilot",
+      "nom": "Microsoft Copilot (app web)",
+      "macos": [
+        "{HOME}/Applications/Chrome Apps.localized/Copilot.app",
+        "{HOME}/Applications/Edge Apps.localized/Copilot.app",
+        "{HOME}/Applications/Brave Browser Apps.localized/Copilot.app",
+        "{HOME}/Applications/Chrome Apps.localized/Microsoft Copilot.app",
+        "{HOME}/Applications/Edge Apps.localized/Microsoft Copilot.app",
+        "{HOME}/Applications/Brave Browser Apps.localized/Microsoft Copilot.app"
+      ],
+      "windows": [
+        "{APPDATA}/Microsoft/Windows/Start Menu/Programs/Chrome Apps/Copilot.lnk",
+        "{APPDATA}/Microsoft/Windows/Start Menu/Programs/Chrome Apps/Microsoft Copilot.lnk"
+      ],
+      "grand_public": true,
+      "_app_web": true
+    },
+    {
+      "id": "web-le-chat",
+      "nom": "Le Chat (app web)",
+      "macos": [
+        "{HOME}/Applications/Chrome Apps.localized/Le Chat.app",
+        "{HOME}/Applications/Edge Apps.localized/Le Chat.app",
+        "{HOME}/Applications/Brave Browser Apps.localized/Le Chat.app",
+        "{HOME}/Applications/Chrome Apps.localized/Le Chat Mistral.app",
+        "{HOME}/Applications/Edge Apps.localized/Le Chat Mistral.app",
+        "{HOME}/Applications/Brave Browser Apps.localized/Le Chat Mistral.app",
+        "{HOME}/Applications/Le Chat.app"
+      ],
+      "windows": [
+        "{APPDATA}/Microsoft/Windows/Start Menu/Programs/Chrome Apps/Le Chat.lnk",
+        "{APPDATA}/Microsoft/Windows/Start Menu/Programs/Chrome Apps/Le Chat Mistral.lnk"
+      ],
+      "grand_public": true,
+      "_app_web": true
+    },
+    {
+      "id": "web-perplexity",
+      "nom": "Perplexity (app web)",
+      "macos": [
+        "{HOME}/Applications/Chrome Apps.localized/Perplexity.app",
+        "{HOME}/Applications/Edge Apps.localized/Perplexity.app",
+        "{HOME}/Applications/Brave Browser Apps.localized/Perplexity.app"
+      ],
+      "windows": [
+        "{APPDATA}/Microsoft/Windows/Start Menu/Programs/Chrome Apps/Perplexity.lnk"
+      ],
+      "grand_public": true,
+      "_app_web": true
+    },
+    {
+      "id": "web-deepseek",
+      "nom": "DeepSeek (app web)",
+      "macos": [
+        "{HOME}/Applications/Chrome Apps.localized/DeepSeek.app",
+        "{HOME}/Applications/Edge Apps.localized/DeepSeek.app",
+        "{HOME}/Applications/Brave Browser Apps.localized/DeepSeek.app",
+        "{HOME}/Applications/DeepSeek.app"
+      ],
+      "windows": [
+        "{APPDATA}/Microsoft/Windows/Start Menu/Programs/Chrome Apps/DeepSeek.lnk"
+      ],
+      "grand_public": true,
+      "_app_web": true
     }
   ],
   "commandes": [

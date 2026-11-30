@@ -47,6 +47,8 @@ Une **revue locale et automatique des risques de l'IA**, gratuite et ouverte. Sa
 
 **Chaque constat est actionnable** : il indique le fichier exact, le serveur et la variable concernés, ou la conversation précise (titre, date, lien), l'endroit où renouveler chaque clé, et les étapes de correction. Ces détails restent sur le poste : ils s'affichent dans la page ou dans le rapport local `revue.md`, jamais dans ce que lit l'agent IA, qui ne reçoit qu'un résumé chiffré.
 
+Les **IA utilisées dans le navigateur** (ChatGPT, Claude, Gemini, Copilot, Le Chat, Perplexity, DeepSeek) ne laissent rien sur le poste et la revue ne lit jamais le navigateur : l'utilisateur les coche dans la revue, avec le type de compte, et elles entrent dans le tableau des accès (alerte si compte personnel, réglage d'entraînement à désactiver, marche à suivre pour exporter les conversations). Les « apps web » installées depuis Chrome, Edge, Brave ou Safari sont, elles, détectées.
+
 La revue dresse aussi un **tableau des accès de chaque IA** présente sur le poste : fichiers accessibles, commandes, contenu extérieur, envoi vers l'extérieur, validation humaine.
 
 **Analyse juridique par territoire** : Union européenne (RGPD, AI Act, et en France le CSE), États-Unis, Royaume-Uni, Suisse, Canada et Québec. Chaque obligation indique le **danger concret et la sanction**, l'article, ce qu'il faut vérifier et l'action ; celles que la revue déclenche par ses preuves passent en premier. Packs en version projet, non relus par un juriste.

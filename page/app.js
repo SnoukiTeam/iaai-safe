@@ -374,6 +374,9 @@
       ajouter(ligne('types_cles', (item.types_cles || []).join(', ')));
     }
     ajouter(ligne('application', item.application));
+    ajouter(ligne('compte', item.compte && REF.iaWeb ? L(REF.iaWeb.comptes[item.compte]) : null));
+    ajouter(ligne('entrainement', item.entrainement ? L(item.entrainement) : null));
+    ajouter(ligne('export', item.export ? L(item.export) : null));
     ajouter(ligne('outil', item.outil));
     if (item.fichier) ajouter(ligne('fichier', [code(item.fichier), ' ', boutonCopier(item.fichier)]));
     ajouter(ligne('serveur', item.serveur ? code(item.serveur) : null));
@@ -876,11 +879,11 @@
   function constatsRevue(zone) {
     zone.textContent = '';
     var s = etat.saisie;
-    if (!s.inventaire && !s.analyseExport && !s.mobile) return;
-    var r = Moteur.evaluer(REF, { profil: s.profil, inventaire: s.inventaire, analyseExport: s.analyseExport, mobile: s.mobile });
+    if (!s.inventaire && !s.analyseExport && !s.mobile && !s.iaWeb) return;
+    var r = Moteur.evaluer(REF, { profil: s.profil, inventaire: s.inventaire, analyseExport: s.analyseExport, mobile: s.mobile, iaWeb: s.iaWeb });
     var auto = r.constats.filter(function (c) { return c.source === 'auto' || c.source === 'mobile'; });
     zone.appendChild(h('h3', { texte: tf('revue_trouve', { n: auto.length }) }));
-    if (s.inventaire) zone.appendChild(tableauAccesEl(r));
+    if (s.inventaire || (s.iaWeb && s.iaWeb.length)) zone.appendChild(tableauAccesEl(r));
     if (!auto.length) { zone.appendChild(h('p', { texte: t('revue_rien') })); return; }
     zone.appendChild(h('ul', { classe: 'constats' }, auto.map(function (c) {
       var lib = libelleConstat(c, r);
@@ -914,6 +917,43 @@
         constatsRevue(zoneConstats);
       }, function (m) { etatPoste.textContent = m; });
     } });
+
+    // A bis. IA utilisées dans le navigateur : la revue ne les voit pas (elle ne lit jamais le
+    // navigateur), l'utilisateur les déclare d'un clic.
+    function blocIaWeb() {
+      var bloc = h('div', { classe: 'bloc-revue' }, [h('h3', { texte: t('web_titre') }), h('p', { texte: t('web_intro') })]);
+      var liste = etat.saisie.iaWeb;
+      function maj() { constatsRevue(zoneConstats); }
+      function trouver(id) { return (etat.saisie.iaWeb || []).filter(function (x) { return x.id === id; })[0]; }
+      var aucune = h('input', { type: 'checkbox', id: 'web-aucune', checked: Array.isArray(liste) && !liste.length, onchange: function (e) {
+        if (e.target.checked) {
+          etat.saisie.iaWeb = [];
+          Array.prototype.forEach.call(bloc.querySelectorAll('input[data-web]'), function (c) { c.checked = false; });
+          Array.prototype.forEach.call(bloc.querySelectorAll('select[data-web]'), function (s) { s.disabled = true; });
+        } else delete etat.saisie.iaWeb;
+        maj();
+      } });
+      var ul = h('ul', { classe: 'choix-web' });
+      REF.iaWeb.services.forEach(function (s) {
+        var deja = trouver(s.id);
+        var sel = h('select', { 'data-web': s.id, 'aria-label': tf('web_compte_pour', { ia: s.nom }), disabled: !deja, onchange: function (e) {
+          var x = trouver(s.id); if (x) { x.compte = e.target.value; maj(); }
+        } }, Object.keys(REF.iaWeb.comptes).map(function (k) { return h('option', { value: k, selected: deja && deja.compte === k, texte: L(REF.iaWeb.comptes[k]) }); }));
+        var id = 'web-' + s.id;
+        var cb = h('input', { type: 'checkbox', id: id, 'data-web': s.id, checked: !!deja, onchange: function (e) {
+          if (!Array.isArray(etat.saisie.iaWeb)) etat.saisie.iaWeb = [];
+          etat.saisie.iaWeb = etat.saisie.iaWeb.filter(function (x) { return x.id !== s.id; });
+          if (e.target.checked) { etat.saisie.iaWeb.push({ id: s.id, compte: sel.value }); aucune.checked = false; }
+          sel.disabled = !e.target.checked;
+          maj();
+        } });
+        ul.appendChild(h('li', null, [cb, ' ', h('label', { 'for': id, texte: s.nom }), ' ', sel]));
+      });
+      bloc.appendChild(ul);
+      bloc.appendChild(h('p', null, [aucune, ' ', h('label', { 'for': 'web-aucune', texte: t('web_aucune') })]));
+      bloc.appendChild(h('p', { classe: 'aide', texte: t('web_garantie') }));
+      return bloc;
+    }
 
     // B. Les conversations
     var etatExport = h('p', { classe: 'etat-chargement', 'aria-live': 'polite' });
@@ -950,6 +990,7 @@
         etat.inventaireIntegre ? null : h('div', { classe: 'champ' }, [h('label', { 'for': 'r-poste', texte: t('poste_fichier') }), fichierPoste]),
         etatPoste
       ]),
+      blocIaWeb(),
       // Revue lancée par le lanceur : les dangers du poste s'affichent tout de suite, avant le reste.
       etat.inventaireIntegre ? zoneConstats : null,
 

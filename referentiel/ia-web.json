@@ -1,0 +1,34 @@
+{
+  "_lisez_moi": "IA utilisées dans une fenêtre du navigateur. La revue du poste ne les voit pas (elle ne lit jamais l'historique ni les profils du navigateur) : l'utilisateur les déclare dans la revue. Chaque IA déclarée entre dans le tableau des accès ; un compte personnel ou gratuit déclenche le contrôle AUTO-IA-WEB-PERSO.",
+  "services": [
+    { "id": "chatgpt", "nom": "ChatGPT", "editeur": "OpenAI (États-Unis)",
+      "export": { "fr": "ChatGPT › Paramètres › Contrôles des données › Exporter les données (fichier reçu par courriel), à charger ci-dessous dans « Vos conversations ».", "en": "ChatGPT › Settings › Data controls › Export data (file sent by email), to load below in « Your conversations »." },
+      "entrainement": { "fr": "ChatGPT › Paramètres › Contrôles des données › « Améliorer le modèle pour tous » : à désactiver.", "en": "ChatGPT › Settings › Data controls › « Improve the model for everyone »: turn it off." } },
+    { "id": "claude", "nom": "Claude", "editeur": "Anthropic (États-Unis)",
+      "export": { "fr": "claude.ai › Paramètres › Confidentialité › Exporter les données, à charger ci-dessous dans « Vos conversations ».", "en": "claude.ai › Settings › Privacy › Export data, to load below in « Your conversations »." },
+      "entrainement": { "fr": "claude.ai › Paramètres › Confidentialité › « Aider à améliorer Claude » : à désactiver.", "en": "claude.ai › Settings › Privacy › « Help improve Claude »: turn it off." } },
+    { "id": "gemini", "nom": "Gemini", "editeur": "Google (États-Unis)",
+      "export": { "fr": "Google Takeout (takeout.google.com) › « Mon activité » › Applications Gemini.", "en": "Google Takeout (takeout.google.com) › « My Activity » › Gemini Apps." },
+      "entrainement": { "fr": "gemini.google.com › Activité › « Activité dans les applications Gemini » : à désactiver.", "en": "gemini.google.com › Activity › « Gemini Apps Activity »: turn it off." } },
+    { "id": "copilot", "nom": "Microsoft Copilot", "editeur": "Microsoft (États-Unis)",
+      "export": { "fr": "Tableau de bord de confidentialité Microsoft (account.microsoft.com/privacy) › Historique Copilot.", "en": "Microsoft privacy dashboard (account.microsoft.com/privacy) › Copilot history." },
+      "entrainement": { "fr": "Copilot › Profil › Confidentialité › « Entraînement du modèle » : à désactiver. Avec un compte professionnel (Entra ID), les données restent dans le périmètre de l'organisation.", "en": "Copilot › Profile › Privacy › « Model training »: turn it off. With a work account (Entra ID), data stays within the organisation." } },
+    { "id": "le-chat", "nom": "Le Chat (Mistral AI)", "editeur": "Mistral AI (France)",
+      "export": { "fr": "Le Chat › Paramètres du compte : demande d'export ou suppression des conversations.", "en": "Le Chat › Account settings: request an export or delete conversations." },
+      "entrainement": { "fr": "Le Chat › Paramètres › Confidentialité : désactiver l'utilisation des données pour l'entraînement (désactivée par défaut sur les offres professionnelles).", "en": "Le Chat › Settings › Privacy: turn off data use for training (off by default on business plans)." } },
+    { "id": "perplexity", "nom": "Perplexity", "editeur": "Perplexity AI (États-Unis)",
+      "export": { "fr": "Perplexity › Paramètres › Compte : demande d'export des données.", "en": "Perplexity › Settings › Account: request a data export." },
+      "entrainement": { "fr": "Perplexity › Paramètres › « Conservation des données d'IA » : à désactiver.", "en": "Perplexity › Settings › « AI data retention »: turn it off." } },
+    { "id": "deepseek", "nom": "DeepSeek", "editeur": "DeepSeek (Chine)",
+      "export": { "fr": "DeepSeek › Paramètres › Données : export des conversations.", "en": "DeepSeek › Settings › Data: export conversations." },
+      "entrainement": { "fr": "Données conservées en Chine : à éviter pour toute donnée professionnelle ou personnelle (transfert hors UE sans garanties adéquates).", "en": "Data stored in China: avoid for any business or personal data (transfer outside the EU without adequate safeguards)." } },
+    { "id": "autre", "nom": "Autre IA en ligne", "editeur": "",
+      "export": { "fr": "Cherchez dans les paramètres du compte une option « Exporter mes données ».", "en": "Look in the account settings for an « Export my data » option." },
+      "entrainement": { "fr": "Cherchez dans les paramètres une option de confidentialité sur l'entraînement et désactivez-la.", "en": "Look in the settings for a privacy option about training and turn it off." } }
+  ],
+  "comptes": {
+    "perso-gratuit": { "fr": "Compte personnel gratuit", "en": "Free personal account" },
+    "perso-payant": { "fr": "Compte personnel payant", "en": "Paid personal account" },
+    "pro": { "fr": "Compte de l'organisation (Team, Entreprise)", "en": "Organisation account (Team, Enterprise)" }
+  }
+}

@@ -48,6 +48,32 @@
   // et s'il demande une validation humaine.
   var RANG_PORTEE = { disque: 3, 'dossier-personnel': 2, dossiers: 1 };
   var MOTIF_SECRET_DEFAUT = 'KEY|TOKEN|SECRET|PASSWORD|PASSWD|PWD|AUTH|CREDENTIAL|BEARER|COOKIE|SESSION|PRIVATE';
+  // IA du navigateur déclarées : liste nettoyée (services connus du référentiel), ou null si non renseigné.
+  function iaWebDeclarees(ref, saisie) {
+    if (!Array.isArray(saisie.iaWeb) || !ref.iaWeb) return null;
+    var vus = {};
+    return saisie.iaWeb.map(function (x) {
+      var s = ref.iaWeb.services.filter(function (y) { return x && y.id === x.id; })[0];
+      if (!s || vus[s.id]) return null;
+      vus[s.id] = true;
+      var compte = ref.iaWeb.comptes[x.compte] ? x.compte : 'perso-gratuit';
+      return { id: s.id, nom: s.nom, compte: compte, entrainement: s.entrainement, export: s.export };
+    }).filter(Boolean);
+  }
+
+  // Tableau des accès du poste, complété des IA utilisées dans le navigateur.
+  function accesComplet(ref, saisie, iaWeb) {
+    var lignes = tableauAcces(saisie.inventaire, ref.controles.motif_secret);
+    (iaWeb || []).forEach(function (x) {
+      var l = lignes.filter(function (y) { return y.outil === x.nom; })[0];
+      if (l) { l.web = x.compte; if (x.compte !== 'pro') l.grandPublic = true; return; }
+      lignes.push({ outil: x.nom, type: 'web', web: x.compte, fichiers: 'ce-que-vous-donnez', chemins: [], donnees: [], commandes: false,
+        exterieur: false, envoi: true, validation: 'sans-objet', serveurs: 0, secrets: 0, nonEpingles: 0, grandPublic: x.compte !== 'pro',
+        troisElements: false, alerte: false });
+    });
+    return lignes.sort(function (a, b) { return a.outil < b.outil ? -1 : a.outil > b.outil ? 1 : 0; });
+  }
+
   function tableauAcces(inventaire, motifSecret) {
     if (!inventaire || inventaire.format !== 'inventaire-poste/1') return [];
     var motif = new RegExp(motifSecret || MOTIF_SECRET_DEFAUT, 'i');
@@ -454,13 +480,22 @@
     // 2 bis. Contrôles automatiques de la revue locale
     var faits = faitsAutomatiques(ref, saisie.inventaire, saisie.analyseExport);
     faits.mobile_analyse = elements.some(function (e) { return e.source === 'mobile'; });
+    // IA utilisées dans le navigateur, déclarées par l'utilisateur (la revue ne lit jamais le navigateur).
+    var iaWeb = iaWebDeclarees(ref, saisie);
+    faits.ia_web_declare = iaWeb !== null;
+    var iaWebPerso = (iaWeb || []).filter(function (x) { return x.compte !== 'pro'; });
+    faits.nb_ia_web = (iaWeb || []).length;
+    faits.nb_ia_web_perso = iaWebPerso.length;
+    faits.noms_ia_web_perso = iaWebPerso.map(function (x) { return x.nom; }).join(', ');
     ref.controles.controles.forEach(function (c) {
       if (!evaluerCondition(c.applicable, faits)) return;
       var touche = evaluerCondition(c.declencheur, faits);
       elements.push({
         source: 'auto', id: c.id, famille: c.famille, poids: c.poids,
         gravite: touche ? c.gravite : 'vert', action: touche ? c.action : null,
-        details: touche ? detailsControle(ref, c.id, saisie.inventaire || {}, saisie.analyseExport) : []
+        details: !touche ? [] : c.id === 'AUTO-IA-WEB-PERSO'
+          ? iaWebPerso.map(function (x) { return { application: x.nom, compte: x.compte, entrainement: x.entrainement, export: x.export }; })
+          : detailsControle(ref, c.id, saisie.inventaire || {}, saisie.analyseExport)
       });
     });
 
@@ -592,7 +627,8 @@
       pack: { id: pack.id, maturite: pack.maturite, aVenir: pack.aVenir, obligations: obligations },
       automatique: {
         nomPoste: (saisie.inventaire && saisie.inventaire.format === 'inventaire-poste/1' && saisie.inventaire.nom_poste) || null,
-        acces: tableauAcces(saisie.inventaire, ref.controles.motif_secret),
+        acces: accesComplet(ref, saisie, iaWeb),
+        iaWeb: iaWeb,
         molecules: moleculesPoste(tableauAcces(saisie.inventaire, ref.controles.motif_secret), saisie),
         poste: faits.poste_analyse,
         export: faits.export_analyse,

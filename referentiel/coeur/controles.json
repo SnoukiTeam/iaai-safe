@@ -564,6 +564,44 @@
           "Check that training on your data is turned off in your account settings."
         ]
       }
+    },
+    {
+      "id": "AUTO-IA-WEB-PERSO",
+      "famille": "fuite",
+      "poids": 1,
+      "gravite": "orange",
+      "action": "ACT-COMPTES-PRO",
+      "applicable": {
+        "champ": "ia_web_declare",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "nb_ia_web_perso",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Des IA sont utilisées dans le navigateur avec un compte personnel : ce qui y est saisi sort de l'organisation et peut servir à entraîner le modèle.",
+        "en": "AIs are used in the browser with a personal account: what is typed leaves the organisation and may be used to train the model."
+      },
+      "preuve": {
+        "fr": "{noms_ia_web_perso}",
+        "en": "{noms_ia_web_perso}"
+      },
+      "correspondances": [
+        "ISO42001"
+      ],
+      "etapes": {
+        "fr": [
+          "Pour chaque IA indiquée, passez au compte de l'organisation (offre Team ou Entreprise), ou cessez d'y saisir des données de l'organisation.",
+          "Désactivez l'entraînement sur vos données (voir le réglage indiqué pour chaque IA).",
+          "Exportez vos conversations et chargez-les dans la revue pour voir ce qui a déjà été confié."
+        ],
+        "en": [
+          "For each AI shown, switch to the organisation account (Team or Enterprise plan), or stop typing organisation data into it.",
+          "Turn off training on your data (see the setting shown for each AI).",
+          "Export your conversations and load them into the review to see what has already been shared."
+        ]
+      }
     }
   ]
 }

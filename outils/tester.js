@@ -378,6 +378,22 @@ test('preuve.js : empreinte notée, vérification, dossier pour l\'auditeur', ()
   assert.ok(md.includes('ISO/IEC 42001'), 'correspondances affichées');
   fs.rmSync(d, { recursive: true, force: true });
 });
+test('IA du navigateur : déclarées, comptées dans le tableau des accès, alerte si compte personnel', () => {
+  const sans = Moteur.evaluer(ref, { profil: { pays: 'FR' } });
+  assert.ok(!sans.constats.some((c) => c.id === 'AUTO-IA-WEB-PERSO'), 'non applicable tant que rien n\'est déclaré');
+  const aucune = Moteur.evaluer(ref, { profil: { pays: 'FR' }, iaWeb: [] });
+  assert.ok(!aucune.constats.some((c) => c.id === 'AUTO-IA-WEB-PERSO' && c.gravite !== 'vert'));
+  const r = Moteur.evaluer(ref, { profil: { pays: 'FR' }, iaWeb: [{ id: 'chatgpt', compte: 'perso-gratuit' }, { id: 'claude', compte: 'pro' }, { id: 'inconnue' }, { id: 'chatgpt', compte: 'pro' }] });
+  const c = r.constats.find((x) => x.id === 'AUTO-IA-WEB-PERSO');
+  assert.strictEqual(c.gravite, 'orange');
+  assert.deepStrictEqual(c.details.map((d) => d.application), ['ChatGPT'], 'Claude en compte pro ne déclenche rien ; doublon et service inconnu ignorés');
+  const web = r.automatique.acces.filter((l) => l.type === 'web').map((l) => l.outil);
+  assert.deepStrictEqual(web, ['ChatGPT', 'Claude']);
+  // Une application installée et utilisée aussi dans le navigateur reste une seule ligne.
+  const inv = { format: 'inventaire-poste/1', systeme: 'macos', applications: [{ id: 'chatgpt', nom: 'ChatGPT', grand_public: true }], commandes: [], configurations: [], reglages_agents: [], variables_cles: [] };
+  const r2 = Moteur.evaluer(ref, { profil: { pays: 'FR' }, inventaire: inv, iaWeb: [{ id: 'chatgpt', compte: 'perso-payant' }] });
+  assert.strictEqual(r2.automatique.acces.filter((l) => l.outil === 'ChatGPT').length, 1);
+});
 test('parc : postes jugés sur eux-mêmes, organisation à part, pseudonymisation, évolution', () => {
   const Parc = require('../moteur/parc');
   const TX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'page', 'textes.json'), 'utf8'));
