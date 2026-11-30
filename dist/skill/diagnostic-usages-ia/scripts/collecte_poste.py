@@ -9,12 +9,15 @@ n'utilise aucune fonction réseau.
 Usage :
   python3 collecte_poste.py --plan              # affiche ce qui serait regardé, sans rien lire
   python3 collecte_poste.py --sortie inventaire.json
+  python3 collecte_poste.py --parc /partage/diagnostic-ia --cle-parc <clé de l'entreprise>   # mode parc
   python3 collecte_poste.py --home /chemin/test  # pour les tests uniquement
 
 Bibliothèque standard uniquement. Python 3.8 ou plus.
 """
 import argparse
 import getpass
+import hashlib
+import hmac
 import json
 import os
 import platform
@@ -405,13 +408,31 @@ def plan(home, sys_id, liste):
     return "\n".join(lignes)
 
 
+def identifiant_poste(cle, machine, utilisateur):
+    """Identifiant pseudonymisé et stable d'une session (machine + utilisateur).
+    Sans la clé de l'entreprise, impossible de retrouver la machine ou la personne ;
+    avec la clé, le service informatique peut recalculer l'identifiant d'un poste."""
+    message = (str(machine or "") + "\n" + str(utilisateur or "")).lower().encode("utf-8")
+    return "P-" + hmac.new(cle.encode("utf-8"), message, hashlib.sha256).hexdigest()[:12]
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Collecteur du poste, en lecture seule.")
     p.add_argument("--plan", action="store_true", help="afficher ce qui serait regardé, sans rien lire")
     p.add_argument("--sortie", help="fichier JSON de sortie (sinon : affichage)")
+    p.add_argument("--parc", metavar="DOSSIER", help="mode parc : dépose inventaire-<identifiant>.json dans ce dossier (partage de l'entreprise)")
+    p.add_argument("--cle-parc", help="clé de pseudonymisation de l'entreprise (sinon : variable d'environnement DIAG_IA_CLE_PARC)")
+    p.add_argument("--identifiant-pour", nargs=2, metavar=("MACHINE", "UTILISATEUR"), help="calculer l'identifiant pseudonymisé d'un poste (service informatique)")
     p.add_argument("--home", help="dossier personnel à utiliser (tests)")
     p.add_argument("--systeme", choices=["macos", "windows", "linux"], help="forcer le système (tests)")
     a = p.parse_args(argv)
+    cle = a.cle_parc or os.environ.get("DIAG_IA_CLE_PARC")
+    if a.identifiant_pour:
+        if not cle:
+            print("Clé de parc requise (--cle-parc ou DIAG_IA_CLE_PARC).", file=sys.stderr)
+            return 2
+        print(identifiant_poste(cle, a.identifiant_pour[0], a.identifiant_pour[1]))
+        return 0
     home = os.path.abspath(a.home) if a.home else os.path.expanduser("~")
     sys_id = a.systeme or systeme()
     liste = charger_liste()
@@ -419,11 +440,24 @@ def main(argv=None):
         print(plan(home, sys_id, liste))
         return 0
     inv = collecter(home, sys_id, liste)
+    sortie = a.sortie
+    if a.parc:
+        if not cle or len(cle) < 16:
+            print("Mode parc : une clé d'au moins 16 caractères est requise (--cle-parc ou DIAG_IA_CLE_PARC).", file=sys.stderr)
+            return 2
+        try:
+            utilisateur = getpass.getuser()
+        except Exception:
+            utilisateur = ""
+        inv["id_poste"] = identifiant_poste(cle, platform.node(), utilisateur)
+        inv["nom_poste"] = None  # pseudonymisé : le nom de la machine ne sort pas du poste
+        inv["mode"] = "parc"
+        sortie = os.path.join(a.parc, "inventaire-" + inv["id_poste"] + ".json")
     texte = json.dumps(inv, ensure_ascii=False, indent=2)
-    if a.sortie:
-        with open(a.sortie, "w", encoding="utf-8") as f:
+    if sortie:
+        with open(sortie, "w", encoding="utf-8") as f:
             f.write(texte + "\n")
-        print("Inventaire écrit : " + a.sortie)
+        print("Inventaire écrit : " + sortie)
     else:
         print(texte)
     return 0

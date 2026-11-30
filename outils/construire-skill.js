@@ -180,6 +180,32 @@ const revueFichiers = fs.readdirSync(REVUE).filter((f) => f !== 'EMPREINTES.txt'
 fs.writeFileSync(path.join(REVUE, 'EMPREINTES.txt'), revueFichiers.map((f) =>
   crypto.createHash('sha256').update(fs.readFileSync(path.join(REVUE, f))).digest('hex') + '  ' + f).join('\n') + '\n');
 
+// Dossier « parc » : pour le service informatique (déploiement et synthèse du parc).
+const PARC = path.join(DIST, 'parc');
+fs.rmSync(PARC, { recursive: true, force: true });
+fs.mkdirSync(path.join(PARC, 'collecteur'), { recursive: true });
+fs.mkdirSync(path.join(PARC, 'modeles'), { recursive: true });
+for (const [src, dst] of [
+  ['collecteurs/collecte_poste.py', 'collecteur/collecte_poste.py'],
+  ['referentiel/chemins-poste.json', 'collecteur/chemins-poste.json'],
+  ['moteur/parc.js', 'parc.js'],
+  ['moteur/rapport.js', 'rapport.js'],
+  ['moteur/moteur.js', 'moteur.js'],
+  ['moteur/livrables.js', 'livrables.js'],
+  ['parc/DEPLOIEMENT.md', 'DEPLOIEMENT.md'],
+  ['parc/modeles/note-information-salaries.md', 'modeles/note-information-salaries.md'],
+  ['parc/modeles/consultation-cse-parc.md', 'modeles/consultation-cse-parc.md'],
+  ['parc/modeles/organisation.json', 'modeles/organisation.json'],
+  ['SECURITE.md', 'SECURITE.md'],
+  ['LICENCE.md', 'LICENCE.md']
+]) fs.copyFileSync(path.join(RACINE, src), path.join(PARC, dst));
+fs.writeFileSync(path.join(PARC, 'referentiel.json'), JSON.stringify(ref));
+fs.writeFileSync(path.join(PARC, 'textes.json'), JSON.stringify(textes));
+const listerParc = (d, base = '') => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? listerParc(path.join(d, e.name), base + e.name + '/') : [base + e.name]));
+const fichiersParc = listerParc(PARC).filter((f) => f !== 'EMPREINTES.txt').sort();
+fs.writeFileSync(path.join(PARC, 'EMPREINTES.txt'), fichiersParc.map((f) =>
+  crypto.createHash('sha256').update(fs.readFileSync(path.join(PARC, f))).digest('hex') + '  ' + f).join('\n') + '\n');
+
 fs.writeFileSync(path.join(DIST, 'prompt-universel-fr.md'), prompt('fr'));
 fs.writeFileSync(path.join(DIST, 'prompt-universel-en.md'), prompt('en'));
 

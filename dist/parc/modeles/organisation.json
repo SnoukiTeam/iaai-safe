@@ -1,0 +1,11 @@
+{
+  "_lisez_moi": "Réponses de l'organisation, valables pour tous les postes. Codes : voir references/questions-cles-fr.md du skill. Retirez une ligne si la réponse n'est pas connue.",
+  "profil": { "pays": "FR", "taille": "pme", "secteur": "services" },
+  "reponses": {
+    "FUITE-01": "non",
+    "FUITE-07": "tolere",
+    "DONNEES-04": "certains",
+    "REGLES-02": "parfois",
+    "GOUV-02": "quelques"
+  }
+}

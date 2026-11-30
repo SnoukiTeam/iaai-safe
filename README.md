@@ -50,6 +50,8 @@ Les 14 contrôles sont décrits dans [`referentiel/coeur/controles.json`](refere
 
 **Depuis un assistant en ligne.** Les prompts universels ([FR](dist/prompt-universel-fr.md), [EN](dist/prompt-universel-en.md)) font passer le questionnaire dans n'importe quel assistant ; la page calcule ensuite le score. C'est la porte la moins complète : un assistant en ligne ne peut pas examiner votre poste.
 
+**Pour toute une entreprise : la revue de parc.** Le dossier [`dist/parc/`](dist/parc/) permet au service informatique de lancer la revue sur tous les postes en une fois, avec ses outils habituels (Intune, Jamf, stratégie de groupe), dans la session de chaque collaborateur. Chaque poste dépose un inventaire sous un **identifiant pseudonymisé** ; `parc.js` calcule ensuite, sur place : dangers par nombre de postes, outils d'IA du parc, postes à corriger en priorité, plan d'action, obligations, synthèse pour la direction et évolution d'une campagne à l'autre. Guide : [`parc/DEPLOIEMENT.md`](parc/DEPLOIEMENT.md) ; modèles d'information des salariés et de consultation du CSE fournis.
+
 **Approfondir.** Le questionnaire complet (36 questions), les usages décrits un par un et les obligations de l'Union européenne restent disponibles, facultatifs, pour un DPO ou un consultant.
 
 La revue ne certifie pas la conformité et ne remplace pas un juriste.

@@ -148,6 +148,38 @@ class TestAccesEtReglages(unittest.TestCase):
             self.assertEqual(reg["codex-reglages"]["bac_a_sable"], "danger-full-access")
 
 
+class TestModeParc(unittest.TestCase):
+    def test_depot_pseudonymise(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = os.path.join(d, "jean")
+            depot = os.path.join(d, "partage")
+            os.makedirs(home)
+            os.makedirs(depot)
+            cle = "cle-entreprise-tres-secrete-123"
+            r = subprocess.run([sys.executable, "-I", os.path.join(RACINE, "collecteurs", "collecte_poste.py"),
+                                "--home", home, "--systeme", "linux", "--parc", depot, "--cle-parc", cle], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            fichiers = [f for f in os.listdir(depot) if f.startswith("inventaire-P-")]
+            self.assertEqual(len(fichiers), 1)
+            with open(os.path.join(depot, fichiers[0]), encoding="utf-8") as f:
+                inv = json.load(f)
+            self.assertIsNone(inv["nom_poste"])
+            self.assertEqual(inv["mode"], "parc")
+            import platform as pf
+            self.assertNotIn(pf.node(), json.dumps(inv))
+            # Le service informatique retrouve l'identifiant avec la clé.
+            self.assertEqual(inv["id_poste"], collecte_poste.identifiant_poste(cle, pf.node(), __import__("getpass").getuser()))
+            # Sans clé suffisante, refus.
+            r2 = subprocess.run([sys.executable, "-I", os.path.join(RACINE, "collecteurs", "collecte_poste.py"),
+                                 "--home", home, "--systeme", "linux", "--parc", depot, "--cle-parc", "courte"], capture_output=True, text=True)
+            self.assertEqual(r2.returncode, 2)
+
+    def test_identifiant_stable_et_dependant_de_la_cle(self):
+        i = collecte_poste.identifiant_poste
+        self.assertEqual(i("cle-a" * 4, "MacBook", "paul"), i("cle-a" * 4, "macbook", "PAUL"))
+        self.assertNotEqual(i("cle-a" * 4, "MacBook", "paul"), i("cle-b" * 4, "MacBook", "paul"))
+
+
 class TestPaquet(unittest.TestCase):
     def test_jamais_un_secret(self):
         p = collecte_poste.paquet_lance

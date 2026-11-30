@@ -378,6 +378,33 @@ test('preuve.js : empreinte notée, vérification, dossier pour l\'auditeur', ()
   assert.ok(md.includes('ISO/IEC 42001'), 'correspondances affichées');
   fs.rmSync(d, { recursive: true, force: true });
 });
+test('parc : postes jugés sur eux-mêmes, organisation à part, pseudonymisation, évolution', () => {
+  const Parc = require('../moteur/parc');
+  const TX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'page', 'textes.json'), 'utf8'));
+  const base = (id, o) => Object.assign({ format: 'inventaire-poste/1', id_poste: id, mode: 'parc', systeme: 'macos', nom_poste: null,
+    applications: [{ id: 'chatgpt', nom: 'ChatGPT', grand_public: true }], commandes: [], configurations: [], reglages_agents: [], variables_cles: [] }, o);
+  const risque = base('P-b2', { configurations: [{ id: 'claude-desktop', outil: 'Claude Desktop', fichier: '~/Library/x.json', trois_elements: true, serveurs: [
+    { nom: 'filesystem', type: 'local', categories: ['donnees-privees'], lanceur: true, version_epinglee: false, portee_fichiers: 'dossier-personnel', chemins_autorises: ['~/Clients/Durand'], variables: ['GITHUB_TOKEN'], entetes: [] },
+    { nom: 'gmail', type: 'local', categories: ['contenu-externe', 'donnees-privees', 'sortie'], variables: [], entetes: [] }] }] });
+  const invs = [base('P-a1'), risque, base('P-c3', { applications: [{ id: 'ollama', nom: 'Ollama', modele_local: true }] })];
+  const org = { profil: { pays: 'FR' }, reponses: { 'FUITE-01': 'non' } };
+  const s = Parc.syntheseParc(Moteur, ref, invs, org);
+  assert.strictEqual(s.postes, 3);
+  assert.strictEqual(s.postesSansRouge, 2, 'la réponse de l\'organisation ne met pas tous les postes en danger');
+  assert.strictEqual(s.prioritaires[0].id, 'P-b2');
+  assert.strictEqual(s.dangers.find((d) => d.id === 'AUTO-ACCES-TOTAL').postes, 1);
+  assert.strictEqual(s.outils.find((o) => o.outil === 'ChatGPT').postes, 2);
+  assert.strictEqual(s.carte.find((c) => c.id === 'fuite').etatOrganisation, 'rouge');
+  assert.ok(s.organisation.constats.some((c) => c.id === 'FUITE-01'));
+  const md = Parc.rapportParc(ref, TX, s, 'fr', null, '30 novembre 2026');
+  for (const interdit of ['Durand', 'Library', 'GITHUB_TOKEN', 'gmail', 'filesystem']) assert.ok(!md.includes(interdit), 'donnée sensible dans le rapport de parc : ' + interdit);
+  const dir = Parc.directionParc(ref, TX, s, 'fr', '30 novembre 2026');
+  assert.ok(!dir.includes('P-b2'), 'aucun poste nommé dans la synthèse direction');
+  const corrige = Parc.syntheseParc(Moteur, ref, [base('P-a1'), base('P-b2'), base('P-c3')], org);
+  const ev = Parc.comparerParc(s, corrige);
+  assert.strictEqual(ev.sansRougeApres, 3);
+  assert.ok(ev.dangers.some((d) => d.id === 'AUTO-ACCES-TOTAL' && d.avant === 1 && d.apres === 0));
+});
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
   assert.strictEqual(r.automatique.poste, false);
