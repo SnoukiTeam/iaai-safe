@@ -17,7 +17,7 @@
 
 ```
                  ┌──────────────────────────────────────────┐
-                 │  RÉFÉRENTIEL (données, CC BY 4.0)          │
+                 │  RÉFÉRENTIEL (données, Licence Snouki)            │
                  │  cœur universel · packs pays · secteurs    │
                  │  langues · correspondances · détecteurs    │
                  └───────────────────┬──────────────────────┘

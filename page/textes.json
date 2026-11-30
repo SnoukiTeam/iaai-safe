@@ -245,7 +245,8 @@
     "acces_aucun": "Aucune IA détectée sur ce poste.",
     "acces_macos": "macOS protège la liste des programmes qui ont un accès complet au disque, et l'outil ne la lit pas (ce serait le comportement d'un logiciel malveillant). Vérifiez-la vous-même : Réglages Système › Confidentialité et sécurité › Accès complet au disque, puis Accessibilité et Enregistrement de l'écran. Si votre application Terminal y figure, les agents lancés depuis le terminal (Claude Code, Codex…) héritent de cet accès.",
     "oui_court": "Oui",
-    "non_court": "Non"
+    "non_court": "Non",
+    "mention_licence": "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0"
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -493,6 +494,7 @@
     "acces_aucun": "No AI detected on this computer.",
     "acces_macos": "macOS protects the list of programs with full disk access, and the tool does not read it (that is what malware does). Check it yourself: System Settings › Privacy & Security › Full Disk Access, then Accessibility and Screen Recording. If your Terminal app is listed, agents run from the terminal (Claude Code, Codex…) inherit that access.",
     "oui_court": "Yes",
-    "non_court": "No"
+    "non_court": "No",
+    "mention_licence": "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0"
   }
 }

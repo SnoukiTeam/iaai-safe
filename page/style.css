@@ -189,3 +189,6 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88rem; backgroun
   .table-acces td::before { content: attr(data-col); color: var(--discret); }
   .table-acces th { border: none; font-weight: 700; }
 }
+
+.mention-licence { margin: 24px 0 8px; text-align: center; font-size: .8rem; color: var(--discret); }
+@media print { .mention-licence { display: block !important; color: #000; } }

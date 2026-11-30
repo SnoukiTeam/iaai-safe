@@ -3,8 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "Diagnostic ouvert des usages de l'IA : révéler les dangers, piloter chaque usage. Hors ligne, rien ne sort.",
-  "license": "Apache-2.0",
-  "engines": { "node": ">=18" },
+  "license": "SEE LICENSE IN LICENCE.md",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "valider": "node outils/valider.js",
     "test": "node outils/tester.js && python3 outils/tester_collecteurs.py",

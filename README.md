@@ -78,12 +78,17 @@ npm run tout        # les quatre à la suite
 
 À venir : packs États-Unis, Royaume-Uni, Suisse et Canada ; essais du skill avec plusieurs agents et systèmes ; relecture juridique ; audit d'accessibilité ; signature des versions et analyse VirusTotal.
 
-### Licences
+### Licence
 
-- Code (moteur, page, outils) : [Apache 2.0](LICENSE).
-- Référentiel (`referentiel/`) : [Creative Commons BY 4.0](LICENCE-REFERENTIEL.md).
+**[Licence Snouki 1.0](LICENCE.md)** — licence propriétaire de SnoukiTeam.
 
-Le référentiel est une version de travail **non relue par un juriste**. Il ne constitue pas un conseil juridique.
+- **Gratuit pour tous**, particuliers, entreprises et **groupes de sociétés** (toutes leurs entités), y compris à des fins commerciales : utiliser, installer, adapter, redistribuer.
+- **Seule contrepartie : la mention** « Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0 », à conserver dans les copies et au pied des rapports, et à citer dans les documents qui s'appuient sur l'outil. Pour un groupe, une mention dans sa documentation interne de déploiement suffit pour toutes ses entités.
+- SnoukiTeam reste propriétaire de l'outil et du référentiel ; le nom et les marques ne sont pas concédés.
+
+Les versions publiées avant cette licence restent sous Apache 2.0 (code) et Creative Commons BY 4.0 (référentiel).
+
+Le référentiel est une version de travail non relue par un juriste. Il ne constitue pas un conseil juridique.
 
 ---
 
@@ -91,8 +96,10 @@ Le référentiel est une version de travail **non relue par un juriste**. Il ne 
 
 A free, open, **automatic local review of AI risks**. With no upfront questionnaire, it examines **your computer** (plain-text secrets in AI agent configurations, agents combining private data + outside content + outbound channel, unpinned agent tools, remote tool servers, AI keys) and **your AI conversation export** (personal, sensitive and secret data already given away), then asks only **5 questions** about what no scan can see. **Nothing leaves your machine.**
 
+License: [Snouki License 1.0](LICENCE.md) — free for everyone, including groups of companies; the only condition is the attribution mention.
+
 Use the skill in [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) with an AI agent on your computer, or the [`dist/revue-locale/`](dist/revue-locale/) folder without one (open `diagnostic.html`, run `python3 collecte_poste.py --sortie inventaire.json`, load the file). The page's Content Security Policy blocks every outbound connection. Not legal advice, not a certification.
 
 The score comes from a deterministic engine: same answers, same score, everywhere. An AI may run the conversation but **never computes the score**. A universal core (OECD, ISO, NIST, OWASP) is complemented by territory packs that state their maturity level.
 
-Run `npm run tout` to validate the framework, run the test bench, build the page and run the security check. Code: Apache 2.0. Framework: CC BY 4.0.
+Run `npm run tout` to validate the framework, run the test bench, build the page and run the security check. License: [Snouki License 1.0](LICENCE.md) — free for everyone, including groups of companies; the only condition is keeping and citing the mention.

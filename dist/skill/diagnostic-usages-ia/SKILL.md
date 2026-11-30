@@ -51,5 +51,8 @@ If Node is missing: tell the user to open `assets/diagnostic.html`, click "Start
 
 Present: the score and level (or "partial result" and what would complete it), the cap explanation if any, the priority actions, the **GDPR / AI Act obligations triggered by the review** with their article and reason, then offer the full plan. Remind the user that `diagnostic-ia/` holds sensitive information about their organisation, and suggest re-running in 30 days to measure progress. End: decision aid, not legal advice or certification.
 
+### License
+This skill is under the Snouki License 1.0 (`LICENCE.md`): free for everyone, including groups of companies; the only condition is keeping the mention "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0", which `rapport.js` adds at the foot of every report. Never remove it.
+
 ### Going further (only if the user asks)
 The full questionnaire (`references/questionnaire-fr.md` / `-en.md`, 36 questions), the AI uses as molecules (`references/usages.md`) and the EU obligations (`references/pack-ue.md`) are optional, for a DPO or consultant who wants depth. Add answers to `saisie.json` and re-run step 7.

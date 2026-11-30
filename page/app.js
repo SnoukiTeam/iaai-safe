@@ -65,6 +65,8 @@
     var vues = [vueAccueil, vueProfil, vueQuestions, vueUsages, vueObligations, vueResultat, vueRevue, vueQuestionsCles];
     main.appendChild(vues[etat.etape]());
     racine.appendChild(main);
+    // Mention exigée par la Licence Snouki : présente sur chaque écran et chaque impression.
+    racine.appendChild(h('footer', { classe: 'mention-licence', texte: t('mention_licence') }));
   }
 
   function aller(etape) {
@@ -776,7 +778,7 @@
   }
 
   function exporter() {
-    var contenu = JSON.stringify({ format: 'diagnostic-ia/1', referentiel: REF.meta.version, saisie: etat.saisie, resultat: etat.resultat }, null, 2);
+    var contenu = JSON.stringify({ format: 'diagnostic-ia/1', licence: t('mention_licence'), referentiel: REF.meta.version, saisie: etat.saisie, resultat: etat.resultat }, null, 2);
     var url = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }));
     var a = h('a', { href: url, download: 'diagnostic-ia.json' });
     document.body.appendChild(a);

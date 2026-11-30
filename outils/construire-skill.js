@@ -93,7 +93,7 @@ ecrire('scripts/referentiel.json', JSON.stringify(ref));
 ecrire('scripts/textes.json', JSON.stringify(textes));
 copier('dist/diagnostic.html', 'assets/diagnostic.html');
 copier('SECURITE.md', 'SECURITE.md');
-copier('LICENSE', 'LICENSE');
+copier('LICENCE.md', 'LICENCE.md');
 
 // Empreintes de chaque fichier du skill.
 function lister(d, base = '') {
@@ -152,7 +152,8 @@ for (const [src, dst] of [
   ['collecteurs/analyse_export.py', 'analyse_export.py'],
   ['referentiel/chemins-poste.json', 'chemins-poste.json'],
   ['referentiel/detecteurs.json', 'detecteurs.json'],
-  ['SECURITE.md', 'SECURITE.md']
+  ['SECURITE.md', 'SECURITE.md'],
+  ['LICENCE.md', 'LICENCE.md']
 ]) fs.copyFileSync(path.join(RACINE, src), path.join(REVUE, dst));
 fs.writeFileSync(path.join(REVUE, 'LISEZMOI.txt'), [
   'REVUE LOCALE DES RISQUES DE L\'IA / LOCAL AI RISK REVIEW',

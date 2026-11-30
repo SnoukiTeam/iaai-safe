@@ -161,6 +161,7 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
   }
   l.push(`_${f('couverture', { r: r.couverture.repondues, t: r.couverture.questions, u: r.couverture.usages })}_`);
   l.push(`_${f('referentiel', { v: r.referentiel, statut: L(REF.meta.statut) })}_`);
+  l.push('', '---', '', t.mention_licence);
   return l.join('\n') + '\n';
 }
 
@@ -238,7 +239,7 @@ function main(argv) {
   // Le rapport complet (fichiers, serveurs, titres de conversations) est écrit sur le poste.
   // Ce qui s'affiche à l'écran, et qu'un agent IA lit, se limite au résumé quand un fichier est demandé.
   const complet = rapportMarkdown(REF, TX, r, saisie, args.langue, true);
-  if (args.resultat) fs.writeFileSync(args.resultat, JSON.stringify({ format: 'diagnostic-ia/1', referentiel: REF.meta.version, saisie, resultat: r }, null, 2));
+  if (args.resultat) fs.writeFileSync(args.resultat, JSON.stringify({ format: 'diagnostic-ia/1', licence: TX[args.langue].mention_licence, referentiel: REF.meta.version, saisie, resultat: r }, null, 2));
   if (args.rapport) {
     fs.writeFileSync(args.rapport, complet);
     const resume = rapportMarkdown(REF, TX, r, saisie, args.langue, false);
