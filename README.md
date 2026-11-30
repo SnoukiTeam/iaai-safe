@@ -45,7 +45,7 @@ Les 14 contrôles sont décrits dans [`referentiel/coeur/controles.json`](refere
 **Avec un agent IA sur votre poste (le plus simple).** Copiez le dossier [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) dans le dossier de skills de votre outil (pour Claude Code : `~/.claude/skills/`), puis demandez « fais la revue des risques IA de mon poste ». L'agent affiche ce qu'il va regarder **sans rien lire**, attend votre accord, lance la revue, vous montre les dangers trouvés, pose 5 questions et fait calculer le rapport par le moteur, jamais par l'IA.
 
 **Sans agent.** Téléchargez le dossier [`dist/revue-locale/`](dist/revue-locale/), ouvrez `diagnostic.html` et cliquez sur « Lancer la revue » :
-- pour le poste : `python3 collecte_poste.py --plan` (montre ce qui sera regardé), puis `python3 collecte_poste.py --sortie inventaire.json`, et chargez le fichier dans la page ;
+- pour le poste, rien à installer : `osascript -l JavaScript collecte_poste_macos.js --sortie inventaire.json` (macOS), `powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --sortie inventaire.json` (Windows) ou `python3 collecte_poste.py --sortie inventaire.json` (Linux) ; ajoutez `--plan` pour voir d'abord ce qui sera regardé ; chargez ensuite le fichier dans la page ;
 - pour les conversations : chargez l'export ChatGPT, Claude ou Gemini directement dans la page, y compris sur smartphone.
 
 **Depuis un assistant en ligne.** Les prompts universels ([FR](dist/prompt-universel-fr.md), [EN](dist/prompt-universel-en.md)) font passer le questionnaire dans n'importe quel assistant ; la page calcule ensuite le score. C'est la porte la moins complète : un assistant en ligne ne peut pas examiner votre poste.
@@ -79,7 +79,7 @@ Node.js 18 ou plus et Python 3.8 ou plus, aucune dépendance à installer.
 
 ```bash
 npm run valider     # cohérence du référentiel
-npm test            # moteur (10 entreprises fictives, revue automatique) + collecteurs sur un poste fictif + parité JS/Python
+npm test            # moteur (10 entreprises fictives, revue automatique) + collecteurs sur un poste fictif + parité JS/Python et parité des trois collecteurs (macOS sur un Mac, Windows dans l'intégration continue)
 npm run construire  # fabrique la page, le skill et les prompts universels
 npm run securite    # aucun appel réseau, aucun code dynamique, liste fermée, CSP stricte
 npm run tout        # les quatre à la suite
@@ -112,7 +112,7 @@ A free, open, **automatic local review of AI risks**. With no upfront questionna
 
 License: [Snouki License 1.0](LICENCE.md) — free for everyone, including groups of companies; the only condition is the attribution mention.
 
-Use the skill in [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) with an AI agent on your computer, or the [`dist/revue-locale/`](dist/revue-locale/) folder without one (open `diagnostic.html`, run `python3 collecte_poste.py --sortie inventaire.json`, load the file). The page's Content Security Policy blocks every outbound connection. Not legal advice, not a certification.
+Use the skill in [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) with an AI agent on your computer, or the [`dist/revue-locale/`](dist/revue-locale/) folder without one (open `diagnostic.html`, run the collector for your system: `osascript -l JavaScript collecte_poste_macos.js`, `powershell -File collecte_poste_windows.ps1` or `python3 collecte_poste.py`, with `--sortie inventaire.json`; nothing to install; load the file). The page's Content Security Policy blocks every outbound connection. Not legal advice, not a certification.
 
 The score comes from a deterministic engine: same answers, same score, everywhere. An AI may run the conversation but **never computes the score**. A universal core (OECD, ISO, NIST, OWASP) is complemented by territory packs that state their maturity level.
 

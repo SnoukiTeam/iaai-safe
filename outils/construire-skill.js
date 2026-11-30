@@ -151,6 +151,8 @@ fs.mkdirSync(REVUE, { recursive: true });
 for (const [src, dst] of [
   ['dist/diagnostic.html', 'diagnostic.html'],
   ['collecteurs/collecte_poste.py', 'collecte_poste.py'],
+  ['collecteurs/collecte_poste_macos.js', 'collecte_poste_macos.js'],
+  ['collecteurs/collecte_poste_windows.ps1', 'collecte_poste_windows.ps1'],
   ['collecteurs/analyse_export.py', 'analyse_export.py'],
   ['referentiel/chemins-poste.json', 'chemins-poste.json'],
   ['referentiel/detecteurs.json', 'detecteurs.json'],
@@ -163,10 +165,11 @@ fs.writeFileSync(path.join(REVUE, 'LISEZMOI.txt'), [
   '1. Ouvrez diagnostic.html dans votre navigateur et cliquez sur « Lancer la revue ».',
   '   Open diagnostic.html in your browser and click "Start the review".',
   '',
-  '2. Revue de ce poste (Python 3.8+ ; macOS, Linux, Windows) / Review this computer:',
-  '     python3 collecte_poste.py --plan                      (montre ce qui sera regardé, sans rien lire / shows what will be looked at, reads nothing)',
-  '     python3 collecte_poste.py --sortie inventaire.json   (analyse / analyse)',
-  '   Sous Windows / On Windows : py collecte_poste.py --plan',
+  '2. Revue de ce poste, rien à installer / Review this computer, nothing to install.',
+  '   Ajoutez --plan pour voir ce qui sera regardé, sans rien lire / Add --plan to see what will be looked at, reads nothing.',
+  '   macOS   : osascript -l JavaScript collecte_poste_macos.js --sortie inventaire.json',
+  '   Windows : powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --sortie inventaire.json',
+  '   Linux (ou Python 3.8+ partout / or Python 3.8+ anywhere) : python3 collecte_poste.py --sortie inventaire.json',
   '   Puis chargez inventaire.json dans la page / Then load inventaire.json in the page.',
   '',
   '3. Conversations IA : chargez l\'export dans la page, ou pour un très gros export :',
@@ -187,6 +190,8 @@ fs.mkdirSync(path.join(PARC, 'collecteur'), { recursive: true });
 fs.mkdirSync(path.join(PARC, 'modeles'), { recursive: true });
 for (const [src, dst] of [
   ['collecteurs/collecte_poste.py', 'collecteur/collecte_poste.py'],
+  ['collecteurs/collecte_poste_macos.js', 'collecteur/collecte_poste_macos.js'],
+  ['collecteurs/collecte_poste_windows.ps1', 'collecteur/collecte_poste_windows.ps1'],
   ['referentiel/chemins-poste.json', 'collecteur/chemins-poste.json'],
   ['moteur/parc.js', 'parc.js'],
   ['moteur/rapport.js', 'rapport.js'],

@@ -218,14 +218,61 @@ def resumer_serveurs(table, masque, liste):
     return serveurs
 
 
+def _valeur_toml(v):
+    v = v.strip()
+    if v.startswith('"') and v.endswith('"') and len(v) >= 2:
+        return v[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+    if v.startswith("'") and v.endswith("'") and len(v) >= 2:
+        return v[1:-1]
+    if v in ("true", "false"):
+        return v == "true"
+    if v.startswith("[") and v.endswith("]"):
+        return [_valeur_toml(x) for x in re.findall(r'"(?:[^"\\]|\\.)*"|\'[^\']*\'|[^,\s\]\[]+', v[1:-1])]
+    if v.startswith("{") and v.endswith("}"):
+        d = {}
+        for k, x in re.findall(r'([A-Za-z0-9_\-"\.]+)\s*=\s*("(?:[^"\\]|\\.)*"|\'[^\']*\'|[^,}]+)', v[1:-1]):
+            d[k.strip('"')] = _valeur_toml(x)
+        return d
+    return v
+
+
+def lire_toml(texte):
+    """Lecteur TOML minimal (tables, chaînes, booléens, tableaux et tables en ligne),
+    identique dans les trois collecteurs (Python, JavaScript, PowerShell)."""
+    racine, courant, tampon = {}, None, None
+    courant = racine
+    for brute in texte.splitlines():
+        ligne = brute.strip()
+        if tampon is not None:
+            tampon += " " + ligne
+            if tampon.count("[") <= tampon.count("]"):
+                k, v = tampon.split("=", 1)
+                courant[k.strip().strip('"')] = _valeur_toml(v)
+                tampon = None
+            continue
+        if not ligne or ligne.startswith("#"):
+            continue
+        m = re.match(r'^\[([^\[\]]+)\]$', ligne)
+        if m:
+            courant = racine
+            for partie in re.findall(r'"[^"]*"|[^.]+', m.group(1)):
+                courant = courant.setdefault(partie.strip().strip('"'), {})
+            continue
+        if "=" in ligne:
+            k, v = ligne.split("=", 1)
+            v = v.strip()
+            m = re.match(r'^("(?:[^"\\]|\\.)*"|\'[^\']*\')', v)
+            v = m.group(1) if m else v.split("#", 1)[0].strip()
+            if v.startswith("[") and v.count("[") > v.count("]"):
+                tampon = ligne
+                continue
+            courant[k.strip().strip('"')] = _valeur_toml(v)
+    return racine
+
+
 def lire_toml_serveurs(texte):
-    """Extrait les tables [mcp_servers.nom] d'un fichier TOML, sans dépendance."""
-    try:
-        import tomllib  # Python 3.11+
-        return tomllib.loads(texte).get("mcp_servers", {})
-    except ImportError:
-        noms = re.findall(r"^\s*\[mcp_servers\.([^\]\.]+)\]\s*$", texte, flags=re.MULTILINE)
-        return {n.strip('"'): {} for n in noms}
+    """Tables [mcp_servers.nom] d'un fichier TOML."""
+    return lire_toml(texte).get("mcp_servers", {}) or {}
 
 
 def region_depuis(texte):
@@ -272,11 +319,7 @@ def lire_reglages(entree, chemin):
             "commandes_sans_validation": any(a in ("Bash", "Bash(*)", "Bash(*:*)") for a in allow),
         }
     if entree["id"] == "codex-reglages":
-        try:
-            import tomllib
-            d = tomllib.loads(texte)
-        except ImportError:
-            d = dict(re.findall(r'^\s*(approval_policy|sandbox_mode)\s*=\s*"([^"]*)"', texte, flags=re.MULTILINE))
+        d = lire_toml(texte)
         ap, sb = d.get("approval_policy"), d.get("sandbox_mode")
         return {
             "approbation": ap if ap in VALEURS_CODEX_APPROBATION else ("autre" if ap else None),
@@ -346,7 +389,7 @@ def collecter(home, sys_id, liste):
                     "trois_elements": {"donnees-privees", "contenu-externe", "sortie"} <= toutes,
                 })
             except Exception as e:  # fichier illisible : on le signale sans le recopier
-                resultat["erreurs"].append({"configuration": conf["id"], "erreur": type(e).__name__})
+                resultat["erreurs"].append({"configuration": conf["id"], "erreur": "illisible"})
 
     resultat["reglages_agents"] = []
     for entree in liste.get("reglages_agents", []):
@@ -360,9 +403,9 @@ def collecter(home, sys_id, liste):
                 r.update({"id": entree["id"], "outil": entree["outil"], "fichier": masque.chemin(chemin)})
                 resultat["reglages_agents"].append(r)
             except Exception as e:
-                resultat["erreurs"].append({"reglages": entree["id"], "erreur": type(e).__name__})
+                resultat["erreurs"].append({"reglages": entree["id"], "erreur": "illisible"})
 
-    resultat["nom_poste"] = masque.chemin(platform.node() or "") or None
+    resultat["nom_poste"] = masque.chemin((platform.node() or "").split(".")[0]) or None
 
     region, source = detecter_region(home, sys_id, liste, rempl)
     resultat["region_systeme"] = region
@@ -412,7 +455,10 @@ def identifiant_poste(cle, machine, utilisateur):
     """Identifiant pseudonymisé et stable d'une session (machine + utilisateur).
     Sans la clé de l'entreprise, impossible de retrouver la machine ou la personne ;
     avec la clé, le service informatique peut recalculer l'identifiant d'un poste."""
-    message = (str(machine or "") + "\n" + str(utilisateur or "")).lower().encode("utf-8")
+    # Nom court de la machine (sans suffixe réseau .local, .home…) : stable, et identique
+    # quelle que soit la version du collecteur.
+    court = str(machine or "").split(".")[0]
+    message = (court + "\n" + str(utilisateur or "")).lower().encode("utf-8")
     return "P-" + hmac.new(cle.encode("utf-8"), message, hashlib.sha256).hexdigest()[:12]
 
 

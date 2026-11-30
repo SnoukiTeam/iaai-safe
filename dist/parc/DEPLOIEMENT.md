@@ -17,8 +17,8 @@ Examiner les postes des salariés est un moyen de contrôle, même sans lire leu
 
 | Où | Quoi |
 |---|---|
-| Chaque poste | **Python 3.8 ou plus.** macOS : fourni avec les outils de ligne de commande Xcode, ou à déployer par votre MDM. Windows : à déployer (par exemple `winget install Python.Python.3.12` depuis Intune ou votre catalogue logiciel). Linux : généralement présent. |
-| Chaque poste | Le dossier `collecteur/` (deux fichiers : `collecte_poste.py`, `chemins-poste.json`), copié par exemple dans `/Library/Application Support/diagnostic-ia/` (macOS) ou `C:\Program Files\diagnostic-ia\` (Windows). |
+| Chaque poste | **Rien à installer.** Une version du script existe pour chaque système, avec l'outil déjà présent : macOS → `collecte_poste_macos.js` (JavaScript lancé par `osascript`, fourni avec macOS) ; Windows → `collecte_poste_windows.ps1` (Windows PowerShell 5.1, fourni avec Windows 10 et 11) ; Linux → `collecte_poste.py` (Python 3.8+, généralement présent). Les trois lisent la même liste et produisent le même inventaire, vérifié par des tests de parité. |
+| Chaque poste | Le dossier `collecteur/` (le script du système et `chemins-poste.json`, qui doit rester à côté de lui), copié par exemple dans `/Library/Application Support/diagnostic-ia/` (macOS) ou `C:\Program Files\diagnostic-ia\` (Windows). |
 | Un partage de l'entreprise | Un dossier où **les utilisateurs peuvent déposer mais pas lire** les fichiers des autres, et que l'équipe sécurité peut lire. |
 | Le poste d'analyse | **Node.js 18 ou plus**, et ce dossier `parc/`. |
 
@@ -29,14 +29,20 @@ Vérifiez l'intégrité des fichiers avec `EMPREINTES.txt` (`shasum -a 256 <fich
 Une clé secrète, propre à l'entreprise, sert à pseudonymiser les postes : chaque fichier s'appelle `inventaire-P-xxxxxxxxxxxx.json`, sans nom de machine ni de personne.
 
 ```bash
-python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+openssl rand -base64 32          # macOS, Linux
+```
+
+```powershell
+$o = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($o); [Convert]::ToBase64String($o)   # Windows
 ```
 
 Conservez-la dans le coffre de secrets de votre outil de déploiement ; transmettez-la au script par la variable d'environnement `DIAG_IA_CLE_PARC`. Avec elle, l'équipe sécurité retrouve l'identifiant d'un poste précis :
 
 ```bash
-python3 collecte_poste.py --cle-parc "<clé>" --identifiant-pour <NOM-DE-LA-MACHINE> <identifiant-utilisateur>
+osascript -l JavaScript collecte_poste_macos.js --cle-parc "<clé>" --identifiant-pour <NOM-DE-LA-MACHINE> <identifiant-utilisateur>
 ```
+
+(Sous Windows : `powershell -File collecte_poste_windows.ps1 --cle-parc "<clé>" --identifiant-pour …` ; sous Linux : `python3 collecte_poste.py …`. Les trois donnent le même identifiant.)
 
 ## 3. Lancer le script dans la session de chaque collaborateur
 
@@ -50,8 +56,8 @@ Politique avec un script (les scripts Jamf tournent en root : on bascule vers l'
 #!/bin/bash
 UTILISATEUR=$(stat -f%Su /dev/console)
 [ "$UTILISATEUR" = "root" ] && exit 0
-sudo -u "$UTILISATEUR" env DIAG_IA_CLE_PARC="$4" /usr/bin/python3 \
-  "/Library/Application Support/diagnostic-ia/collecte_poste.py" --parc "/Volumes/diagnostic-ia"
+sudo -u "$UTILISATEUR" env DIAG_IA_CLE_PARC="$4" /usr/bin/osascript -l JavaScript \
+  "/Library/Application Support/diagnostic-ia/collecte_poste_macos.js" --parc "/Volumes/diagnostic-ia"
 ```
 
 ### macOS avec Intune
@@ -60,8 +66,8 @@ Script shell (Appareils › macOS › Scripts), réglage **« Exécuter le scrip
 
 ```bash
 #!/bin/bash
-DIAG_IA_CLE_PARC="<clé>" /usr/bin/python3 \
-  "/Library/Application Support/diagnostic-ia/collecte_poste.py" --parc "/Volumes/diagnostic-ia"
+DIAG_IA_CLE_PARC="<clé>" /usr/bin/osascript -l JavaScript \
+  "/Library/Application Support/diagnostic-ia/collecte_poste_macos.js" --parc "/Volumes/diagnostic-ia"
 ```
 
 ### Windows avec Intune
@@ -70,12 +76,14 @@ Script PowerShell (Appareils › Windows › Scripts), réglage **« Exécuter c
 
 ```powershell
 $env:DIAG_IA_CLE_PARC = "<clé>"
-py -3 "C:\Program Files\diagnostic-ia\collecte_poste.py" --parc "\\serveur\diagnostic-ia$"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Program Files\diagnostic-ia\collecte_poste_windows.ps1" --parc "\\serveur\diagnostic-ia$"
 ```
+
+`-ExecutionPolicy Bypass` ne vaut que pour ce lancement et ne change aucun réglage du poste. Si votre politique impose des scripts signés, signez `collecte_poste_windows.ps1` avec le certificat de code de l'entreprise (`Set-AuthenticodeSignature`) et retirez cette option.
 
 ### Windows avec une stratégie de groupe
 
-Script d'ouverture de session : Configuration utilisateur › Stratégies › Paramètres Windows › Scripts (ouverture/fermeture de session), avec la même commande.
+Script d'ouverture de session : Configuration utilisateur › Stratégies › Paramètres Windows › Scripts (ouverture/fermeture de session) › onglet « Scripts PowerShell », avec le script `collecte_poste_windows.ps1` et les paramètres `--parc \\serveur\diagnostic-ia$` ; la clé est fournie par la variable d'environnement `DIAG_IA_CLE_PARC` (préférences de stratégie de groupe › Environnement).
 
 ### Linux
 
@@ -112,7 +120,8 @@ node rapport.js --inventaire /chemin/du/partage/inventaire-P-xxxxxxxxxxxx.json -
 ## English summary
 
 1. Consult employee representatives and inform staff first (templates in `modeles/`).
-2. Deploy `collecteur/` and Python 3.8+ to each computer; create a drop-only share.
+2. Deploy `collecteur/` to each computer (nothing to install: macOS uses `osascript`, Windows uses built-in PowerShell 5.1, Linux uses Python); create a drop-only share.
 3. Generate a company key; pass it as `DIAG_IA_CLE_PARC`.
-4. Run `collecte_poste.py --parc <share>` **as the signed-in user** (Jamf: `sudo -u` the console user; Intune: "run as signed-in user"; GPO: logon script).
+4. Run the collector with `--parc <share>` **as the signed-in user** (Jamf: `sudo -u` the console user; Intune: "run as signed-in user"; GPO: logon script):
+   macOS `osascript -l JavaScript collecte_poste_macos.js`, Windows `powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1`, Linux `python3 collecte_poste.py`.
 5. On the analysis computer: `node parc.js <share> --organisation organisation.json --rapport parc.md --direction direction-parc.md --resultat parc.json` (add `--precedent` next time).

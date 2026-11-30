@@ -5,6 +5,7 @@ Vérifie surtout ce qui ne doit JAMAIS sortir : valeurs des clés, chemins perso
 adresses électroniques, contenu des conversations.
 """
 import json
+import shutil
 import os
 import subprocess
 import sys
@@ -111,7 +112,7 @@ class TestCollecteurPoste(unittest.TestCase):
         self.assertFalse(fichiers["version_epinglee"])  # npx -y serveur-fichiers : pas de version
         self.assertIn("donnees-privees", fichiers["categories"])
         self.assertIn("OPENAI_API_KEY", inv["variables_cles"])
-        self.assertEqual(inv["erreurs"], [{"configuration": "cursor", "erreur": "JSONDecodeError"}])
+        self.assertEqual(inv["erreurs"], [{"configuration": "cursor", "erreur": "illisible"}])
 
     def test_plan_ne_lit_rien(self):
         texte = collecte_poste.plan(self.home, "linux", collecte_poste.charger_liste())
@@ -146,6 +147,113 @@ class TestAccesEtReglages(unittest.TestCase):
             self.assertTrue(reg["claude-code-reglages"]["commandes_sans_validation"])
             self.assertEqual(reg["codex-reglages"]["approbation"], "never")
             self.assertEqual(reg["codex-reglages"]["bac_a_sable"], "danger-full-access")
+
+
+def construire_poste_fictif(racine):
+    """Un poste fictif riche, commun aux tests de parité des trois collecteurs."""
+    home = os.path.join(racine, "jean.dupont")
+    ecrire(os.path.join(home, "Library/Application Support/Claude/claude_desktop_config.json"), {"mcpServers": {
+        "filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", home]},
+        "notion-jean.dupont@exemple.fr": {"command": os.path.join(home, "bin/notion-mcp"), "args": ["--token", SECRET], "env": {"NOTION_TOKEN": SECRET}},
+        "recherche": {"url": "https://mcp.exemple.invalid/sse", "headers": {"Authorization": "Bearer " + SECRET}},
+        "gmail": {"command": "npx", "args": ["-y", "gmail-mcp@1.2.0"]},
+        "docker-gh": {"command": "docker", "args": ["run", "-i", "--rm", "-e", "GITHUB_TOKEN", "ghcr.io/github/github-mcp-server"]}}})
+    ecrire(os.path.join(home, ".claude.json"), {"oauthAccount": {"emailAddress": "jean.dupont@exemple.fr"},
+        "mcpServers": {"fichiers": {"command": "uvx", "args": ["mcp-server-fetch==0.6.2"]}},
+        "projects": {os.path.join(home, "secret-projet"): {"mcpServers": {"base": {"command": "uvx", "env": {"DB_PASSWORD": SECRET}}}}}})
+    ecrire(os.path.join(home, ".claude/settings.json"), {"permissions": {"defaultMode": "bypassPermissions", "allow": ["Bash(*)"]}})
+    ecrire(os.path.join(home, ".codex/config.toml"), 'approval_policy = "never"  # risqué\nsandbox_mode = "workspace-write"\n[mcp_servers.docs]\ncommand = "npx"\nargs = [\n  "-y",\n  "docs-mcp"\n]\n[mcp_servers.docs.env]\nAPI_KEY = "' + SECRET + '"\n')
+    ecrire(os.path.join(home, ".cursor/mcp.json"), "{ pas du JSON " + SECRET)
+    ecrire(os.path.join(home, ".gemini/settings.json"), {"mcpServers": {}})
+    # Mêmes emplacements sous Windows (APPDATA et LOCALAPPDATA pointent dans le dossier fictif).
+    os.makedirs(os.path.join(home, "AppData/Roaming/Claude"))
+    shutil.copy(os.path.join(home, "Library/Application Support/Claude/claude_desktop_config.json"),
+                os.path.join(home, "AppData/Roaming/Claude/claude_desktop_config.json"))
+    os.makedirs(os.path.join(home, "AppData/Local/AnthropicClaude"), exist_ok=True)
+    return home
+
+
+def env_parite():
+    env = dict(os.environ)
+    for k in ("LC_ALL", "LC_CTYPE", "LANG"):
+        env.pop(k, None)
+    env.update({"LANG": "fr_FR.UTF-8", "OPENAI_API_KEY": SECRET, "LOGNAME": "jean.dupont", "USER": "jean.dupont"})
+    return env
+
+
+@unittest.skipUnless(sys.platform == "darwin" and shutil.which("osascript"), "parité macOS : seulement sur un Mac")
+class TestPariteMacos(unittest.TestCase):
+    def test_meme_inventaire_que_python(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = construire_poste_fictif(d)
+            py, js = os.path.join(d, "py.json"), os.path.join(d, "js.json")
+            env = env_parite()
+            r1 = subprocess.run([sys.executable, "-I", os.path.join(RACINE, "collecteurs", "collecte_poste.py"), "--home", home, "--systeme", "macos", "--sortie", py], capture_output=True, text=True, env=env)
+            self.assertEqual(r1.returncode, 0, r1.stderr)
+            r2 = subprocess.run(["osascript", "-l", "JavaScript", os.path.join(RACINE, "collecteurs", "collecte_poste_macos.js"), "--home", home, "--systeme", "macos", "--sortie", js], capture_output=True, text=True, env=env)
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            with open(py, encoding="utf-8") as f:
+                a = json.load(f)
+            with open(js, encoding="utf-8") as f:
+                b = json.load(f)
+            self.maxDiff = None
+            self.assertEqual(a, b)
+            self.assertNotIn(SECRET, json.dumps(b))
+
+    def test_meme_identifiant_de_parc(self):
+        cle = "cle-entreprise-tres-secrete-123"
+        r = subprocess.run(["osascript", "-l", "JavaScript", os.path.join(RACINE, "collecteurs", "collecte_poste_macos.js"), "--identifiant-pour", "MacBook-Pro.local", "Paul", "--cle-parc", cle], capture_output=True, text=True)
+        self.assertEqual(r.stdout.strip(), collecte_poste.identifiant_poste(cle, "macbook-pro.home", "paul"))
+
+
+def powershell():
+    return shutil.which("powershell") if sys.platform == "win32" else None
+
+
+@unittest.skipUnless(powershell(), "parité Windows : seulement sous Windows (PowerShell 5.1)")
+class TestPariteWindows(unittest.TestCase):
+    def lancer_ps(self, *args, env=None):
+        return subprocess.run([powershell(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                               os.path.join(RACINE, "collecteurs", "collecte_poste_windows.ps1"), *args],
+                              capture_output=True, text=True, encoding="utf-8", env=env)
+
+    def test_meme_inventaire_que_python(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = construire_poste_fictif(d)
+            py, ps = os.path.join(d, "py.json"), os.path.join(d, "ps.json")
+            env = env_parite()
+            env.update({"APPDATA": os.path.join(home, "AppData", "Roaming"), "LOCALAPPDATA": os.path.join(home, "AppData", "Local")})
+            r1 = subprocess.run([sys.executable, "-I", os.path.join(RACINE, "collecteurs", "collecte_poste.py"), "--home", home, "--systeme", "windows", "--sortie", py], capture_output=True, text=True, env=env)
+            self.assertEqual(r1.returncode, 0, r1.stderr)
+            r2 = self.lancer_ps("--home", home, "--systeme", "windows", "--sortie", ps, env=env)
+            self.assertEqual(r2.returncode, 0, r2.stderr + r2.stdout)
+            with open(py, encoding="utf-8") as f:
+                a = json.load(f)
+            with open(ps, encoding="utf-8") as f:
+                b = json.load(f)
+            self.maxDiff = None
+            self.assertEqual(a, b)
+            self.assertEqual({c["id"] for c in b["configurations"]} >= {"claude-desktop", "claude-code", "codex"}, True)
+            self.assertNotIn(SECRET, json.dumps(b))
+
+    def test_meme_identifiant_de_parc(self):
+        cle = "cle-entreprise-tres-secrete-123"
+        r = self.lancer_ps("--identifiant-pour", "PC-COMPTA.corp.local", "Paul", "--cle-parc", cle)
+        self.assertEqual(r.stdout.strip(), collecte_poste.identifiant_poste(cle, "pc-compta", "paul"), r.stderr)
+
+    def test_mode_parc(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = construire_poste_fictif(d)
+            depot = os.path.join(d, "partage")
+            os.makedirs(depot)
+            r = self.lancer_ps("--home", home, "--parc", depot, "--cle-parc", "cle-entreprise-tres-secrete-123", env=env_parite())
+            self.assertEqual(r.returncode, 0, r.stderr)
+            fichiers = os.listdir(depot)
+            self.assertEqual(len(fichiers), 1)
+            with open(os.path.join(depot, fichiers[0]), encoding="utf-8") as f:
+                inv = json.load(f)
+            self.assertIsNone(inv["nom_poste"])
+            self.assertEqual(inv["mode"], "parc")
 
 
 class TestModeParc(unittest.TestCase):

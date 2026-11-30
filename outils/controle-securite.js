@@ -62,6 +62,49 @@ for (const f of ['collecteurs/collecte_poste.py', 'collecteurs/analyse_export.py
   if (ecritures > 1) { console.error(`${f} : plus d'une écriture de fichier`); problemes++; }
 }
 
+// Collecteur macOS (JavaScript pour osascript) : uniquement les classes Foundation de lecture
+// listées ci-dessous ; aucun pilotage d'application, aucun shell, aucun réseau.
+{
+  const f = 'collecteurs/collecte_poste_macos.js';
+  const texte = fs.readFileSync(path.join(RACINE, f), 'utf8');
+  const PERMISES = new Set(['NSFileManager', 'NSProcessInfo', 'NSString', 'NSUTF8StringEncoding', 'NSUserName', 'NSDictionary']);
+  for (const m of texte.matchAll(/\$\.([A-Za-z0-9]+)/g)) {
+    if (!PERMISES.has(m[1])) { console.error(`Interdit dans ${f} : classe système non prévue ${m[1]}`); problemes++; }
+  }
+  const INTERDITS_JXA = [
+    [/ObjC\.import\((?!'Foundation'\))/, 'import système autre que Foundation'],
+    [/\bApplication\s*\(/, "pilotage d'application"],
+    [/doShellScript|NSTask|NSAppleScript/, 'lancement de programme'],
+    [/NSURL|CFNetwork|https?:\/\//, 'réseau ou adresse web'],
+    ...INTERDITS.slice(5, 7)
+  ];
+  for (const [motif, nom] of INTERDITS_JXA) {
+    if (motif.test(texte)) { console.error(`Interdit dans ${f} : ${nom}`); problemes++; }
+  }
+  if ((texte.match(/writeToFile/g) || []).length > 1) { console.error(`${f} : plus d'une écriture de fichier`); problemes++; }
+}
+
+// Collecteur Windows (PowerShell 5.1) : aucun téléchargement, aucune exécution dynamique,
+// aucun lancement de programme, aucun parcours de dossier, aucune suppression.
+{
+  const f = 'collecteurs/collecte_poste_windows.ps1';
+  const texte = fs.readFileSync(path.join(RACINE, f), 'utf8');
+  const INTERDITS_PS = [
+    [/Invoke-Expression|\biex\b|Invoke-Command|\[scriptblock\]::Create|-EncodedCommand/i, 'exécution dynamique'],
+    [/Invoke-WebRequest|Invoke-RestMethod|\biwr\b|\birm\b|Net\.WebClient|DownloadString|DownloadFile|Start-BitsTransfer|Net\.Sockets|HttpClient|https?:\/\//i, 'réseau ou adresse web'],
+    [/Start-Process|Start-Job|\[Diagnostics\.Process\]|Add-Type|Reflection\.Assembly/i, 'lancement de programme ou chargement de code'],
+    [/Get-ChildItem|(?<![-\w])(?:gci|dir|ls)\b|EnumerateFiles|GetFiles\(/i, 'parcours de dossier'],
+    [/Remove-Item|(?<![-\w])(?:rm|del)\b|Set-ItemProperty|New-ItemProperty|Registry|HKLM:|HKCU:|Set-ExecutionPolicy/i, 'modification du système']
+  ];
+  for (const [motif, nom] of INTERDITS_PS) {
+    if (motif.test(texte)) { console.error(`Interdit dans ${f} : ${nom}`); problemes++; }
+  }
+  if ((texte.match(/WriteAllText|Out-File|Set-Content|Add-Content/g) || []).length > 1) { console.error(`${f} : plus d'une écriture de fichier`); problemes++; }
+  if (!fs.readFileSync(path.join(RACINE, f)).subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf]))) {
+    console.error(`${f} : encodage UTF-8 avec BOM requis pour Windows PowerShell 5.1`); problemes++;
+  }
+}
+
 // Le skill fabriqué ne doit contenir que les fichiers attendus (aucun binaire, aucun exécutable).
 const SKILL = path.join(RACINE, 'dist/skill/diagnostic-usages-ia');
 if (fs.existsSync(SKILL)) {

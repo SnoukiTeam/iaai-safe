@@ -3,10 +3,11 @@ REVUE LOCALE DES RISQUES DE L'IA / LOCAL AI RISK REVIEW
 1. Ouvrez diagnostic.html dans votre navigateur et cliquez sur « Lancer la revue ».
    Open diagnostic.html in your browser and click "Start the review".
 
-2. Revue de ce poste (Python 3.8+ ; macOS, Linux, Windows) / Review this computer:
-     python3 collecte_poste.py --plan                      (montre ce qui sera regardé, sans rien lire / shows what will be looked at, reads nothing)
-     python3 collecte_poste.py --sortie inventaire.json   (analyse / analyse)
-   Sous Windows / On Windows : py collecte_poste.py --plan
+2. Revue de ce poste, rien à installer / Review this computer, nothing to install.
+   Ajoutez --plan pour voir ce qui sera regardé, sans rien lire / Add --plan to see what will be looked at, reads nothing.
+   macOS   : osascript -l JavaScript collecte_poste_macos.js --sortie inventaire.json
+   Windows : powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --sortie inventaire.json
+   Linux (ou Python 3.8+ partout / or Python 3.8+ anywhere) : python3 collecte_poste.py --sortie inventaire.json
    Puis chargez inventaire.json dans la page / Then load inventaire.json in the page.
 
 3. Conversations IA : chargez l'export dans la page, ou pour un très gros export :
