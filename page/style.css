@@ -192,3 +192,14 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88rem; backgroun
 
 .mention-licence { margin: 24px 0 8px; text-align: center; font-size: .8rem; color: var(--discret); }
 @media print { .mention-licence { display: block !important; color: #000; } }
+
+.entete-rapport { margin: 0 0 12px; }
+.entete-rapport p { margin: 0; }
+.table-carte th, .table-carte td { font-size: .9rem; }
+@media (max-width: 700px) {
+  .table-carte, .table-carte thead, .table-carte tbody, .table-carte tr, .table-carte th, .table-carte td { display: block; }
+  .table-carte thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table-carte tr { border: 1px solid var(--bord); border-radius: 8px; margin-bottom: 8px; padding: 6px 8px; }
+  .table-carte td { border: none; padding: 2px 0; }
+  .table-carte th { border: none; font-weight: 700; }
+}

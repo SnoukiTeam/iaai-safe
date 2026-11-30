@@ -32,6 +32,14 @@ function charger() {
   };
 }
 
+function dateRapport(langue) {
+  try {
+    return new Date().toLocaleString(langue === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeStyle: 'short' });
+  } catch (e) {
+    return new Date().toISOString().slice(0, 16).replace('T', ' ');
+  }
+}
+
 function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
   const t = TX[langue];
   const L = (o) => (o ? o[langue] || o.fr : '');
@@ -42,6 +50,8 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
   const sep = langue === 'fr' ? ' : ' : ': ';
   const l = [];
   l.push(`# ${t.titre}`, '');
+  l.push(`**${r.automatique.nomPoste ? f('entete_poste', { p: r.automatique.nomPoste }) : t.entete_sans_poste}**  `);
+  l.push(f('entete_date', { d: dateRapport(langue) }), '');
   const couv = REF.meta.score.couverture;
   const libNiveau = r.partiel ? L(couv.libelle) : (niveau ? L(niveau.libelle) : t.non_evalue);
   l.push(`**${t.score}${sep}${r.score === null ? '—' : r.score} ${t.sur_100}** — ${libNiveau}`, '');
@@ -64,6 +74,36 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
     });
     l.push('');
   }
+  // Périmètre : ce qui a été vérifié, et surtout ce qui ne l'a pas été.
+  const pv = r.perimetre.verifie;
+  const vl = t.verifie_lignes;
+  l.push(`## ${t.perimetre_titre}`, '', `**${t.verifie_titre}**`, '');
+  if (r.automatique.poste) {
+    l.push(`- ${vl.applications.replace('{n}', pv.applications)}`);
+    l.push(`- ${vl.commandes.replace('{n}', pv.commandes)}`);
+    l.push(`- ${vl.configurations.replace('{t}', pv.configurationsTrouvees).replace('{n}', pv.configurations)}`);
+    l.push(`- ${vl.reglages.replace('{t}', pv.reglagesTrouves).replace('{n}', pv.reglages)}`);
+    l.push(`- ${vl.cles}`);
+  }
+  if (pv.conversations !== null) l.push(`- ${vl.conversations.replace('{n}', pv.conversations)}`);
+  l.push(`- ${vl.reponses.replace('{n}', pv.reponses).replace('{t}', r.couverture.questions)}`, '');
+  l.push(`**${t.non_verifie_titre}**`, '');
+  r.perimetre.nonVerifie.forEach((id) => l.push(`- ${L(REF.perimetre.non_verifie.find((x) => x.id === id).texte)}`));
+  l.push('');
+
+  // Carte des dangers du manuel.
+  l.push(`## ${t.carte_titre}`, '');
+  Object.keys(REF.carte.groupes).forEach((gid) => {
+    l.push(`**${L(REF.carte.groupes[gid])}**`, '');
+    l.push(`| ${t.carte_colonnes.danger} | ${t.carte_colonnes.etat} | ${t.carte_colonnes.comment} |`, '|---|---|---|');
+    r.carte.filter((c) => c.groupe === gid).forEach((c) => {
+      const d = REF.carte.dangers.find((x) => x.id === c.id);
+      const marque = c.etat === 'rouge' ? '⛔ ' : c.etat === 'orange' ? '⚠ ' : c.etat === 'vert' ? '✓ ' : '? ';
+      l.push(`| ${L(d.libelle)} | ${marque}${t.carte_etats[c.etat]} | ${c.etat === 'non-evalue' ? L(d.pour_evaluer) : '—'} |`);
+    });
+    l.push('');
+  });
+
   // Tableau des accès de chaque IA. Dans le résumé (lu par un agent), ni chemins ni noms de sources de données.
   if (r.automatique.poste) {
     const titreAcces = avecDetails && r.automatique.nomPoste ? f('acces_titre_poste', { p: r.automatique.nomPoste }) : t.acces_titre;
@@ -84,6 +124,32 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
       if (saisie.inventaire && saisie.inventaire.systeme === 'macos') l.push(`> ${t.acces_macos}`, '');
     }
   }
+  // Piloter : une fiche molécule et une décision par IA trouvée.
+  const mols = r.automatique.molecules || [];
+  if (mols.length) {
+    l.push(`## ${t.pilotage_titre}`, '', t.pilotage_intro, '');
+    const k = ['tache', 'donnees', 'outils', 'budget', 'trace'];
+    l.push(`| IA | ${t.colonne_decision} | ${k.map((x) => t.conditions[x]).join(' | ')} | ${t.colonne_raisons} |`);
+    l.push(`|---|---|${k.map(() => '---').join('|')}|---|`);
+    mols.forEach((m) => {
+      l.push(`| ${m.outil} | **${t.decision[m.decision]}** | ${k.map((x) => t.conditions_etats[m.conditions[x]]).join(' | ')} | ${m.raisons.length ? m.raisons.map((x) => t.raisons[x]).join(' ; ') : (m.pret ? t.pret_oui : t.pret_non)} |`);
+    });
+    l.push('');
+  }
+  // Les quatre indicateurs et les quatre rôles du manuel.
+  l.push(`### ${t.indicateurs_titre}`, '');
+  l.push(`| ${t.colonne_indicateur} | ${t.colonne_comment} | ${t.colonne_etat} |`, '|---|---|---|');
+  r.pilotage.indicateurs.forEach((x) => {
+    const d = REF.pilotage.indicateurs.find((y) => y.id === x.id);
+    l.push(`| ${L(d.libelle)} | ${L(d.comment)} | ${t.indicateurs_etats[x.etat]} |`);
+  });
+  l.push('', `### ${t.roles_titre}`, '');
+  l.push(`| ${t.colonne_role} | ${t.colonne_question} | ${t.colonne_etat} |`, '|---|---|---|');
+  r.pilotage.roles.forEach((x) => {
+    const d = REF.pilotage.roles.find((y) => y.id === x.id);
+    l.push(`| ${L(d.libelle)} | ${L(d.question)} | ${t.roles_etats[x.etat]} |`);
+  });
+  l.push('');
   l.push(`## ${t.familles_titre}`, '');
   l.push(`| | ${t.score} |`, '|---|---|');
   REF.meta.familles.forEach((x) => {

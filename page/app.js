@@ -406,6 +406,91 @@
     ]);
   }
 
+  function tableSimple(entetes, lignes, classe) {
+    var tbl = h('table', { classe: classe || '' }, [h('thead', null, [h('tr', null, entetes.map(function (e) { return h('th', { scope: 'col', texte: e }); }))])]);
+    var tb = h('tbody');
+    lignes.forEach(function (cells) {
+      tb.appendChild(h('tr', null, cells.map(function (c, i) {
+        var contenu = typeof c === 'string' ? [c] : c;
+        return h(i === 0 ? 'th' : 'td', i === 0 ? { scope: 'row', 'data-col': entetes[0] } : { 'data-col': entetes[i] }, contenu);
+      })));
+    });
+    tbl.appendChild(tb);
+    return tbl;
+  }
+
+  function enteteEl(r) {
+    var date = new Date();
+    var d;
+    try { d = date.toLocaleString(etat.langue === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeStyle: 'short' }); } catch (e) { d = date.toISOString().slice(0, 16).replace('T', ' '); }
+    return h('div', { classe: 'entete-rapport' }, [
+      h('p', null, [h('strong', { texte: r.automatique.nomPoste ? tf('entete_poste', { p: r.automatique.nomPoste }) : t('entete_sans_poste') })]),
+      h('p', { classe: 'discret', texte: tf('entete_date', { d: d }) })
+    ]);
+  }
+
+  function perimetreEl(r) {
+    var pv = r.perimetre.verifie, vl = t('verifie_lignes');
+    var verifie = [];
+    if (r.automatique.poste) {
+      verifie.push(vl.applications.replace('{n}', pv.applications));
+      verifie.push(vl.commandes.replace('{n}', pv.commandes));
+      verifie.push(vl.configurations.replace('{t}', pv.configurationsTrouvees).replace('{n}', pv.configurations));
+      verifie.push(vl.reglages.replace('{t}', pv.reglagesTrouves).replace('{n}', pv.reglages));
+      verifie.push(vl.cles);
+    }
+    if (pv.conversations !== null) verifie.push(vl.conversations.replace('{n}', pv.conversations));
+    verifie.push(vl.reponses.replace('{n}', pv.reponses).replace('{t}', r.couverture.questions));
+    return h('div', { classe: 'perimetre' }, [
+      h('h3', { texte: t('perimetre_titre') }),
+      h('p', { classe: 'detail-sous-titre', texte: t('verifie_titre') }),
+      h('ul', null, verifie.map(function (x) { return h('li', { texte: x }); })),
+      h('div', { classe: 'avertissement' }, [
+        h('p', { classe: 'detail-sous-titre', texte: t('non_verifie_titre') }),
+        h('ul', null, r.perimetre.nonVerifie.map(function (id) {
+          return h('li', { texte: L(REF.perimetre.non_verifie.filter(function (x) { return x.id === id; })[0].texte) });
+        }))
+      ])
+    ]);
+  }
+
+  function carteEl(r) {
+    var bloc = h('div', { classe: 'carte-dangers' }, [h('h3', { texte: t('carte_titre') })]);
+    var col = t('carte_colonnes');
+    Object.keys(REF.carte.groupes).forEach(function (gid) {
+      bloc.appendChild(h('p', { classe: 'detail-sous-titre', texte: L(REF.carte.groupes[gid]) }));
+      bloc.appendChild(tableSimple([col.danger, col.etat, col.comment], r.carte.filter(function (c) { return c.groupe === gid; }).map(function (c) {
+        var d = REF.carte.dangers.filter(function (x) { return x.id === c.id; })[0];
+        var badge = c.etat === 'non-evalue' ? h('span', { classe: 'pastille na', texte: t('carte_etats')['non-evalue'] }) : pastille(c.etat);
+        return [L(d.libelle), [badge], c.etat === 'non-evalue' ? L(d.pour_evaluer) : '—'];
+      }), 'table-carte'));
+    });
+    return bloc;
+  }
+
+  function pilotageEl(r) {
+    var bloc = h('div', { classe: 'pilotage' }, [h('h3', { texte: t('pilotage_titre') }), h('p', { classe: 'aide', texte: t('pilotage_intro') })]);
+    var mols = r.automatique.molecules || [];
+    var k = ['tache', 'donnees', 'outils', 'budget', 'trace'];
+    if (mols.length) bloc.appendChild(tableSimple(['IA', t('colonne_decision')].concat(k.map(function (x) { return t('conditions')[x]; })).concat([t('colonne_raisons')]),
+      mols.map(function (m) {
+        return [m.outil, [h('strong', { texte: t('decision')[m.decision] })]]
+          .concat(k.map(function (x) { return t('conditions_etats')[m.conditions[x]]; }))
+          .concat([m.raisons.length ? m.raisons.map(function (x) { return t('raisons')[x]; }).join(' ; ') : (m.pret ? t('pret_oui') : t('pret_non'))]);
+      }), 'table-acces'));
+    bloc.appendChild(h('p', { classe: 'detail-sous-titre', texte: t('indicateurs_titre') }));
+    bloc.appendChild(tableSimple([t('colonne_indicateur'), t('colonne_comment'), t('colonne_etat')], r.pilotage.indicateurs.map(function (x) {
+      var d = REF.pilotage.indicateurs.filter(function (y) { return y.id === x.id; })[0];
+      return [L(d.libelle), L(d.comment), t('indicateurs_etats')[x.etat]];
+    }), 'table-carte'));
+    bloc.appendChild(h('p', { classe: 'detail-sous-titre', texte: t('roles_titre') }));
+    bloc.appendChild(tableSimple([t('colonne_role'), t('colonne_question'), t('colonne_etat')], r.pilotage.roles.map(function (x) {
+      var d = REF.pilotage.roles.filter(function (y) { return y.id === x.id; })[0];
+      return [L(d.libelle), L(d.question), t('roles_etats')[x.etat]];
+    }), 'table-carte'));
+    return bloc;
+  }
+
   function tableauAccesEl(r) {
     var lignes = r.automatique.acces || [];
     var titre = r.automatique.nomPoste ? tf('acces_titre_poste', { p: r.automatique.nomPoste }) : t('acces_titre');
@@ -457,7 +542,7 @@
 
   function vueResultat() {
     var r = etat.resultat;
-    var section = h('section', { classe: 'carte resultat' }, [h('h2', { texte: t('resultat_titre') })]);
+    var section = h('section', { classe: 'carte resultat' }, [h('h2', { texte: t('resultat_titre') }), enteteEl(r)]);
 
     var niveau = REF.meta.score.niveaux.filter(function (n) { return n.id === r.niveau; })[0];
     section.appendChild(h('div', { classe: 'score-bloc niveau-' + (r.niveau || 'aucun') }, [
@@ -484,7 +569,10 @@
       h('span', { classe: 'pastille ' + (r.automatique.export ? 'vert' : 'na'), texte: r.automatique.export ? t('source_export_oui') : t('source_export_non') }), ' ',
       h('span', { classe: 'pastille na', texte: tf('source_questions', { n: r.couverture.repondues }) })
     ]));
+    section.appendChild(perimetreEl(r));
+    section.appendChild(carteEl(r));
     if (r.automatique.poste) section.appendChild(tableauAccesEl(r));
+    section.appendChild(pilotageEl(r));
     if (r.plafondsAppliques.length && r.score < r.scoreBrut) {
       // Seul le plafond le plus bas s'applique réellement : c'est lui qu'on explique.
       var decisif = r.plafondsAppliques

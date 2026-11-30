@@ -246,6 +246,30 @@ test('tableau des accès : portée des fichiers, commandes, validation', () => {
   const r2 = Moteur.evaluer(ref, { inventaire: inv2 });
   assert.strictEqual(r2.automatique.faits.nb_outils_ia, r2.automatique.acces.length, 'le décompte suit le tableau');
 });
+test('carte des dangers, périmètre, fiches molécules, indicateurs et rôles', () => {
+  const inv = Object.assign({}, INVENTAIRE, { systeme: 'macos', elements_regardes: ['application:chatgpt', 'commande:claude-code', 'configuration:claude-desktop'] });
+  const r = Moteur.evaluer(ref, { inventaire: inv });
+  const carte = Object.fromEntries(r.carte.map((c) => [c.id, c.etat]));
+  assert.strictEqual(carte['fuite'], 'rouge');
+  assert.strictEqual(carte['tout-en-acces'], 'rouge');
+  assert.strictEqual(carte['rgpd'], 'non-evalue', 'sans export ni réponses, le RGPD n\'est pas évalué');
+  assert.strictEqual(carte['cout-par-appel'], 'non-evalue');
+  assert.strictEqual(r.carte.length, ref.carte.dangers.length);
+  assert.ok(r.perimetre.nonVerifie.includes('export'));
+  assert.ok(r.perimetre.nonVerifie.includes('macos-tcc'));
+  assert.strictEqual(r.perimetre.verifie.applications, 1);
+  const mol = r.automatique.molecules.find((m) => m.outil === 'Claude Desktop');
+  assert.strictEqual(mol.decision, 'arreter', 'trois éléments : arrêter');
+  assert.strictEqual(mol.conditions.outils, 'non');
+  assert.strictEqual(mol.pret, false);
+  assert.strictEqual(r.pilotage.indicateurs.length, 4);
+  assert.strictEqual(r.pilotage.roles.length, 4);
+  const avec = Moteur.evaluer(ref, { inventaire: inv, analyseExport: ANALYSE, reponses: { 'BUDGET-02': 'oui', 'GOUV-01': 'oui' } });
+  assert.ok(!avec.perimetre.nonVerifie.includes('export'));
+  assert.strictEqual(avec.pilotage.indicateurs.find((x) => x.id === 'cout-resultat').etat, 'mesure');
+  assert.strictEqual(avec.pilotage.roles.find((x) => x.id === 'controle').etat, 'designe');
+  assert.strictEqual(Object.fromEntries(avec.carte.map((c) => [c.id, c.etat]))['rgpd'], 'rouge');
+});
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
   assert.strictEqual(r.automatique.poste, false);

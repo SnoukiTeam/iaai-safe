@@ -77,7 +77,7 @@
     "score_brut": "Score avant plafond : {s}",
     "familles_titre": "Par famille",
     "non_evalue": "non évalué",
-    "carte_titre": "Carte moléculaire",
+    "carte_titre": "Carte des dangers",
     "carte_aide": "Chaque atome est un usage. Rouge : danger. Orange : à surveiller. Vert : maîtrisé. Un anneau en pointillé signale les trois éléments d'une fuite réunis.",
     "organisation": "Organisation",
     "molecules_titre": "Décision par usage",
@@ -246,7 +246,75 @@
     "acces_macos": "macOS protège la liste des programmes qui ont un accès complet au disque, et l'outil ne la lit pas (ce serait le comportement d'un logiciel malveillant). Vérifiez-la vous-même : Réglages Système › Confidentialité et sécurité › Accès complet au disque, puis Accessibilité et Enregistrement de l'écran. Si votre application Terminal y figure, les agents lancés depuis le terminal (Claude Code, Codex…) héritent de cet accès.",
     "oui_court": "Oui",
     "non_court": "Non",
-    "mention_licence": "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0"
+    "mention_licence": "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0",
+    "entete_poste": "Poste analysé : {p}",
+    "entete_sans_poste": "Poste : non analysé",
+    "entete_date": "Rapport du {d}",
+    "perimetre_titre": "Périmètre de cette revue",
+    "verifie_titre": "Vérifié",
+    "non_verifie_titre": "Non vérifié — ne pas considérer comme sans danger",
+    "verifie_lignes": {
+      "applications": "Applications d'IA : {n} emplacements regardés",
+      "commandes": "Commandes d'IA : {n} regardées",
+      "configurations": "Configurations d'agents : {t} trouvée(s) sur {n} emplacements regardés",
+      "reglages": "Réglages d'agents (ce qu'ils font sans demander) : {t} trouvé(s) sur {n}",
+      "cles": "Clés d'IA dans l'environnement",
+      "conversations": "Conversations IA : {n} analysées",
+      "reponses": "Questions : {n} réponse(s) sur {t}"
+    },
+    "carte_etats": {
+      "rouge": "Danger",
+      "orange": "À surveiller",
+      "vert": "Maîtrisé",
+      "non-evalue": "Non évalué"
+    },
+    "carte_comment": "Pour l'évaluer :",
+    "carte_colonnes": {
+      "danger": "Danger",
+      "etat": "État",
+      "comment": "Pour l'évaluer"
+    },
+    "pilotage_titre": "Piloter : une fiche molécule par IA",
+    "pilotage_intro": "Une molécule est prête pour la production quand ses quatre conditions sont remplies : une tâche précise, des données limitées, des outils déclarés et maîtrisés, un budget et une trace.",
+    "conditions": {
+      "tache": "Tâche précise",
+      "donnees": "Données limitées",
+      "outils": "Outils déclarés et maîtrisés",
+      "budget": "Budget",
+      "trace": "Trace"
+    },
+    "conditions_etats": {
+      "ok": "Oui",
+      "a-preciser": "À préciser",
+      "manquant": "À définir",
+      "non": "Non"
+    },
+    "raisons": {
+      "acces-total": "accès à tout le disque ou au dossier personnel",
+      "trois-elements": "réunit les trois éléments d'une fuite",
+      "sans-validation": "agit sans validation humaine",
+      "secrets": "secrets en clair dans sa configuration",
+      "non-epingles": "outils lancés sans version figée",
+      "grand-public": "application grand public : compte professionnel à vérifier"
+    },
+    "pret_oui": "Prête pour la production",
+    "pret_non": "Pas prête : conditions à compléter",
+    "colonne_raisons": "Pourquoi",
+    "indicateurs_titre": "Les quatre indicateurs à suivre pour chaque molécule",
+    "indicateurs_etats": {
+      "mesure": "Mesuré",
+      "non-mesure": "Non mesuré"
+    },
+    "roles_titre": "Les quatre rôles à désigner",
+    "roles_etats": {
+      "designe": "Désigné",
+      "a-designer": "À désigner"
+    },
+    "colonne_indicateur": "Indicateur",
+    "colonne_comment": "Comment le mesurer",
+    "colonne_etat": "État",
+    "colonne_role": "Rôle",
+    "colonne_question": "Question à laquelle il répond"
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -326,7 +394,7 @@
     "score_brut": "Score before cap: {s}",
     "familles_titre": "By family",
     "non_evalue": "not assessed",
-    "carte_titre": "Molecular map",
+    "carte_titre": "Danger map",
     "carte_aide": "Each atom is a use. Red: danger. Amber: watch. Green: under control. A dashed ring flags the three elements of a leak combined.",
     "organisation": "Organisation",
     "molecules_titre": "Decision per use",
@@ -495,6 +563,74 @@
     "acces_macos": "macOS protects the list of programs with full disk access, and the tool does not read it (that is what malware does). Check it yourself: System Settings › Privacy & Security › Full Disk Access, then Accessibility and Screen Recording. If your Terminal app is listed, agents run from the terminal (Claude Code, Codex…) inherit that access.",
     "oui_court": "Yes",
     "non_court": "No",
-    "mention_licence": "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0"
+    "mention_licence": "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0",
+    "entete_poste": "Computer reviewed: {p}",
+    "entete_sans_poste": "Computer: not reviewed",
+    "entete_date": "Report of {d}",
+    "perimetre_titre": "Scope of this review",
+    "verifie_titre": "Checked",
+    "non_verifie_titre": "Not checked — do not treat as safe",
+    "verifie_lignes": {
+      "applications": "AI apps: {n} locations checked",
+      "commandes": "AI commands: {n} checked",
+      "configurations": "Agent configurations: {t} found in {n} locations checked",
+      "reglages": "Agent settings (what they do without asking): {t} found of {n}",
+      "cles": "AI keys in the environment",
+      "conversations": "AI conversations: {n} analysed",
+      "reponses": "Questions: {n} answer(s) of {t}"
+    },
+    "carte_etats": {
+      "rouge": "Danger",
+      "orange": "Watch",
+      "vert": "Under control",
+      "non-evalue": "Not assessed"
+    },
+    "carte_comment": "To assess it:",
+    "carte_colonnes": {
+      "danger": "Danger",
+      "etat": "Status",
+      "comment": "To assess it"
+    },
+    "pilotage_titre": "Steer: one molecule card per AI",
+    "pilotage_intro": "A molecule is ready for production when its four conditions are met: a precise task, limited data, declared and controlled tools, a budget and a trace.",
+    "conditions": {
+      "tache": "Precise task",
+      "donnees": "Limited data",
+      "outils": "Declared, controlled tools",
+      "budget": "Budget",
+      "trace": "Trace"
+    },
+    "conditions_etats": {
+      "ok": "Yes",
+      "a-preciser": "To clarify",
+      "manquant": "To define",
+      "non": "No"
+    },
+    "raisons": {
+      "acces-total": "access to the whole disk or home folder",
+      "trois-elements": "combines the three elements of a leak",
+      "sans-validation": "acts without human approval",
+      "secrets": "plain-text secrets in its configuration",
+      "non-epingles": "tools run without pinned versions",
+      "grand-public": "consumer app: check work account"
+    },
+    "pret_oui": "Ready for production",
+    "pret_non": "Not ready: conditions to complete",
+    "colonne_raisons": "Why",
+    "indicateurs_titre": "The four indicators to track for each molecule",
+    "indicateurs_etats": {
+      "mesure": "Measured",
+      "non-mesure": "Not measured"
+    },
+    "roles_titre": "The four roles to assign",
+    "roles_etats": {
+      "designe": "Assigned",
+      "a-designer": "To assign"
+    },
+    "colonne_indicateur": "Indicator",
+    "colonne_comment": "How to measure it",
+    "colonne_etat": "Status",
+    "colonne_role": "Role",
+    "colonne_question": "Question it answers"
   }
 }

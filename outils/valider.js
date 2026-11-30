@@ -71,6 +71,17 @@ function valider(ref) {
   const typesCles = (ref.detecteurs.categories.find((c) => c.id === 'cle-api') || {}).types || [];
   for (const tc of typesCles) if (!ref.renouvellement.par_type[tc]) err(`renouvellement : type de clé sans indication ${tc}`);
 
+  const tousIds = new Set([...ids, ...ref.usages.regles.map((r) => r.id)]);
+  for (const id of Object.keys(ref.packs.index.packs)) for (const q of (ref.packs[id] || { questions: [] }).questions) tousIds.add(q.id);
+  for (const d of ref.carte.dangers) {
+    bilingue(d.libelle, `carte ${d.id}`);
+    bilingue(d.pour_evaluer, `carte ${d.id}.pour_evaluer`);
+    for (const e of d.elements) if (!tousIds.has(e)) err(`carte ${d.id} : élément inconnu ${e}`);
+  }
+  for (const x of ref.perimetre.non_verifie) bilingue(x.texte, `périmètre ${x.id}`);
+  for (const x of ref.pilotage.indicateurs) { bilingue(x.libelle, x.id); bilingue(x.comment, x.id); if (x.mesure_si && !ids.has(x.mesure_si.question)) err(`indicateur ${x.id} : question inconnue`); }
+  for (const x of ref.pilotage.roles) { bilingue(x.libelle, x.id); bilingue(x.question, x.id); if (x.designe_si && !ids.has(x.designe_si.question)) err(`rôle ${x.id} : question inconnue`); }
+
   for (const [id, a] of Object.entries(ref.actions)) {
     bilingue(a.titre, `${id}.titre`);
     bilingue(a.detail, `${id}.detail`);
