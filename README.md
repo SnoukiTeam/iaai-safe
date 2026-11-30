@@ -12,7 +12,7 @@ ChatGPT, Claude, Copilot, Cursor… Savez-vous **quelle IA peut lire tous les fi
 
 Cet outil gratuit vous le dit en quelques minutes, **sans que rien ne quitte votre ordinateur**. Site : **[iaaisafe.com](https://iaaisafe.com)**.
 
-### ⬇️ [Télécharger pour Mac](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/iaai-safe-mac.dmg) · [Télécharger pour Windows / Linux](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/revue-locale.zip)
+### ⬇️ [Télécharger pour Mac](https://iaaisafe.com/telecharger/iaai-safe-mac.dmg) · [Télécharger pour Windows / Linux](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/revue-locale.zip)
 
 1. **Mac** : ouvrez le fichier et double-cliquez sur **« Lancer la revue iaai safe »** (app signée par Snouki et notarisée par Apple).
 2. **Windows / Linux** : décompressez le dossier et double-cliquez sur **« Lancer la revue - Windows »** (Linux : `lancer-revue-linux.sh`).

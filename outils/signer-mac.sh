@@ -74,5 +74,6 @@ echo "6/6 Vérifications Gatekeeper"
 spctl --assess --type execute --verbose=2 "$APP"
 spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
 (cd "$SORTIE" && shasum -a 256 iaai-safe-mac.dmg > iaai-safe-mac.dmg.sha256)
-echo "Prêt : $DMG"
+cp "$DMG" site/telecharger/iaai-safe-mac.dmg  # servi par iaaisafe.com : Chrome ne bloque pas un .dmg venant du site visité
+echo "Prêt : $DMG (copié dans site/telecharger/ : à pousser pour le publier sur iaaisafe.com)"
 echo "Publier : gh release upload <version> \"$DMG\" \"$DMG.sha256\" -R SnoukiTeam/iaai-safe"

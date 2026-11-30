@@ -5,7 +5,7 @@
 L'outil examine une liste fermée et publiée d'emplacements, ne relève que des noms et des nombres (jamais une valeur de clé ni un contenu), pose au plus 5 questions, puis remet un score calculé par un moteur déterministe, les dangers trouvés avec le fichier ou l'outil en cause, les étapes de correction, un plan sur 30 jours et l'analyse RGPD / AI Act (article, danger, sanction). Packs juridiques : Union européenne, États-Unis, Royaume-Uni, Suisse, Canada et Québec. Ce n'est ni un avis juridique ni une certification.
 
 ## Télécharger
-- [App Mac (iaai-safe-mac.dmg)](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/iaai-safe-mac.dmg): app « Lancer la revue iaai safe », signée Developer ID (Snouki) et notarisée par Apple.
+- [App Mac (iaai-safe-mac.dmg)](https://iaaisafe.com/telecharger/iaai-safe-mac.dmg): app « Lancer la revue iaai safe », signée Developer ID (Snouki) et notarisée par Apple.
 - [Revue de mon poste (revue-locale.zip)](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/revue-locale.zip): décompresser, puis double-cliquer sur « Lancer la revue - Mac » ou « Lancer la revue - Windows » (Linux : lancer-revue-linux.sh). Rien à installer.
 - [Kit entreprise (parc.zip)](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/parc.zip): revue de tous les postes d'une organisation par Intune, Jamf ou stratégie de groupe, sous identifiants pseudonymisés ; synthèse calculée dans la page, sans rien installer.
 - [Skill pour agent IA (skill-iaai-safe.zip)](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/skill-iaai-safe.zip): pour Claude Code et les autres agents qui acceptent les skills.
