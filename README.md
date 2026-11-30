@@ -1,3 +1,5 @@
+<img src="site/logo.svg" alt="iaai safe" width="96" align="right">
+
 # iaai safe
 
 *Êtes-vous en sécurité avec l'IA ? Une initiative Snouki. · Are you safe with AI? A Snouki initiative.*
