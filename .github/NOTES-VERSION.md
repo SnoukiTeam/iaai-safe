@@ -2,6 +2,7 @@
 
 | Fichier | Pour qui |
 |---|---|
+| **iaai-safe-mac.dmg** | Mac : ouvrez-le et double-cliquez sur « Lancer la revue iaai safe ». App signée par Snouki et notarisée par Apple (ajoutée à la version après sa publication, voir `outils/signer-mac.sh`). |
 | **revue-locale.zip** | Chacun : décompressez, puis double-cliquez sur « Lancer la revue - Mac » ou « Lancer la revue - Windows » (Linux : `lancer-revue-linux.sh`). Rien à installer. |
 | **parc.zip** | Service informatique : revue de tous les postes (Intune, Jamf, stratégie de groupe) et synthèse dans la page. Voir `DEPLOIEMENT.md`. |
 | skill-iaai-safe.zip | Pour un agent IA sur le poste (Claude Code et autres outils à skills). |

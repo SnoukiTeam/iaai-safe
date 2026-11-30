@@ -77,7 +77,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 
 - **Local** : `npm run tout` = valider → tests moteur + collecteurs → fabriquer page, skill, prompts, `dist/revue-locale`, `dist/parc` → contrôle de sécurité.
 - **CI à chaque poussée** (`tests.yml`) : Linux (`npm run tout`), macOS (parité osascript), Windows (parité PowerShell 5.1, lanceur, mode restreint).
-- **Version** : `git tag -a vX.Y.Z && git push origin vX.Y.Z` → `version.yml` publie `revue-locale.zip`, `parc.zip`, `skill-iaai-safe.zip`, `diagnostic.html`, `EMPREINTES-SHA256.txt`. Le bouton « Télécharger » pointe sur `releases/latest/download/…`.
+- **Version** : `git tag -a vX.Y.Z && git push origin vX.Y.Z` → `version.yml` publie (puis, sur le Mac qui détient le certificat : `bash outils/signer-mac.sh` et `gh release upload vX.Y.Z dist/mac/iaai-safe-mac.dmg dist/mac/iaai-safe-mac.dmg.sha256`) `revue-locale.zip`, `parc.zip`, `skill-iaai-safe.zip`, `diagnostic.html`, `EMPREINTES-SHA256.txt`. Le bouton « Télécharger » pointe sur `releases/latest/download/…`.
 - **Site** : toute poussée dans `site/` → `site.yml` → GitHub Pages → **https://iaaisafe.com** (HTTPS forcé).
 - **DNS (OVH)** : `iaaisafe.com` → 4 A + 4 AAAA GitHub Pages, `www` CNAME `snoukiteam.github.io.`, MX et SPF OVH conservés (courriel Zimbra). `iaaisafe.net` et `www.iaaisafe.net` → redirection vers `https://iaaisafe.com` (activation côté OVH en attente au 30/11).
 - **Dépôt** : `github.com/SnoukiTeam/iaai-safe` (public ; l'ancienne adresse `diagnostic-usages-ia` redirige).
@@ -93,7 +93,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 
 ## 8. Ce qui reste ouvert
 
-- Signature Mac : certificat Developer ID Application créé le 30/11/2026 (expire le 30/12/2027) et app signée ; **reste à enregistrer les identifiants de notarisation** (`xcrun notarytool store-credentials iaai-safe-notarisation`, mot de passe pour app), puis `bash outils/signer-mac.sh` et publier le `.dmg`. Sauvegarder la clé privée (export .p12 depuis Trousseaux). Windows : certificat à acheter pour signer le `.ps1` (le `.cmd` ne peut pas être signé).
+- Signature Mac : **faite** pour v0.2.0. Certificat Developer ID Application « snouki » (AV96FHDKV5, expire le 30/12/2027) dans le trousseau ; notarisation par clé d'API App Store Connect (profil `iaai-safe-notarisation`, clé QDSSUNF32U, fichier rangé dans `/Volumes/docker/secrets/iaai-safe/`). `iaai-safe-mac.dmg` publié dans la version v0.2.0 et sur le NAS (`/Volumes/docker/iaaisafe/versions/`). À chaque version : `npm run construire && bash outils/signer-mac.sh`, puis `gh release upload`. Reste à sauvegarder la clé privée du certificat (export .p12 depuis Trousseaux). Windows : certificat à acheter pour signer le `.ps1` (le `.cmd` ne peut pas être signé).
 - Redirection `iaaisafe.net` à vérifier ; dépôt de marque « iaai safe » (INPI) à décider ; logo : le « © » est encore un caractère de police (à vectoriser pour un usage imprimé).
 - Essai par double-clic sur un vrai Mac et un vrai PC ; publication LinkedIn (texte prêt, hors dépôt).
 - Relecture juridique des packs : écartée pour l'instant.
