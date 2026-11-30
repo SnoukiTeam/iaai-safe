@@ -697,6 +697,7 @@
       h('button', { type: 'button', classe: 'secondaire', texte: t('approfondir'), onclick: function () { aller(1); } }),
       h('button', { type: 'button', classe: 'secondaire', texte: t('imprimer'), onclick: function () { window.print(); } }),
       h('button', { type: 'button', classe: 'principal', texte: t('exporter'), onclick: exporter }),
+      h('button', { type: 'button', classe: 'secondaire', texte: t('telecharger_rgpd'), onclick: telechargerRgpd }),
       h('button', { type: 'button', classe: 'lien', texte: t('nouveau'), onclick: function () {
         etat.saisie = { profil: { pays: '', taille: '', secteur: '' }, reponses: {}, usages: [], packReponses: {} };
         aller(0);
@@ -863,6 +864,22 @@
       zone.appendChild(tbl);
     }
     zone.appendChild(h('p', { classe: 'discret', texte: t('f_note') }));
+  }
+
+  function telecharger(nom, contenu, type) {
+    var url = URL.createObjectURL(new Blob([contenu], { type: type }));
+    var a = h('a', { href: url, download: nom });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function telechargerRgpd() {
+    var date;
+    try { date = new Date().toLocaleString(etat.langue === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeStyle: 'short' }); } catch (e) { date = new Date().toISOString().slice(0, 16); }
+    telecharger(etat.langue === 'fr' ? 'dossier-rgpd.md' : 'gdpr-file.md',
+      Livrables.dossierRgpd(REF, etat.resultat, etat.saisie, etat.langue, date, TX[etat.langue]), 'text/markdown');
   }
 
   function exporter() {

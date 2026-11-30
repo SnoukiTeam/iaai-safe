@@ -1,0 +1,30 @@
+{
+  "_lisez_moi": "Éditeur et pays d'établissement des outils d'IA reconnus par la revue, pour pré-remplir le registre (destinataires, transferts) et la liste des contrats. À vérifier : l'entité contractante peut différer selon l'offre et le pays du client.",
+  "verifie_le": "2026-11-30",
+  "outils": {
+    "ChatGPT": { "editeur": "OpenAI", "pays": "US" },
+    "Claude": { "editeur": "Anthropic", "pays": "US" },
+    "Claude Desktop": { "editeur": "Anthropic", "pays": "US" },
+    "Claude Code": { "editeur": "Anthropic", "pays": "US" },
+    "Codex CLI": { "editeur": "OpenAI", "pays": "US" },
+    "Gemini CLI": { "editeur": "Google", "pays": "US" },
+    "Microsoft Copilot": { "editeur": "Microsoft", "pays": "US" },
+    "Perplexity": { "editeur": "Perplexity AI", "pays": "US" },
+    "Cursor": { "editeur": "Anysphere", "pays": "US" },
+    "Windsurf": { "editeur": "Windsurf", "pays": "US" },
+    "Visual Studio Code": { "editeur": "dépend des extensions IA installées", "pays": null },
+    "Aider": { "editeur": "dépend du modèle configuré", "pays": null },
+    "Ollama": { "editeur": null, "pays": null, "local": true },
+    "LM Studio": { "editeur": null, "pays": null, "local": true },
+    "Jan": { "editeur": null, "pays": null, "local": true }
+  },
+  "pays_ue": ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO"],
+  "autorites": {
+    "FR": { "fr": "la CNIL (téléservice de notification des violations sur cnil.fr)", "en": "the CNIL (breach notification online service on cnil.fr)" },
+    "ue": { "fr": "l'autorité de protection des données de votre pays", "en": "your country's data protection authority" },
+    "GB": { "fr": "l'ICO", "en": "the ICO" },
+    "CH": { "fr": "le Préposé fédéral à la protection des données (PFPDT)", "en": "the Federal Data Protection Commissioner (FDPIC)" },
+    "CA": { "fr": "le Commissariat à la protection de la vie privée (et la Commission d'accès à l'information au Québec)", "en": "the Office of the Privacy Commissioner (and Quebec's Commission d'accès à l'information)" },
+    "autre": { "fr": "l'autorité compétente de votre pays", "en": "your country's competent authority" }
+  }
+}

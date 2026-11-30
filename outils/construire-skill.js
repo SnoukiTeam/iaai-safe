@@ -89,6 +89,7 @@ copier('referentiel/chemins-poste.json', 'scripts/chemins-poste.json');
 copier('referentiel/detecteurs.json', 'scripts/detecteurs.json');
 copier('moteur/moteur.js', 'scripts/moteur.js');
 copier('moteur/rapport.js', 'scripts/rapport.js');
+copier('moteur/livrables.js', 'scripts/livrables.js');
 ecrire('scripts/referentiel.json', JSON.stringify(ref));
 ecrire('scripts/textes.json', JSON.stringify(textes));
 copier('dist/diagnostic.html', 'assets/diagnostic.html');

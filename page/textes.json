@@ -314,7 +314,8 @@
     "colonne_comment": "Comment le mesurer",
     "colonne_etat": "État",
     "colonne_role": "Rôle",
-    "colonne_question": "Question à laquelle il répond"
+    "colonne_question": "Question à laquelle il répond",
+    "telecharger_rgpd": "Télécharger le dossier RGPD"
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -631,6 +632,7 @@
     "colonne_comment": "How to measure it",
     "colonne_etat": "Status",
     "colonne_role": "Role",
-    "colonne_question": "Question it answers"
+    "colonne_question": "Question it answers",
+    "telecharger_rgpd": "Download the GDPR file"
   }
 }

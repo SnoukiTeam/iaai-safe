@@ -34,7 +34,7 @@ for (const f of FICHIERS) {
   }
 }
 // Fichiers JavaScript du moteur de détection et du rapport : mêmes interdits réseau et code dynamique.
-for (const f of ['moteur/detecteurs.js', 'moteur/rapport.js']) {
+for (const f of ['moteur/detecteurs.js', 'moteur/rapport.js', 'moteur/livrables.js']) {
   const texte = fs.readFileSync(path.join(RACINE, f), 'utf8');
   for (const [motif, nom] of INTERDITS.slice(0, 7)) {
     if (motif.test(texte)) { console.error(`Interdit dans ${f} : ${nom}`); problemes++; }

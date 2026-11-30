@@ -270,6 +270,26 @@ test('carte des dangers, périmètre, fiches molécules, indicateurs et rôles',
   assert.strictEqual(avec.pilotage.roles.find((x) => x.id === 'controle').etat, 'designe');
   assert.strictEqual(Object.fromEntries(avec.carte.map((c) => [c.id, c.etat]))['rgpd'], 'rouge');
 });
+test('dossier RGPD : 7 parties, pré-rempli, CSE seulement en France', () => {
+  const Livrables = require('../moteur/livrables');
+  const TX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'page', 'textes.json'), 'utf8'));
+  const inv = Object.assign({}, INVENTAIRE, { nom_poste: 'poste-test', region_systeme: 'FR' });
+  inv.configurations = inv.configurations.map((c) => Object.assign({}, c, { serveurs: c.serveurs.map((s) => Object.assign({}, s, { hote: s.type === 'distant' ? 'mcp.exemple.com' : null })) }));
+  const saisie = { inventaire: inv, analyseExport: ANALYSE, reponses: { 'DONNEES-04': 'certains' } };
+  const r = Moteur.evaluer(ref, saisie);
+  const md = Livrables.dossierRgpd(ref, r, saisie, 'fr', '30 novembre 2026', TX.fr);
+  for (const n of [1, 2, 3, 4, 5, 6, 7]) assert.ok(md.includes('## ' + n + '. '), 'partie ' + n + ' absente');
+  assert.ok(md.includes('Usage de l\'IA : ChatGPT'), 'fiche de registre par outil');
+  assert.ok(md.includes('| OpenAI | ChatGPT | États-Unis | à obtenir ou vérifier |'), 'contrat à obtenir');
+  assert.ok(md.includes('serveur d\'outil distant : mcp.exemple.com'));
+  assert.ok(md.includes('des données sensibles ont été trouvées'), 'analyse d\'impact déclenchée');
+  assert.ok(md.includes('la CNIL'), 'autorité française');
+  assert.ok(md.includes('Licence Snouki 1.0'));
+  const us = Moteur.evaluer(ref, Object.assign({}, saisie, { profil: { pays: 'US' } }));
+  const mdUs = Livrables.dossierRgpd(ref, us, Object.assign({}, saisie, { profil: { pays: 'US' } }), 'en', 'today', TX.en);
+  assert.ok(!mdUs.includes('## 5. '), 'pas de note CSE hors de France');
+  assert.ok(mdUs.includes('# GDPR file'));
+});
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
   assert.strictEqual(r.automatique.poste, false);

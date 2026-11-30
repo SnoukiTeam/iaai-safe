@@ -79,6 +79,12 @@ function valider(ref) {
     for (const e of d.elements) if (!tousIds.has(e)) err(`carte ${d.id} : élément inconnu ${e}`);
   }
   for (const x of ref.perimetre.non_verifie) bilingue(x.texte, `périmètre ${x.id}`);
+  const cfr = Object.keys(ref.livrables.fr).sort().join(','), cen = Object.keys(ref.livrables.en).sort().join(',');
+  if (cfr !== cen) err('livrables : clés différentes entre fr et en');
+  for (const k of Object.keys(ref.livrables.fr)) {
+    const a = ref.livrables.fr[k], b = ref.livrables.en[k];
+    if (Array.isArray(a) && (!Array.isArray(b) || a.length !== b.length)) err(`livrables.${k} : listes fr/en de longueurs différentes`);
+  }
   for (const x of ref.pilotage.indicateurs) { bilingue(x.libelle, x.id); bilingue(x.comment, x.id); if (x.mesure_si && !ids.has(x.mesure_si.question)) err(`indicateur ${x.id} : question inconnue`); }
   for (const x of ref.pilotage.roles) { bilingue(x.libelle, x.id); bilingue(x.question, x.id); if (x.designe_si && !ids.has(x.designe_si.question)) err(`rôle ${x.id} : question inconnue`); }
 

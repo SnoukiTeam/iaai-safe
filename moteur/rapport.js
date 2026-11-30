@@ -5,7 +5,7 @@
  *
  * Usage :
  *   node rapport.js [saisie.json] [--inventaire inventaire.json] [--analyse analyse-export.json]
- *                   [--langue fr|en] [--resultat resultat.json] [--rapport rapport.md]
+ *                   [--langue fr|en] [--resultat resultat.json] [--rapport rapport.md] [--rgpd dossier-rgpd.md]
  *
  * saisie.json : soit { "format": "diagnostic-ia/1", "saisie": {...} }, soit directement la saisie.
  * Aucune dépendance, aucun accès réseau. Ne lit que les fichiers indiqués.
@@ -285,6 +285,7 @@ function main(argv) {
     else if (argv[i] === '--rapport') args.rapport = argv[++i];
     else if (argv[i] === '--inventaire') args.inventaire = argv[++i];
     else if (argv[i] === '--analyse') args.analyse = argv[++i];
+    else if (argv[i] === '--rgpd') args.rgpd = argv[++i];
     else pos.push(argv[i]);
   }
   if ((!pos[0] && !args.inventaire && !args.analyse) || !['fr', 'en'].includes(args.langue)) {
@@ -306,12 +307,16 @@ function main(argv) {
   // Ce qui s'affiche à l'écran, et qu'un agent IA lit, se limite au résumé quand un fichier est demandé.
   const complet = rapportMarkdown(REF, TX, r, saisie, args.langue, true);
   if (args.resultat) fs.writeFileSync(args.resultat, JSON.stringify({ format: 'diagnostic-ia/1', licence: TX[args.langue].mention_licence, referentiel: REF.meta.version, saisie, resultat: r }, null, 2));
+  if (args.rgpd) {
+    const Livrables = fs.existsSync(path.join(ICI, 'livrables.js')) ? require(path.join(ICI, 'livrables.js')) : require('./livrables');
+    fs.writeFileSync(args.rgpd, Livrables.dossierRgpd(REF, r, saisie, args.langue, dateRapport(args.langue), TX[args.langue]));
+  }
   if (args.rapport) {
     fs.writeFileSync(args.rapport, complet);
     const resume = rapportMarkdown(REF, TX, r, saisie, args.langue, false);
     const note = args.langue === 'fr'
-      ? `\n> Détail de chaque constat (fichiers, serveurs, conversations, étapes de correction) : ouvrez ${args.rapport} sur votre poste.\n`
-      : `\n> Details for each finding (files, servers, conversations, fix steps): open ${args.rapport} on your computer.\n`;
+      ? `\n> Détail de chaque constat (fichiers, serveurs, conversations, étapes de correction) : ouvrez ${args.rapport} sur votre poste.${args.rgpd ? ` Dossier RGPD : ${args.rgpd}.` : ''}\n`
+      : `\n> Details for each finding (files, servers, conversations, fix steps): open ${args.rapport} on your computer.${args.rgpd ? ` GDPR file: ${args.rgpd}.` : ''}\n`;
     process.stdout.write(resume + note);
   } else {
     process.stdout.write(complet);
