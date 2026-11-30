@@ -156,10 +156,9 @@
     "poste_titre": "Ce poste",
     "poste_explication": "Un navigateur n'a pas le droit d'examiner votre ordinateur. L'analyse du poste se fait donc avec un petit script en lecture seule, fourni avec cet outil (ou automatiquement par le skill si vous utilisez un agent IA).",
     "poste_etapes": [
-      "Téléchargez le dossier « revue-locale » de l'outil et ouvrez un terminal dans ce dossier.",
-      "Voyez d'abord ce qui sera regardé, sans rien lire :",
-      "Lancez l'analyse :",
-      "Chargez ci-dessous le fichier inventaire.json produit."
+      "Téléchargez iaai safe sur iaaisafe.com.",
+      "Double-cliquez sur le lanceur : « Lancer la revue iaai safe » sur Mac, « Lancer la revue - Windows » sur Windows. Il montre ce qu'il va regarder, demande votre accord, puis ouvre directement vos résultats.",
+      "Ou, si vous avez produit un fichier inventaire.json en ligne de commande, chargez-le ci-dessous."
     ],
     "poste_garanties": "Le script ne lit qu'une liste fermée et publiée d'emplacements, ne restitue que des noms et des nombres, jamais la valeur d'une clé, et n'utilise aucune fonction réseau.",
     "poste_fichier": "Fichier inventaire.json",
@@ -479,7 +478,8 @@
       "chiffres": "{n} postes · {k} sans danger rouge · score médian {m}/100",
       "prioritaires_ecran": "Postes à corriger en priorité (10 premiers)",
       "fichier_illisible": "Fichier illisible : {f}"
-    }
+    },
+    "poste_integre": "✅ Votre poste vient d'être analysé par le lanceur. Les dangers trouvés s'affichent ci-dessous ; vous pouvez ensuite ajouter l'analyse de vos conversations, puis répondre aux questions clés."
   },
   "en": {
     "titre": "iaai safe",
@@ -638,10 +638,9 @@
     "poste_titre": "This computer",
     "poste_explication": "A browser is not allowed to examine your computer. The computer analysis therefore uses a small read-only script supplied with this tool (or runs automatically through the skill if you use an AI agent).",
     "poste_etapes": [
-      "Download the tool's 'revue-locale' folder and open a terminal in it.",
-      "First see what will be looked at, without reading anything:",
-      "Run the analysis:",
-      "Load the inventaire.json file it produces below."
+      "Download iaai safe from iaaisafe.com.",
+      "Double-click the launcher: « Lancer la revue iaai safe » on Mac, « Lancer la revue - Windows » on Windows. It shows what it will look at, asks for your consent, then opens your results directly.",
+      "Or, if you produced an inventaire.json file from the command line, load it below."
     ],
     "poste_garanties": "The script reads only a closed, published list of locations, returns only names and numbers, never a key's value, and uses no network function.",
     "poste_fichier": "inventaire.json file",
@@ -961,6 +960,7 @@
       "chiffres": "{n} computers · {k} with no red danger · median score {m}/100",
       "prioritaires_ecran": "Computers to fix first (top 10)",
       "fichier_illisible": "Unreadable file: {f}"
-    }
+    },
+    "poste_integre": "✅ Your computer has just been reviewed by the launcher. The dangers found are shown below; you can then add the analysis of your conversations and answer the key questions."
   }
 }

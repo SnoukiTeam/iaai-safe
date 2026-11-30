@@ -26,7 +26,7 @@ rm -rf "$SORTIE"; mkdir -p "$SORTIE"
 
 echo "1/6 Fabrication de l'app"
 osacompile -o "$APP" outils/mac/lanceur.applescript
-cp collecteurs/collecte_poste_macos.js referentiel/chemins-poste.json dist/diagnostic.html LICENCE.md "$APP/Contents/Resources/"
+cp collecteurs/collecte_poste_macos.js referentiel/chemins-poste.json dist/diagnostic.html outils/mac/integrer.sh LICENCE.md "$APP/Contents/Resources/"
 PL="$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Delete :CFBundleIdentifier" "$PL" 2>/dev/null || true
 /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string com.snouki.iaai-safe" "$PL"
@@ -73,7 +73,11 @@ xcrun stapler staple "$DMG"
 echo "6/6 Vérifications Gatekeeper"
 spctl --assess --type execute --verbose=2 "$APP"
 spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
-(cd "$SORTIE" && shasum -a 256 iaai-safe-mac.dmg > iaai-safe-mac.dmg.sha256)
-cp "$DMG" site/telecharger/iaai-safe-mac.dmg  # servi par iaaisafe.com : Chrome ne bloque pas un .dmg venant du site visité
-echo "Prêt : $DMG (copié dans site/telecharger/ : à pousser pour le publier sur iaaisafe.com)"
-echo "Publier : gh release upload <version> \"$DMG\" \"$DMG.sha256\" -R SnoukiTeam/iaai-safe"
+# Archive .zip de l'app agrafée : format que Chrome télécharge sans le retenir « non confirmé ».
+ZIP="$SORTIE/iaai-safe-mac.zip"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+(cd "$SORTIE" && shasum -a 256 iaai-safe-mac.dmg iaai-safe-mac.zip > iaai-safe-mac.sha256)
+rm -f site/telecharger/iaai-safe-mac.dmg
+cp "$ZIP" site/telecharger/iaai-safe-mac.zip  # servi par iaaisafe.com
+echo "Prêt : $ZIP et $DMG (zip copié dans site/telecharger/ : à pousser pour le publier sur iaaisafe.com)"
+echo "Publier : gh release upload <version> \"$ZIP\" \"$DMG\" \"$SORTIE/iaai-safe-mac.sha256\" -R SnoukiTeam/iaai-safe"

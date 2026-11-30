@@ -13,7 +13,8 @@ case "$REPONSE" in
   *) echo "Revue annulée. Rien n'a été lu."; exit 0 ;;
 esac
 /usr/bin/osascript -l JavaScript collecte_poste_macos.js --sortie inventaire.json || { echo "La revue n'a pas pu se terminer."; exit 1; }
+# Page de résultats prête : diagnostic.html avec l'inventaire intégré (donnée JSON, jamais exécutée).
+{ cat diagnostic.html; printf '<script type="application/json" id="inventaire-integre">'; sed 's#</#<\\/#g' inventaire.json; printf '</script>\n'; } > revue.html
 echo
-echo "Étape suivante : dans la page qui s'ouvre, cliquez sur « Lancer la revue » puis chargez inventaire.json (sélectionné dans le Finder)."
-[ -f diagnostic.html ] && /usr/bin/open diagnostic.html
-/usr/bin/open -R inventaire.json
+echo "Revue terminée : vos résultats s'ouvrent dans le navigateur (revue.html)."
+/usr/bin/open revue.html

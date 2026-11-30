@@ -12,6 +12,8 @@ case "$REPONSE" in
   *) echo "Revue annulée. Rien n'a été lu."; exit 0 ;;
 esac
 python3 collecte_poste.py --sortie inventaire.json || exit 1
+# Page de résultats prête : diagnostic.html avec l'inventaire intégré (donnée JSON, jamais exécutée).
+{ cat diagnostic.html; printf '<script type="application/json" id="inventaire-integre">'; sed 's#</#<\\/#g' inventaire.json; printf '</script>\n'; } > revue.html
 echo
-echo "Étape suivante : ouvrez diagnostic.html, cliquez sur « Lancer la revue » puis chargez inventaire.json."
-[ -f diagnostic.html ] && command -v xdg-open >/dev/null && xdg-open diagnostic.html >/dev/null 2>&1 &
+echo "Revue terminée : ouvrez revue.html dans votre navigateur pour voir vos résultats."
+command -v xdg-open >/dev/null && xdg-open revue.html >/dev/null 2>&1 &

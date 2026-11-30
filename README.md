@@ -12,11 +12,11 @@ ChatGPT, Claude, Copilot, Cursor… Savez-vous **quelle IA peut lire tous les fi
 
 Cet outil gratuit vous le dit en quelques minutes, **sans que rien ne quitte votre ordinateur**. Site : **[iaaisafe.com](https://iaaisafe.com)**.
 
-### ⬇️ [Télécharger pour Mac](https://iaaisafe.com/telecharger/iaai-safe-mac.dmg) · [Télécharger pour Windows / Linux](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/revue-locale.zip)
+### ⬇️ [Télécharger pour Mac](https://iaaisafe.com/telecharger/iaai-safe-mac.zip) · [Télécharger pour Windows / Linux](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/revue-locale.zip)
 
-1. **Mac** : ouvrez le fichier et double-cliquez sur **« Lancer la revue iaai safe »** (app signée par Snouki et notarisée par Apple).
+1. **Mac** : double-cliquez sur le fichier téléchargé, puis sur l'app **« Lancer la revue iaai safe »** (app signée par Snouki et notarisée par Apple).
 2. **Windows / Linux** : décompressez le dossier et double-cliquez sur **« Lancer la revue - Windows »** (Linux : `lancer-revue-linux.sh`).
-3. Le lanceur montre ce qu'il va regarder et vous demande votre accord. La page s'ouvre ensuite avec vos résultats : les dangers trouvés, le fichier ou l'outil en cause, comment corriger, et ce que disent le RGPD et l'AI Act.
+3. Le lanceur montre ce qu'il va regarder et vous demande votre accord. **Vos résultats s'ouvrent ensuite tout seuls** dans le navigateur : les dangers trouvés, le fichier ou l'outil en cause, comment corriger, et ce que disent le RGPD et l'AI Act.
 
 **Rien à installer. Rien n'est envoyé.** [Vérifié par VirusTotal : 0 antivirus sur 65 ne signale de problème](https://www.virustotal.com/gui/file/a27ffe43084c57f4dff5824f6946b229381a0c7a58372ec96e461cf58931163c). Sur Windows, au premier lancement, l'ordinateur peut demander une confirmation, parce que le fichier vient d'Internet : « Informations complémentaires › Exécuter quand même ».
 

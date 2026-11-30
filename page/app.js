@@ -943,15 +943,15 @@
 
       h('div', { classe: 'bloc-revue' }, [
         h('h3', { texte: t('poste_titre') }),
-        h('p', { texte: t('poste_explication') }),
-        h('ol', null, t('poste_etapes').map(function (x, i) {
-          return h('li', null, i === 1 ? [x, ' ', h('code', { texte: 'python3 collecte_poste.py --plan' })]
-            : i === 2 ? [x, ' ', h('code', { texte: 'python3 collecte_poste.py --sortie inventaire.json' })] : [x]);
-        })),
+        etat.inventaireIntegre ? h('p', { classe: 'encart', texte: t('poste_integre') }) : null,
+        etat.inventaireIntegre ? null : h('p', { texte: t('poste_explication') }),
+        etat.inventaireIntegre ? null : h('ol', null, t('poste_etapes').map(function (x) { return h('li', { texte: x }); })),
         h('p', { classe: 'aide', texte: t('poste_garanties') }),
-        h('div', { classe: 'champ' }, [h('label', { 'for': 'r-poste', texte: t('poste_fichier') }), fichierPoste]),
+        etat.inventaireIntegre ? null : h('div', { classe: 'champ' }, [h('label', { 'for': 'r-poste', texte: t('poste_fichier') }), fichierPoste]),
         etatPoste
       ]),
+      // Revue lancée par le lanceur : les dangers du poste s'affichent tout de suite, avant le reste.
+      etat.inventaireIntegre ? zoneConstats : null,
 
       h('div', { classe: 'bloc-revue' }, [
         h('h3', { texte: t('f_titre') }),
@@ -969,7 +969,7 @@
         h('button', { type: 'button', classe: 'secondaire', texte: t('mobile_lancer'), onclick: function () { aller(9); } })
       ]),
 
-      zoneConstats,
+      etat.inventaireIntegre ? null : zoneConstats,
       h('div', { classe: 'navigation' }, [
         h('button', { type: 'button', classe: 'secondaire', texte: t('precedent'), onclick: function () { aller(0); } }),
         h('button', { type: 'button', classe: 'principal', texte: t('vers_questions_cles'), onclick: function () { aller(7); } })
@@ -1336,5 +1336,19 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  rendre();
+  // Page produite par un lanceur (app Mac, lanceurs Windows et Linux) : l'inventaire du poste y est
+  // intégré comme simple donnée JSON (jamais exécutée). La revue s'affiche alors directement.
+  // Les données intégrées sont placées en fin de fichier : on attend que la page soit entièrement lue.
+  function demarrer() {
+    var integre = document.getElementById('inventaire-integre');
+    if (integre) {
+      try {
+        var inv = JSON.parse(integre.textContent);
+        if (inv && inv.format === 'inventaire-poste/1') { etat.saisie.inventaire = inv; etat.inventaireIntegre = true; etat.etape = 6; }
+      } catch (e) { /* page intacte : parcours habituel */ }
+    }
+    rendre();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
 })();

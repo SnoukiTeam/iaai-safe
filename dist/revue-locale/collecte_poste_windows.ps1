@@ -447,11 +447,14 @@ if ($a.ContainsKey('parc')) {
 $texte = ConvertTo-Json -InputObject $inv -Depth 12
 if ($sortie) { Ecrire $sortie ($texte + "`n"); Write-Output ('Inventaire écrit : ' + $sortie) } else { Write-Output $texte }
 if ($a.ContainsKey('guide')) {
-  Write-Output ''
-  Write-Output 'Étape suivante : dans la page qui s''ouvre, cliquez sur « Lancer la revue » puis chargez inventaire.json (dossier ouvert à côté).'
   $page = Join-Path $PSScriptRoot 'diagnostic.html'
-  # Ouvertures locales uniquement : la page et le dossier du script, avec les programmes par défaut.
-  if (EstFichier $page) { Invoke-Item -LiteralPath $page }
-  Invoke-Item -LiteralPath $PSScriptRoot
+  if (EstFichier $page) {
+    # Page de résultats prête : diagnostic.html avec l'inventaire intégré (donnée JSON, jamais exécutée).
+    $revue = Join-Path $PSScriptRoot 'revue.html'
+    Ecrire $revue ((Lire $page) + '<script type="application/json" id="inventaire-integre">' + $texte.Replace('</', '<\/') + "</script>`n")
+    Write-Output ''
+    Write-Output 'Revue terminée : vos résultats s''ouvrent dans le navigateur (revue.html).'
+    Invoke-Item -LiteralPath $revue
+  } else { Invoke-Item -LiteralPath $PSScriptRoot }
 }
 exit 0
