@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jsaDNWZoiLmEwwwmLQBD90AZ5Oiy3dBUu59sfKoH58E='; style-src 'sha256-8IA8xUtQ7S4z1cC+BYsrdXg8ZtDBJXYZrNfhZ3lbLxM='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rSrwT5m78q74wpkaSfXBQmEkurUwEUMavQXo5zDqedo='; style-src 'sha256-8IA8xUtQ7S4z1cC+BYsrdXg8ZtDBJXYZrNfhZ3lbLxM='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Diagnostic des usages de l'IA</title>
 <style>:root {
@@ -342,6 +342,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88rem; backgroun
       f.noms_apps_grand_public = apps.filter(function (a) { return a.grand_public === true; }).map(function (a) { return a.nom; }).join(', ');
       var tableau = tableauAcces(inventaire);
       f.noms_outils = tableau.map(function (l) { return l.outil; }).join(', ');
+      f.nb_outils_ia = tableau.length; // même décompte que le tableau (une application et sa configuration = un outil)
       var total = tableau.filter(function (l) { return l.fichiers === 'disque' || l.fichiers === 'dossier-personnel'; });
       f.nb_acces_total = total.length;
       f.noms_acces_total = total.map(function (l) { return l.outil; }).join(', ');

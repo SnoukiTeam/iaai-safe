@@ -135,6 +135,7 @@
       f.noms_apps_grand_public = apps.filter(function (a) { return a.grand_public === true; }).map(function (a) { return a.nom; }).join(', ');
       var tableau = tableauAcces(inventaire);
       f.noms_outils = tableau.map(function (l) { return l.outil; }).join(', ');
+      f.nb_outils_ia = tableau.length; // même décompte que le tableau (une application et sa configuration = un outil)
       var total = tableau.filter(function (l) { return l.fichiers === 'disque' || l.fichiers === 'dossier-personnel'; });
       f.nb_acces_total = total.length;
       f.noms_acces_total = total.map(function (l) { return l.outil; }).join(', ');

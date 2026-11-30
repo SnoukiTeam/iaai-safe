@@ -243,6 +243,8 @@ test('tableau des accès : portée des fichiers, commandes, validation', () => {
   inv2.configurations[0].application = 'claude';
   const noms = Moteur.evaluer(ref, { inventaire: inv2 }).automatique.acces.map((l) => l.outil);
   assert.ok(noms.includes('Claude') && !noms.includes('Claude Desktop'));
+  const r2 = Moteur.evaluer(ref, { inventaire: inv2 });
+  assert.strictEqual(r2.automatique.faits.nb_outils_ia, r2.automatique.acces.length, 'le décompte suit le tableau');
 });
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
