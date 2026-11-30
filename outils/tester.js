@@ -326,6 +326,58 @@ test('avant / après : dangers corrigés, nouveaux, carte et décisions', () => 
   assert.deepStrictEqual(c.decisions.map((d) => d.outil), ['Claude Desktop']);
   assert.strictEqual(Moteur.comparer(null, apres), null);
 });
+test('smartphone : constats, plateforme, carte et périmètre', () => {
+  const r0 = Moteur.evaluer(ref, { reponses: { 'FUITE-01': 'oui-appliquee' } });
+  assert.ok(r0.perimetre.nonVerifie.includes('smartphone'));
+  const r = Moteur.evaluer(ref, { reponses: { 'FUITE-01': 'oui-appliquee' }, mobile: { plateforme: 'ios', reponses: { 'MOB-CLAVIER': 'acces-complet', 'MOB-ACCESSIBILITE': 'oui', 'MOB-ENREGISTREMENT': 'oui' } } });
+  const ids = r.constats.map((c) => c.id + ':' + c.gravite);
+  assert.ok(ids.includes('MOB-CLAVIER:rouge') && ids.includes('MOB-ENREGISTREMENT:rouge'));
+  assert.ok(!ids.some((x) => x.startsWith('MOB-ACCESSIBILITE')), 'accessibilité : Android seulement');
+  assert.ok(!r.perimetre.nonVerifie.includes('smartphone'));
+  assert.strictEqual(Object.fromEntries(r.carte.map((c) => [c.id, c.etat]))['rgpd'], 'rouge');
+  assert.strictEqual(r.mobile.plateforme, 'ios');
+  assert.ok(r.score <= 49, 'un rouge mobile en fuite plafonne aussi');
+  const { rapportMarkdown } = require('../moteur/rapport');
+  const TX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'page', 'textes.json'), 'utf8'));
+  const md = rapportMarkdown(ref, TX, r, {}, 'fr', true);
+  assert.ok(md.includes('Vu sur le smartphone'), 'les constats du smartphone s\'affichent dans le rapport');
+});
+test('dossier de preuves : non évaluée, déclarée, prouvée', () => {
+  const h = 'a'.repeat(64);
+  const r = Moteur.evaluer(ref, { profil: { pays: 'FR' }, reponses: { 'FUITE-01': 'oui-appliquee', 'GOUV-03': 'oui' }, packReponses: { 'UE-02': 'oui' },
+    preuves: { 'GOUV-03': [{ nom: 'charte-ia.pdf', taille: 1200, sha256: h, date: '2026-11-30' }], 'UE-02': [{ nom: 'dpa.pdf', sha256: h }], 'FUITE-05': [{ nom: 'faux', sha256: 'pas-une-empreinte' }] } });
+  const e = Object.fromEntries(r.preuves.exigences.map((x) => [x.id, x.statut]));
+  assert.strictEqual(e['GOUV-03'], 'prouvee');
+  assert.strictEqual(e['UE-02'], 'prouvee');
+  assert.strictEqual(e['FUITE-01'], 'declaree');
+  assert.strictEqual(e['FUITE-05'], 'non-evaluee', 'une empreinte invalide ne compte pas');
+  assert.strictEqual(r.preuves.compte.prouvee, 2);
+  assert.strictEqual(r.preuves.total, 36 + r.pack.obligations.length);
+});
+test('preuve.js : empreinte notée, vérification, dossier pour l\'auditeur', () => {
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'preuve-'));
+  const saisieF = path.join(d, 'saisie.json');
+  const doc = path.join(d, 'charte.txt');
+  fs.writeFileSync(saisieF, JSON.stringify({ format: 'diagnostic-ia/1', saisie: { profil: { pays: 'FR' }, reponses: { 'GOUV-03': 'oui' } } }));
+  fs.writeFileSync(doc, 'Charte d\'usage de l\'IA');
+  const script = path.join(__dirname, '..', 'moteur', 'preuve.js');
+  execFileSync('node', [script, saisieF, 'GOUV-03', doc]);
+  const s2 = JSON.parse(fs.readFileSync(saisieF, 'utf8')).saisie;
+  assert.strictEqual(s2.preuves['GOUV-03'][0].sha256, require('crypto').createHash('sha256').update(fs.readFileSync(doc)).digest('hex'));
+  assert.ok(!JSON.stringify(s2).includes('Charte d'), 'le contenu du fichier n\'est jamais copié');
+  execFileSync('node', [script, saisieF, '--verifier', 'GOUV-03', doc]);
+  fs.writeFileSync(doc, 'modifié');
+  assert.throws(() => execFileSync('node', [script, saisieF, '--verifier', 'GOUV-03', doc], { stdio: 'pipe' }), 'un fichier modifié est détecté');
+  const Livrables = require('../moteur/livrables');
+  const TX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'page', 'textes.json'), 'utf8'));
+  const r = Moteur.evaluer(ref, s2);
+  const md = Livrables.dossierPreuves(ref, r, s2, 'fr', '30 novembre 2026', TX.fr);
+  assert.ok(md.includes('| **GOUV-03**') && md.includes('Prouvée') && md.includes('charte.txt'));
+  assert.ok(md.includes('ISO/IEC 42001'), 'correspondances affichées');
+  fs.rmSync(d, { recursive: true, force: true });
+});
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
   assert.strictEqual(r.automatique.poste, false);

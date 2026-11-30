@@ -71,6 +71,14 @@ function valider(ref) {
   const typesCles = (ref.detecteurs.categories.find((c) => c.id === 'cle-api') || {}).types || [];
   for (const tc of typesCles) if (!ref.renouvellement.par_type[tc]) err(`renouvellement : type de clé sans indication ${tc}`);
 
+  for (const v of ref.mobile.verifications) {
+    if (ids.has(v.id)) err(`Identifiant en double : ${v.id}`);
+    ids.add(v.id);
+    if (!familles.has(v.famille)) err(`${v.id} : famille inconnue`);
+    bilingue(v.texte, v.id); bilingue(v.pourquoi, `${v.id}.pourquoi`);
+    for (const pf of v.plateformes || Object.keys(ref.mobile.plateformes)) bilingue((v.ou || {})[pf], `${v.id}.ou.${pf}`);
+    for (const r of v.reponses) { bilingue(r.texte, `${v.id}/${r.code}`); if (r.action && !ref.actions[r.action]) err(`${v.id}/${r.code} : action inconnue`); }
+  }
   const tousIds = new Set([...ids, ...ref.usages.regles.map((r) => r.id)]);
   for (const id of Object.keys(ref.packs.index.packs)) for (const q of (ref.packs[id] || { questions: [] }).questions) tousIds.add(q.id);
   for (const d of ref.carte.dangers) {

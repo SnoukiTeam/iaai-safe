@@ -376,7 +376,32 @@
     "rien_a_signaler": "Rien à signaler",
     "legende_rouge": "accès dangereux",
     "legende_orange": "à surveiller",
-    "legende_gris": "accès limité"
+    "legende_gris": "accès limité",
+    "mobile_titre": "Ce smartphone",
+    "mobile_intro": "Un téléphone ne peut pas être analysé automatiquement sans ressembler à un logiciel espion. Ce parcours vous dit où regarder ; vous répondez. Rien n'est envoyé.",
+    "mobile_plateforme": "Votre téléphone",
+    "mobile_ou": "Où regarder :",
+    "mobile_pourquoi": "Pourquoi :",
+    "mobile_variantes": "Les intitulés des menus peuvent varier selon la version et le fabricant.",
+    "mobile_lancer": "Commencer le parcours smartphone",
+    "mobile_fait": "Parcours smartphone fait : {n} vérification(s).",
+    "mobile_terminer": "Terminer",
+    "preuves_titre": "Dossier de preuves",
+    "preuves_bouton": "Dossier de preuves (vers la certification)",
+    "preuves_intro": "Pour chaque exigence, joignez un document qui prouve ce que vous avez déclaré (charte signée, contrat, capture d'un réglage, fiche de registre…). Le fichier n'est ni copié ni envoyé : seuls son nom, sa taille, sa date et son empreinte SHA-256 sont notés. Gardez l'original : l'empreinte prouvera qu'il n'a pas changé.",
+    "preuves_compte": "{p} prouvée(s), {d} déclarée(s), {n} non évaluée(s) sur {t} exigences.",
+    "preuves_statuts": {
+      "prouvee": "Prouvée",
+      "declaree": "Déclarée",
+      "non-evaluee": "Non évaluée"
+    },
+    "preuves_joindre": "Joindre une preuve",
+    "preuves_calcul": "Calcul de l'empreinte…",
+    "preuves_retirer": "Retirer",
+    "preuves_telecharger": "Télécharger le dossier de preuves (pour l'auditeur)",
+    "preuves_niveau": "Niveau atteint : auto-évaluation avec preuves (niveau 2). Ce n'est pas une certification.",
+    "preuves_obligations": "Obligations du territoire",
+    "trouve_smartphone": "Vu sur le smartphone"
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -755,6 +780,31 @@
     "rien_a_signaler": "Nothing to report",
     "legende_rouge": "dangerous access",
     "legende_orange": "to watch",
-    "legende_gris": "limited access"
+    "legende_gris": "limited access",
+    "mobile_titre": "This phone",
+    "mobile_intro": "A phone cannot be analysed automatically without looking like spyware. This guide tells you where to look; you answer. Nothing is sent.",
+    "mobile_plateforme": "Your phone",
+    "mobile_ou": "Where to look:",
+    "mobile_pourquoi": "Why:",
+    "mobile_variantes": "Menu names may vary by version and manufacturer.",
+    "mobile_lancer": "Start the phone check",
+    "mobile_fait": "Phone check done: {n} item(s).",
+    "mobile_terminer": "Done",
+    "preuves_titre": "Evidence file",
+    "preuves_bouton": "Evidence file (towards certification)",
+    "preuves_intro": "For each requirement, attach a document proving what you declared (signed policy, contract, settings screenshot, record entry…). The file is neither copied nor sent: only its name, size, date and SHA-256 fingerprint are recorded. Keep the original: the fingerprint will prove it has not changed.",
+    "preuves_compte": "{p} proven, {d} declared, {n} not assessed out of {t} requirements.",
+    "preuves_statuts": {
+      "prouvee": "Proven",
+      "declaree": "Declared",
+      "non-evaluee": "Not assessed"
+    },
+    "preuves_joindre": "Attach evidence",
+    "preuves_calcul": "Computing fingerprint…",
+    "preuves_retirer": "Remove",
+    "preuves_telecharger": "Download the evidence file (for the auditor)",
+    "preuves_niveau": "Level reached: self-assessment with evidence (level 2). This is not a certification.",
+    "preuves_obligations": "Territory obligations",
+    "trouve_smartphone": "Seen on the phone"
   }
 }

@@ -1,23 +1,91 @@
 {
   "_lisez_moi": "Ce que la revue n'a pas vérifié. Les éléments avec « si » n'apparaissent que si la condition (sur les faits de la revue) est vraie ; les autres sont toujours hors du périmètre d'une revue locale.",
   "non_verifie": [
-    { "id": "export", "si": { "champ": "export_analyse", "egal": false },
-      "texte": { "fr": "Vos conversations avec les IA : l'export n'a pas été analysé, donc les données personnelles, sensibles ou secrètes déjà confiées ne sont pas connues.", "en": "Your AI conversations: the export was not analysed, so personal, sensitive or secret data already given away is unknown." } },
-    { "id": "poste", "si": { "champ": "poste_analyse", "egal": false },
-      "texte": { "fr": "Ce poste : la revue locale n'a pas été lancée (applications, configurations des agents, accès).", "en": "This computer: the local review was not run (apps, agent configurations, access)." } },
-    { "id": "questions",
-      "texte": { "fr": "Ce qu'aucun ordinateur ne montre : règle sur les données, contrats avec les fournisseurs, comptes personnels, relecture humaine, formation (questions clés et questionnaire).", "en": "What no computer shows: data rule, provider contracts, personal accounts, human review, training (key questions and questionnaire)." } },
-    { "id": "macos-tcc", "si": { "champ": "systeme", "egal": "macos" },
-      "texte": { "fr": "Les programmes ayant l'accès complet au disque, l'accessibilité ou l'enregistrement de l'écran : liste protégée par macOS, à vérifier dans Réglages Système › Confidentialité et sécurité.", "en": "Programs with Full Disk Access, Accessibility or Screen Recording: a list protected by macOS, to check in System Settings › Privacy & Security." } },
-    { "id": "extensions",
-      "texte": { "fr": "Les extensions de navigateur IA : les profils de navigateur ne sont jamais lus.", "en": "AI browser extensions: browser profiles are never read." } },
-    { "id": "comptes-en-ligne",
-      "texte": { "fr": "Les réglages de vos comptes chez les fournisseurs (entraînement, historique, liens de partage, connecteurs) : ils sont en ligne, pas sur le poste.", "en": "Your account settings at providers (training, history, share links, connectors): they are online, not on the computer." } },
-    { "id": "ia-integrees",
-      "texte": { "fr": "Les IA intégrées à d'autres logiciels ou services (Microsoft 365 Copilot, Google Workspace, Notion, Slack…).", "en": "AI built into other software or services (Microsoft 365 Copilot, Google Workspace, Notion, Slack…)." } },
-    { "id": "projets",
-      "texte": { "fr": "Les configurations d'agents propres à chaque projet (fichiers .mcp.json ou .claude/settings.json dans vos dossiers) : seuls les emplacements globaux sont lus.", "en": "Per-project agent configurations (.mcp.json or .claude/settings.json in your folders): only global locations are read." } },
-    { "id": "organisation",
-      "texte": { "fr": "Les autres postes, serveurs et smartphones de l'organisation, ainsi que ses documents (registre, contrats, charte).", "en": "The organisation's other computers, servers and phones, and its documents (record, contracts, policy)." } }
+    {
+      "id": "export",
+      "si": {
+        "champ": "export_analyse",
+        "egal": false
+      },
+      "texte": {
+        "fr": "Vos conversations avec les IA : l'export n'a pas été analysé, donc les données personnelles, sensibles ou secrètes déjà confiées ne sont pas connues.",
+        "en": "Your AI conversations: the export was not analysed, so personal, sensitive or secret data already given away is unknown."
+      }
+    },
+    {
+      "id": "poste",
+      "si": {
+        "champ": "poste_analyse",
+        "egal": false
+      },
+      "texte": {
+        "fr": "Ce poste : la revue locale n'a pas été lancée (applications, configurations des agents, accès).",
+        "en": "This computer: the local review was not run (apps, agent configurations, access)."
+      }
+    },
+    {
+      "id": "smartphone",
+      "si": {
+        "champ": "mobile_analyse",
+        "egal": false
+      },
+      "texte": {
+        "fr": "Votre smartphone : claviers IA, accessibilité, assistants qui voient l'écran, enregistrement d'appels, autorisations (parcours guidé « Ce smartphone » non fait).",
+        "en": "Your phone: AI keyboards, accessibility, assistants seeing the screen, call recording, permissions ('This phone' guided check not done)."
+      }
+    },
+    {
+      "id": "questions",
+      "texte": {
+        "fr": "Ce qu'aucun ordinateur ne montre : règle sur les données, contrats avec les fournisseurs, comptes personnels, relecture humaine, formation (questions clés et questionnaire).",
+        "en": "What no computer shows: data rule, provider contracts, personal accounts, human review, training (key questions and questionnaire)."
+      }
+    },
+    {
+      "id": "macos-tcc",
+      "si": {
+        "champ": "systeme",
+        "egal": "macos"
+      },
+      "texte": {
+        "fr": "Les programmes ayant l'accès complet au disque, l'accessibilité ou l'enregistrement de l'écran : liste protégée par macOS, à vérifier dans Réglages Système › Confidentialité et sécurité.",
+        "en": "Programs with Full Disk Access, Accessibility or Screen Recording: a list protected by macOS, to check in System Settings › Privacy & Security."
+      }
+    },
+    {
+      "id": "extensions",
+      "texte": {
+        "fr": "Les extensions de navigateur IA : les profils de navigateur ne sont jamais lus.",
+        "en": "AI browser extensions: browser profiles are never read."
+      }
+    },
+    {
+      "id": "comptes-en-ligne",
+      "texte": {
+        "fr": "Les réglages de vos comptes chez les fournisseurs (entraînement, historique, liens de partage, connecteurs) : ils sont en ligne, pas sur le poste.",
+        "en": "Your account settings at providers (training, history, share links, connectors): they are online, not on the computer."
+      }
+    },
+    {
+      "id": "ia-integrees",
+      "texte": {
+        "fr": "Les IA intégrées à d'autres logiciels ou services (Microsoft 365 Copilot, Google Workspace, Notion, Slack…).",
+        "en": "AI built into other software or services (Microsoft 365 Copilot, Google Workspace, Notion, Slack…)."
+      }
+    },
+    {
+      "id": "projets",
+      "texte": {
+        "fr": "Les configurations d'agents propres à chaque projet (fichiers .mcp.json ou .claude/settings.json dans vos dossiers) : seuls les emplacements globaux sont lus.",
+        "en": "Per-project agent configurations (.mcp.json or .claude/settings.json in your folders): only global locations are read."
+      }
+    },
+    {
+      "id": "organisation",
+      "texte": {
+        "fr": "Les autres postes, serveurs et smartphones de l'organisation, ainsi que ses documents (registre, contrats, charte).",
+        "en": "The organisation's other computers, servers and phones, and its documents (record, contracts, policy)."
+      }
+    }
   ]
 }

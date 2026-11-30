@@ -30,6 +30,10 @@ La revue dresse aussi un **tableau des accès de chaque IA** présente sur le po
 
 **Avant / après** : en comparant avec une revue enregistrée, le rapport montre l'évolution du score, les dangers corrigés, nouveaux et persistants, les risques en progrès ou dégradés, et les décisions qui ont changé.
 
+**Ce smartphone** : parcours guidé pour iPhone et Android (claviers IA, accessibilité, assistants qui voient l'écran, enregistrement d'appels, photos de documents, IA des messageries, autorisations, entraînement) ; on vous dit où regarder, vos réponses entrent dans la carte des dangers.
+
+**Dossier de preuves** (vers la certification) : pour chaque exigence, joignez un document ; seuls son nom, sa taille, sa date et son empreinte SHA-256 sont notés, jamais son contenu. Le dossier s'exporte pour un auditeur, avec les références officielles. `scripts/preuve.js` fait de même en ligne de commande et vérifie qu'un fichier n'a pas changé.
+
 **Synthèse d'une page pour la direction**, sans aucune donnée sensible (ni fichier, ni conversation, ni nom de poste) : état, points à retenir, carte des risques, décision par outil, exposition juridique et sanction maximale, décisions demandées, date de la prochaine revue. Imprimable et téléchargeable.
 
 **Dossier RGPD pré-rempli**, généré localement à partir de la revue : fiches du registre (art. 30), analyses d'impact à mener (art. 35), contrats de sous-traitance à obtenir (art. 28), modèle de charte d'usage de l'IA, note pour le CSE (France), plan de réaction en cas de fuite (art. 33-34), questions au DPO. Les cases que la revue ne peut pas connaître sont marquées « à compléter ».

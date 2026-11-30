@@ -1,49 +1,253 @@
 {
   "_lisez_moi": "Carte des dangers du manuel « Mettre en œuvre l'IA de façon moléculaire ». Chaque danger regroupe des éléments du référentiel : questions, contrôles automatiques, règles d'usage (préfixe U-) et obligations des packs. Son état est le pire état des éléments évalués ; sans élément évalué, il est « non évalué », avec la façon de l'évaluer.",
   "dangers": [
-    { "id": "fuite", "groupe": "dangers",
-      "libelle": { "fr": "Fuite de données", "en": "Data leakage" },
-      "elements": ["FUITE-01", "FUITE-02", "FUITE-05", "FUITE-06", "FUITE-07", "FUITE-08", "FUITE-09", "FUITE-11", "FUITE-12", "AUTO-SECRETS-CONFIG", "AUTO-EXPORT-SECRETS", "AUTO-SERVEURS-DISTANTS", "AUTO-CLES-ENVIRONNEMENT", "AUTO-APPS-GRAND-PUBLIC", "U-ROUGE-HORS-LOCAL", "U-COMPTE-PERSO", "U-ENTRAINEMENT"],
-      "pour_evaluer": { "fr": "lancez la revue du poste et analysez l'export de vos conversations", "en": "run the computer review and analyse your conversation export" } },
-    { "id": "rgpd", "groupe": "dangers",
-      "libelle": { "fr": "RGPD et données personnelles", "en": "GDPR and personal data" },
-      "elements": ["DONNEES-01", "DONNEES-02", "DONNEES-03", "DONNEES-04", "DONNEES-05", "DONNEES-06", "DONNEES-07", "DONNEES-08", "AUTO-EXPORT-PERSONNEL", "AUTO-EXPORT-SENSIBLE", "U-ORANGE-GRAND-PUBLIC", "UE-01", "UE-02", "UE-03", "UE-04", "UE-05", "UE-06", "UE-07", "UK-01", "UK-02", "UK-03", "UK-04", "UK-05", "UK-06", "UK-07", "CH-01", "CH-02", "CH-03", "CH-04", "CH-05", "CH-06", "CA-01", "CA-02", "CA-03", "CA-QC-01", "CA-QC-02", "CA-QC-03", "CA-QC-04", "US-02", "US-04", "US-05"],
-      "pour_evaluer": { "fr": "analysez l'export de vos conversations et répondez aux questions clés", "en": "analyse your conversation export and answer the key questions" } },
-    { "id": "dependance", "groupe": "dangers",
-      "libelle": { "fr": "Dépendance fournisseur", "en": "Vendor dependence" },
-      "elements": ["DEP-01", "DEP-02", "DEP-03", "AUTO-MODELE-LOCAL"],
-      "pour_evaluer": { "fr": "lancez la revue du poste ou répondez au questionnaire complet", "en": "run the computer review or fill in the full questionnaire" } },
-    { "id": "ai-act", "groupe": "dangers",
-      "libelle": { "fr": "Catégorie AI Act et décisions automatisées", "en": "AI Act category and automated decisions" },
-      "elements": ["UE-09", "UE-08", "DONNEES-07", "US-03"],
-      "pour_evaluer": { "fr": "répondez aux obligations de votre territoire (Approfondir)", "en": "answer your territory's obligations (Go further)" } },
-    { "id": "droit-auteur", "groupe": "dangers",
-      "libelle": { "fr": "Droit d'auteur et propriété des résultats", "en": "Copyright and ownership of output" },
-      "elements": ["PROP-01", "PROP-03"],
-      "pour_evaluer": { "fr": "répondez au questionnaire complet (famille Propriété)", "en": "fill in the full questionnaire (Ownership family)" } },
-    { "id": "secret-affaires", "groupe": "dangers",
-      "libelle": { "fr": "Secret des affaires", "en": "Trade secrets" },
-      "elements": ["PROP-02", "AUTO-EXPORT-CLIENTS", "UE-10", "US-07", "UK-08", "CH-07"],
-      "pour_evaluer": { "fr": "recherchez vos noms de clients dans l'export, ou répondez au questionnaire complet", "en": "search your client names in the export, or fill in the full questionnaire" } },
-    { "id": "tout-en-acces", "groupe": "erreurs",
-      "libelle": { "fr": "Tout donner en accès", "en": "Giving access to everything" },
-      "elements": ["AUTO-ACCES-TOTAL", "AUTO-TROIS-ELEMENTS", "AUTO-NON-EPINGLES", "FUITE-03", "FUITE-04", "FUITE-10", "U-TROIS-ELEMENTS"],
-      "pour_evaluer": { "fr": "lancez la revue du poste", "en": "run the computer review" } },
-    { "id": "pas-de-budget", "groupe": "erreurs",
-      "libelle": { "fr": "Pas de budget", "en": "No budget" },
-      "elements": ["BUDGET-01", "BUDGET-03", "U-SANS-PLAFOND"],
-      "pour_evaluer": { "fr": "répondez au questionnaire complet ou décrivez vos usages", "en": "fill in the full questionnaire or describe your uses" } },
-    { "id": "cout-par-appel", "groupe": "erreurs",
-      "libelle": { "fr": "Coût par appel au lieu du coût par résultat", "en": "Cost per call instead of cost per result" },
-      "elements": ["BUDGET-02"],
-      "pour_evaluer": { "fr": "répondez au questionnaire complet (famille Budget)", "en": "fill in the full questionnaire (Budget family)" } },
-    { "id": "regles-oubliees", "groupe": "erreurs",
-      "libelle": { "fr": "Règles métier oubliées", "en": "Business rules forgotten" },
-      "elements": ["REGLES-01", "REGLES-02", "REGLES-03", "U-SANS-CONTROLE", "AUTO-SANS-VALIDATION"],
-      "pour_evaluer": { "fr": "répondez aux questions clés", "en": "answer the key questions" } }
+    {
+      "id": "fuite",
+      "groupe": "dangers",
+      "libelle": {
+        "fr": "Fuite de données",
+        "en": "Data leakage"
+      },
+      "elements": [
+        "FUITE-01",
+        "FUITE-02",
+        "FUITE-05",
+        "FUITE-06",
+        "FUITE-07",
+        "FUITE-08",
+        "FUITE-09",
+        "FUITE-11",
+        "FUITE-12",
+        "AUTO-SECRETS-CONFIG",
+        "AUTO-EXPORT-SECRETS",
+        "AUTO-SERVEURS-DISTANTS",
+        "AUTO-CLES-ENVIRONNEMENT",
+        "AUTO-APPS-GRAND-PUBLIC",
+        "U-ROUGE-HORS-LOCAL",
+        "U-COMPTE-PERSO",
+        "U-ENTRAINEMENT",
+        "MOB-CLAVIER",
+        "MOB-ACCESSIBILITE",
+        "MOB-ECRAN",
+        "MOB-PHOTOS-DOCUMENTS",
+        "MOB-MESSAGERIES",
+        "MOB-ENTRAINEMENT"
+      ],
+      "pour_evaluer": {
+        "fr": "lancez la revue du poste et analysez l'export de vos conversations",
+        "en": "run the computer review and analyse your conversation export"
+      }
+    },
+    {
+      "id": "rgpd",
+      "groupe": "dangers",
+      "libelle": {
+        "fr": "RGPD et données personnelles",
+        "en": "GDPR and personal data"
+      },
+      "elements": [
+        "DONNEES-01",
+        "DONNEES-02",
+        "DONNEES-03",
+        "DONNEES-04",
+        "DONNEES-05",
+        "DONNEES-06",
+        "DONNEES-07",
+        "DONNEES-08",
+        "AUTO-EXPORT-PERSONNEL",
+        "AUTO-EXPORT-SENSIBLE",
+        "U-ORANGE-GRAND-PUBLIC",
+        "UE-01",
+        "UE-02",
+        "UE-03",
+        "UE-04",
+        "UE-05",
+        "UE-06",
+        "UE-07",
+        "UK-01",
+        "UK-02",
+        "UK-03",
+        "UK-04",
+        "UK-05",
+        "UK-06",
+        "UK-07",
+        "CH-01",
+        "CH-02",
+        "CH-03",
+        "CH-04",
+        "CH-05",
+        "CH-06",
+        "CA-01",
+        "CA-02",
+        "CA-03",
+        "CA-QC-01",
+        "CA-QC-02",
+        "CA-QC-03",
+        "CA-QC-04",
+        "US-02",
+        "US-04",
+        "US-05",
+        "MOB-ENREGISTREMENT",
+        "MOB-AUTORISATIONS"
+      ],
+      "pour_evaluer": {
+        "fr": "analysez l'export de vos conversations et répondez aux questions clés",
+        "en": "analyse your conversation export and answer the key questions"
+      }
+    },
+    {
+      "id": "dependance",
+      "groupe": "dangers",
+      "libelle": {
+        "fr": "Dépendance fournisseur",
+        "en": "Vendor dependence"
+      },
+      "elements": [
+        "DEP-01",
+        "DEP-02",
+        "DEP-03",
+        "AUTO-MODELE-LOCAL"
+      ],
+      "pour_evaluer": {
+        "fr": "lancez la revue du poste ou répondez au questionnaire complet",
+        "en": "run the computer review or fill in the full questionnaire"
+      }
+    },
+    {
+      "id": "ai-act",
+      "groupe": "dangers",
+      "libelle": {
+        "fr": "Catégorie AI Act et décisions automatisées",
+        "en": "AI Act category and automated decisions"
+      },
+      "elements": [
+        "UE-09",
+        "UE-08",
+        "DONNEES-07",
+        "US-03"
+      ],
+      "pour_evaluer": {
+        "fr": "répondez aux obligations de votre territoire (Approfondir)",
+        "en": "answer your territory's obligations (Go further)"
+      }
+    },
+    {
+      "id": "droit-auteur",
+      "groupe": "dangers",
+      "libelle": {
+        "fr": "Droit d'auteur et propriété des résultats",
+        "en": "Copyright and ownership of output"
+      },
+      "elements": [
+        "PROP-01",
+        "PROP-03"
+      ],
+      "pour_evaluer": {
+        "fr": "répondez au questionnaire complet (famille Propriété)",
+        "en": "fill in the full questionnaire (Ownership family)"
+      }
+    },
+    {
+      "id": "secret-affaires",
+      "groupe": "dangers",
+      "libelle": {
+        "fr": "Secret des affaires",
+        "en": "Trade secrets"
+      },
+      "elements": [
+        "PROP-02",
+        "AUTO-EXPORT-CLIENTS",
+        "UE-10",
+        "US-07",
+        "UK-08",
+        "CH-07"
+      ],
+      "pour_evaluer": {
+        "fr": "recherchez vos noms de clients dans l'export, ou répondez au questionnaire complet",
+        "en": "search your client names in the export, or fill in the full questionnaire"
+      }
+    },
+    {
+      "id": "tout-en-acces",
+      "groupe": "erreurs",
+      "libelle": {
+        "fr": "Tout donner en accès",
+        "en": "Giving access to everything"
+      },
+      "elements": [
+        "AUTO-ACCES-TOTAL",
+        "AUTO-TROIS-ELEMENTS",
+        "AUTO-NON-EPINGLES",
+        "FUITE-03",
+        "FUITE-04",
+        "FUITE-10",
+        "U-TROIS-ELEMENTS"
+      ],
+      "pour_evaluer": {
+        "fr": "lancez la revue du poste",
+        "en": "run the computer review"
+      }
+    },
+    {
+      "id": "pas-de-budget",
+      "groupe": "erreurs",
+      "libelle": {
+        "fr": "Pas de budget",
+        "en": "No budget"
+      },
+      "elements": [
+        "BUDGET-01",
+        "BUDGET-03",
+        "U-SANS-PLAFOND"
+      ],
+      "pour_evaluer": {
+        "fr": "répondez au questionnaire complet ou décrivez vos usages",
+        "en": "fill in the full questionnaire or describe your uses"
+      }
+    },
+    {
+      "id": "cout-par-appel",
+      "groupe": "erreurs",
+      "libelle": {
+        "fr": "Coût par appel au lieu du coût par résultat",
+        "en": "Cost per call instead of cost per result"
+      },
+      "elements": [
+        "BUDGET-02"
+      ],
+      "pour_evaluer": {
+        "fr": "répondez au questionnaire complet (famille Budget)",
+        "en": "fill in the full questionnaire (Budget family)"
+      }
+    },
+    {
+      "id": "regles-oubliees",
+      "groupe": "erreurs",
+      "libelle": {
+        "fr": "Règles métier oubliées",
+        "en": "Business rules forgotten"
+      },
+      "elements": [
+        "REGLES-01",
+        "REGLES-02",
+        "REGLES-03",
+        "U-SANS-CONTROLE",
+        "AUTO-SANS-VALIDATION"
+      ],
+      "pour_evaluer": {
+        "fr": "répondez aux questions clés",
+        "en": "answer the key questions"
+      }
+    }
   ],
   "groupes": {
-    "dangers": { "fr": "Dangers", "en": "Dangers" },
-    "erreurs": { "fr": "Erreurs fréquentes", "en": "Common mistakes" }
+    "dangers": {
+      "fr": "Dangers",
+      "en": "Dangers"
+    },
+    "erreurs": {
+      "fr": "Erreurs fréquentes",
+      "en": "Common mistakes"
+    }
   }
 }

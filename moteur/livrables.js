@@ -262,7 +262,28 @@
     return markdownDirection(donneesDirection(ref, r, saisie, langue, dateTexte, prochaineTexte, textesUi), T, textesUi);
   }
 
-  var Livrables = { dossierRgpd: dossierRgpd, donneesDirection: donneesDirection, syntheseDirection: syntheseDirection };
+  // ---------- dossier de preuves pour l'auditeur ----------
+  function dossierPreuves(ref, r, saisie, langue, dateTexte, UI) {
+    var L = function (o) { return o ? (o[langue] || o.fr) : ''; };
+    var preuves = (saisie && saisie.preuves) || {};
+    var st = UI.preuves_statuts || {};
+    var pack = ref.packs[r.pack.id];
+    var l = ['# ' + UI.preuves_titre, '', dateTexte + (r.automatique.nomPoste ? ' — ' + r.automatique.nomPoste : ''), '', '> ' + UI.preuves_niveau, ''];
+    l.push(remplacer(UI.preuves_compte, { p: r.preuves.compte.prouvee, d: r.preuves.compte.declaree, n: r.preuves.compte['non-evaluee'], t: r.preuves.total }), '');
+    l.push('| Exigence | ' + (langue === 'fr' ? 'Statut' : 'Status') + ' | ' + (langue === 'fr' ? 'Preuves (nom, date, SHA-256)' : 'Evidence (name, date, SHA-256)') + ' | ' + (langue === 'fr' ? 'Références' : 'References') + ' |', '|---|---|---|---|');
+    r.preuves.exigences.forEach(function (e) {
+      var q = e.source === 'coeur' ? ref.questions.filter(function (x) { return x.id === e.id; })[0] : (pack.questions.filter(function (x) { return x.id === e.id; })[0]);
+      var texte = q ? L(q.texte) : e.id;
+      var liste = (preuves[e.id] || []).filter(function (p) { return /^[0-9a-f]{64}$/.test(String(p.sha256 || '')); })
+        .map(function (p) { return String(p.nom).replace(/\|/g, '/') + ' (' + (p.date || '') + ', `' + p.sha256 + '`)'; }).join('<br>');
+      var refs = e.source === 'coeur' ? (e.correspondances || []).map(function (c) { return ref.correspondances[c] || c; }).join(' ; ') : (e.reference || '');
+      l.push('| **' + e.id + '** ' + texte.replace(/\|/g, '/') + ' | ' + (st[e.statut] || e.statut) + ' | ' + (liste || '—') + ' | ' + refs + ' |');
+    });
+    l.push('', UI.mention_licence || '');
+    return l.join('\n') + '\n';
+  }
+
+  var Livrables = { dossierRgpd: dossierRgpd, donneesDirection: donneesDirection, syntheseDirection: syntheseDirection, dossierPreuves: dossierPreuves };
   if (typeof module !== 'undefined' && module.exports) module.exports = Livrables;
   else racine.Livrables = Livrables;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

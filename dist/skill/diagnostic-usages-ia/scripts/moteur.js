@@ -361,6 +361,25 @@
     };
   }
 
+  // ---------- dossier de preuves (niveau 2 vers la certification) ----------
+  // Pour chaque exigence : non évaluée, déclarée (répondue), prouvée (au moins une preuve jointe).
+  // Une preuve = nom du fichier, taille, empreinte SHA-256, date : jamais son contenu.
+  function etatPreuves(ref, reponses, packReponses, preuves, obligations, packId) {
+    var exigences = [];
+    var valide = function (p) { return p && /^[0-9a-f]{64}$/.test(String(p.sha256 || '')); };
+    ref.questions.forEach(function (q) {
+      var liste = (preuves[q.id] || []).filter(valide);
+      exigences.push({ id: q.id, source: 'coeur', famille: q.famille, statut: liste.length ? 'prouvee' : (q.id in reponses ? 'declaree' : 'non-evaluee'), preuves: liste.length, correspondances: q.correspondances || [] });
+    });
+    obligations.forEach(function (o) {
+      var liste = (preuves[o.id] || []).filter(valide);
+      exigences.push({ id: o.id, source: packId, famille: null, statut: liste.length ? 'prouvee' : (o.id in packReponses ? 'declaree' : 'non-evaluee'), preuves: liste.length, reference: o.reference });
+    });
+    var compte = { prouvee: 0, declaree: 0, 'non-evaluee': 0 };
+    exigences.forEach(function (e) { compte[e.statut]++; });
+    return { exigences: exigences, compte: compte, total: exigences.length };
+  }
+
   function familleParId(ref) {
     var m = {};
     ref.meta.familles.forEach(function (f) { m[f.id] = f; });
@@ -419,8 +438,22 @@
       };
     });
 
+    // 2 ter. Parcours guidé du smartphone (réponses de l'utilisateur, sur ce qu'il a vu)
+    var mobile = saisie.mobile && typeof saisie.mobile === 'object' ? saisie.mobile : null;
+    if (mobile && ref.mobile.plateformes[mobile.plateforme]) {
+      var repMobile = mobile.reponses || {};
+      ref.mobile.verifications.forEach(function (v) {
+        if (v.plateformes && v.plateformes.indexOf(mobile.plateforme) === -1) return;
+        if (!Object.prototype.hasOwnProperty.call(repMobile, v.id)) return;
+        var rep = v.reponses.filter(function (x) { return x.code === repMobile[v.id]; })[0];
+        if (!rep) { erreurs.push({ id: v.id, message: 'Réponse inconnue : ' + repMobile[v.id] }); return; }
+        elements.push({ source: 'mobile', id: v.id, famille: v.famille, poids: v.poids, gravite: rep.gravite, reponse: rep.code, action: rep.action || null });
+      });
+    }
+
     // 2 bis. Contrôles automatiques de la revue locale
     var faits = faitsAutomatiques(ref, saisie.inventaire, saisie.analyseExport);
+    faits.mobile_analyse = elements.some(function (e) { return e.source === 'mobile'; });
     ref.controles.controles.forEach(function (c) {
       if (!evaluerCondition(c.applicable, faits)) return;
       var touche = evaluerCondition(c.declencheur, faits);
@@ -568,6 +601,8 @@
       },
       partiel: partiel,
       carte: carteDangers(ref, elements, obligations),
+      preuves: etatPreuves(ref, reponses, packReponses, saisie.preuves && typeof saisie.preuves === 'object' ? saisie.preuves : {}, obligations, pack.id),
+      mobile: mobile && ref.mobile.plateformes[mobile.plateforme] ? { plateforme: mobile.plateforme, verifications: elements.filter(function (e) { return e.source === 'mobile'; }).length } : null,
       pilotage: {
         indicateurs: ref.pilotage.indicateurs.map(function (x) {
           var m = x.mesure_si && x.mesure_si.reponses.indexOf(reponses[x.mesure_si.question]) !== -1;

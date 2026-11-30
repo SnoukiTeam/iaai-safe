@@ -5,7 +5,7 @@
  *
  * Usage :
  *   node rapport.js [saisie.json] [--inventaire inventaire.json] [--analyse analyse-export.json]
- *                   [--langue fr|en] [--resultat resultat.json] [--rapport rapport.md] [--rgpd dossier-rgpd.md] [--direction synthese-direction.md] [--precedent ancien-resultat.json]
+ *                   [--langue fr|en] [--resultat resultat.json] [--rapport rapport.md] [--rgpd dossier-rgpd.md] [--direction synthese-direction.md] [--precedent ancien-resultat.json] [--preuves dossier-preuves.md]
  *
  * saisie.json : soit { "format": "diagnostic-ia/1", "saisie": {...} }, soit directement la saisie.
  * Aucune dépendance, aucun accès réseau. Ne lit que les fichiers indiqués.
@@ -171,6 +171,10 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
   r.constats.forEach((c) => {
     let titre;
     if (c.source === 'question') titre = L(REF.questions.find((q) => q.id === c.id).texte);
+    else if (c.source === 'mobile') {
+      const v = REF.mobile.verifications.find((x) => x.id === c.id);
+      titre = `${L(v.texte)} — ${t.trouve_smartphone}${sep}${L(v.pourquoi)}`;
+    }
     else if (c.source === 'auto') {
       const ctl = REF.controles.controles.find((x) => x.id === c.id);
       const preuve = L(ctl.preuve).replace(/\{(\w+)\}/g, (_, k) => (r.automatique.faits[k] === undefined ? '' : r.automatique.faits[k]));
@@ -235,6 +239,8 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
 function libelleConstatCourt(REF, L, id) {
   const ctl = REF.controles.controles.find((x) => x.id === id);
   if (ctl) return L(ctl.texte);
+  const mv = REF.mobile.verifications.find((x) => x.id === id);
+  if (mv) return L(mv.texte);
   const q = REF.questions.find((x) => x.id === id);
   if (q) return L(q.texte);
   const base = id.split('@')[0];
@@ -327,6 +333,7 @@ function main(argv) {
     else if (argv[i] === '--rgpd') args.rgpd = argv[++i];
     else if (argv[i] === '--direction') args.direction = argv[++i];
     else if (argv[i] === '--precedent') args.precedent = argv[++i];
+    else if (argv[i] === '--preuves') args.preuves = argv[++i];
     else pos.push(argv[i]);
   }
   if ((!pos[0] && !args.inventaire && !args.analyse) || !['fr', 'en'].includes(args.langue)) {
@@ -362,6 +369,10 @@ function main(argv) {
     const j30 = new Date(j.getTime() + 30 * 24 * 3600 * 1000);
     const fmt = (d) => { try { return d.toLocaleDateString(loc, { dateStyle: 'long' }); } catch (e) { return d.toISOString().slice(0, 10); } };
     fs.writeFileSync(args.direction, Livrables.syntheseDirection(REF, r, saisie, args.langue, fmt(j), fmt(j30), TX[args.langue]));
+  }
+  if (args.preuves) {
+    const Livrables = fs.existsSync(path.join(ICI, 'livrables.js')) ? require(path.join(ICI, 'livrables.js')) : require('./livrables');
+    fs.writeFileSync(args.preuves, Livrables.dossierPreuves(REF, r, saisie, args.langue, dateRapport(args.langue), TX[args.langue]));
   }
   if (args.rgpd) {
     const Livrables = fs.existsSync(path.join(ICI, 'livrables.js')) ? require(path.join(ICI, 'livrables.js')) : require('./livrables');

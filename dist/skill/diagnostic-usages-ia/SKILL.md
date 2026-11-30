@@ -56,5 +56,9 @@ Present: the score and level (or "partial result" and what would complete it), t
 ### License
 This skill is under the Snouki License 1.0 (`LICENCE.md`): free for everyone, including groups of companies; the only condition is keeping the mention "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0", which `rapport.js` adds at the foot of every report. Never remove it.
 
+### Phone and evidence (only if the user asks)
+- **Phone**: a phone cannot be scanned. Guide the user with `assets/diagnostic.html` ("This phone"), or ask the questions listed in `scripts/referentiel.json` under `mobile.verifications` for their platform (iPhone or Android), showing where to look. Store answers in `saisie.json` as `"mobile": { "plateforme": "ios" | "android", "reponses": { "MOB-…": "code" } }`.
+- **Evidence (level 2 towards certification)**: for a requirement the user can prove, run `node scripts/preuve.js diagnostic-ia/saisie.json <REQUIREMENT-ID> <file>`; only the file name, size, date and SHA-256 are recorded, never its content. Add `--preuves diagnostic-ia/dossier-preuves.md` to the step 7 command to produce the auditor's file. Never call this a certification.
+
 ### Going further (only if the user asks)
 The full questionnaire (`references/questionnaire-fr.md` / `-en.md`, 36 questions), the AI uses (`references/usages.md`) and the EU obligations (`references/pack-ue.md`) are optional, for a DPO or consultant who wants depth. Add answers to `saisie.json` and re-run step 7.

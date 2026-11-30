@@ -62,7 +62,7 @@
     racine.appendChild(entete());
     racine.appendChild(fil());
     var main = h('main', { id: 'contenu', tabindex: '-1' });
-    var vues = [vueAccueil, vueProfil, vueQuestions, vueUsages, vueObligations, vueResultat, vueRevue, vueQuestionsCles, vueDirection];
+    var vues = [vueAccueil, vueProfil, vueQuestions, vueUsages, vueObligations, vueResultat, vueRevue, vueQuestionsCles, vueDirection, vueMobile, vuePreuves];
     main.appendChild(vues[etat.etape]());
     racine.appendChild(main);
     // Mention exigée par la Licence Snouki : présente sur chaque écran et chaque impression.
@@ -93,7 +93,7 @@
 
   // Parcours principal : Accueil › Revue automatique › Questions clés › Résultat.
   // Les écrans « Approfondir » (profil, questionnaire complet, usages, obligations) sont rattachés aux questions.
-  var POSITION = { 0: 0, 6: 1, 7: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 8: 3 };
+  var POSITION = { 0: 0, 6: 1, 9: 1, 7: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 8: 3, 10: 3 };
   function fil() {
     var ol = h('ol', { classe: 'fil' });
     var pos = POSITION[etat.etape];
@@ -147,6 +147,8 @@
         };
         if (s.inventaire && s.inventaire.format === 'inventaire-poste/1') etat.saisie.inventaire = s.inventaire;
         if (s.analyseExport && s.analyseExport.format === 'analyse-export/1') etat.saisie.analyseExport = s.analyseExport;
+        if (s.mobile && typeof s.mobile === 'object') etat.saisie.mobile = s.mobile;
+        if (s.preuves && typeof s.preuves === 'object') etat.saisie.preuves = s.preuves;
         aller(5);
       } catch (e) {
         annonce.textContent = t('import_erreur');
@@ -576,6 +578,8 @@
   function libelleCourt(id) {
     var ctl = REF.controles.controles.filter(function (x) { return x.id === id; })[0];
     if (ctl) return L(ctl.texte);
+    var mv = REF.mobile.verifications.filter(function (x) { return x.id === id; })[0];
+    if (mv) return L(mv.texte);
     var q = REF.questions.filter(function (x) { return x.id === id; })[0];
     if (q) return L(q.texte);
     var base = id.split('@')[0];
@@ -661,6 +665,10 @@
 
   function libelleConstat(c, r) {
     r = r || etat.resultat;
+    if (c.source === 'mobile') {
+      var v = REF.mobile.verifications.filter(function (x) { return x.id === c.id; })[0];
+      return { titre: L(v.texte), sous: t('trouve_smartphone') + ' : ' + L(v.pourquoi) };
+    }
     if (c.source === 'auto') {
       var ctl = REF.controles.controles.filter(function (x) { return x.id === c.id; })[0];
       return { titre: L(ctl.texte), sous: t('trouve_par_revue') + ' : ' + preuve(ctl, r.automatique.faits) };
@@ -836,6 +844,7 @@
       h('button', { type: 'button', classe: 'principal', texte: t('exporter'), onclick: exporter }),
       h('button', { type: 'button', classe: 'secondaire', texte: t('telecharger_rgpd'), onclick: telechargerRgpd }),
       h('button', { type: 'button', classe: 'secondaire', texte: t('synthese_direction'), onclick: function () { aller(8); } }),
+      h('button', { type: 'button', classe: 'secondaire', texte: t('preuves_bouton'), onclick: function () { aller(10); } }),
       h('button', { type: 'button', classe: 'lien', texte: t('nouveau'), onclick: function () {
         etat.saisie = { profil: { pays: '', taille: '', secteur: '' }, reponses: {}, usages: [], packReponses: {} };
         aller(0);
@@ -863,15 +872,15 @@
   function constatsRevue(zone) {
     zone.textContent = '';
     var s = etat.saisie;
-    if (!s.inventaire && !s.analyseExport) return;
-    var r = Moteur.evaluer(REF, { profil: s.profil, inventaire: s.inventaire, analyseExport: s.analyseExport });
-    var auto = r.constats.filter(function (c) { return c.source === 'auto'; });
+    if (!s.inventaire && !s.analyseExport && !s.mobile) return;
+    var r = Moteur.evaluer(REF, { profil: s.profil, inventaire: s.inventaire, analyseExport: s.analyseExport, mobile: s.mobile });
+    var auto = r.constats.filter(function (c) { return c.source === 'auto' || c.source === 'mobile'; });
     zone.appendChild(h('h3', { texte: tf('revue_trouve', { n: auto.length }) }));
     if (s.inventaire) zone.appendChild(tableauAccesEl(r));
     if (!auto.length) { zone.appendChild(h('p', { texte: t('revue_rien') })); return; }
     zone.appendChild(h('ul', { classe: 'constats' }, auto.map(function (c) {
       var lib = libelleConstat(c, r);
-      return h('li', null, [pastille(c.gravite), ' ', h('span', { texte: lib.titre }), h('p', { classe: 'discret', texte: lib.sous }), detailsConstat(c)]);
+      return h('li', null, [pastille(c.gravite), ' ', h('span', { texte: lib.titre }), h('p', { classe: 'discret', texte: lib.sous }), c.source === 'auto' ? detailsConstat(c) : null]);
     })));
   }
 
@@ -947,6 +956,13 @@
         h('div', { classe: 'champ' }, [h('label', { 'for': 'r-mots', texte: t('f_mots') }), h('p', { classe: 'aide', texte: t('f_mots_aide') }), mots]),
         h('div', { classe: 'champ' }, [h('label', { 'for': 'r-export', texte: t('f_fichier') }), fichierExport]),
         etatExport
+      ]),
+
+      h('div', { classe: 'bloc-revue' }, [
+        h('h3', { texte: t('mobile_titre') }),
+        h('p', { texte: t('mobile_intro') }),
+        etat.saisie.mobile ? h('p', { classe: 'etat-chargement', texte: tf('mobile_fait', { n: Object.keys(etat.saisie.mobile.reponses || {}).length }) }) : null,
+        h('button', { type: 'button', classe: 'secondaire', texte: t('mobile_lancer'), onclick: function () { aller(9); } })
       ]),
 
       zoneConstats,
@@ -1048,6 +1064,139 @@
         telecharger(etat.langue === 'fr' ? 'synthese-direction.md' : 'executive-summary.md',
           Livrables.syntheseDirection(REF, etat.resultat, etat.saisie, etat.langue, dd[0], dd[1], TX[etat.langue]), 'text/markdown');
       } })
+    ]));
+    return section;
+  }
+
+  // ---------- 9. parcours guidé du smartphone ----------
+  function vueMobile() {
+    var m = etat.saisie.mobile || (etat.saisie.mobile = { plateforme: '', reponses: {} });
+    var section = h('section', { classe: 'carte' }, [h('h2', { texte: t('mobile_titre') }), h('p', { texte: t('mobile_intro') })]);
+    var choix = h('fieldset', { classe: 'oui-non' }, [h('legend', { texte: t('mobile_plateforme') })]);
+    Object.keys(REF.mobile.plateformes).forEach(function (pf) {
+      var id = nouvelId('pf');
+      var input = h('input', { type: 'radio', name: 'plateforme', id: id, onchange: function () { m.plateforme = pf; aller(9); } });
+      if (m.plateforme === pf) input.checked = true;
+      choix.appendChild(h('span', { classe: 'option' }, [input, h('label', { 'for': id, texte: L(REF.mobile.plateformes[pf]) })]));
+    });
+    section.appendChild(choix);
+    if (m.plateforme) {
+      section.appendChild(h('p', { classe: 'aide', texte: t('mobile_variantes') }));
+      REF.mobile.verifications.filter(function (v) { return !v.plateformes || v.plateformes.indexOf(m.plateforme) !== -1; }).forEach(function (v) {
+        var q = { id: v.id, texte: v.texte, aide: null, reponses: v.reponses };
+        var fs = groupeQuestion(q, m.reponses, function () {});
+        fs.insertBefore(h('p', { classe: 'aide' }, [h('strong', { texte: t('mobile_ou') + ' ' }), L(v.ou[m.plateforme])]), fs.querySelector('.choix'));
+        fs.insertBefore(h('p', { classe: 'aide' }, [h('strong', { texte: t('mobile_pourquoi') + ' ' }), L(v.pourquoi)]), fs.querySelector('.choix'));
+        section.appendChild(fs);
+      });
+    }
+    section.appendChild(h('div', { classe: 'navigation' }, [
+      h('button', { type: 'button', classe: 'secondaire', texte: t('precedent'), onclick: function () { aller(6); } }),
+      h('button', { type: 'button', classe: 'principal', texte: t('mobile_terminer'), onclick: function () {
+        if (!m.plateforme || !Object.keys(m.reponses).length) delete etat.saisie.mobile;
+        aller(6);
+      } })
+    ]));
+    return section;
+  }
+
+  // ---------- 10. dossier de preuves ----------
+  // SHA-256 : API du navigateur si disponible, sinon calcul en JavaScript (même résultat).
+  function sha256Js(buffer) {
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var octets = new Uint8Array(buffer), n = octets.length;
+    var taille = ((n + 9 + 63) >> 6) << 6;
+    var m = new Uint8Array(taille);
+    m.set(octets); m[n] = 0x80;
+    var bits = n * 8;
+    for (var i = 0; i < 8; i++) m[taille - 1 - i] = Math.floor(bits / Math.pow(2, 8 * i)) & 0xff;
+    var w = new Array(64);
+    var rot = function (x, k) { return (x >>> k) | (x << (32 - k)); };
+    for (var b = 0; b < taille; b += 64) {
+      for (var j = 0; j < 16; j++) w[j] = (m[b + 4 * j] << 24) | (m[b + 4 * j + 1] << 16) | (m[b + 4 * j + 2] << 8) | m[b + 4 * j + 3];
+      for (j = 16; j < 64; j++) {
+        var s0 = rot(w[j - 15], 7) ^ rot(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+        var s1 = rot(w[j - 2], 17) ^ rot(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+      }
+      var a = H[0], bb = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], hh = H[7];
+      for (j = 0; j < 64; j++) {
+        var t1 = (hh + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[j] + w[j]) | 0;
+        var t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+        hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + bb) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + hh) | 0;
+    }
+    return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  function empreinte(fichier, fin) {
+    var lecteur = new FileReader();
+    lecteur.onload = function () {
+      var buf = lecteur.result;
+      if (window.crypto && window.crypto.subtle) {
+        window.crypto.subtle.digest('SHA-256', buf).then(function (h2) {
+          fin(Array.prototype.map.call(new Uint8Array(h2), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''));
+        }, function () { fin(sha256Js(buf)); });
+      } else fin(sha256Js(buf));
+    };
+    lecteur.readAsArrayBuffer(fichier);
+  }
+  window.__sha256Js = sha256Js; // pour les tests
+
+  function vuePreuves() {
+    var r = etat.resultat = Moteur.evaluer(REF, etat.saisie);
+    var preuves = etat.saisie.preuves || (etat.saisie.preuves = {});
+    var st = t('preuves_statuts');
+    var pack = REF.packs[r.pack.id];
+    var section = h('section', { classe: 'carte' }, [
+      h('h2', { texte: t('preuves_titre') }), h('p', { texte: t('preuves_intro') }),
+      h('p', { classe: 'avertissement', texte: t('preuves_niveau') }),
+      h('p', null, [h('strong', { texte: tf('preuves_compte', { p: r.preuves.compte.prouvee, d: r.preuves.compte.declaree, n: r.preuves.compte['non-evaluee'], t: r.preuves.total }) })])
+    ]);
+    var ligneExigence = function (e) {
+      var q = e.source === 'coeur' ? REF.questions.filter(function (x) { return x.id === e.id; })[0] : pack.questions.filter(function (x) { return x.id === e.id; })[0];
+      var classe = e.statut === 'prouvee' ? 'vert' : e.statut === 'declaree' ? 'orange' : 'na';
+      var id = nouvelId('pr');
+      var etatCalcul = h('span', { classe: 'discret', 'aria-live': 'polite' });
+      var input = h('input', { type: 'file', id: id, classe: 'cache', onchange: function (ev) {
+        var f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        etatCalcul.textContent = t('preuves_calcul');
+        empreinte(f, function (hex) {
+          (preuves[e.id] = preuves[e.id] || []).push({ nom: String(f.name).slice(0, 120), taille: f.size, sha256: hex, date: new Date().toISOString().slice(0, 10) });
+          aller(10);
+        });
+      } });
+      return h('li', { classe: 'preuve' }, [
+        h('span', { classe: 'pastille ' + classe, texte: st[e.statut] }), ' ',
+        h('strong', { texte: e.id }), ' ', h('span', { texte: q ? L(q.texte) : '' }),
+        (preuves[e.id] || []).length ? h('ul', { classe: 'liste-preuves' }, preuves[e.id].map(function (p, i) {
+          return h('li', null, [h('span', { texte: p.nom + ' — ' + p.date + ' — ' }), h('code', { texte: p.sha256.slice(0, 16) + '…' }), ' ',
+            h('button', { type: 'button', classe: 'lien petit', texte: t('preuves_retirer'), onclick: function () { preuves[e.id].splice(i, 1); aller(10); } })]);
+        })) : null,
+        h('div', null, [h('label', { 'for': id, classe: 'bouton secondaire petit', texte: t('preuves_joindre') }), input, ' ', etatCalcul])
+      ]);
+    };
+    REF.meta.familles.forEach(function (f) {
+      var liste = r.preuves.exigences.filter(function (e) { return e.source === 'coeur' && e.famille === f.id; });
+      section.appendChild(h('h3', { texte: L(f.libelle) }));
+      section.appendChild(h('ul', { classe: 'constats' }, liste.map(ligneExigence)));
+    });
+    var obl = r.preuves.exigences.filter(function (e) { return e.source !== 'coeur'; });
+    if (obl.length) {
+      section.appendChild(h('h3', { texte: t('preuves_obligations') + ' — ' + L(pack.libelle) }));
+      section.appendChild(h('ul', { classe: 'constats' }, obl.map(ligneExigence)));
+    }
+    section.appendChild(h('div', { classe: 'navigation actions' }, [
+      h('button', { type: 'button', classe: 'secondaire', texte: t('precedent'), onclick: function () { aller(5); } }),
+      h('button', { type: 'button', classe: 'principal', texte: t('preuves_telecharger'), onclick: function () {
+        var date;
+        try { date = new Date().toLocaleDateString(etat.langue === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long' }); } catch (e2) { date = new Date().toISOString().slice(0, 10); }
+        telecharger(etat.langue === 'fr' ? 'dossier-de-preuves.md' : 'evidence-file.md', Livrables.dossierPreuves(REF, etat.resultat, etat.saisie, etat.langue, date, TX[etat.langue]), 'text/markdown');
+      } }),
+      h('button', { type: 'button', classe: 'secondaire', texte: t('exporter'), onclick: exporter })
     ]));
     return section;
   }

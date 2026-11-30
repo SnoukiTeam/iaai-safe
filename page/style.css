@@ -247,3 +247,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88rem; backgroun
 .phrases-ia li { margin-bottom: 6px; }
 .decision-texte { font-weight: 700; }
 .decision-texte.vert { color: var(--vert); } .decision-texte.orange { color: var(--orange); } .decision-texte.rouge { color: var(--rouge); }
+
+.preuve { padding: 10px 0; }
+.liste-preuves { margin: 6px 0; padding-left: 18px; font-size: .9rem; }
+.bouton.petit { min-height: 36px; padding: 6px 12px; font-size: .88rem; margin-top: 6px; }

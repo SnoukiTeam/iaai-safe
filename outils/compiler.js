@@ -22,6 +22,7 @@ function compiler() {
     controles: lire('coeur', 'controles.json'),
     carte: lire('coeur', 'carte.json'),
     pilotage: lire('coeur', 'pilotage.json'),
+    mobile: lire('mobile.json'),
     perimetre: lire('perimetre.json'),
     fournisseurs: lire('fournisseurs.json'),
     livrables: lire('livrables.json'),
