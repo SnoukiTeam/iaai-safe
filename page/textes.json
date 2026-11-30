@@ -462,7 +462,23 @@
       "col_organisation": "Organisation",
       "organisation_titre": "Ce que révèlent les réponses de l'organisation",
       "organisation_vide": "Aucune réponse de l'organisation : fournissez les 5 questions clés avec --organisation.",
-      "organisation_rien": "Aucun danger dans les réponses de l'organisation."
+      "organisation_rien": "Aucun danger dans les réponses de l'organisation.",
+      "lien_accueil": "Service informatique : synthèse d'un parc de postes",
+      "page_titre": "Synthèse d'un parc",
+      "page_intro": "Déposez ici les fichiers inventaire-P-….json collectés sur les postes (mode parc). Le calcul se fait dans ce navigateur : rien n'est envoyé, aucun poste n'est nommé.",
+      "choisir_dossier": "Choisir le dossier des inventaires",
+      "choisir_fichiers": "ou choisir des fichiers",
+      "organisation_fichier": "Réponses de l'organisation (organisation.json, facultatif)",
+      "precedent_fichier": "Synthèse précédente (parc-resultat.json, facultatif, pour voir l'évolution)",
+      "charges": "{n} inventaire(s) chargé(s), {k} fichier(s) ignoré(s).",
+      "aucun_inventaire": "Aucun inventaire de poste trouvé dans ces fichiers.",
+      "calculer": "Calculer la synthèse",
+      "telecharger_rapport": "Rapport complet (équipe sécurité)",
+      "telecharger_direction": "Page pour la direction",
+      "telecharger_resultat": "Résultat à garder (pour la prochaine campagne)",
+      "chiffres": "{n} postes · {k} sans danger rouge · score médian {m}/100",
+      "prioritaires_ecran": "Postes à corriger en priorité (10 premiers)",
+      "fichier_illisible": "Fichier illisible : {f}"
     }
   },
   "en": {
@@ -928,7 +944,23 @@
       "col_organisation": "Organisation",
       "organisation_titre": "What the organisation's answers reveal",
       "organisation_vide": "No organisation answers: provide the 5 key questions with --organisation.",
-      "organisation_rien": "No danger in the organisation's answers."
+      "organisation_rien": "No danger in the organisation's answers.",
+      "lien_accueil": "IT team: summary of a fleet of computers",
+      "page_titre": "Fleet summary",
+      "page_intro": "Drop here the inventaire-P-….json files collected from computers (fleet mode). Everything is computed in this browser: nothing is sent, no computer is named.",
+      "choisir_dossier": "Choose the inventory folder",
+      "choisir_fichiers": "or choose files",
+      "organisation_fichier": "Organisation answers (organisation.json, optional)",
+      "precedent_fichier": "Previous summary (parc-resultat.json, optional, to see the trend)",
+      "charges": "{n} inventory file(s) loaded, {k} file(s) ignored.",
+      "aucun_inventaire": "No computer inventory found in these files.",
+      "calculer": "Compute the summary",
+      "telecharger_rapport": "Full report (security team)",
+      "telecharger_direction": "One page for management",
+      "telecharger_resultat": "Result to keep (for the next campaign)",
+      "chiffres": "{n} computers · {k} with no red danger · median score {m}/100",
+      "prioritaires_ecran": "Computers to fix first (top 10)",
+      "fichier_illisible": "Unreadable file: {f}"
     }
   }
 }

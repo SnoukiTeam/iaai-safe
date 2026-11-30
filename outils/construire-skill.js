@@ -210,6 +210,7 @@ for (const [src, dst] of [
 
   ['referentiel/chemins-poste.json', 'collecteur/chemins-poste.json'],
   ['moteur/parc.js', 'parc.js'],
+  ['moteur/parc-synthese.js', 'parc-synthese.js'],
   ['moteur/rapport.js', 'rapport.js'],
   ['moteur/moteur.js', 'moteur.js'],
   ['moteur/livrables.js', 'livrables.js'],

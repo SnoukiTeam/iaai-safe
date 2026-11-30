@@ -24,6 +24,7 @@ const script = [
   lire('moteur/moteur.js'),
   lire('moteur/detecteurs.js'),
   lire('moteur/livrables.js'),
+  lire('moteur/parc-synthese.js'),
   'window.REFERENTIEL = ' + json(ref) + ';',
   'window.DETECTEURS = ' + json(JSON.parse(lire('referentiel/detecteurs.json'))) + ';',
   'window.TEXTES = ' + json(JSON.parse(lire('page/textes.json'))) + ';',

@@ -9,6 +9,7 @@
   var REF = window.REFERENTIEL;
   var TX = window.TEXTES;
   var Moteur = window.Moteur;
+  var Parc = window.Parc;
   var PAYS = ['FR','BE','LU','DE','AT','NL','IT','ES','PT','IE','DK','SE','FI','PL','CZ','SK','SI','HR','HU','RO','BG','GR','CY','MT','EE','LV','LT',
     'US','CA','GB','CH','NO','MA','DZ','TN','SN','CI','CM','BR','MX','IN','JP','KR','SG','AU','ZA','NG','AE'];
 
@@ -62,7 +63,7 @@
     racine.appendChild(entete());
     racine.appendChild(fil());
     var main = h('main', { id: 'contenu', tabindex: '-1' });
-    var vues = [vueAccueil, vueProfil, vueQuestions, vueUsages, vueObligations, vueResultat, vueRevue, vueQuestionsCles, vueDirection, vueMobile, vuePreuves];
+    var vues = [vueAccueil, vueProfil, vueQuestions, vueUsages, vueObligations, vueResultat, vueRevue, vueQuestionsCles, vueDirection, vueMobile, vuePreuves, vueParc];
     main.appendChild(vues[etat.etape]());
     racine.appendChild(main);
     // Mention exigée par la Licence Snouki : présente sur chaque écran et chaque impression.
@@ -93,7 +94,7 @@
 
   // Parcours principal : Accueil › Revue automatique › Questions clés › Résultat.
   // Les écrans « Approfondir » (profil, questionnaire complet, usages, obligations) sont rattachés aux questions.
-  var POSITION = { 0: 0, 6: 1, 9: 1, 7: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 8: 3, 10: 3 };
+  var POSITION = { 0: 0, 6: 1, 9: 1, 7: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 8: 3, 10: 3, 11: 3 };
   function fil() {
     var ol = h('ol', { classe: 'fil' });
     var pos = POSITION[etat.etape];
@@ -125,6 +126,9 @@
       h('p', { classe: 'discret' }, [
         t('ou') + ' ',
         h('button', { type: 'button', classe: 'lien', texte: t('questionnaire_complet'), onclick: function () { aller(1); } })
+      ]),
+      h('p', { classe: 'discret' }, [
+        h('button', { type: 'button', classe: 'lien', texte: t('parc').lien_accueil, onclick: function () { aller(11); } })
       ]),
       h('p', { classe: 'discret', texte: tf('referentiel', { v: REF.meta.version, statut: L(REF.meta.statut) }) })
     ]);
@@ -1198,6 +1202,111 @@
       } }),
       h('button', { type: 'button', classe: 'secondaire', texte: t('exporter'), onclick: exporter })
     ]));
+    return section;
+  }
+
+  // ---------- 11. synthèse d'un parc (service informatique) ----------
+  // Les fichiers sont lus dans le navigateur ; aucun n'est envoyé. Seuls les inventaires
+  // au format inventaire-poste/1 sont retenus.
+  var parcEtat = { inventaires: [], ignores: 0, organisation: null, precedent: null, synthese: null };
+  function lireFichiers(liste, rappel) {
+    var fichiers = Array.prototype.slice.call(liste || []);
+    var restants = fichiers.length, sortie = [];
+    if (!restants) { rappel(sortie); return; }
+    fichiers.forEach(function (f) {
+      var lecteur = new FileReader();
+      lecteur.onload = function () { sortie.push({ nom: f.name, texte: String(lecteur.result) }); if (--restants === 0) rappel(sortie); };
+      lecteur.onerror = function () { sortie.push({ nom: f.name, texte: '' }); if (--restants === 0) rappel(sortie); };
+      lecteur.readAsText(f);
+    });
+  }
+  function lireJson(texte) { try { return JSON.parse(texte); } catch (e) { return null; } }
+
+  function vueParc() {
+    var P = t('parc');
+    var section = h('section', { classe: 'carte' });
+    var etatTexte = h('p', { 'aria-live': 'polite' });
+    var resultat = h('div');
+    function majEtat() {
+      etatTexte.textContent = parcEtat.inventaires.length || parcEtat.ignores
+        ? P.charges.replace('{n}', parcEtat.inventaires.length).replace('{k}', parcEtat.ignores) : '';
+    }
+    function recevoirInventaires(ev) {
+      lireFichiers(ev.target.files, function (lus) {
+        parcEtat.inventaires = []; parcEtat.ignores = 0; parcEtat.synthese = null;
+        lus.sort(function (a, b) { return a.nom < b.nom ? -1 : 1; }).forEach(function (x) {
+          var inv = /\.json$/i.test(x.nom) ? lireJson(x.texte) : null;
+          if (inv && inv.format === 'inventaire-poste/1') parcEtat.inventaires.push(inv); else parcEtat.ignores++;
+        });
+        majEtat();
+        resultat.textContent = '';
+      });
+    }
+    function recevoirUn(cle) {
+      return function (ev) {
+        lireFichiers(ev.target.files, function (lus) {
+          var o = lus.length ? lireJson(lus[0].texte) : null;
+          if (lus.length && !o) { annonce.textContent = P.fichier_illisible.replace('{f}', lus[0].nom); return; }
+          parcEtat[cle] = o && o.format === 'diagnostic-ia/1' ? o.saisie : o;
+        });
+      };
+    }
+    function dateTexte() { return Parc.dateDuJour(etat.langue); }
+    function calculer() {
+      resultat.textContent = '';
+      if (!parcEtat.inventaires.length) { resultat.appendChild(h('p', { classe: 'avertissement', texte: P.aucun_inventaire })); return; }
+      var s = Parc.syntheseParc(Moteur, REF, parcEtat.inventaires, parcEtat.organisation || {});
+      var evolution = parcEtat.precedent ? Parc.comparerParc(parcEtat.precedent, s) : null;
+      parcEtat.synthese = s;
+      var ctl = function (id) { return L(REF.controles.controles.filter(function (c) { return c.id === id; })[0].texte); };
+      resultat.appendChild(h('p', { classe: 'encart', texte: P.chiffres.replace('{n}', s.postes).replace('{k}', s.postesSansRouge).replace('{m}', s.scoreMedian === null ? '—' : s.scoreMedian) }));
+      resultat.appendChild(h('h3', { texte: P.dangers_titre }));
+      if (!s.dangers.length) resultat.appendChild(h('p', { texte: P.aucun_danger }));
+      else resultat.appendChild(h('table', null, [
+        h('thead', null, [h('tr', null, [h('th', { texte: P.col_danger }), h('th', { texte: P.col_postes }), h('th', { texte: '%' })])]),
+        h('tbody', null, s.dangers.map(function (d) {
+          return h('tr', null, [h('td', null, [pastille(d.gravite), ' ' + ctl(d.id)]), h('td', { texte: String(d.postes) }), h('td', { texte: d.pourcentage + ' %' })]);
+        }))
+      ]));
+      if (s.prioritaires.length) {
+        resultat.appendChild(h('h3', { texte: P.prioritaires_ecran }));
+        resultat.appendChild(h('ul', null, s.prioritaires.slice(0, 10).map(function (p) {
+          return h('li', null, [code(p.id), ' — ' + (p.rouges.map(ctl).join(' ; ') || P.oranges.replace('{n}', p.oranges))]);
+        })));
+      }
+      var resultatJson = JSON.stringify(Object.assign({ date: new Date().toISOString() }, s), null, 2);
+      resultat.appendChild(h('div', { classe: 'navigation actions' }, [
+        h('button', { type: 'button', classe: 'principal', texte: P.telecharger_rapport, onclick: function () {
+          telecharger(etat.langue === 'fr' ? 'parc.md' : 'fleet.md', Parc.rapportParc(REF, TX, s, etat.langue, evolution, dateTexte()), 'text/markdown');
+        } }),
+        h('button', { type: 'button', classe: 'secondaire', texte: P.telecharger_direction, onclick: function () {
+          telecharger(etat.langue === 'fr' ? 'direction-parc.md' : 'fleet-management.md', Parc.directionParc(REF, TX, s, etat.langue, dateTexte()), 'text/markdown');
+        } }),
+        h('button', { type: 'button', classe: 'secondaire', texte: P.telecharger_resultat, onclick: function () {
+          telecharger('parc-resultat.json', resultatJson, 'application/json');
+        } })
+      ]));
+      annonce.textContent = P.chiffres.replace('{n}', s.postes).replace('{k}', s.postesSansRouge).replace('{m}', s.scoreMedian === null ? '—' : s.scoreMedian);
+    }
+    var dossier = h('input', { type: 'file', id: 'parc-dossier', multiple: true, webkitdirectory: true, classe: 'cache', onchange: recevoirInventaires });
+    var fichiers = h('input', { type: 'file', id: 'parc-fichiers', multiple: true, accept: 'application/json,.json', classe: 'cache', onchange: recevoirInventaires });
+    section.appendChild(h('h2', { texte: P.page_titre }));
+    section.appendChild(h('p', { texte: P.page_intro }));
+    section.appendChild(h('div', { classe: 'navigation' }, [
+      h('label', { 'for': 'parc-dossier', classe: 'bouton principal', texte: P.choisir_dossier }), dossier,
+      h('label', { 'for': 'parc-fichiers', classe: 'bouton secondaire', texte: P.choisir_fichiers }), fichiers
+    ]));
+    section.appendChild(etatTexte);
+    section.appendChild(h('p', null, [h('label', { 'for': 'parc-org', texte: P.organisation_fichier }), h('br'),
+      h('input', { type: 'file', id: 'parc-org', accept: 'application/json,.json', onchange: recevoirUn('organisation') })]));
+    section.appendChild(h('p', null, [h('label', { 'for': 'parc-prec', texte: P.precedent_fichier }), h('br'),
+      h('input', { type: 'file', id: 'parc-prec', accept: 'application/json,.json', onchange: recevoirUn('precedent') })]));
+    section.appendChild(h('div', { classe: 'navigation' }, [
+      h('button', { type: 'button', classe: 'secondaire', texte: t('precedent'), onclick: function () { aller(0); } }),
+      h('button', { type: 'button', classe: 'principal', texte: P.calculer, onclick: calculer })
+    ]));
+    section.appendChild(resultat);
+    majEtat();
     return section;
   }
 

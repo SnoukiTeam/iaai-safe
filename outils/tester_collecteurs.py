@@ -243,6 +243,17 @@ class TestPariteWindows(unittest.TestCase):
         r = self.lancer_ps("--identifiant-pour", "PC-COMPTA.corp.local", "Paul", "--cle-parc", cle)
         self.assertEqual(r.stdout.strip(), collecte_poste.identifiant_poste(cle, "pc-compta", "paul"), r.stderr)
 
+    def test_mode_restreint_explique(self):
+        """Sous AppLocker / WDAC (mode restreint), le script s'arrête avec une explication, sans rien lire."""
+        env = dict(os.environ, __PSLockdownPolicy="4")
+        mode = subprocess.run([powershell(), "-NoProfile", "-Command", "$ExecutionContext.SessionState.LanguageMode"],
+                              capture_output=True, text=True, errors="replace", env=env).stdout.strip()
+        if mode != "ConstrainedLanguage":
+            self.skipTest("mode restreint non simulable ici : " + mode)
+        r = self.lancer_ps("--plan", env=env)
+        self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
+        self.assertIn("mode restreint", r.stdout)
+
     def test_lanceur_double_clic_annule(self):
         """Le lanceur .cmd montre le plan, demande l'accord ; sur « N », rien n'est lu ni écrit."""
         with tempfile.TemporaryDirectory() as d:

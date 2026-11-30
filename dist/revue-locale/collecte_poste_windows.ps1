@@ -7,6 +7,15 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --sortie inventaire.json
 #   powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --parc \\serveur\diagnostic-ia$ --cle-parc <clé>
 #   powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --identifiant-pour <MACHINE> <utilisateur> --cle-parc <clé>
+# Mode restreint de PowerShell (« Constrained Language », imposé par AppLocker ou WDAC aux scripts
+# non autorisés) : le script s'arrête proprement et explique quoi faire, sans rien lire.
+if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
+  Write-Output 'PowerShell est en mode restreint sur ce poste : la politique de sécurité n''autorise pas encore ce script.'
+  Write-Output 'Rien n''a été lu. Pour le service informatique : autorisez collecte_poste_windows.ps1 (signature avec le certificat'
+  Write-Output 'de code de l''entreprise, ou règle AppLocker / WDAC sur son empreinte ou sur C:\Program Files\diagnostic-ia\).'
+  Write-Output 'Un script autorisé par la politique s''exécute normalement. Autre possibilité : collecte_poste.py avec Python.'
+  exit 3
+}
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 $LONGUEUR_MAX = 60
