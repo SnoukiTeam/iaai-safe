@@ -10,7 +10,7 @@ ChatGPT, Claude, Copilot, Cursor… Savez-vous **quelle IA peut lire tous les fi
 
 Cet outil gratuit vous le dit en quelques minutes, **sans que rien ne quitte votre ordinateur**.
 
-### ⬇️ [Télécharger la revue de mon poste](https://github.com/SnoukiTeam/diagnostic-usages-ia/releases/latest/download/revue-locale.zip)
+### ⬇️ [Télécharger la revue de mon poste](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/revue-locale.zip)
 
 1. Décompressez le fichier.
 2. Double-cliquez sur **« Lancer la revue - Mac »** ou **« Lancer la revue - Windows »** (Linux : `lancer-revue-linux.sh`).
@@ -18,13 +18,13 @@ Cet outil gratuit vous le dit en quelques minutes, **sans que rien ne quitte vot
 
 **Rien à installer. Rien n'est envoyé.** Au premier lancement, votre ordinateur peut demander une confirmation, parce que le fichier vient d'Internet : sur Mac, clic droit › Ouvrir ; sur Windows, « Informations complémentaires › Exécuter quand même ».
 
-### 🏢 [Télécharger le kit entreprise (tout le parc)](https://github.com/SnoukiTeam/diagnostic-usages-ia/releases/latest/download/parc.zip)
+### 🏢 [Télécharger le kit entreprise (tout le parc)](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/parc.zip)
 
 Pour le service informatique : la revue de tous les postes en une fois avec Intune, Jamf ou une stratégie de groupe, sous identifiants pseudonymisés, puis la synthèse dans la page (rien à installer non plus). Guide : [`parc/DEPLOIEMENT.md`](parc/DEPLOIEMENT.md).
 
 Gratuit pour tous, y compris les groupes de sociétés ; seule contrepartie : la mention de la [licence](LICENCE.md). Ni avis juridique ni certification : un premier état des lieux, concret.
 
-*In English: [download the review of my computer](https://github.com/SnoukiTeam/diagnostic-usages-ia/releases/latest/download/revue-locale.zip), unzip, double-click the launcher for your system. Nothing to install, nothing is sent. [Company kit](https://github.com/SnoukiTeam/diagnostic-usages-ia/releases/latest/download/parc.zip).*
+*In English: [download the review of my computer](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/revue-locale.zip), unzip, double-click the launcher for your system. Nothing to install, nothing is sent. [Company kit](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/parc.zip).*
 
 ---
 
