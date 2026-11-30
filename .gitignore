@@ -10,3 +10,6 @@ node_modules/
 
 # Textes de communication en préparation (non publiés)
 communication/
+
+# App Mac fabriquée localement (signée), publiée dans les versions GitHub
+dist/mac/

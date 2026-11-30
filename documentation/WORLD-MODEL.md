@@ -25,6 +25,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 | Rapport en ligne de commande | `moteur/rapport.js` | Utilisé par le skill et l'équipe informatique | `revue.md`, résumé chiffré |
 | Preuves | `moteur/preuve.js` | Empreinte SHA-256 d'un document joint (jamais son contenu) | dossier de preuves |
 | Page | `page/app.js`, `page/textes.json` (FR/EN), `page/style.css`, `page/modele.html` | Interface hors ligne ; 12 écrans (accueil, revue, questions, résultat, direction, mobile, preuves, **synthèse de parc**…) | `dist/diagnostic.html` (un seul fichier, CSP par empreintes) |
+| App Mac signée | `outils/mac/lanceur.applescript`, `outils/signer-mac.sh`, `outils/mac/SIGNATURE.md` | App « Lancer la revue iaai safe » : plan, accord, revue, page ; signée Developer ID **snouki (AV96FHDKV5)**, notarisée par Apple | `dist/mac/iaai-safe-mac.dmg` (hors dépôt, publié dans les versions) |
 | Lanceurs | `lanceurs/Lancer la revue - Mac.command`, `Lancer la revue - Windows.cmd`, `lancer-revue-linux.sh` | Double-clic : plan, accord, revue, ouverture de la page | `inventaire.json` à côté |
 | Skill | `skill/SKILL.md`, `skill/format-saisie.md` | Conduite par un agent IA (Claude Code et autres) | `dist/skill/iaai-safe/` |
 | Kit entreprise | `parc/DEPLOIEMENT.md`, `parc/modeles/` (note salariés, consultation CSE, organisation.json) | Déploiement Jamf / Intune / GPO | `dist/parc/` |
@@ -92,7 +93,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 
 ## 8. Ce qui reste ouvert
 
-- Signature : Apple Developer ID (compte disponible) pour une petite app ou une image disque notarisée ; certificat Windows à acheter pour signer le `.ps1` (le `.cmd` ne peut pas être signé).
+- Signature Mac : certificat Developer ID Application créé le 30/11/2026 (expire le 30/12/2027) et app signée ; **reste à enregistrer les identifiants de notarisation** (`xcrun notarytool store-credentials iaai-safe-notarisation`, mot de passe pour app), puis `bash outils/signer-mac.sh` et publier le `.dmg`. Sauvegarder la clé privée (export .p12 depuis Trousseaux). Windows : certificat à acheter pour signer le `.ps1` (le `.cmd` ne peut pas être signé).
 - Redirection `iaaisafe.net` à vérifier ; dépôt de marque « iaai safe » (INPI) à décider ; logo : le « © » est encore un caractère de police (à vectoriser pour un usage imprimé).
 - Essai par double-clic sur un vrai Mac et un vrai PC ; publication LinkedIn (texte prêt, hors dépôt).
 - Relecture juridique des packs : écartée pour l'instant.

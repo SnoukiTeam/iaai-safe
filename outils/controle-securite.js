@@ -107,8 +107,8 @@ for (const f of ['collecteurs/collecte_poste.py', 'collecteurs/analyse_export.py
 
 // Lanceurs à double-cliquer : ils ne font que lancer le collecteur posé à côté d'eux, ouvrir la page
 // et le dossier. Aucun téléchargement, aucune élévation de droits, aucune fenêtre cachée, aucune suppression.
-for (const f of fs.readdirSync(path.join(RACINE, 'lanceurs'))) {
-  const texte = fs.readFileSync(path.join(RACINE, 'lanceurs', f), 'utf8');
+for (const f of fs.readdirSync(path.join(RACINE, 'lanceurs')).map((x) => 'lanceurs/' + x).concat(['outils/mac/lanceur.applescript'])) {
+  const texte = fs.readFileSync(path.join(RACINE, f), 'utf8');
   const INTERDITS_LANCEURS = [
     [/curl|wget|bitsadmin|certutil|Invoke-WebRequest|DownloadString|https?:\/\//i, 'téléchargement ou adresse web'],
     [/\bsudo\b|runas|Start-Process|-Verb/i, 'élévation de droits'],
@@ -117,10 +117,10 @@ for (const f of fs.readdirSync(path.join(RACINE, 'lanceurs'))) {
     [/\beval\b|\bsource\b|\bexec\b/, 'exécution dynamique']
   ];
   for (const [motif, nom] of INTERDITS_LANCEURS) {
-    if (motif.test(texte)) { console.error(`Interdit dans lanceurs/${f} : ${nom}`); problemes++; }
+    if (motif.test(texte)) { console.error(`Interdit dans ${f} : ${nom}`); problemes++; }
   }
   const lances = (texte.match(/collecte_poste(?:_macos\.js|_windows\.ps1|\.py)/g) || []);
-  if (!lances.length) { console.error(`lanceurs/${f} : ne lance aucun collecteur`); problemes++; }
+  if (!lances.length) { console.error(`${f} : ne lance aucun collecteur`); problemes++; }
 }
 
 // Le skill fabriqué ne doit contenir que les fichiers attendus (aucun binaire, aucun exécutable).
