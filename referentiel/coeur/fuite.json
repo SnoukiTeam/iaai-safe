@@ -1,0 +1,137 @@
+[
+  {
+    "id": "FUITE-01", "famille": "fuite", "poids": 3,
+    "texte": { "fr": "Existe-t-il une règle écrite qui dit quelles données peuvent être saisies dans une IA ?", "en": "Is there a written rule stating which data may be entered into an AI tool?" },
+    "aide": { "fr": "Par exemple un classement vert / orange / rouge des données, connu des équipes.", "en": "For example a green / amber / red data classification known to staff." },
+    "reponses": [
+      { "code": "oui-appliquee", "gravite": "vert", "texte": { "fr": "Oui, connue et appliquée", "en": "Yes, known and applied" } },
+      { "code": "oui-mal-connue", "gravite": "orange", "action": "ACT-REGLE-DONNEES", "texte": { "fr": "Oui, mais peu connue", "en": "Yes, but little known" } },
+      { "code": "non", "gravite": "rouge", "action": "ACT-REGLE-DONNEES", "texte": { "fr": "Non", "en": "No" } }
+    ],
+    "correspondances": ["ISO27701", "ISO42001", "OWASP-LLM02", "OCDE-VIE-PRIVEE"]
+  },
+  {
+    "id": "FUITE-02", "famille": "fuite", "poids": 3,
+    "texte": { "fr": "Des données clients, RH, de santé ou financières ont-elles déjà été collées dans un assistant IA ?", "en": "Have customer, HR, health or financial data ever been pasted into an AI assistant?" },
+    "aide": { "fr": "Le mode « Ce que l'IA sait déjà » permet de le mesurer sur l'historique exporté.", "en": "The 'What AI already knows' mode measures this on an exported history." },
+    "reponses": [
+      { "code": "non-verifie", "gravite": "vert", "texte": { "fr": "Non, et nous l'avons vérifié", "en": "No, and we checked" } },
+      { "code": "ne-sait-pas", "gravite": "orange", "action": "ACT-AUDIT-HISTORIQUE", "texte": { "fr": "Je ne sais pas", "en": "I don't know" } },
+      { "code": "oui", "gravite": "rouge", "action": "ACT-AUDIT-HISTORIQUE", "texte": { "fr": "Oui", "en": "Yes" } }
+    ],
+    "correspondances": ["OWASP-LLM02", "ISO27701"]
+  },
+  {
+    "id": "FUITE-03", "famille": "fuite", "poids": 3,
+    "texte": { "fr": "Des IA sont-elles connectées à la messagerie, aux espaces de fichiers ou au CRM ?", "en": "Are AI tools connected to email, file storage or the CRM?" },
+    "aide": { "fr": "Un connecteur donne souvent accès à bien plus que ce dont la tâche a besoin.", "en": "A connector often grants far more access than the task needs." },
+    "reponses": [
+      { "code": "non", "gravite": "na", "texte": { "fr": "Non, aucun connecteur", "en": "No connectors" } },
+      { "code": "oui-limite", "gravite": "vert", "texte": { "fr": "Oui, limités au strict nécessaire et revus", "en": "Yes, limited to what is needed and reviewed" } },
+      { "code": "ne-sait-pas", "gravite": "orange", "action": "ACT-CONNECTEURS", "texte": { "fr": "Je ne sais pas", "en": "I don't know" } },
+      { "code": "oui-large", "gravite": "rouge", "action": "ACT-CONNECTEURS", "texte": { "fr": "Oui, avec un accès large", "en": "Yes, with broad access" } }
+    ],
+    "correspondances": ["OWASP-LLM06", "ISO42001", "RGPD-PRINCIPE-MINIMISATION"]
+  },
+  {
+    "id": "FUITE-04", "famille": "fuite", "poids": 2,
+    "texte": { "fr": "Qui peut installer des outils IA tiers (extensions, serveurs MCP, plugins) ?", "en": "Who can install third-party AI tools (extensions, MCP servers, plugins)?" },
+    "aide": { "fr": "Un outil tiers malveillant peut ordonner à un agent d'envoyer des données ailleurs.", "en": "A malicious third-party tool can instruct an agent to send data elsewhere." },
+    "reponses": [
+      { "code": "liste-approuvee", "gravite": "vert", "texte": { "fr": "Seulement des outils d'une liste approuvée", "en": "Only tools from an approved list" } },
+      { "code": "controle-partiel", "gravite": "orange", "action": "ACT-OUTILS-TIERS", "texte": { "fr": "Quelques contrôles, sans liste", "en": "Some checks, no list" } },
+      { "code": "libre", "gravite": "rouge", "action": "ACT-OUTILS-TIERS", "texte": { "fr": "Chacun installe librement", "en": "Anyone installs freely" } }
+    ],
+    "correspondances": ["OWASP-LLM03", "ISO27001"]
+  },
+  {
+    "id": "FUITE-05", "famille": "fuite", "poids": 3,
+    "texte": { "fr": "L'usage de vos conversations pour entraîner les modèles est-il désactivé chez vos fournisseurs ?", "en": "Is the use of your conversations for model training turned off with your providers?" },
+    "aide": { "fr": "Ce réglage se trouve dans les paramètres de confidentialité de chaque outil, et change souvent.", "en": "This setting lives in each tool's privacy settings and changes often." },
+    "reponses": [
+      { "code": "desactive-partout", "gravite": "vert", "texte": { "fr": "Oui, vérifié partout", "en": "Yes, checked everywhere" } },
+      { "code": "partiel", "gravite": "orange", "action": "ACT-REGLAGES-FOURNISSEURS", "texte": { "fr": "Pour certains outils seulement", "en": "For some tools only" } },
+      { "code": "jamais-verifie", "gravite": "rouge", "action": "ACT-REGLAGES-FOURNISSEURS", "texte": { "fr": "Jamais vérifié", "en": "Never checked" } }
+    ],
+    "correspondances": ["OWASP-LLM02", "SECRET-AFFAIRES"]
+  },
+  {
+    "id": "FUITE-06", "famille": "fuite", "poids": 2,
+    "texte": { "fr": "Les liens de partage de conversations IA sont-ils encadrés ?", "en": "Are AI conversation share links controlled?" },
+    "aide": { "fr": "Un lien de partage peut devenir public et être indexé par les moteurs de recherche.", "en": "A share link can become public and be indexed by search engines." },
+    "reponses": [
+      { "code": "encadres", "gravite": "vert", "texte": { "fr": "Désactivés ou encadrés", "en": "Disabled or controlled" } },
+      { "code": "sans-regle", "gravite": "orange", "action": "ACT-LIENS-PARTAGE", "texte": { "fr": "Utilisés sans règle", "en": "Used without rules" } },
+      { "code": "ne-sait-pas", "gravite": "orange", "action": "ACT-LIENS-PARTAGE", "texte": { "fr": "Je ne sais pas", "en": "I don't know" } }
+    ],
+    "correspondances": ["OWASP-LLM02"]
+  },
+  {
+    "id": "FUITE-07", "famille": "fuite", "poids": 3,
+    "texte": { "fr": "Des comptes IA personnels sont-ils utilisés pour le travail ?", "en": "Are personal AI accounts used for work?" },
+    "aide": { "fr": "Un compte personnel échappe à tout contrat entre l'entreprise et le fournisseur.", "en": "A personal account sits outside any contract between the organisation and the provider." },
+    "reponses": [
+      { "code": "non", "gravite": "vert", "texte": { "fr": "Non, uniquement des comptes professionnels", "en": "No, work accounts only" } },
+      { "code": "tolere", "gravite": "orange", "action": "ACT-COMPTES-PRO", "texte": { "fr": "C'est toléré", "en": "It is tolerated" } },
+      { "code": "courant", "gravite": "rouge", "action": "ACT-COMPTES-PRO", "texte": { "fr": "C'est courant", "en": "It is common" } }
+    ],
+    "correspondances": ["ISO42001", "OWASP-LLM02"]
+  },
+  {
+    "id": "FUITE-08", "famille": "fuite", "poids": 2,
+    "texte": { "fr": "Des extensions de navigateur IA lisent-elles les pages ouvertes au travail ?", "en": "Do AI browser extensions read the pages opened at work?" },
+    "aide": { "fr": "Une extension IA peut lire tout ce qui s'affiche : messagerie, CRM, banque.", "en": "An AI extension can read everything on screen: email, CRM, banking." },
+    "reponses": [
+      { "code": "aucune-ou-approuvees", "gravite": "vert", "texte": { "fr": "Aucune, ou seulement des extensions approuvées", "en": "None, or approved ones only" } },
+      { "code": "non-verifiees", "gravite": "orange", "action": "ACT-EXTENSIONS", "texte": { "fr": "Quelques-unes, non vérifiées", "en": "Some, not checked" } },
+      { "code": "ne-sait-pas", "gravite": "orange", "action": "ACT-EXTENSIONS", "texte": { "fr": "Je ne sais pas", "en": "I don't know" } }
+    ],
+    "correspondances": ["OWASP-LLM02", "ISO27001"]
+  },
+  {
+    "id": "FUITE-09", "famille": "fuite", "poids": 2,
+    "texte": { "fr": "Sur les smartphones utilisés pour le travail, les claviers IA et l'enregistrement d'appels sont-ils encadrés ?", "en": "On phones used for work, are AI keyboards and call recording controlled?" },
+    "aide": { "fr": "Un clavier IA voit tout ce qui est tapé ; enregistrer un appel exige le consentement des personnes.", "en": "An AI keyboard sees everything typed; recording a call requires consent." },
+    "reponses": [
+      { "code": "encadre", "gravite": "vert", "texte": { "fr": "Oui, encadrés", "en": "Yes, controlled" } },
+      { "code": "non-encadre", "gravite": "orange", "action": "ACT-MOBILE", "texte": { "fr": "Non encadrés", "en": "Not controlled" } },
+      { "code": "ne-sait-pas", "gravite": "orange", "action": "ACT-MOBILE", "texte": { "fr": "Je ne sais pas", "en": "I don't know" } }
+    ],
+    "correspondances": ["ISO27701", "OCDE-VIE-PRIVEE"]
+  },
+  {
+    "id": "FUITE-10", "famille": "fuite", "poids": 3,
+    "texte": { "fr": "Un agent IA peut-il à la fois lire des données internes, lire des contenus venus de l'extérieur (courriels, web) et envoyer quelque chose vers l'extérieur ?", "en": "Can an AI agent both read internal data, read outside content (emails, web) and send something outside?" },
+    "aide": { "fr": "C'est la règle des trois éléments : réunis, ils rendent une fuite possible par simple consigne cachée.", "en": "This is the three-element rule: together they make a leak possible through a single hidden instruction." },
+    "reponses": [
+      { "code": "non", "gravite": "vert", "texte": { "fr": "Non", "en": "No" } },
+      { "code": "pas-d-agent", "gravite": "na", "texte": { "fr": "Nous n'utilisons pas d'agent", "en": "We use no agents" } },
+      { "code": "ne-sait-pas", "gravite": "orange", "action": "ACT-TROIS-ELEMENTS", "texte": { "fr": "Je ne sais pas", "en": "I don't know" } },
+      { "code": "oui", "gravite": "rouge", "action": "ACT-TROIS-ELEMENTS", "texte": { "fr": "Oui", "en": "Yes" } }
+    ],
+    "correspondances": ["OWASP-LLM01", "OWASP-LLM06", "ISO42001"]
+  },
+  {
+    "id": "FUITE-11", "famille": "fuite", "poids": 2,
+    "texte": { "fr": "Les contenus produits par l'IA sont-ils relus avant publication pour retirer les données personnelles ?", "en": "Is AI-generated content reviewed before publication to remove personal data?" },
+    "aide": null,
+    "reponses": [
+      { "code": "pas-de-publication", "gravite": "na", "texte": { "fr": "Nous ne publions pas de contenus produits par IA", "en": "We publish no AI-generated content" } },
+      { "code": "toujours", "gravite": "vert", "texte": { "fr": "Toujours", "en": "Always" } },
+      { "code": "parfois", "gravite": "orange", "action": "ACT-RELECTURE-PUBLICATION", "texte": { "fr": "Parfois", "en": "Sometimes" } },
+      { "code": "jamais", "gravite": "rouge", "action": "ACT-RELECTURE-PUBLICATION", "texte": { "fr": "Jamais", "en": "Never" } }
+    ],
+    "correspondances": ["OWASP-LLM02", "OCDE-VIE-PRIVEE"]
+  },
+  {
+    "id": "FUITE-12", "famille": "fuite", "poids": 2,
+    "texte": { "fr": "Existe-t-il un plan de réaction si des données ont fuité par une IA ?", "en": "Is there a response plan if data has leaked through an AI tool?" },
+    "aide": { "fr": "Qui prévenir, quoi documenter, comment supprimer les données chez le fournisseur, dans quels délais.", "en": "Who to alert, what to document, how to delete data at the provider, and by when." },
+    "reponses": [
+      { "code": "oui-teste", "gravite": "vert", "texte": { "fr": "Oui, et testé", "en": "Yes, and tested" } },
+      { "code": "oui-non-teste", "gravite": "orange", "action": "ACT-PLAN-FUITE", "texte": { "fr": "Oui, jamais testé", "en": "Yes, never tested" } },
+      { "code": "non", "gravite": "rouge", "action": "ACT-PLAN-FUITE", "texte": { "fr": "Non", "en": "No" } }
+    ],
+    "correspondances": ["ISO27001", "ISO27701"]
+  }
+]

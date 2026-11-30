@@ -1,0 +1,82 @@
+{
+  "champs": {
+    "nom": { "type": "texte", "libelle": { "fr": "Nom de l'usage", "en": "Use name" }, "exemple": { "fr": "Compte rendu hebdomadaire", "en": "Weekly report" } },
+    "outil": { "type": "texte", "libelle": { "fr": "Outil IA utilisé", "en": "AI tool used" }, "exemple": { "fr": "ChatGPT, Copilot, Claude, modèle local…", "en": "ChatGPT, Copilot, Claude, local model…" } },
+    "offre": { "type": "choix", "libelle": { "fr": "Type d'offre", "en": "Plan type" }, "valeurs": {
+      "grand-public": { "fr": "Grand public (gratuit ou individuel)", "en": "Consumer (free or individual)" },
+      "entreprise": { "fr": "Offre entreprise avec contrat", "en": "Business plan with contract" },
+      "local": { "fr": "Modèle installé en interne", "en": "Model hosted in-house" },
+      "inconnue": { "fr": "Je ne sais pas", "en": "I don't know" } } },
+    "donnees": { "type": "choix", "libelle": { "fr": "Données les plus sensibles utilisées", "en": "Most sensitive data used" }, "valeurs": {
+      "vert": { "fr": "Vert : public", "en": "Green: public" },
+      "orange": { "fr": "Orange : interne ou personnel courant", "en": "Amber: internal or ordinary personal" },
+      "rouge": { "fr": "Rouge : sensible", "en": "Red: sensitive" } } },
+    "compte": { "type": "choix", "libelle": { "fr": "Compte utilisé", "en": "Account used" }, "valeurs": {
+      "pro": { "fr": "Professionnel", "en": "Work" },
+      "perso": { "fr": "Personnel", "en": "Personal" } } },
+    "entrainement": { "type": "choix", "libelle": { "fr": "Entraînement sur vos données", "en": "Training on your data" }, "valeurs": {
+      "desactive": { "fr": "Désactivé", "en": "Turned off" },
+      "actif": { "fr": "Actif", "en": "On" },
+      "inconnu": { "fr": "Je ne sais pas", "en": "I don't know" } } },
+    "contenuExterne": { "type": "oui-non", "libelle": { "fr": "Lit des contenus venus de l'extérieur (courriels, web, documents reçus)", "en": "Reads outside content (emails, web, received documents)" } },
+    "sortieExterne": { "type": "oui-non", "libelle": { "fr": "Peut envoyer ou publier vers l'extérieur", "en": "Can send or publish outside" } },
+    "controleHumain": { "type": "oui-non", "libelle": { "fr": "Un humain vérifie le résultat avant usage", "en": "A person checks the output before use" } },
+    "plafondBudget": { "type": "oui-non", "libelle": { "fr": "Un plafond de dépense est fixé", "en": "A spending cap is set" } }
+  },
+  "regles": [
+    {
+      "id": "U-TROIS-ELEMENTS", "famille": "fuite", "poids": 3, "gravite": "rouge", "action": "ACT-TROIS-ELEMENTS",
+      "declencheur": { "tous": [ { "champ": "donnees", "dans": ["orange", "rouge"] }, { "champ": "contenuExterne", "egal": true }, { "champ": "sortieExterne", "egal": true } ] },
+      "texte": { "fr": "Réunit les trois éléments d'une fuite : données internes, contenu extérieur et sortie vers l'extérieur.", "en": "Combines the three elements of a leak: internal data, outside content and outbound channel." },
+      "correspondances": ["OWASP-LLM01", "OWASP-LLM06"]
+    },
+    {
+      "id": "U-ROUGE-HORS-LOCAL", "famille": "fuite", "poids": 3, "gravite": "rouge", "action": "ACT-ROUGE-LOCAL",
+      "applicable": { "champ": "donnees", "egal": "rouge" },
+      "declencheur": { "non": { "champ": "offre", "egal": "local" } },
+      "texte": { "fr": "Données sensibles (rouge) envoyées à un modèle externe.", "en": "Sensitive (red) data sent to an external model." },
+      "correspondances": ["RGPD-ART9", "SECRET-AFFAIRES"]
+    },
+    {
+      "id": "U-ORANGE-GRAND-PUBLIC", "famille": "donnees", "poids": 3, "gravite": "rouge", "action": "ACT-OFFRE-ENTREPRISE",
+      "applicable": { "champ": "donnees", "egal": "orange" },
+      "declencheur": { "champ": "offre", "dans": ["grand-public", "inconnue"] },
+      "texte": { "fr": "Données personnelles ou internes dans une offre sans contrat d'entreprise.", "en": "Personal or internal data in a plan without a business contract." },
+      "correspondances": ["RGPD-ART28"]
+    },
+    {
+      "id": "U-COMPTE-PERSO", "famille": "fuite", "poids": 2, "gravite": "rouge", "action": "ACT-COMPTES-PRO",
+      "applicable": { "champ": "donnees", "dans": ["orange", "rouge"] },
+      "declencheur": { "champ": "compte", "egal": "perso" },
+      "texte": { "fr": "Compte personnel utilisé avec des données de l'organisation.", "en": "Personal account used with organisational data." },
+      "correspondances": ["ISO42001"]
+    },
+    {
+      "id": "U-ENTRAINEMENT", "famille": "fuite", "poids": 2, "gravite": "orange", "action": "ACT-REGLAGES-FOURNISSEURS",
+      "applicable": { "tous": [ { "champ": "donnees", "dans": ["orange", "rouge"] }, { "non": { "champ": "offre", "egal": "local" } } ] },
+      "declencheur": { "champ": "entrainement", "dans": ["actif", "inconnu"] },
+      "texte": { "fr": "Entraînement sur vos données actif ou non vérifié.", "en": "Training on your data on or unchecked." },
+      "correspondances": ["OWASP-LLM02"]
+    },
+    {
+      "id": "U-SANS-CONTROLE", "famille": "regles", "poids": 2, "gravite": "orange", "action": "ACT-POINT-CONTROLE",
+      "applicable": { "champ": "sortieExterne", "egal": true },
+      "declencheur": { "champ": "controleHumain", "egal": false },
+      "texte": { "fr": "Résultat envoyé à l'extérieur sans vérification humaine.", "en": "Output sent outside without human review." },
+      "correspondances": ["OWASP-LLM09"]
+    },
+    {
+      "id": "U-SANS-PLAFOND", "famille": "budget", "poids": 1, "gravite": "orange", "action": "ACT-PLAFONDS",
+      "declencheur": { "champ": "plafondBudget", "egal": false },
+      "texte": { "fr": "Aucun plafond de dépense.", "en": "No spending cap." },
+      "correspondances": ["OWASP-LLM10"]
+    }
+  ],
+  "decisions": [
+    { "decision": "arreter", "si_regles": ["U-TROIS-ELEMENTS", "U-ROUGE-HORS-LOCAL"],
+      "texte": { "fr": "Arrêter tant que ce n'est pas corrigé", "en": "Stop until fixed" } },
+    { "decision": "reduire", "si_gravite_min": "rouge", "ou_oranges_min": 2,
+      "texte": { "fr": "Réduire : garder l'usage en corrigeant", "en": "Reduce: keep the use while fixing it" } },
+    { "decision": "garder", "texte": { "fr": "Garder", "en": "Keep" } }
+  ]
+}

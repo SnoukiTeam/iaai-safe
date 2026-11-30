@@ -1,0 +1,91 @@
+// Vérifie la cohérence du référentiel. Sort en erreur au premier problème listé.
+'use strict';
+const { compiler } = require('./compiler');
+
+function valider(ref) {
+  const erreurs = [];
+  const err = (m) => erreurs.push(m);
+  const bilingue = (o, ou) => {
+    if (!o || typeof o.fr !== 'string' || typeof o.en !== 'string' || !o.fr || !o.en) err(`Texte fr/en manquant : ${ou}`);
+  };
+  const familles = new Set(ref.meta.familles.map((f) => f.id));
+  const gravites = new Set(Object.keys(ref.meta.gravites));
+  const ids = new Set();
+
+  for (const q of ref.questions) {
+    if (ids.has(q.id)) err(`Identifiant en double : ${q.id}`);
+    ids.add(q.id);
+    if (!familles.has(q.famille)) err(`${q.id} : famille inconnue ${q.famille}`);
+    if (!(q.poids >= 1 && q.poids <= 3)) err(`${q.id} : poids hors de 1 à 3`);
+    bilingue(q.texte, `${q.id}.texte`);
+    if (q.aide !== null && q.aide !== undefined) bilingue(q.aide, `${q.id}.aide`);
+    const codes = new Set();
+    if (!q.reponses || q.reponses.length < 2) err(`${q.id} : au moins deux réponses`);
+    let aUnVert = false;
+    for (const r of q.reponses || []) {
+      if (codes.has(r.code)) err(`${q.id} : code en double ${r.code}`);
+      codes.add(r.code);
+      if (!gravites.has(r.gravite)) err(`${q.id}/${r.code} : gravité inconnue`);
+      if (r.gravite === 'vert') aUnVert = true;
+      if ((r.gravite === 'rouge' || r.gravite === 'orange') && !r.action) err(`${q.id}/${r.code} : action manquante`);
+      if (r.action && !ref.actions[r.action]) err(`${q.id}/${r.code} : action inconnue ${r.action}`);
+      bilingue(r.texte, `${q.id}/${r.code}`);
+    }
+    if (!aUnVert) err(`${q.id} : aucune réponse « maîtrisé »`);
+    for (const c of q.correspondances || []) if (!ref.correspondances[c]) err(`${q.id} : correspondance inconnue ${c}`);
+  }
+
+  const champs = new Set(Object.keys(ref.usages.champs));
+  const verifierCond = (c, ou) => {
+    if (!c) return;
+    if (c.tous) return c.tous.forEach((x) => verifierCond(x, ou));
+    if (c.un_de) return c.un_de.forEach((x) => verifierCond(x, ou));
+    if (c.non) return verifierCond(c.non, ou);
+    if (!champs.has(c.champ)) err(`${ou} : champ inconnu ${c.champ}`);
+  };
+  for (const r of ref.usages.regles) {
+    if (ids.has(r.id)) err(`Identifiant en double : ${r.id}`);
+    ids.add(r.id);
+    if (!familles.has(r.famille)) err(`${r.id} : famille inconnue`);
+    if (!ref.actions[r.action]) err(`${r.id} : action inconnue ${r.action}`);
+    verifierCond(r.applicable, r.id);
+    verifierCond(r.declencheur, r.id);
+    bilingue(r.texte, r.id);
+    for (const c of r.correspondances || []) if (!ref.correspondances[c]) err(`${r.id} : correspondance inconnue ${c}`);
+  }
+
+  for (const [id, a] of Object.entries(ref.actions)) {
+    bilingue(a.titre, `${id}.titre`);
+    bilingue(a.detail, `${id}.detail`);
+  }
+
+  for (const id of Object.keys(ref.packs.index.packs)) {
+    const p = ref.packs[id];
+    if (!p) { err(`Pack manquant : ${id}`); continue; }
+    bilingue(p.avertissement, `pack ${id}`);
+    for (const q of p.questions) {
+      if (ids.has(q.id)) err(`Identifiant en double : ${q.id}`);
+      ids.add(q.id);
+      bilingue(q.texte, q.id);
+      bilingue(q.action, `${q.id}.action`);
+      for (const r of q.reponses) {
+        if (!gravites.has(r.gravite)) err(`${q.id}/${r.code} : gravité inconnue`);
+        bilingue(r.texte, `${q.id}/${r.code}`);
+      }
+    }
+  }
+  return erreurs;
+}
+
+if (require.main === module) {
+  const ref = compiler();
+  const erreurs = valider(ref);
+  if (erreurs.length) {
+    console.error(`Référentiel invalide (${erreurs.length} erreur(s)) :`);
+    erreurs.forEach((e) => console.error('  - ' + e));
+    process.exit(1);
+  }
+  console.log(`Référentiel valide : ${ref.questions.length} questions, ${ref.usages.regles.length} règles d'usage, ${Object.keys(ref.actions).length} actions, ${Object.keys(ref.packs.index.packs).length} packs.`);
+}
+
+module.exports = { valider };

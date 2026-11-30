@@ -1,0 +1,5 @@
+# Document de cadrage interne : stratégie, marque, modèle économique. Non publié.
+CADRAGE.md
+.DS_Store
+node_modules/
+*.log

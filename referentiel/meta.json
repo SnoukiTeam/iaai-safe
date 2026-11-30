@@ -1,0 +1,77 @@
+{
+  "version": "0.1.0-phase0",
+  "statut": {
+    "fr": "Version de travail, non relue par un juriste. Ne constitue pas un conseil juridique.",
+    "en": "Working draft, not yet reviewed by a lawyer. Not legal advice."
+  },
+  "gravites": {
+    "vert": { "valeur": 1, "libelle": { "fr": "Maîtrisé", "en": "Under control" } },
+    "orange": { "valeur": 0.5, "libelle": { "fr": "À surveiller", "en": "Watch" } },
+    "rouge": { "valeur": 0, "libelle": { "fr": "Danger", "en": "Danger" } },
+    "na": { "valeur": null, "libelle": { "fr": "Non concerné", "en": "Not applicable" } }
+  },
+  "familles": [
+    { "id": "fuite", "multiplicateur": 2, "ordre": 1, "libelle": { "fr": "Fuite de données", "en": "Data leakage" } },
+    { "id": "donnees", "multiplicateur": 2, "ordre": 2, "libelle": { "fr": "Données personnelles", "en": "Personal data" } },
+    { "id": "gouvernance", "multiplicateur": 1, "ordre": 3, "libelle": { "fr": "Gouvernance", "en": "Governance" } },
+    { "id": "regles", "multiplicateur": 1, "ordre": 4, "libelle": { "fr": "Règles métier et contrôle", "en": "Business rules and checks" } },
+    { "id": "dependance", "multiplicateur": 1, "ordre": 5, "libelle": { "fr": "Dépendance fournisseur", "en": "Vendor dependence" } },
+    { "id": "budget", "multiplicateur": 1, "ordre": 6, "libelle": { "fr": "Budget et coût par résultat", "en": "Budget and cost per result" } },
+    { "id": "propriete", "multiplicateur": 1, "ordre": 7, "libelle": { "fr": "Propriété et secrets", "en": "Ownership and secrets" } }
+  ],
+  "score": {
+    "description": {
+      "fr": "Chaque réponse vaut 1 (maîtrisé), 0,5 (à surveiller) ou 0 (danger), pondérée par le poids de la question. Le score d'une famille est la moyenne pondérée de ses réponses, sur 100. Le score global est la moyenne des familles, la fuite de données et les données personnelles comptant double. Les réponses « non concerné » et les questions sans réponse sont exclues. Le score est calculé uniquement sur le cœur universel, jamais sur les packs pays.",
+      "en": "Each answer is worth 1 (under control), 0.5 (watch) or 0 (danger), weighted by the question weight. A family score is the weighted average of its answers, out of 100. The overall score is the average of the families, with data leakage and personal data counting double. 'Not applicable' answers and unanswered questions are excluded. The score uses the universal core only, never country packs."
+    },
+    "plafonds": [
+      {
+        "id": "PLAFOND-FUITE-DONNEES",
+        "gravite": "rouge", "min": 1, "familles": ["fuite", "donnees"],
+        "plafond": 49,
+        "explication": {
+          "fr": "Au moins un danger rouge en fuite de données ou en données personnelles : le score est plafonné à 49, quel que soit le reste.",
+          "en": "At least one red danger in data leakage or personal data: the score is capped at 49, whatever the rest."
+        }
+      },
+      {
+        "id": "PLAFOND-AUTRE",
+        "gravite": "rouge", "min": 1, "familles": ["gouvernance", "regles", "dependance", "budget", "propriete"],
+        "plafond": 69,
+        "explication": {
+          "fr": "Au moins un danger rouge dans une autre famille : le score est plafonné à 69.",
+          "en": "At least one red danger in another family: the score is capped at 69."
+        }
+      },
+      {
+        "id": "PLAFOND-ORANGES-FUITE-DONNEES",
+        "gravite": "orange", "min": 3, "familles": ["fuite", "donnees"],
+        "plafond": 79,
+        "explication": {
+          "fr": "Au moins trois points à surveiller en fuite de données ou en données personnelles : le score est plafonné à 79, sous le niveau « Solide ».",
+          "en": "At least three watch points in data leakage or personal data: the score is capped at 79, below the 'Solid' level."
+        }
+      }
+    ],
+    "niveaux": [
+      { "min": 80, "id": "solide", "libelle": { "fr": "Solide", "en": "Solid" } },
+      { "min": 60, "id": "fragile", "libelle": { "fr": "Fragile", "en": "Fragile" } },
+      { "min": 40, "id": "expose", "libelle": { "fr": "Exposé", "en": "Exposed" } },
+      { "min": 0, "id": "critique", "libelle": { "fr": "Critique", "en": "Critical" } }
+    ]
+  },
+  "plan": {
+    "semaines": [
+      { "semaine": 1, "regle": "rouge dans fuite ou donnees" },
+      { "semaine": 2, "regle": "autres rouges" },
+      { "semaine": 3, "regle": "orange dans fuite ou donnees" },
+      { "semaine": 4, "regle": "autres oranges" }
+    ],
+    "actions_prioritaires": 3
+  },
+  "classement_donnees": {
+    "vert": { "fr": "Public : informations déjà publiées ou publiables.", "en": "Public: information already published or publishable." },
+    "orange": { "fr": "Interne ou personnel courant : documents internes, noms, courriels, adresses.", "en": "Internal or ordinary personal: internal documents, names, emails, addresses." },
+    "rouge": { "fr": "Sensible : santé, numéro d'identification national, données bancaires, RH, secrets d'affaires, données clients stratégiques.", "en": "Sensitive: health, national ID numbers, bank data, HR data, trade secrets, strategic customer data." }
+  }
+}

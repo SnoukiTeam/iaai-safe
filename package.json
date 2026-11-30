@@ -1,0 +1,15 @@
+{
+  "name": "diagnostic-usages-ia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Diagnostic ouvert des usages de l'IA : révéler les dangers, piloter chaque usage. Hors ligne, rien ne sort.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "valider": "node outils/valider.js",
+    "test": "node outils/tester.js",
+    "construire": "node outils/construire.js",
+    "securite": "node outils/controle-securite.js",
+    "tout": "node outils/valider.js && node outils/tester.js && node outils/construire.js && node outils/controle-securite.js"
+  }
+}

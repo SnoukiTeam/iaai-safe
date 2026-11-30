@@ -1,0 +1,26 @@
+{
+  "packs": {
+    "ue": {
+      "fichier": "ue.json",
+      "maturite": "projet",
+      "pays": ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE"]
+    },
+    "generique": { "fichier": "generique.json", "maturite": "generique", "pays": [] }
+  },
+  "a_venir": {
+    "US": { "fr": "États-Unis", "en": "United States" },
+    "GB": { "fr": "Royaume-Uni", "en": "United Kingdom" },
+    "CH": { "fr": "Suisse", "en": "Switzerland" },
+    "CA": { "fr": "Canada", "en": "Canada" }
+  },
+  "maturites": {
+    "relu": { "fr": "Relu par un juriste du territoire", "en": "Reviewed by a local lawyer" },
+    "communautaire": { "fr": "Proposé par la communauté, en attente de relecture", "en": "Community contribution, awaiting review" },
+    "projet": { "fr": "Projet de travail, non relu par un juriste", "en": "Working draft, not reviewed by a lawyer" },
+    "generique": { "fr": "Aucun droit local appliqué : principes universels seulement", "en": "No local law applied: universal principles only" }
+  },
+  "message_a_venir": {
+    "fr": "Un pack dédié à ce pays est prévu mais pas encore disponible. Le diagnostic applique le cœur universel ; faites vérifier vos obligations locales par un juriste.",
+    "en": "A dedicated pack for this country is planned but not yet available. The diagnostic applies the universal core; have your local obligations checked by a lawyer."
+  }
+}

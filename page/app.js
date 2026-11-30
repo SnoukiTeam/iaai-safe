@@ -1,0 +1,457 @@
+/*
+ * Interface du diagnostic. Aucun accès réseau : la page déclare une politique
+ * de sécurité (CSP) qui interdit toute connexion sortante.
+ * Tout texte venant de l'utilisateur ou d'un fichier importé est inséré avec
+ * textContent, jamais comme HTML.
+ */
+(function () {
+  'use strict';
+  var REF = window.REFERENTIEL;
+  var TX = window.TEXTES;
+  var Moteur = window.Moteur;
+  var PAYS = ['FR','BE','LU','DE','AT','NL','IT','ES','PT','IE','DK','SE','FI','PL','CZ','SK','SI','HR','HU','RO','BG','GR','CY','MT','EE','LV','LT',
+    'US','CA','GB','CH','NO','MA','DZ','TN','SN','CI','CM','BR','MX','IN','JP','KR','SG','AU','ZA','NG','AE'];
+
+  var etat = {
+    langue: (navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en',
+    etape: 0,
+    saisie: { profil: { pays: '', taille: '', secteur: '' }, reponses: {}, usages: [], packReponses: {} },
+    resultat: null
+  };
+
+  // ---------- utilitaires ----------
+  function t(cle) { return TX[etat.langue][cle]; }
+  function tf(cle, vars) {
+    return String(t(cle)).replace(/\{(\w+)\}/g, function (_, k) { return vars[k] === undefined ? '' : String(vars[k]); });
+  }
+  function L(o) { return o ? (o[etat.langue] || o.fr || '') : ''; }
+  function h(tag, attrs, enfants) {
+    var el = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'texte') el.textContent = v;
+      else if (k === 'classe') el.className = v;
+      else if (k.indexOf('on') === 0) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    });
+    (enfants || []).forEach(function (c) { if (c) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return el;
+  }
+  function nomPays(code) {
+    try { return new Intl.DisplayNames([etat.langue], { type: 'region' }).of(code) || code; } catch (e) { return code; }
+  }
+  function famille(id) { return REF.meta.familles.filter(function (f) { return f.id === id; })[0]; }
+  function packCourant() { return Moteur.choisirPack(REF, etat.saisie.profil.pays); }
+  function questionsPack() {
+    var p = REF.packs[packCourant().id];
+    var pays = String(etat.saisie.profil.pays || '').toUpperCase();
+    return p.questions.filter(function (q) { return !q.pays || q.pays.indexOf(pays) !== -1; });
+  }
+  var compteurId = 0;
+  function nouvelId(p) { compteurId++; return p + '-' + compteurId; }
+
+  // ---------- squelette ----------
+  var racine = document.getElementById('app');
+  var annonce = document.getElementById('annonce');
+
+  function rendre() {
+    document.documentElement.lang = etat.langue;
+    document.title = t('titre');
+    racine.textContent = '';
+    racine.appendChild(entete());
+    racine.appendChild(fil());
+    var main = h('main', { id: 'contenu', tabindex: '-1' });
+    var vues = [vueAccueil, vueProfil, vueQuestions, vueUsages, vueObligations, vueResultat];
+    main.appendChild(vues[etat.etape]());
+    racine.appendChild(main);
+  }
+
+  function aller(etape) {
+    etat.etape = etape;
+    if (etape === 5) etat.resultat = Moteur.evaluer(REF, etat.saisie);
+    rendre();
+    var main = document.getElementById('contenu');
+    if (main) main.focus();
+    annonce.textContent = t('etapes')[etape];
+    window.scrollTo(0, 0);
+  }
+
+  function entete() {
+    return h('header', { classe: 'entete' }, [
+      h('div', null, [
+        h('p', { classe: 'provisoire', texte: t('nom_provisoire') }),
+        h('h1', { texte: t('titre') }),
+        h('p', { classe: 'sous-titre', texte: t('sous_titre') })
+      ]),
+      h('button', { type: 'button', classe: 'lien', texte: t('langue_autre'), lang: etat.langue === 'fr' ? 'en' : 'fr',
+        onclick: function () { etat.langue = etat.langue === 'fr' ? 'en' : 'fr'; aller(etat.etape); } })
+    ]);
+  }
+
+  function fil() {
+    var ol = h('ol', { classe: 'fil' });
+    t('etapes').forEach(function (nom, i) {
+      ol.appendChild(h('li', { classe: i === etat.etape ? 'actif' : (i < etat.etape ? 'fait' : ''), 'aria-current': i === etat.etape ? 'step' : null, texte: nom }));
+    });
+    return h('nav', { 'aria-label': t('etapes_label') }, [ol]);
+  }
+
+  function navigation(precedent, suivant, libelleSuivant) {
+    return h('div', { classe: 'navigation' }, [
+      precedent !== null ? h('button', { type: 'button', classe: 'secondaire', texte: t('precedent'), onclick: function () { aller(precedent); } }) : h('span'),
+      suivant !== null ? h('button', { type: 'button', classe: 'principal', texte: libelleSuivant || t('suivant'), onclick: function () { aller(suivant); } }) : null
+    ]);
+  }
+
+  // ---------- 0. accueil ----------
+  function vueAccueil() {
+    var fichier = h('input', { type: 'file', id: 'import', accept: 'application/json,.json', classe: 'cache', onchange: importer });
+    return h('section', { classe: 'carte' }, [
+      h('h2', { texte: t('accueil_fait_titre') }),
+      h('ul', null, t('accueil_fait').map(function (x) { return h('li', { texte: x }); })),
+      h('h2', { texte: t('accueil_jamais_titre') }),
+      h('ul', { classe: 'jamais' }, t('accueil_jamais').map(function (x) { return h('li', { texte: x }); })),
+      h('div', { classe: 'navigation' }, [
+        h('label', { 'for': 'import', classe: 'bouton secondaire', texte: t('importer') }), fichier,
+        h('button', { type: 'button', classe: 'principal', texte: t('commencer'), onclick: function () { aller(1); } })
+      ]),
+      h('p', { classe: 'discret', texte: tf('referentiel', { v: REF.meta.version, statut: L(REF.meta.statut) }) })
+    ]);
+  }
+
+  function importer(ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var lecteur = new FileReader();
+    lecteur.onload = function () {
+      try {
+        var d = JSON.parse(String(lecteur.result));
+        if (!d || d.format !== 'diagnostic-ia/1' || !d.saisie || typeof d.saisie !== 'object') throw new Error('format');
+        var s = d.saisie;
+        etat.saisie = {
+          profil: { pays: String((s.profil && s.profil.pays) || ''), taille: String((s.profil && s.profil.taille) || ''), secteur: String((s.profil && s.profil.secteur) || '') },
+          reponses: s.reponses && typeof s.reponses === 'object' ? s.reponses : {},
+          usages: Array.isArray(s.usages) ? s.usages : [],
+          packReponses: s.packReponses && typeof s.packReponses === 'object' ? s.packReponses : {}
+        };
+        aller(5);
+      } catch (e) {
+        annonce.textContent = t('import_erreur');
+        window.alert(t('import_erreur'));
+      }
+    };
+    lecteur.readAsText(f);
+  }
+
+  // ---------- 1. profil ----------
+  function selecteur(id, libelle, valeur, options, surChange) {
+    var sel = h('select', { id: id, onchange: function (e) { surChange(e.target.value); } });
+    sel.appendChild(h('option', { value: '', texte: '—' }));
+    options.forEach(function (o) {
+      var opt = h('option', { value: o.v, texte: o.l });
+      if (o.v === valeur) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    return h('div', { classe: 'champ' }, [h('label', { 'for': id, texte: libelle }), sel]);
+  }
+  function vueProfil() {
+    var p = etat.saisie.profil;
+    var pays = PAYS.map(function (c) { return { v: c, l: nomPays(c) }; })
+      .sort(function (a, b) { return a.l.localeCompare(b.l, etat.langue); });
+    pays.push({ v: 'ZZ', l: etat.langue === 'fr' ? 'Autre pays' : 'Other country' });
+    var tailles = Object.keys(t('tailles')).map(function (k) { return { v: k, l: t('tailles')[k] }; });
+    var secteurs = Object.keys(t('secteurs')).map(function (k) { return { v: k, l: t('secteurs')[k] }; });
+    return h('section', { classe: 'carte' }, [
+      h('h2', { texte: t('profil_titre') }),
+      selecteur('pays', t('pays'), p.pays, pays, function (v) { p.pays = v; }),
+      selecteur('taille', t('taille'), p.taille, tailles, function (v) { p.taille = v; }),
+      selecteur('secteur', t('secteur'), p.secteur, secteurs, function (v) { p.secteur = v; }),
+      navigation(0, 2)
+    ]);
+  }
+
+  // ---------- 2. questions ----------
+  function groupeQuestion(q, stock, surChange) {
+    var nom = 'q-' + q.id;
+    var fs = h('fieldset', { classe: 'question' }, [h('legend', null, [h('span', { classe: 'id', texte: q.id }), ' ', L(q.texte)])]);
+    if (q.aide) fs.appendChild(h('p', { classe: 'aide', texte: L(q.aide) }));
+    if (q.reference) fs.appendChild(h('p', { classe: 'aide', texte: q.reference }));
+    var choix = h('div', { classe: 'choix' });
+    q.reponses.forEach(function (r) {
+      var id = nouvelId('r');
+      var input = h('input', { type: 'radio', name: nom, id: id, value: r.code, onchange: function () { stock[q.id] = r.code; surChange(); } });
+      if (stock[q.id] === r.code) input.checked = true;
+      choix.appendChild(h('div', { classe: 'option' }, [input, h('label', { 'for': id, texte: L(r.texte) })]));
+    });
+    fs.appendChild(choix);
+    fs.appendChild(h('button', { type: 'button', classe: 'lien petit', texte: t('effacer'), onclick: function () {
+      delete stock[q.id];
+      Array.prototype.forEach.call(fs.querySelectorAll('input'), function (i) { i.checked = false; });
+      surChange();
+    } }));
+    return fs;
+  }
+  function vueQuestions() {
+    var total = REF.questions.length;
+    var compteur = h('p', { classe: 'compteur', 'aria-live': 'polite' });
+    function maj() { compteur.textContent = tf('repondues', { n: Object.keys(etat.saisie.reponses).filter(function (k) { return k.indexOf('UE-') !== 0; }).length, t: total }); }
+    maj();
+    var section = h('section', { classe: 'carte' }, [h('h2', { texte: t('questions_titre') }), h('p', { texte: t('questions_aide') }), compteur]);
+    REF.meta.familles.slice().sort(function (a, b) { return a.ordre - b.ordre; }).forEach(function (f) {
+      section.appendChild(h('h3', { texte: L(f.libelle) + (f.multiplicateur > 1 ? ' ×' + f.multiplicateur : '') }));
+      REF.questions.filter(function (q) { return q.famille === f.id; }).forEach(function (q) {
+        section.appendChild(groupeQuestion(q, etat.saisie.reponses, maj));
+      });
+    });
+    section.appendChild(navigation(1, 3));
+    return section;
+  }
+
+  // ---------- 3. usages ----------
+  function vueUsages() {
+    var champs = REF.usages.champs;
+    var liste = h('div', { classe: 'usages' });
+    function majListe() {
+      liste.textContent = '';
+      if (!etat.saisie.usages.length) { liste.appendChild(h('p', { classe: 'discret', texte: t('aucun_usage') })); return; }
+      var ul = h('ul');
+      etat.saisie.usages.forEach(function (u, i) {
+        ul.appendChild(h('li', null, [
+          h('strong', { texte: u.nom }), ' — ' + (u.outil || '') + ' · ' + L(champs.donnees.valeurs[u.donnees]) + ' · ' + L(champs.offre.valeurs[u.offre]) + ' ',
+          h('button', { type: 'button', classe: 'lien petit', texte: t('retirer'), onclick: function () { etat.saisie.usages.splice(i, 1); majListe(); } })
+        ]));
+      });
+      liste.appendChild(ul);
+    }
+    majListe();
+
+    var form = h('form', { classe: 'formulaire-usage', novalidate: true });
+    var valeurs = {};
+    var erreur = h('p', { classe: 'erreur', 'aria-live': 'assertive' });
+    Object.keys(champs).forEach(function (cle) {
+      var c = champs[cle];
+      var id = nouvelId('u');
+      if (c.type === 'texte') {
+        form.appendChild(h('div', { classe: 'champ' }, [h('label', { 'for': id, texte: L(c.libelle) }),
+          h('input', { type: 'text', id: id, maxlength: '80', placeholder: L(c.exemple), oninput: function (e) { valeurs[cle] = e.target.value; } })]));
+      } else if (c.type === 'choix') {
+        var opts = Object.keys(c.valeurs).map(function (v) { return { v: v, l: L(c.valeurs[v]) }; });
+        form.appendChild(selecteur(id, L(c.libelle), '', opts, function (v) { valeurs[cle] = v; }));
+      } else {
+        var fs = h('fieldset', { classe: 'oui-non' }, [h('legend', { texte: L(c.libelle) })]);
+        [true, false].forEach(function (b) {
+          var rid = nouvelId('u');
+          fs.appendChild(h('span', { classe: 'option' }, [
+            h('input', { type: 'radio', name: 'u-' + cle, id: rid, onchange: function () { valeurs[cle] = b; } }),
+            h('label', { 'for': rid, texte: b ? t('oui') : t('non') })]));
+        });
+        form.appendChild(fs);
+      }
+    });
+    form.appendChild(erreur);
+    form.appendChild(h('button', { type: 'submit', classe: 'secondaire', texte: t('ajouter_usage') }));
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nom = String(valeurs.nom || '').trim();
+      if (!nom) { erreur.textContent = t('nom_requis'); return; }
+      var u = { id: 'usage-' + (etat.saisie.usages.length + 1) + '-' + nom.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 20) };
+      Object.keys(champs).forEach(function (k) { if (valeurs[k] !== undefined && valeurs[k] !== '') u[k] = k === 'nom' ? nom : valeurs[k]; });
+      etat.saisie.usages.push(u);
+      erreur.textContent = '';
+      aller(3);
+    });
+
+    return h('section', { classe: 'carte' }, [
+      h('h2', { texte: t('usages_titre') }), h('p', { texte: t('usages_aide') }), liste, form,
+      navigation(2, 4)
+    ]);
+  }
+
+  // ---------- 4. obligations du pack ----------
+  function vueObligations() {
+    var pack = packCourant();
+    var def = REF.packs[pack.id];
+    var section = h('section', { classe: 'carte' }, [
+      h('h2', { texte: t('obligations_titre') + ' — ' + L(def.libelle) }),
+      h('p', { classe: 'avertissement', texte: L(def.avertissement) }),
+      h('p', { classe: 'discret', texte: tf('maturite', { m: L(REF.packs.index.maturites[pack.maturite]) }) })
+    ]);
+    if (pack.aVenir) section.appendChild(h('p', { classe: 'avertissement', texte: L(REF.packs.index.message_a_venir) }));
+    var qs = questionsPack();
+    if (!qs.length) section.appendChild(h('p', { texte: t('pack_aucune_question') }));
+    qs.forEach(function (q) { section.appendChild(groupeQuestion(q, etat.saisie.packReponses, function () {})); });
+    section.appendChild(navigation(3, 5, t('voir_resultat')));
+    return section;
+  }
+
+  // ---------- 5. résultat ----------
+  function pastille(g) { return h('span', { classe: 'pastille ' + g, texte: t('gravite_titre')[g] }); }
+
+  function carteMoleculaire(r) {
+    var NS = 'http://www.w3.org/2000/svg';
+    function s(tag, attrs, texte) {
+      var el = document.createElementNS(NS, tag);
+      Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+      if (texte) el.textContent = texte;
+      return el;
+    }
+    var n = r.molecules.length;
+    var L0 = 640, H0 = 440, cx = L0 / 2, cy = H0 / 2, R = 140;
+    var svg = s('svg', { viewBox: '0 0 ' + L0 + ' ' + H0, role: 'img', 'aria-labelledby': 'carte-t carte-d', classe: 'carte-svg' });
+    svg.setAttribute('class', 'carte-svg');
+    svg.appendChild(s('title', { id: 'carte-t' }, t('carte_titre')));
+    svg.appendChild(s('desc', { id: 'carte-d' }, r.molecules.map(function (m) { return m.nom + ' : ' + t('gravite_titre')[m.pire]; }).join(' ; ')));
+    r.molecules.forEach(function (m, i) {
+      var a = -Math.PI / 2 + (2 * Math.PI * i) / Math.max(n, 1);
+      var x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+      svg.appendChild(s('line', { x1: cx, y1: cy, x2: x, y2: y, 'class': 'liaison ' + m.pire }));
+      var trois = m.regles.some(function (d) { return d.regle === 'U-TROIS-ELEMENTS'; });
+      if (trois) svg.appendChild(s('circle', { cx: x, cy: y, r: 34, 'class': 'anneau' }));
+      svg.appendChild(s('circle', { cx: x, cy: y, r: 26, 'class': 'atome ' + m.pire }));
+      var nom = m.nom.length > 22 ? m.nom.slice(0, 21) + '…' : m.nom;
+      var dessous = Math.sin(a) < -0.3 ? -(trois ? 44 : 36) : (trois ? 56 : 48);
+      svg.appendChild(s('text', { x: x, y: y + dessous, 'text-anchor': 'middle', 'class': 'etiquette' }, nom));
+    });
+    svg.appendChild(s('circle', { cx: cx, cy: cy, r: 40, 'class': 'noyau' }));
+    svg.appendChild(s('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'class': 'etiquette-noyau' }, t('organisation')));
+    return svg;
+  }
+
+  function libelleConstat(c) {
+    if (c.source === 'question') {
+      var q = REF.questions.filter(function (x) { return x.id === c.id; })[0];
+      return { titre: L(q.texte), sous: c.id };
+    }
+    var regle = REF.usages.regles.filter(function (x) { return x.id === c.regle; })[0];
+    var m = etat.resultat.molecules.filter(function (x) { return x.id === c.usage; })[0];
+    return { titre: L(regle.texte), sous: (m ? m.nom : c.usage) + ' · ' + c.regle };
+  }
+
+  function vueResultat() {
+    var r = etat.resultat;
+    var section = h('section', { classe: 'carte resultat' }, [h('h2', { texte: t('resultat_titre') })]);
+
+    var niveau = REF.meta.score.niveaux.filter(function (n) { return n.id === r.niveau; })[0];
+    section.appendChild(h('div', { classe: 'score-bloc niveau-' + (r.niveau || 'aucun') }, [
+      h('p', { classe: 'score-valeur' }, [h('span', { classe: 'nombre', texte: r.score === null ? '—' : String(r.score) }), h('span', { classe: 'sur', texte: ' ' + t('sur_100') })]),
+      h('p', { classe: 'score-niveau', texte: niveau ? L(niveau.libelle) : t('non_evalue') })
+    ]));
+    if (r.plafondsAppliques.length && r.score < r.scoreBrut) {
+      // Seul le plafond le plus bas s'applique réellement : c'est lui qu'on explique.
+      var decisif = r.plafondsAppliques
+        .map(function (id) { return REF.meta.score.plafonds.filter(function (x) { return x.id === id; })[0]; })
+        .sort(function (a, b) { return a.plafond - b.plafond; })[0];
+      section.appendChild(h('div', { classe: 'avertissement' }, [
+        h('strong', { texte: t('plafond') }), h('p', { texte: L(decisif.explication) }),
+        h('p', { classe: 'discret', texte: tf('score_brut', { s: r.scoreBrut }) })]));
+    }
+
+    // Actions prioritaires
+    if (r.actionsPrioritaires.length) {
+      section.appendChild(h('h3', { texte: t('prioritaires_titre') }));
+      section.appendChild(h('ol', { classe: 'prioritaires' }, r.actionsPrioritaires.map(function (id) {
+        var a = REF.actions[id];
+        return h('li', null, [h('strong', { texte: L(a.titre) }), h('p', { texte: L(a.detail) })]);
+      })));
+    }
+
+    // Familles
+    section.appendChild(h('h3', { texte: t('familles_titre') }));
+    var tab = h('div', { classe: 'familles' });
+    REF.meta.familles.forEach(function (f) {
+      var sf = r.familles[f.id];
+      var barre = h('span', { classe: 'barre-rempli' });
+      if (sf.score !== null) barre.style.width = sf.score + '%';
+      tab.appendChild(h('div', { classe: 'famille' }, [
+        h('span', { classe: 'famille-nom', texte: L(f.libelle) + (f.multiplicateur > 1 ? ' ×' + f.multiplicateur : '') }),
+        h('span', { classe: 'barre', 'aria-hidden': 'true' }, [barre]),
+        h('span', { classe: 'famille-score', texte: sf.score === null ? t('non_evalue') : sf.score + ' / 100' })
+      ]));
+    });
+    section.appendChild(tab);
+
+    // Carte et décisions
+    if (r.molecules.length) {
+      section.appendChild(h('h3', { texte: t('carte_titre') }));
+      section.appendChild(h('p', { classe: 'aide', texte: t('carte_aide') }));
+      section.appendChild(carteMoleculaire(r));
+      section.appendChild(h('h3', { texte: t('molecules_titre') }));
+      var tbl = h('table', null, [h('thead', null, [h('tr', null, [h('th', { scope: 'col', texte: t('usage_inconnu') }), h('th', { scope: 'col', texte: t('gravite_titre').rouge + ' / ' + t('gravite_titre').orange }), h('th', { scope: 'col', texte: t('colonne_decision') })])])]);
+      var tb = h('tbody');
+      r.molecules.forEach(function (m) {
+        tb.appendChild(h('tr', null, [
+          h('th', { scope: 'row', texte: m.nom }),
+          h('td', null, [pastille(m.pire), m.regles.length ? h('ul', { classe: 'regles' }, m.regles.map(function (d) {
+            var regle = REF.usages.regles.filter(function (x) { return x.id === d.regle; })[0];
+            return h('li', { texte: L(regle.texte) });
+          })) : null]),
+          h('td', { texte: t('decision')[m.decision] })
+        ]));
+      });
+      tbl.appendChild(tb);
+      section.appendChild(tbl);
+    }
+
+    // Constats
+    section.appendChild(h('h3', { texte: t('constats_titre') }));
+    if (!r.constats.length) section.appendChild(h('p', { texte: t('aucun_constat') }));
+    else section.appendChild(h('ul', { classe: 'constats' }, r.constats.map(function (c) {
+      var lib = libelleConstat(c);
+      return h('li', null, [pastille(c.gravite), ' ', h('span', { texte: lib.titre }), h('span', { classe: 'discret', texte: ' — ' + lib.sous + ' · ' + L(famille(c.famille).libelle) })]);
+    })));
+
+    // Plan
+    if (r.plan.length) {
+      section.appendChild(h('h3', { texte: t('plan_titre') }));
+      [1, 2, 3, 4].forEach(function (s) {
+        var items = r.plan.filter(function (p) { return p.semaine === s; });
+        if (!items.length) return;
+        section.appendChild(h('h4', { texte: tf('semaine', { n: s }) }));
+        section.appendChild(h('ul', null, items.map(function (p) {
+          var a = REF.actions[p.action];
+          return h('li', null, [h('strong', { texte: L(a.titre) }), h('span', { classe: 'discret', texte: ' (' + p.constats.length + ')' }), h('p', { texte: L(a.detail) })]);
+        })));
+      });
+    }
+
+    // Obligations du pack
+    var packDef = REF.packs[r.pack.id];
+    section.appendChild(h('h3', { texte: t('obligations_resultat_titre') + ' — ' + L(packDef.libelle) }));
+    section.appendChild(h('p', { classe: 'discret', texte: tf('maturite', { m: L(REF.packs.index.maturites[r.pack.maturite]) }) }));
+    if (r.pack.aVenir) section.appendChild(h('p', { classe: 'avertissement', texte: L(REF.packs.index.message_a_venir) }));
+    if (!r.pack.obligations.length) section.appendChild(h('p', { classe: 'avertissement', texte: L(packDef.avertissement) }));
+    else section.appendChild(h('ul', { classe: 'constats' }, r.pack.obligations.map(function (o) {
+      var q = packDef.questions.filter(function (x) { return x.id === o.id; })[0];
+      return h('li', null, [o.gravite ? pastille(o.gravite) : h('span', { classe: 'pastille aucune', texte: t('sans_reponse') }), ' ',
+        h('span', { texte: L(q.texte) }), h('span', { classe: 'discret', texte: ' — ' + q.reference }),
+        (o.gravite === 'rouge' || o.gravite === 'orange' || !o.gravite) ? h('p', { texte: L(q.action) }) : null]);
+    })));
+
+    section.appendChild(h('p', { classe: 'discret', texte: tf('couverture', { r: r.couverture.repondues, t: r.couverture.questions, u: r.couverture.usages }) }));
+    section.appendChild(h('p', { classe: 'discret', texte: tf('referentiel', { v: r.referentiel, statut: L(REF.meta.statut) }) }));
+
+    section.appendChild(h('div', { classe: 'navigation actions' }, [
+      h('button', { type: 'button', classe: 'secondaire', texte: t('modifier'), onclick: function () { aller(2); } }),
+      h('button', { type: 'button', classe: 'secondaire', texte: t('imprimer'), onclick: function () { window.print(); } }),
+      h('button', { type: 'button', classe: 'principal', texte: t('exporter'), onclick: exporter }),
+      h('button', { type: 'button', classe: 'lien', texte: t('nouveau'), onclick: function () {
+        etat.saisie = { profil: { pays: '', taille: '', secteur: '' }, reponses: {}, usages: [], packReponses: {} };
+        aller(0);
+      } })
+    ]));
+    return section;
+  }
+
+  function exporter() {
+    var contenu = JSON.stringify({ format: 'diagnostic-ia/1', referentiel: REF.meta.version, saisie: etat.saisie, resultat: etat.resultat }, null, 2);
+    var url = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }));
+    var a = h('a', { href: url, download: 'diagnostic-ia.json' });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  rendre();
+})();

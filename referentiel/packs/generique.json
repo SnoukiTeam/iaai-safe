@@ -1,0 +1,9 @@
+{
+  "id": "generique",
+  "libelle": { "fr": "Générique", "en": "Generic" },
+  "avertissement": {
+    "fr": "Aucun pack local n'existe encore pour ce pays. Le diagnostic applique les principes universels du cœur (OCDE, ISO, NIST, OWASP). Faites vérifier vos obligations locales par un juriste.",
+    "en": "No local pack exists yet for this country. The diagnostic applies the core's universal principles (OECD, ISO, NIST, OWASP). Have your local obligations checked by a lawyer."
+  },
+  "questions": []
+}
