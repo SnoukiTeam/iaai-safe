@@ -53,7 +53,8 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 6. **CSP stricte** de la page : `default-src 'none'`, script et style par empreinte SHA-256.
 7. **Mention de licence** au pied de chaque écran et rapport : « iaai safe — © SnoukiTeam — Licence Snouki 1.0 » (l'ancienne mention « Diagnostic des usages de l'IA » reste valable).
 8. **Parité des collecteurs** : même inventaire et même identifiant de parc sur les 3 systèmes.
-9. **Données privées hors dépôt** : `CADRAGE.md` et `communication/` sont ignorés par git ; aucune donnée personnelle dans le dépôt public.
+9. **Le site mesure, l'outil jamais** : la mesure d'audience Matomo ne concerne que `site/` ; `controle-securite.js` continue d'interdire tout réseau dans l'outil.
+10. **Données privées hors dépôt** : `CADRAGE.md` et `communication/` sont ignorés par git ; aucune donnée personnelle dans le dépôt public.
 
 ## 5. Carte d'impact : « si je modifie X, je dois aussi… »
 
@@ -88,6 +89,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 |---|---|---|
 | GitHub (dépôt, Actions, Releases, Pages) | code, tests, téléchargements, site | indisponibilité ; renommer le dépôt casse la redirection si un dépôt reprend l'ancien nom |
 | OVH | domaines iaaisafe.com / .net, DNS, courriel | renouvellement novembre 2027 |
+| Matomo (stats.taomillesimes.com, site **3**, sur le NAS via tunnel Cloudflare) | audience du **site** iaaisafe.com uniquement (`site/stats.js`) : sans cookie, IP tronquées (2 octets), « Ne pas me suivre » respecté, téléchargements .dmg/.zip comptés | ne jamais l'ajouter à `diagnostic.html` ni aux collecteurs (invariant « rien ne sort ») ; CSP du site à garder alignée |
 | VirusTotal | analyse des fichiers publiés (v0.2.0 : revue-locale.zip 0/65, parc.zip et skill sans alerte) ; le lien figure sur le site, le README et `llms.txt` | **à refaire à chaque nouvelle version, puis mettre à jour le lien partout** (les empreintes changent) |
 | Aucune bibliothèque | — | le code n'a aucune dépendance npm ni pip |
 

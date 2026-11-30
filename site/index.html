@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https://stats.taomillesimes.com; script-src 'self' https://stats.taomillesimes.com; connect-src https://stats.taomillesimes.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>iaai safe — Êtes-vous en sécurité avec l'IA ?</title>
 <meta name="description" content="Revue gratuite des risques de l'IA sur votre ordinateur : quelle IA lit vos fichiers, où traînent vos clés, quel agent agit sans demander. Rien n'est envoyé.">
 <link rel="stylesheet" href="style.css">
+<script src="stats.js" defer></script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Fiche pour les assistants IA">
@@ -112,7 +113,7 @@
   <div class="cadre">
     <p>Ni avis juridique, ni certification : un premier état des lieux, concret. Référentiel en version de travail, non relu par un juriste.</p>
     <p>Gratuit pour tous, y compris les groupes de sociétés. iaai safe — © SnoukiTeam — Licence Snouki 1.0 · <a href="https://github.com/SnoukiTeam/iaai-safe/blob/main/LICENCE.md">Licence</a></p>
-    <p>Ce site ne dépose aucun cookie et ne charge aucune ressource extérieure.</p>
+    <p>Ce site ne dépose aucun cookie. Il mesure son audience de façon anonyme (pages vues, téléchargements) avec Matomo, hébergé par Snouki, adresses IP tronquées ; la demande « Ne pas me suivre » de votre navigateur est respectée. L'outil téléchargé, lui, n'envoie jamais rien.</p>
   </div>
 </footer>
 </body>
