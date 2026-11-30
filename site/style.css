@@ -31,7 +31,9 @@ nav a:hover, nav a:focus-visible { color: var(--texte); text-decoration: underli
 .bouton:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .petit { font-size: .9rem; color: var(--discret); }
 .grille { display: grid; gap: 16px; }
-.quatre { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.quatre { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 980px) { .quatre { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 560px) { .quatre { grid-template-columns: 1fr; } }
 .grille article { background: var(--surface); border: 1px solid var(--bord); border-radius: 12px; padding: 20px; }
 .grille article p { margin: 0; color: var(--discret); font-size: .97rem; }
 .etapes { padding-left: 1.3em; max-width: 48rem; }
