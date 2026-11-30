@@ -67,6 +67,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 | un texte d'interface | `page/textes.json` **en FR et en EN** | `valider.js` |
 | le moteur | rien d'autre si les formats ne changent pas ; sinon la carte ci-dessus | `tester.js` (10 entreprises fictives) |
 | la synthèse de parc | `parc-synthese.js` seulement (la page et `parc.js` l'importent) | `tester.js` (test parc) |
+| une nouvelle version publiée (étiquette `v*`) | relancer VirusTotal sur les zips, puis remplacer le lien et le score dans `site/index.html`, `README.md`, `site/llms.txt`, `communication/post-linkedin.md` | contrôle manuel |
 | un fichier livré (nouveau script, nouveau dossier) | listes de copie dans `outils/construire-skill.js` (skill, revue-locale, parc) ; règles de `controle-securite.js` | `npm run tout` |
 | le nom ou la mention | `LICENCE.md`, `page/textes.json` (`mention_licence`, `titre`), `skill/SKILL.md`, README, site, notes de version | recherche de l'ancien nom |
 | le site | `site/` ; publication automatique | workflow `site` |
@@ -86,13 +87,13 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 |---|---|---|
 | GitHub (dépôt, Actions, Releases, Pages) | code, tests, téléchargements, site | indisponibilité ; renommer le dépôt casse la redirection si un dépôt reprend l'ancien nom |
 | OVH | domaines iaaisafe.com / .net, DNS, courriel | renouvellement novembre 2027 |
-| VirusTotal | analyse des fichiers publiés (v0.1.0 : 0 détection) | à refaire à chaque version |
+| VirusTotal | analyse des fichiers publiés (v0.2.0 : revue-locale.zip 0/65, parc.zip et skill sans alerte) ; le lien figure sur le site, le README et `llms.txt` | **à refaire à chaque nouvelle version, puis mettre à jour le lien partout** (les empreintes changent) |
 | Aucune bibliothèque | — | le code n'a aucune dépendance npm ni pip |
 
 ## 8. Ce qui reste ouvert
 
 - Signature : Apple Developer ID (compte disponible) pour une petite app ou une image disque notarisée ; certificat Windows à acheter pour signer le `.ps1` (le `.cmd` ne peut pas être signé).
-- Redirection `iaaisafe.net` à vérifier ; dépôt de marque « iaai safe » (INPI) à décider ; logo : lettres « a » à vectoriser pour un usage définitif.
+- Redirection `iaaisafe.net` à vérifier ; dépôt de marque « iaai safe » (INPI) à décider ; logo : le « © » est encore un caractère de police (à vectoriser pour un usage imprimé).
 - Essai par double-clic sur un vrai Mac et un vrai PC ; publication LinkedIn (texte prêt, hors dépôt).
 - Relecture juridique des packs : écartée pour l'instant.
 
@@ -104,5 +105,5 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 | Garanties de sécurité | `SECURITE.md` |
 | Déploiement en entreprise | `parc/DEPLOIEMENT.md` |
 | Fiche pour les assistants IA | `site/llms.txt` (en ligne : https://iaaisafe.com/llms.txt) |
-| Logos | `site/logo.svg`, `site/logo-1024.png` ; NAS : `/Volumes/docker/iaaisafe/logos/` |
+| Logos | bouclier et coche blancs sur bleu, « © Snouki » en bas à droite : `site/logo.svg`, `site/logo-1024.png`, `site/apple-touch-icon.png` ; NAS : `/Volumes/docker/iaaisafe/logos/` ; `Documents/SNOUKI/iaai safe/logos/` (ancienne version en V dans `ancien-V/`) |
 | Cadrage privé, communication | `CADRAGE.md`, `communication/` (hors dépôt) |
