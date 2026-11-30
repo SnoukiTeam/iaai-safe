@@ -428,8 +428,23 @@
     var niveau = REF.meta.score.niveaux.filter(function (n) { return n.id === r.niveau; })[0];
     section.appendChild(h('div', { classe: 'score-bloc niveau-' + (r.niveau || 'aucun') }, [
       h('p', { classe: 'score-valeur' }, [h('span', { classe: 'nombre', texte: r.score === null ? '—' : String(r.score) }), h('span', { classe: 'sur', texte: ' ' + t('sur_100') })]),
-      h('p', { classe: 'score-niveau', texte: niveau ? L(niveau.libelle) : t('non_evalue') })
+      h('p', { classe: 'score-niveau', texte: r.partiel ? L(REF.meta.score.couverture.libelle) : (niveau ? L(niveau.libelle) : t('non_evalue')) })
     ]));
+    if (r.partiel) {
+      var couv = REF.meta.score.couverture;
+      section.appendChild(h('div', { classe: 'avertissement' }, [
+        h('p', { texte: L(couv.explication).replace('{n}', r.couverture.famillesEvaluees.length).replace(/\{t\}/g, r.couverture.familles).replace('{min}', couv.familles_min) }),
+        h('p', { classe: 'detail-sous-titre', texte: t('pour_completer') }),
+        h('ul', null, r.couverture.famillesNonEvaluees.map(function (id) {
+          var f = famille(id);
+          return h('li', null, [h('strong', { texte: L(f.libelle) }), ' : ' + L(f.pour_evaluer)]);
+        })),
+        h('div', { classe: 'navigation actions' }, [
+          h('button', { type: 'button', classe: 'secondaire', texte: t('revue_titre'), onclick: function () { aller(6); } }),
+          h('button', { type: 'button', classe: 'secondaire', texte: t('cles_titre'), onclick: function () { aller(7); } })
+        ])
+      ]));
+    }
     section.appendChild(h('p', { classe: 'sources' }, [
       h('span', { classe: 'pastille ' + (r.automatique.poste ? 'vert' : 'na'), texte: r.automatique.poste ? t('source_poste_oui') : t('source_poste_non') }), ' ',
       h('span', { classe: 'pastille ' + (r.automatique.export ? 'vert' : 'na'), texte: r.automatique.export ? t('source_export_oui') : t('source_export_non') }), ' ',
@@ -516,7 +531,10 @@
 
     // Obligations du pack
     var packDef = REF.packs[r.pack.id];
-    section.appendChild(h('h3', { texte: t('obligations_resultat_titre') + ' — ' + L(packDef.libelle) }));
+    section.appendChild(h('h3', { texte: t('obligations_resultat_titre') + (r.profil.pays ? ' — ' + L(packDef.libelle) : '') }));
+    if (!r.profil.pays) section.appendChild(h('p', null, [t('pays_manquant') + ' ',
+      h('button', { type: 'button', classe: 'lien', texte: t('cles_titre'), onclick: function () { aller(7); } })]));
+    else {
     section.appendChild(h('p', { classe: 'discret', texte: tf('maturite', { m: L(REF.packs.index.maturites[r.pack.maturite]) }) }));
     if (r.pack.aVenir) section.appendChild(h('p', { classe: 'avertissement', texte: L(REF.packs.index.message_a_venir) }));
     var aucuneReponse = r.pack.obligations.every(function (o) { return !o.gravite; });
@@ -533,6 +551,7 @@
         (o.gravite === 'rouge' || o.gravite === 'orange' || !o.gravite) ? h('p', { texte: L(q.action) }) : null]);
     })));
 
+    }
     section.appendChild(h('p', { classe: 'discret', texte: tf('couverture', { r: r.couverture.repondues, t: r.couverture.questions, u: r.couverture.usages }) }));
     section.appendChild(h('p', { classe: 'discret', texte: tf('referentiel', { v: r.referentiel, statut: L(REF.meta.statut) }) }));
 

@@ -103,6 +103,7 @@ textarea { font: inherit; width: 100%; padding: 10px; border: 1px solid var(--bo
 .niveau-expose .nombre, .niveau-expose .score-niveau { color: var(--rouge); }
 .niveau-fragile .nombre, .niveau-fragile .score-niveau { color: var(--orange); }
 .niveau-solide .nombre, .niveau-solide .score-niveau { color: var(--vert); }
+.niveau-partiel .nombre, .niveau-partiel .score-niveau { color: var(--discret); }
 .plafonds { margin: 6px 0; }
 
 .familles { display: grid; gap: 8px; }

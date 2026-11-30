@@ -177,6 +177,20 @@ test('poste propre : contrôles verts, score élevé', () => {
   const r = Moteur.evaluer(ref, { inventaire: propre });
   assert.deepStrictEqual(r.constats, []);
   assert.strictEqual(r.score, 100);
+  assert.strictEqual(r.niveau, 'partiel'); // le poste seul ne couvre pas assez de familles
+});
+test('peu de familles évaluées : résultat partiel, jamais « Solide »', () => {
+  const propre = { format: 'inventaire-poste/1', applications: [{ id: 'ollama', nom: 'Ollama', modele_local: true }], commandes: [], configurations: [], variables_cles: [] };
+  const r = Moteur.evaluer(ref, { inventaire: propre });
+  assert.strictEqual(r.score, 100);
+  assert.strictEqual(r.partiel, true);
+  assert.strictEqual(r.niveau, 'partiel');
+  assert.ok(r.couverture.famillesNonEvaluees.includes('donnees'));
+});
+test('couverture suffisante : niveau attribué', () => {
+  const r = Moteur.evaluer(ref, { reponses: reponsesDeBase('bonnes-pratiques') });
+  assert.strictEqual(r.partiel, false);
+  assert.strictEqual(r.niveau, 'solide');
 });
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });

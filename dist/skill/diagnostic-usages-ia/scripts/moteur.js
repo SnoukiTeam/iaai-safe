@@ -273,8 +273,17 @@
         if (declenche) plafonds.push(p.id);
       });
     }
+    // Couverture : sans les familles prioritaires et assez de familles évaluées,
+    // aucun niveau n'est attribué (un score sur peu de familles rassurerait à tort).
+    var regleCouv = ref.meta.score.couverture;
+    var evaluees = ref.meta.familles.filter(function (f) { return scoresFamilles[f.id].score !== null; }).map(function (f) { return f.id; });
+    var manquantes = ref.meta.familles.filter(function (f) { return scoresFamilles[f.id].score === null; }).map(function (f) { return f.id; });
+    var partiel = final !== null && (
+      regleCouv.familles_obligatoires.some(function (id) { return evaluees.indexOf(id) === -1; }) ||
+      evaluees.length < regleCouv.familles_min);
     var niveau = null;
-    if (final !== null) {
+    if (final !== null && partiel) niveau = 'partiel';
+    else if (final !== null) {
       for (var n = 0; n < ref.meta.score.niveaux.length; n++) {
         if (final >= ref.meta.score.niveaux[n].min) { niveau = ref.meta.score.niveaux[n].id; break; }
       }
@@ -347,7 +356,11 @@
         faits: faits,
         controles: elements.filter(function (e) { return e.source === 'auto'; }).length
       },
+      partiel: partiel,
       couverture: {
+        familles: ref.meta.familles.length,
+        famillesEvaluees: evaluees,
+        famillesNonEvaluees: manquantes,
         questions: ref.questions.length,
         repondues: ref.questions.length - nonEvaluees.length,
         nonEvaluees: nonEvaluees,

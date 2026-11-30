@@ -42,7 +42,15 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
   const sep = langue === 'fr' ? ' : ' : ': ';
   const l = [];
   l.push(`# ${t.titre}`, '');
-  l.push(`**${t.score}${sep}${r.score === null ? '—' : r.score} ${t.sur_100}** — ${niveau ? L(niveau.libelle) : t.non_evalue}`, '');
+  const couv = REF.meta.score.couverture;
+  const libNiveau = r.partiel ? L(couv.libelle) : (niveau ? L(niveau.libelle) : t.non_evalue);
+  l.push(`**${t.score}${sep}${r.score === null ? '—' : r.score} ${t.sur_100}** — ${libNiveau}`, '');
+  if (r.partiel) {
+    l.push(`> ${L(couv.explication).replace('{n}', r.couverture.famillesEvaluees.length).replace(/\{t\}/g, r.couverture.familles).replace('{min}', couv.familles_min)}`, '>');
+    l.push(`> **${t.pour_completer}**`);
+    r.couverture.famillesNonEvaluees.forEach((id) => { const x = fam(id); l.push(`> - ${L(x.libelle)}${sep}${L(x.pour_evaluer)}`); });
+    l.push('');
+  }
   l.push(`${r.automatique.poste ? t.source_poste_oui : t.source_poste_non} · ${r.automatique.export ? t.source_export_oui : t.source_export_non} · ${f('source_questions', { n: r.couverture.repondues })}`, '');
   if (r.plafondsAppliques.length && r.score < r.scoreBrut) {
     const p = r.plafondsAppliques.map((id) => REF.meta.score.plafonds.find((x) => x.id === id)).sort((a, b) => a.plafond - b.plafond)[0];
@@ -99,6 +107,9 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
     });
   }
   const pack = REF.packs[r.pack.id];
+  if (!r.profil.pays) {
+    l.push(`## ${t.obligations_resultat_titre}`, '', t.pays_manquant, '');
+  } else {
   l.push(`## ${t.obligations_resultat_titre} — ${L(pack.libelle)}`, '');
   l.push(`_${f('maturite', { m: L(REF.packs.index.maturites[r.pack.maturite]) })}_`, '');
   if (r.pack.aVenir) l.push(`> ${L(REF.packs.index.message_a_venir)}`, '');
@@ -109,6 +120,7 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
     if (o.gravite !== 'vert' && o.gravite !== 'na') l.push(`  - ${L(q.action)}`);
   });
   l.push('');
+  }
   l.push(`_${f('couverture', { r: r.couverture.repondues, t: r.couverture.questions, u: r.couverture.usages })}_`);
   l.push(`_${f('referentiel', { v: r.referentiel, statut: L(REF.meta.statut) })}_`);
   return l.join('\n') + '\n';

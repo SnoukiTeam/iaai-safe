@@ -89,7 +89,7 @@
     "constats_titre": "Constats",
     "aucun_constat": "Aucun danger ni point à surveiller dans vos réponses.",
     "plan_titre": "Plan sur 30 jours",
-    "prioritaires_titre": "Vos trois actions prioritaires",
+    "prioritaires_titre": "Vos actions prioritaires",
     "semaine": "Semaine {n}",
     "obligations_resultat_titre": "Obligations du territoire (hors score)",
     "maturite": "Niveau du pack : {m}",
@@ -196,7 +196,9 @@
     "details_titre": "Où et quoi faire ({n} élément(s))",
     "sans_titre": "(sans titre)",
     "copier": "Copier",
-    "copie": "Copié"
+    "copie": "Copié",
+    "pour_completer": "Pour compléter le résultat :",
+    "pays_manquant": "Pays non renseigné : indiquez-le pour voir les obligations propres à votre territoire."
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -288,7 +290,7 @@
     "constats_titre": "Findings",
     "aucun_constat": "No danger or watch point in your answers.",
     "plan_titre": "30-day plan",
-    "prioritaires_titre": "Your three priority actions",
+    "prioritaires_titre": "Your priority actions",
     "semaine": "Week {n}",
     "obligations_resultat_titre": "Territory obligations (not scored)",
     "maturite": "Pack level: {m}",
@@ -395,6 +397,8 @@
     "details_titre": "Where and what to do ({n} item(s))",
     "sans_titre": "(untitled)",
     "copier": "Copy",
-    "copie": "Copied"
+    "copie": "Copied",
+    "pour_completer": "To complete the result:",
+    "pays_manquant": "Country not set: add it to see the obligations specific to your territory."
   }
 }
