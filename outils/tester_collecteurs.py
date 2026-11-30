@@ -81,13 +81,19 @@ class TestCollecteurPoste(unittest.TestCase):
         confs = {c["id"]: c for c in inv["configurations"]}
         self.assertEqual(confs["claude-desktop"]["nb_serveurs"], 2)
         self.assertEqual(confs["claude-desktop"]["nb_distants"], 1)
-        self.assertEqual(confs["claude-desktop"]["nb_avec_secrets"], 2)
+        # notion (fichiers privés) + recherche distante (contenu extérieur et sortie) : trois éléments réunis
+        self.assertTrue(confs["claude-desktop"]["trois_elements"])
+        self.assertFalse(confs["codex"]["trois_elements"])
         noms = [s["nom"] for s in confs["claude-desktop"]["serveurs"]]
         self.assertIn("[courriel]", noms)  # le nom contenait une adresse : masqué en entier
         self.assertEqual(confs["claude-code"]["nb_serveurs"], 2)  # global + projet
         base = [s for s in confs["claude-code"]["serveurs"] if s["nom"] == "base"][0]
         self.assertEqual(base["variables"], ["DB_PASSWORD"])
         self.assertEqual(confs["codex"]["nb_serveurs"], 1)
+        fichiers = [x for x in confs["claude-code"]["serveurs"] if x["nom"] == "fichiers"][0]
+        self.assertTrue(fichiers["lanceur"])
+        self.assertFalse(fichiers["version_epinglee"])  # npx -y serveur-fichiers : pas de version
+        self.assertIn("donnees-privees", fichiers["categories"])
         self.assertIn("OPENAI_API_KEY", inv["variables_cles"])
         self.assertEqual(inv["erreurs"], [{"configuration": "cursor", "erreur": "JSONDecodeError"}])
 
@@ -103,6 +109,19 @@ class TestCollecteurPoste(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         with open(sortie, encoding="utf-8") as f:
             self.assertEqual(json.load(f)["format"], "inventaire-poste/1")
+
+
+class TestVersions(unittest.TestCase):
+    def test_epinglage(self):
+        v = collecte_poste.version_epinglee
+        self.assertTrue(v("npx", ["-y", "@modelcontextprotocol/server-filesystem@2025.1.14"]))
+        self.assertFalse(v("npx", ["-y", "@modelcontextprotocol/server-filesystem"]))
+        self.assertTrue(v("uvx", ["mcp-server-fetch==0.6.2"]))
+        self.assertFalse(v("uvx", ["mcp-server-fetch"]))
+        self.assertTrue(v("docker", ["run", "-i", "--rm", "ghcr.io/github/github-mcp-server:v0.5.0"]))
+        self.assertFalse(v("docker", ["run", "-i", "--rm", "mcp/fetch"]))
+        self.assertFalse(v("docker", ["run", "mcp/fetch:latest"]))
+        self.assertTrue(v("docker", ["run", "mcp/fetch@sha256:abc"]))
 
 
 class TestAnalyseExport(unittest.TestCase):

@@ -22,6 +22,7 @@
     var v = usage[cond.champ];
     if (Object.prototype.hasOwnProperty.call(cond, 'egal')) return v === cond.egal;
     if (cond.dans) return cond.dans.indexOf(v) !== -1;
+    if (Object.prototype.hasOwnProperty.call(cond, 'min')) return typeof v === 'number' && v >= cond.min;
     throw new Error('Condition inconnue : ' + JSON.stringify(cond));
   }
 
@@ -40,6 +41,45 @@
       maturite: packs.generique.maturite,
       aVenir: Object.prototype.hasOwnProperty.call(ref.packs.index.a_venir, code)
     };
+  }
+
+  // ---------- faits établis par la revue locale (sans question) ----------
+  function faitsAutomatiques(ref, inventaire, analyse) {
+    var f = { poste_analyse: false, export_analyse: false, export_mots_recherches: false };
+    if (inventaire && inventaire.format === 'inventaire-poste/1') {
+      var motif = new RegExp(ref.controles.motif_secret, 'i');
+      var confs = Array.isArray(inventaire.configurations) ? inventaire.configurations : [];
+      var serveurs = [];
+      confs.forEach(function (c) { (Array.isArray(c.serveurs) ? c.serveurs : []).forEach(function (s) { serveurs.push(s); }); });
+      var apps = Array.isArray(inventaire.applications) ? inventaire.applications : [];
+      var cmds = Array.isArray(inventaire.commandes) ? inventaire.commandes : [];
+      var noms = {};
+      apps.concat(cmds).forEach(function (o) { noms[String(o.nom)] = true; });
+      f.poste_analyse = true;
+      f.nb_serveurs = serveurs.length;
+      f.nb_serveurs_distants = serveurs.filter(function (s) { return s.type === 'distant'; }).length;
+      f.nb_serveurs_secrets = serveurs.filter(function (s) {
+        return (s.variables || []).concat(s.entetes || []).some(function (n) { return motif.test(String(n)); });
+      }).length;
+      f.nb_serveurs_lanceurs = serveurs.filter(function (s) { return s.lanceur === true; }).length;
+      f.nb_serveurs_non_epingles = serveurs.filter(function (s) { return s.lanceur === true && s.version_epinglee === false; }).length;
+      f.nb_agents_trois_elements = confs.filter(function (c) { return c.trois_elements === true; }).length;
+      f.nb_cles_environnement = Array.isArray(inventaire.variables_cles) ? inventaire.variables_cles.length : 0;
+      f.nb_apps_grand_public = apps.filter(function (a) { return a.grand_public === true; }).length;
+      f.nb_outils_ia = Object.keys(noms).length + confs.filter(function (c) { return !noms[c.outil]; }).length;
+      f.modele_local = apps.concat(cmds).some(function (o) { return o.modele_local === true; });
+    }
+    if (analyse && analyse.format === 'analyse-export/1') {
+      var g = analyse.groupes || {};
+      f.export_analyse = true;
+      f.export_conversations = analyse.conversations || 0;
+      f.export_conv_personnelles = g.personnel || 0;
+      f.export_conv_sensibles = g.sensible || 0;
+      f.export_conv_secrets = g.secret || 0;
+      f.export_conv_clients = g.clients || 0;
+      f.export_mots_recherches = analyse.mots_recherches === true;
+    }
+    return f;
   }
 
   function familleParId(ref) {
@@ -98,6 +138,17 @@
         }, 'vert'),
         decision: decider(ref, declenchees)
       };
+    });
+
+    // 2 bis. Contrôles automatiques de la revue locale
+    var faits = faitsAutomatiques(ref, saisie.inventaire, saisie.analyseExport);
+    ref.controles.controles.forEach(function (c) {
+      if (!evaluerCondition(c.applicable, faits)) return;
+      var touche = evaluerCondition(c.declencheur, faits);
+      elements.push({
+        source: 'auto', id: c.id, famille: c.famille, poids: c.poids,
+        gravite: touche ? c.gravite : 'vert', action: touche ? c.action : null
+      });
     });
 
     // 3. Scores par famille
@@ -208,6 +259,12 @@
       plan: plan,
       actionsPrioritaires: plan.slice(0, nbPrio).map(function (p) { return p.action; }),
       pack: { id: pack.id, maturite: pack.maturite, aVenir: pack.aVenir, obligations: obligations },
+      automatique: {
+        poste: faits.poste_analyse,
+        export: faits.export_analyse,
+        faits: faits,
+        controles: elements.filter(function (e) { return e.source === 'auto'; }).length
+      },
       couverture: {
         questions: ref.questions.length,
         repondues: ref.questions.length - nonEvaluees.length,

@@ -20,7 +20,7 @@ if (!fs.existsSync(path.join(DIST, 'diagnostic.html'))) { console.error('Lancer 
 
 const textes = JSON.parse(fs.readFileSync(path.join(RACINE, 'page', 'textes.json'), 'utf8'));
 
-function questionnaire(langue) {
+function questionnaire(langue, seulementCles) {
   const L = (o) => (o ? o[langue] : '');
   const l = [];
   l.push(langue === 'fr' ? '# Questionnaire (cœur universel)' : '# Questionnaire (universal core)', '');
@@ -29,7 +29,7 @@ function questionnaire(langue) {
     : `Framework ${ref.meta.version}. Use the exact IDs and the codes in brackets. Unanswered questions are left out.`, '');
   ref.meta.familles.forEach((f) => {
     l.push(`## ${L(f.libelle)}${f.multiplicateur > 1 ? ' (×' + f.multiplicateur + ')' : ''}`, '');
-    ref.questions.filter((q) => q.famille === f.id).forEach((q) => {
+    ref.questions.filter((q) => q.famille === f.id && (!seulementCles || q.cle)).forEach((q) => {
       l.push(`### ${q.id} — ${L(q.texte)}`);
       if (q.aide) l.push(`_${L(q.aide)}_`);
       q.reponses.forEach((r) => l.push(`- \`${r.code}\` — ${L(r.texte)} (${r.gravite})`));
@@ -78,6 +78,8 @@ fs.rmSync(SKILL, { recursive: true, force: true });
 copier('skill/SKILL.md', 'SKILL.md');
 ecrire('references/questionnaire-fr.md', questionnaire('fr'));
 ecrire('references/questionnaire-en.md', questionnaire('en'));
+ecrire('references/questions-cles-fr.md', questionnaire('fr', true));
+ecrire('references/questions-cles-en.md', questionnaire('en', true));
 ecrire('references/usages.md', usagesMd());
 ecrire('references/pack-ue.md', packMd('ue'));
 copier('skill/format-saisie.md', 'references/format-saisie.md');
@@ -139,6 +141,42 @@ function prompt(langue) {
     fs.readFileSync(path.join(RACINE, 'skill', 'format-saisie.md'), 'utf8')
   ].join('\n');
 }
+// Dossier téléchargeable « revue-locale » : la page et les scripts côte à côte,
+// pour lancer la revue du poste sans agent IA.
+const REVUE = path.join(DIST, 'revue-locale');
+fs.rmSync(REVUE, { recursive: true, force: true });
+fs.mkdirSync(REVUE, { recursive: true });
+for (const [src, dst] of [
+  ['dist/diagnostic.html', 'diagnostic.html'],
+  ['collecteurs/collecte_poste.py', 'collecte_poste.py'],
+  ['collecteurs/analyse_export.py', 'analyse_export.py'],
+  ['referentiel/chemins-poste.json', 'chemins-poste.json'],
+  ['referentiel/detecteurs.json', 'detecteurs.json'],
+  ['SECURITE.md', 'SECURITE.md']
+]) fs.copyFileSync(path.join(RACINE, src), path.join(REVUE, dst));
+fs.writeFileSync(path.join(REVUE, 'LISEZMOI.txt'), [
+  'REVUE LOCALE DES RISQUES DE L\'IA / LOCAL AI RISK REVIEW',
+  '',
+  '1. Ouvrez diagnostic.html dans votre navigateur et cliquez sur « Lancer la revue ».',
+  '   Open diagnostic.html in your browser and click "Start the review".',
+  '',
+  '2. Revue de ce poste (Python 3.8+ ; macOS, Linux, Windows) / Review this computer:',
+  '     python3 collecte_poste.py --plan                      (montre ce qui sera regardé, sans rien lire / shows what will be looked at, reads nothing)',
+  '     python3 collecte_poste.py --sortie inventaire.json   (analyse / analyse)',
+  '   Sous Windows / On Windows : py collecte_poste.py --plan',
+  '   Puis chargez inventaire.json dans la page / Then load inventaire.json in the page.',
+  '',
+  '3. Conversations IA : chargez l\'export dans la page, ou pour un très gros export :',
+  '   AI conversations: load the export in the page, or for a very large export:',
+  '     python3 analyse_export.py export.zip --sortie analyse.json',
+  '',
+  'Rien n\'est envoyé. Nothing is sent. Voir / see SECURITE.md.',
+  ''
+].join('\n'));
+const revueFichiers = fs.readdirSync(REVUE).filter((f) => f !== 'EMPREINTES.txt').sort();
+fs.writeFileSync(path.join(REVUE, 'EMPREINTES.txt'), revueFichiers.map((f) =>
+  crypto.createHash('sha256').update(fs.readFileSync(path.join(REVUE, f))).digest('hex') + '  ' + f).join('\n') + '\n');
+
 fs.writeFileSync(path.join(DIST, 'prompt-universel-fr.md'), prompt('fr'));
 fs.writeFileSync(path.join(DIST, 'prompt-universel-en.md'), prompt('en'));
 

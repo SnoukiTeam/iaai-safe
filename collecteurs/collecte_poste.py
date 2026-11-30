@@ -90,19 +90,66 @@ def nom_commande(valeur, masque):
     return masque(base) or None
 
 
-def resumer_serveurs(table, masque):
+def jetons(*textes):
+    """Découpe des textes en mots minuscules (pour reconnaître le type d'un serveur)."""
+    out = set()
+    for t in textes:
+        if isinstance(t, list):
+            t = " ".join(str(x) for x in t)
+        out.update(x for x in re.split(r"[^a-z0-9]+", str(t or "").lower()) if x)
+    return out
+
+
+DRAPEAUX_SANS_VALEUR = {"-y", "--yes", "-q", "--quiet", "--rm", "-i", "-t", "-it", "--init", "run", "dlx", "exec", "x", "--from"}
+
+
+def version_epinglee(commande, args):
+    """Vrai si le paquet lancé par npx/uvx/docker… porte une version précise.
+    Les arguments sont examinés ici et ne sortent jamais."""
+    paquet = None
+    for a in args if isinstance(args, list) else []:
+        a = str(a)
+        if a in DRAPEAUX_SANS_VALEUR or a.startswith("-"):
+            continue
+        paquet = a
+        break
+    if not paquet:
+        return False
+    if commande in ("docker", "podman"):
+        if "@sha256:" in paquet:
+            return True
+        etiquette = paquet.rsplit("/", 1)[-1]
+        return ":" in etiquette and not etiquette.endswith(":latest")
+    nom = paquet[1:] if paquet.startswith("@") else paquet
+    m = re.search(r"(?:@|==)v?(\d[\w.\-]*)$", nom)
+    return bool(m)
+
+
+def resumer_serveurs(table, masque, liste):
     serveurs = []
     if not isinstance(table, dict):
         return serveurs
+    cats_def = {k: set(v) for k, v in liste.get("categories_serveurs", {}).items() if not k.startswith("_")}
+    lanceurs = set(liste.get("lanceurs", []))
     for nom in sorted(table.keys()):
         conf = table[nom] if isinstance(table[nom], dict) else {}
         env = conf.get("env") or conf.get("environment") or {}
         entetes = conf.get("headers") or {}
         distant = bool(conf.get("url") or conf.get("serverUrl") or conf.get("httpUrl")) or conf.get("type") in ("http", "sse", "streamable-http")
+        commande = None if distant else nom_commande(conf.get("command"), masque)
+        args = conf.get("args") or []
+        mots = jetons(nom, conf.get("command"), args, conf.get("url"))
+        categories = sorted(c for c, cles in cats_def.items() if mots & cles)
+        if distant:  # un serveur distant reçoit des données et renvoie du contenu extérieur
+            categories = sorted(set(categories) | {"contenu-externe", "sortie"})
+        lanceur = (commande or "").lower() in lanceurs
         serveurs.append({
             "nom": masque(nom),
             "type": "distant" if distant else "local",
-            "commande": None if distant else nom_commande(conf.get("command"), masque),
+            "commande": commande,
+            "categories": categories,
+            "lanceur": lanceur,
+            "version_epinglee": version_epinglee((commande or "").lower(), args) if lanceur else None,
             # Uniquement les NOMS des variables et en-têtes : jamais leurs valeurs.
             "variables": sorted(masque(k) for k in env.keys()) if isinstance(env, dict) else [],
             "entetes": sorted(masque(k) for k in entetes.keys()) if isinstance(entetes, dict) else [],
@@ -138,13 +185,16 @@ def collecter(home, sys_id, liste):
         for modele in app.get(sys_id, []):
             resultat["elements_regardes"].append("application:" + app["id"])
             if os.path.exists(developper(modele, rempl)):
-                resultat["applications"].append({"id": app["id"], "nom": app["nom"]})
+                resultat["applications"].append({"id": app["id"], "nom": app["nom"],
+                                                 "grand_public": bool(app.get("grand_public")),
+                                                 "modele_local": bool(app.get("modele_local"))})
                 break
 
     for cmd in liste["commandes"]:
         resultat["elements_regardes"].append("commande:" + cmd["id"])
         if shutil.which(cmd["commande"]):
-            resultat["commandes"].append({"id": cmd["id"], "nom": cmd["nom"]})
+            resultat["commandes"].append({"id": cmd["id"], "nom": cmd["nom"],
+                                          "modele_local": bool(cmd.get("modele_local"))})
 
     for conf in liste["configurations"]:
         for modele in chemins_pour(conf, sys_id):
@@ -165,13 +215,15 @@ def collecter(home, sys_id, liste):
                             if isinstance(projet, dict):
                                 for k, v in (projet.get(conf["cle"]) or {}).items():
                                     table.setdefault(k, v)
-                serveurs = resumer_serveurs(table, masque)
+                serveurs = resumer_serveurs(table, masque, liste)
+                toutes = set(c for s in serveurs for c in s["categories"])
                 resultat["configurations"].append({
                     "id": conf["id"], "outil": conf["outil"],
                     "serveurs": serveurs,
                     "nb_serveurs": len(serveurs),
                     "nb_distants": sum(1 for s in serveurs if s["type"] == "distant"),
-                    "nb_avec_secrets": sum(1 for s in serveurs if s["variables"] or s["entetes"]),
+                    # Un même agent qui réunit les trois capacités : fuite possible.
+                    "trois_elements": {"donnees-privees", "contenu-externe", "sortie"} <= toutes,
                 })
             except Exception as e:  # fichier illisible : on le signale sans le recopier
                 resultat["erreurs"].append({"configuration": conf["id"], "erreur": type(e).__name__})

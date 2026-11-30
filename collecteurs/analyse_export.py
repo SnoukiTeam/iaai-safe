@@ -76,13 +76,14 @@ def charger_detecteurs(mots_fournis=None):
         drapeaux = re.IGNORECASE if c.get("mots") else 0
         cats.append({
             "id": c["id"],
+            "groupe": c.get("groupe"),
             "motifs": [re.compile(m, drapeaux) for m in c["motifs"]],
             "validation": VALIDATIONS.get(c.get("validation")),
         })
     if mots_fournis:
         echappes = [re.escape(m) for m in mots_fournis if len(m) >= 3]
         if echappes:
-            cats.append({"id": "mots-fournis", "motifs": [re.compile(r"\b(?:" + "|".join(echappes) + r")\b", re.IGNORECASE)], "validation": None})
+            cats.append({"id": "mots-fournis", "groupe": "clients", "motifs": [re.compile(r"\b(?:" + "|".join(echappes) + r")\b", re.IGNORECASE)], "validation": None})
     return cats
 
 
@@ -175,6 +176,8 @@ def lire_export(chemin):
 def analyser(donnees, cats):
     source, convs = unites(donnees)
     par_cat = {}
+    groupes = {}
+    groupe_de = {c["id"]: c.get("groupe") for c in cats}
     avec = 0
     for textes in convs:
         trouve = {}
@@ -183,6 +186,8 @@ def analyser(donnees, cats):
                 trouve[k] = trouve.get(k, 0) + n
         if trouve:
             avec += 1
+        for gr in set(groupe_de.get(k) for k in trouve if groupe_de.get(k)):
+            groupes[gr] = groupes.get(gr, 0) + 1
         for k, n in trouve.items():
             e = par_cat.setdefault(k, {"conversations": 0, "occurrences": 0})
             e["conversations"] += 1
@@ -192,7 +197,9 @@ def analyser(donnees, cats):
         "source": source,
         "conversations": len(convs),
         "conversations_avec_donnees": avec,
+        "mots_recherches": any(c["id"] == "mots-fournis" for c in cats),
         "categories": {k: par_cat[k] for k in sorted(par_cat)},
+        "groupes": {k: groupes[k] for k in sorted(groupes)},
         "suggestion": {"FUITE-02": "oui" if avec else "non-verifie"},
         "note": "Comptes uniquement. Aucune valeur trouvée n'est conservée.",
     }

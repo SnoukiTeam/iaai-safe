@@ -54,6 +54,18 @@ function valider(ref) {
     for (const c of r.correspondances || []) if (!ref.correspondances[c]) err(`${r.id} : correspondance inconnue ${c}`);
   }
 
+  try { new RegExp(ref.controles.motif_secret, 'i'); } catch (e) { err('motif_secret invalide'); }
+  for (const c of ref.controles.controles) {
+    if (ids.has(c.id)) err(`Identifiant en double : ${c.id}`);
+    ids.add(c.id);
+    if (!familles.has(c.famille)) err(`${c.id} : famille inconnue`);
+    if (!ref.actions[c.action]) err(`${c.id} : action inconnue ${c.action}`);
+    if (!gravites.has(c.gravite)) err(`${c.id} : gravité inconnue`);
+    bilingue(c.texte, c.id);
+    bilingue(c.preuve, `${c.id}.preuve`);
+    for (const x of c.correspondances || []) if (!ref.correspondances[x]) err(`${c.id} : correspondance inconnue ${x}`);
+  }
+
   for (const [id, a] of Object.entries(ref.actions)) {
     bilingue(a.titre, `${id}.titre`);
     bilingue(a.detail, `${id}.detail`);
@@ -85,7 +97,7 @@ if (require.main === module) {
     erreurs.forEach((e) => console.error('  - ' + e));
     process.exit(1);
   }
-  console.log(`Référentiel valide : ${ref.questions.length} questions, ${ref.usages.regles.length} règles d'usage, ${Object.keys(ref.actions).length} actions, ${Object.keys(ref.packs.index.packs).length} packs.`);
+  console.log(`Référentiel valide : ${ref.controles.controles.length} contrôles automatiques, ${ref.questions.length} questions, ${ref.usages.regles.length} règles d'usage, ${Object.keys(ref.actions).length} actions, ${Object.keys(ref.packs.index.packs).length} packs.`);
 }
 
 module.exports = { valider };

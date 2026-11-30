@@ -1,16 +1,23 @@
 {
   "fr": {
     "titre": "Diagnostic des usages de l'IA",
-    "sous_titre": "Révéler les dangers. Piloter chaque usage.",
+    "sous_titre": "Revue locale des risques de l'IA. Rien ne sort.",
     "langue_autre": "English",
     "nom_provisoire": "Nom du projet à venir — version de travail",
-    "etapes": ["Accueil", "Profil", "Questions", "Usages", "Obligations", "Résultat"],
+    "etapes": [
+      "Accueil",
+      "Profil",
+      "Questions",
+      "Usages",
+      "Obligations",
+      "Résultat"
+    ],
     "accueil_fait_titre": "Ce que fait ce diagnostic",
     "accueil_fait": [
-      "Il vous pose des questions sur vos usages de l'IA, en 10 à 20 minutes.",
-      "Il révèle les dangers : fuite de données, données personnelles, dépendance, budget, gouvernance.",
-      "Il note chaque usage comme une molécule et propose de le garder, le réduire ou l'arrêter.",
-      "Il vous remet un plan d'action sur 30 jours."
+      "Il passe en revue, sur votre poste, les outils d'IA installés et la configuration des agents : secrets en clair, outils non maîtrisés, agents capables de faire fuiter des données.",
+      "Il analyse l'export de vos conversations IA pour mesurer les données personnelles et sensibles déjà confiées.",
+      "Il ne vous pose ensuite que 5 questions, sur ce qu'aucune analyse ne peut voir.",
+      "Il vous remet un score, les dangers trouvés et un plan d'action sur 30 jours."
     ],
     "accueil_jamais_titre": "Ce qu'il ne fait jamais",
     "accueil_jamais": [
@@ -29,8 +36,26 @@
     "pays_choisir": "Choisir un pays",
     "taille": "Taille",
     "secteur": "Secteur",
-    "tailles": { "particulier": "Particulier", "independant": "Indépendant", "tpe": "Moins de 10 personnes", "pme": "10 à 249 personnes", "eti": "250 à 4 999 personnes", "grande-entreprise": "5 000 personnes et plus" },
-    "secteurs": { "services": "Services", "industrie": "Industrie", "commerce": "Commerce", "logiciel": "Logiciel et numérique", "sante": "Santé", "droit-chiffre": "Droit, comptabilité, audit", "public": "Secteur public", "education": "Éducation", "association": "Association", "autre": "Autre" },
+    "tailles": {
+      "particulier": "Particulier",
+      "independant": "Indépendant",
+      "tpe": "Moins de 10 personnes",
+      "pme": "10 à 249 personnes",
+      "eti": "250 à 4 999 personnes",
+      "grande-entreprise": "5 000 personnes et plus"
+    },
+    "secteurs": {
+      "services": "Services",
+      "industrie": "Industrie",
+      "commerce": "Commerce",
+      "logiciel": "Logiciel et numérique",
+      "sante": "Santé",
+      "droit-chiffre": "Droit, comptabilité, audit",
+      "public": "Secteur public",
+      "education": "Éducation",
+      "association": "Association",
+      "autre": "Autre"
+    },
     "questions_titre": "Questions",
     "questions_aide": "Répondez à ce que vous savez. Une question sans réponse n'est pas comptée, mais réduit la couverture du diagnostic.",
     "repondues": "{n} sur {t} questions répondues",
@@ -56,7 +81,11 @@
     "carte_aide": "Chaque atome est un usage. Rouge : danger. Orange : à surveiller. Vert : maîtrisé. Un anneau en pointillé signale les trois éléments d'une fuite réunis.",
     "organisation": "Organisation",
     "molecules_titre": "Décision par usage",
-    "decision": { "garder": "Garder", "reduire": "Réduire", "arreter": "Arrêter tant que ce n'est pas corrigé" },
+    "decision": {
+      "garder": "Garder",
+      "reduire": "Réduire",
+      "arreter": "Arrêter tant que ce n'est pas corrigé"
+    },
     "constats_titre": "Constats",
     "aucun_constat": "Aucun danger ni point à surveiller dans vos réponses.",
     "plan_titre": "Plan sur 30 jours",
@@ -74,7 +103,12 @@
     "usage_inconnu": "Usage",
     "regle": "Règle",
     "question": "Question",
-    "gravite_titre": { "rouge": "Danger", "orange": "À surveiller", "vert": "Maîtrisé", "na": "Non concerné" },
+    "gravite_titre": {
+      "rouge": "Danger",
+      "orange": "À surveiller",
+      "vert": "Maîtrisé",
+      "na": "Non concerné"
+    },
     "colonne_decision": "Décision",
     "etapes_label": "Étapes du diagnostic",
     "f_titre": "Ce que l'IA sait déjà",
@@ -99,20 +133,62 @@
     "f_nb_occurrences": "Occurrences",
     "f_mots_fournis": "Noms de clients ou de projets",
     "f_note": "Détection automatique : quelques faux positifs (dates prises pour des téléphones, mots de santé employés au sens figuré) sont possibles. Les valeurs ne sont jamais affichées.",
-    "f_reporter": "Reporter ce résultat dans le diagnostic"
+    "parcours": [
+      "Accueil",
+      "Revue automatique",
+      "Questions clés",
+      "Résultat"
+    ],
+    "lancer_revue": "Lancer la revue",
+    "ou": "Ou, pour aller plus loin :",
+    "questionnaire_complet": "remplir le questionnaire complet (36 questions)",
+    "trouve_par_revue": "Trouvé par la revue",
+    "source_poste_oui": "Poste analysé",
+    "source_poste_non": "Poste non analysé",
+    "source_export_oui": "Conversations analysées",
+    "source_export_non": "Conversations non analysées",
+    "source_questions": "{n} réponse(s)",
+    "approfondir": "Approfondir (questionnaire complet)",
+    "revue_titre": "Revue automatique",
+    "revue_intro": "Deux analyses locales. Faites l'une, l'autre ou les deux : les dangers trouvés s'affichent aussitôt. Rien n'est envoyé.",
+    "revue_trouve": "La revue a trouvé {n} point(s) à traiter",
+    "revue_rien": "Aucun danger trouvé par la revue sur ce qui a été analysé.",
+    "poste_titre": "Ce poste",
+    "poste_explication": "Un navigateur n'a pas le droit d'examiner votre ordinateur. L'analyse du poste se fait donc avec un petit script en lecture seule, fourni avec cet outil (ou automatiquement par le skill si vous utilisez un agent IA).",
+    "poste_etapes": [
+      "Téléchargez le dossier « revue-locale » de l'outil et ouvrez un terminal dans ce dossier.",
+      "Voyez d'abord ce qui sera regardé, sans rien lire :",
+      "Lancez l'analyse :",
+      "Chargez ci-dessous le fichier inventaire.json produit."
+    ],
+    "poste_garanties": "Le script ne lit qu'une liste fermée et publiée d'emplacements, ne restitue que des noms et des nombres, jamais la valeur d'une clé, et n'utilise aucune fonction réseau.",
+    "poste_fichier": "Fichier inventaire.json",
+    "poste_mauvais_fichier": "Ce fichier n'est pas un inventaire produit par collecte_poste.py.",
+    "poste_resume": "Inventaire chargé : {apps} outil(s) d'IA, {confs} configuration(s) d'agents, {serveurs} serveur(s) d'outils dont {distants} distant(s), {cles} clé(s) d'IA dans l'environnement.",
+    "vers_questions_cles": "Continuer : 5 questions",
+    "cles_titre": "5 questions clés",
+    "cles_intro": "Ce qu'aucune analyse ne peut voir sur un ordinateur. Répondez à ce que vous savez ; le reste est facultatif.",
+    "obligations_a_verifier": "{n} obligations propres à votre territoire restent à vérifier :"
   },
   "en": {
     "titre": "AI use diagnostic",
-    "sous_titre": "Reveal the dangers. Steer every use.",
+    "sous_titre": "Local review of AI risks. Nothing leaves.",
     "langue_autre": "Français",
     "nom_provisoire": "Project name to come — working version",
-    "etapes": ["Welcome", "Profile", "Questions", "Uses", "Obligations", "Result"],
+    "etapes": [
+      "Welcome",
+      "Profile",
+      "Questions",
+      "Uses",
+      "Obligations",
+      "Result"
+    ],
     "accueil_fait_titre": "What this diagnostic does",
     "accueil_fait": [
-      "It asks about your AI uses, in 10 to 20 minutes.",
-      "It reveals the dangers: data leakage, personal data, dependence, budget, governance.",
-      "It scores each use as a molecule and suggests keeping, reducing or stopping it.",
-      "It gives you a 30-day action plan."
+      "It reviews, on your computer, the AI tools installed and the agent configuration: plain-text secrets, uncontrolled tools, agents able to leak data.",
+      "It analyses your AI conversation export to measure the personal and sensitive data already given away.",
+      "It then asks only 5 questions, about what no analysis can see.",
+      "It gives you a score, the dangers found and a 30-day action plan."
     ],
     "accueil_jamais_titre": "What it never does",
     "accueil_jamais": [
@@ -131,8 +207,26 @@
     "pays_choisir": "Choose a country",
     "taille": "Size",
     "secteur": "Sector",
-    "tailles": { "particulier": "Individual", "independant": "Self-employed", "tpe": "Fewer than 10 people", "pme": "10 to 249 people", "eti": "250 to 4,999 people", "grande-entreprise": "5,000 people or more" },
-    "secteurs": { "services": "Services", "industrie": "Manufacturing", "commerce": "Retail", "logiciel": "Software and digital", "sante": "Health", "droit-chiffre": "Law, accounting, audit", "public": "Public sector", "education": "Education", "association": "Non-profit", "autre": "Other" },
+    "tailles": {
+      "particulier": "Individual",
+      "independant": "Self-employed",
+      "tpe": "Fewer than 10 people",
+      "pme": "10 to 249 people",
+      "eti": "250 to 4,999 people",
+      "grande-entreprise": "5,000 people or more"
+    },
+    "secteurs": {
+      "services": "Services",
+      "industrie": "Manufacturing",
+      "commerce": "Retail",
+      "logiciel": "Software and digital",
+      "sante": "Health",
+      "droit-chiffre": "Law, accounting, audit",
+      "public": "Public sector",
+      "education": "Education",
+      "association": "Non-profit",
+      "autre": "Other"
+    },
     "questions_titre": "Questions",
     "questions_aide": "Answer what you know. An unanswered question is not counted, but it lowers the diagnostic's coverage.",
     "repondues": "{n} of {t} questions answered",
@@ -158,7 +252,11 @@
     "carte_aide": "Each atom is a use. Red: danger. Amber: watch. Green: under control. A dashed ring flags the three elements of a leak combined.",
     "organisation": "Organisation",
     "molecules_titre": "Decision per use",
-    "decision": { "garder": "Keep", "reduire": "Reduce", "arreter": "Stop until fixed" },
+    "decision": {
+      "garder": "Keep",
+      "reduire": "Reduce",
+      "arreter": "Stop until fixed"
+    },
     "constats_titre": "Findings",
     "aucun_constat": "No danger or watch point in your answers.",
     "plan_titre": "30-day plan",
@@ -176,7 +274,12 @@
     "usage_inconnu": "Use",
     "regle": "Rule",
     "question": "Question",
-    "gravite_titre": { "rouge": "Danger", "orange": "Watch", "vert": "Under control", "na": "Not applicable" },
+    "gravite_titre": {
+      "rouge": "Danger",
+      "orange": "Watch",
+      "vert": "Under control",
+      "na": "Not applicable"
+    },
     "colonne_decision": "Decision",
     "etapes_label": "Diagnostic steps",
     "f_titre": "What AI already knows",
@@ -201,6 +304,41 @@
     "f_nb_occurrences": "Occurrences",
     "f_mots_fournis": "Client or project names",
     "f_note": "Automatic detection: a few false positives (dates read as phone numbers, health words used figuratively) are possible. Values are never displayed.",
-    "f_reporter": "Add this result to the diagnostic"
+    "parcours": [
+      "Welcome",
+      "Automatic review",
+      "Key questions",
+      "Result"
+    ],
+    "lancer_revue": "Start the review",
+    "ou": "Or, to go further:",
+    "questionnaire_complet": "fill in the full questionnaire (36 questions)",
+    "trouve_par_revue": "Found by the review",
+    "source_poste_oui": "Computer analysed",
+    "source_poste_non": "Computer not analysed",
+    "source_export_oui": "Conversations analysed",
+    "source_export_non": "Conversations not analysed",
+    "source_questions": "{n} answer(s)",
+    "approfondir": "Go further (full questionnaire)",
+    "revue_titre": "Automatic review",
+    "revue_intro": "Two local analyses. Do one or both: dangers found appear immediately. Nothing is sent.",
+    "revue_trouve": "The review found {n} point(s) to address",
+    "revue_rien": "No danger found by the review in what was analysed.",
+    "poste_titre": "This computer",
+    "poste_explication": "A browser is not allowed to examine your computer. The computer analysis therefore uses a small read-only script supplied with this tool (or runs automatically through the skill if you use an AI agent).",
+    "poste_etapes": [
+      "Download the tool's 'revue-locale' folder and open a terminal in it.",
+      "First see what will be looked at, without reading anything:",
+      "Run the analysis:",
+      "Load the inventaire.json file it produces below."
+    ],
+    "poste_garanties": "The script reads only a closed, published list of locations, returns only names and numbers, never a key's value, and uses no network function.",
+    "poste_fichier": "inventaire.json file",
+    "poste_mauvais_fichier": "This file is not an inventory produced by collecte_poste.py.",
+    "poste_resume": "Inventory loaded: {apps} AI tool(s), {confs} agent configuration(s), {serveurs} tool server(s) including {distants} remote, {cles} AI key(s) in the environment.",
+    "vers_questions_cles": "Continue: 5 questions",
+    "cles_titre": "5 key questions",
+    "cles_intro": "What no analysis can see on a computer. Answer what you know; the rest is optional.",
+    "obligations_a_verifier": "{n} obligations specific to your territory remain to be checked:"
   }
 }

@@ -19,6 +19,7 @@ function compiler() {
       ...lire('coeur', 'autres.json')
     ],
     usages: lire('coeur', 'usages.json'),
+    controles: lire('coeur', 'controles.json'),
     actions: lire('coeur', 'actions.json'),
     correspondances: lire('correspondances.json'),
     packs

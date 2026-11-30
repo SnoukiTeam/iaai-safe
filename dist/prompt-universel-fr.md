@@ -292,3 +292,4 @@ Rules applied to each use:
 - `reponses`: question ID → exact answer code from the questionnaire. Leave out unknown answers.
 - `usages`: see `usages.md`. Booleans are `true` / `false`. A missing field is treated cautiously (for example, an unknown plan is treated as external).
 - `packReponses`: territory question ID → exact answer code (EU pack only in this version).
+- The review files (`inventaire.json`, `analyse-export.json`) are **not** copied into `saisie.json`: pass them to `rapport.js` with `--inventaire` and `--analyse`, which reads them as they are. In the short flow, `saisie.json` holds only `profil` and the answers to the 5 key questions; `usages` and `packReponses` are optional.

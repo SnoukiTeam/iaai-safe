@@ -1,40 +1,39 @@
 # Diagnostic des usages de l'IA · AI use diagnostic
 
-*Nom définitif à venir. Version de travail (phase 0). Une initiative Snouki.*
-*Final name to come. Working version (phase 0). A Snouki initiative.*
+*Nom définitif à venir. Version de travail. Une initiative Snouki.*
+*Final name to come. Working version. A Snouki initiative.*
 
 ---
 
 ## Français
 
-Un diagnostic gratuit et ouvert des usages de l'IA dans une organisation. Il **révèle les dangers** (fuite de données et données personnelles en priorité, puis gouvernance, contrôle, dépendance aux fournisseurs, budget, propriété) et aide à **piloter chaque usage** : garder, réduire ou arrêter, avec un plan d'action sur 30 jours.
+Une **revue locale et automatique des risques de l'IA**, gratuite et ouverte. Sans questionnaire préalable, elle examine **votre poste** et **l'historique de vos conversations IA**, révèle les dangers, puis ne pose que **5 questions** sur ce qu'aucune analyse ne peut voir. Elle remet un score, les dangers trouvés avec leurs preuves et un plan d'action sur 30 jours. **Rien ne sort de votre machine.**
 
-Chaque usage de l'IA est traité comme une **molécule** : une tâche, un outil, des données. Le diagnostic signale en particulier les usages qui réunissent les **trois éléments d'une fuite** : données internes, contenu venu de l'extérieur et possibilité d'envoyer vers l'extérieur.
+### Ce que la revue trouve seule
 
-### Utiliser : trois portes d'entrée
+| Sur le poste | Dans l'export des conversations |
+|---|---|
+| Secrets (clés, jetons, mots de passe) écrits en clair dans la configuration des agents IA | Données personnelles déjà confiées à l'IA |
+| Agents qui réunissent les **trois éléments d'une fuite** : données privées, contenu extérieur, sortie vers l'extérieur | Données sensibles : santé, RH, bancaires, numéros d'identification |
+| Outils d'agents lancés sans version figée (risque de mise à jour piégée) | Clés et secrets collés dans un chat |
+| Serveurs d'outils distants, chez des tiers | Noms de clients ou de projets que vous indiquez (jamais affichés) |
+| Clés d'IA dans l'environnement, applications grand public, dispersion des outils, absence de modèle local | |
 
-**1. La page web, partout.** Ouvrez [`dist/diagnostic.html`](dist/diagnostic.html) dans n'importe quel navigateur, sur ordinateur ou smartphone. Un seul fichier, hors ligne.
+Les 12 contrôles sont décrits dans [`referentiel/coeur/controles.json`](referentiel/coeur/controles.json). Le collecteur ne lit qu'une [liste fermée et publiée](referentiel/chemins-poste.json) d'emplacements et ne restitue que des **noms et des nombres**, jamais une valeur.
 
-- **Rien ne quitte la page** : aucun envoi, aucun compte, aucun traceur. Une politique de sécurité (CSP) intégrée interdit toute connexion sortante.
-- **« Ce que l'IA sait déjà »** : chargez l'export de vos conversations ChatGPT, Claude ou Gemini ; la page compte les données personnelles et sensibles qu'il contient, sans jamais afficher les valeurs.
-- Le diagnostic peut être enregistré dans un fichier sur votre poste, puis rouvert.
+### Utiliser
 
-**2. Le skill, pour un agent IA sur votre poste.** Le dossier [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) suit le format ouvert SKILL.md. Copiez-le dans le dossier de skills de votre outil (pour Claude Code : `~/.claude/skills/`), puis demandez « fais le diagnostic de mes usages de l'IA ». L'agent :
+**Avec un agent IA sur votre poste (le plus simple).** Copiez le dossier [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) dans le dossier de skills de votre outil (pour Claude Code : `~/.claude/skills/`), puis demandez « fais la revue des risques IA de mon poste ». L'agent affiche ce qu'il va regarder **sans rien lire**, attend votre accord, lance la revue, vous montre les dangers trouvés, pose 5 questions et fait calculer le rapport par le moteur, jamais par l'IA.
 
-1. dit ce qu'il fait et ne fait pas ;
-2. propose les modes possibles : questionnaire, analyse du poste, analyse de l'export des conversations ;
-3. **affiche la liste exacte de ce qu'il regardera, sans rien lire**, et attend votre accord ;
-4. lance les scripts locaux, qui ne lisent que la [liste fermée publiée](referentiel/chemins-poste.json) et ne renvoient que des noms et des comptes, jamais de valeurs ;
-5. vous montre l'inventaire avant de s'en servir ;
-6. pose les questions, en proposant des réponses tirées des preuves ;
-7. fait calculer le score par le moteur, jamais par l'IA ;
-8. remet le rapport.
+**Sans agent.** Téléchargez le dossier [`dist/revue-locale/`](dist/revue-locale/), ouvrez `diagnostic.html` et cliquez sur « Lancer la revue » :
+- pour le poste : `python3 collecte_poste.py --plan` (montre ce qui sera regardé), puis `python3 collecte_poste.py --sortie inventaire.json`, et chargez le fichier dans la page ;
+- pour les conversations : chargez l'export ChatGPT, Claude ou Gemini directement dans la page, y compris sur smartphone.
 
-Python 3.8+ pour l'analyse du poste et de l'export, Node.js pour le rapport en ligne de commande (sinon, la page fait le calcul).
+**Depuis un assistant en ligne.** Les prompts universels ([FR](dist/prompt-universel-fr.md), [EN](dist/prompt-universel-en.md)) font passer le questionnaire dans n'importe quel assistant ; la page calcule ensuite le score. C'est la porte la moins complète : un assistant en ligne ne peut pas examiner votre poste.
 
-**3. Le prompt universel, pour tout assistant en ligne.** Collez [`dist/prompt-universel-fr.md`](dist/prompt-universel-fr.md) (ou [`-en`](dist/prompt-universel-en.md)) dans ChatGPT, Claude, Gemini, Le Chat ou Copilot. L'assistant pose les questions et vous remet un bloc de réponses à ouvrir dans la page, qui calcule le score.
+**Approfondir.** Le questionnaire complet (36 questions), les usages décrits comme des molécules et les obligations de l'Union européenne restent disponibles, facultatifs, pour un DPO ou un consultant.
 
-Le diagnostic ne certifie pas la conformité et ne remplace pas un juriste.
+La revue ne certifie pas la conformité et ne remplace pas un juriste.
 
 ### Principes
 
@@ -59,7 +58,7 @@ Node.js 18 ou plus et Python 3.8 ou plus, aucune dépendance à installer.
 
 ```bash
 npm run valider     # cohérence du référentiel
-npm test            # moteur (10 entreprises fictives, 5 pays) + collecteurs sur un poste fictif + parité JS/Python
+npm test            # moteur (10 entreprises fictives, revue automatique) + collecteurs sur un poste fictif + parité JS/Python
 npm run construire  # fabrique la page, le skill et les prompts universels
 npm run securite    # aucun appel réseau, aucun code dynamique, liste fermée, CSP stricte
 npm run tout        # les quatre à la suite
@@ -68,7 +67,7 @@ npm run tout        # les quatre à la suite
 ### État
 
 - **Phase 0** : référentiel du cœur (36 questions, 7 règles d'usage, 38 actions), pack UE, moteur, banc d'essai, page web hors ligne en français et en anglais.
-- **Phase 1 (en cours)** : skill, collecteur du poste, analyse locale de l'export des conversations (script et page), rapport en ligne de commande, prompts universels.
+- **Phase 1 (en cours)** : revue automatique d'abord (12 contrôles sur le poste et l'historique des conversations), puis 5 questions clés ; skill, collecteur du poste, analyse locale de l'export (script et page), rapport en ligne de commande, dossier « revue-locale », prompts universels.
 
 À venir : packs États-Unis, Royaume-Uni, Suisse et Canada ; essais du skill avec plusieurs agents et systèmes ; relecture juridique ; audit d'accessibilité ; signature des versions et analyse VirusTotal.
 
@@ -83,9 +82,9 @@ Le référentiel est une version de travail **non relue par un juriste**. Il ne 
 
 ## English
 
-A free, open diagnostic of AI use in an organisation. It **reveals the dangers** (data leakage and personal data first, then governance, checks, vendor dependence, budget, ownership) and helps **steer each use**: keep, reduce or stop, with a 30-day action plan.
+A free, open, **automatic local review of AI risks**. With no upfront questionnaire, it examines **your computer** (plain-text secrets in AI agent configurations, agents combining private data + outside content + outbound channel, unpinned agent tools, remote tool servers, AI keys) and **your AI conversation export** (personal, sensitive and secret data already given away), then asks only **5 questions** about what no scan can see. **Nothing leaves your machine.**
 
-Open [`dist/diagnostic.html`](dist/diagnostic.html) in any browser, on a computer or a phone. One file, works offline, **nothing leaves the page** (a built-in Content Security Policy blocks every outbound connection). It does not certify compliance and is not legal advice.
+Use the skill in [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) with an AI agent on your computer, or the [`dist/revue-locale/`](dist/revue-locale/) folder without one (open `diagnostic.html`, run `python3 collecte_poste.py --sortie inventaire.json`, load the file). The page's Content Security Policy blocks every outbound connection. Not legal advice, not a certification.
 
 The score comes from a deterministic engine: same answers, same score, everywhere. An AI may run the conversation but **never computes the score**. A universal core (OECD, ISO, NIST, OWASP) is complemented by territory packs that state their maturity level.
 

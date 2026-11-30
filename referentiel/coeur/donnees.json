@@ -1,91 +1,359 @@
 [
   {
-    "id": "DONNEES-01", "famille": "donnees", "poids": 3,
-    "texte": { "fr": "Avez-vous la liste des usages IA qui traitent des données personnelles ?", "en": "Do you have a list of the AI uses that process personal data?" },
-    "aide": { "fr": "C'est la base de tout : on ne protège pas ce qu'on ne connaît pas.", "en": "This is the foundation: you cannot protect what you do not know." },
+    "id": "DONNEES-01",
+    "famille": "donnees",
+    "poids": 3,
+    "texte": {
+      "fr": "Avez-vous la liste des usages IA qui traitent des données personnelles ?",
+      "en": "Do you have a list of the AI uses that process personal data?"
+    },
+    "aide": {
+      "fr": "C'est la base de tout : on ne protège pas ce qu'on ne connaît pas.",
+      "en": "This is the foundation: you cannot protect what you do not know."
+    },
     "reponses": [
-      { "code": "complete", "gravite": "vert", "texte": { "fr": "Oui, complète et à jour", "en": "Yes, complete and up to date" } },
-      { "code": "partielle", "gravite": "orange", "action": "ACT-INVENTAIRE", "texte": { "fr": "Partielle", "en": "Partial" } },
-      { "code": "aucune", "gravite": "rouge", "action": "ACT-INVENTAIRE", "texte": { "fr": "Aucune", "en": "None" } }
+      {
+        "code": "complete",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui, complète et à jour",
+          "en": "Yes, complete and up to date"
+        }
+      },
+      {
+        "code": "partielle",
+        "gravite": "orange",
+        "action": "ACT-INVENTAIRE",
+        "texte": {
+          "fr": "Partielle",
+          "en": "Partial"
+        }
+      },
+      {
+        "code": "aucune",
+        "gravite": "rouge",
+        "action": "ACT-INVENTAIRE",
+        "texte": {
+          "fr": "Aucune",
+          "en": "None"
+        }
+      }
     ],
-    "correspondances": ["RGPD-ART30", "ISO27701", "ISO42001"]
+    "correspondances": [
+      "RGPD-ART30",
+      "ISO27701",
+      "ISO42001"
+    ]
   },
   {
-    "id": "DONNEES-02", "famille": "donnees", "poids": 3,
-    "texte": { "fr": "Les données personnelles sont-elles retirées ou remplacées (pseudonymisées) avant d'être envoyées à une IA ?", "en": "Is personal data removed or replaced (pseudonymised) before being sent to an AI?" },
-    "aide": { "fr": "Principe de minimisation : seulement les données nécessaires à la tâche.", "en": "Data minimisation: only the data the task needs." },
+    "id": "DONNEES-02",
+    "famille": "donnees",
+    "poids": 3,
+    "texte": {
+      "fr": "Les données personnelles sont-elles retirées ou remplacées (pseudonymisées) avant d'être envoyées à une IA ?",
+      "en": "Is personal data removed or replaced (pseudonymised) before being sent to an AI?"
+    },
+    "aide": {
+      "fr": "Principe de minimisation : seulement les données nécessaires à la tâche.",
+      "en": "Data minimisation: only the data the task needs."
+    },
     "reponses": [
-      { "code": "toujours", "gravite": "vert", "texte": { "fr": "Toujours", "en": "Always" } },
-      { "code": "parfois", "gravite": "orange", "action": "ACT-MINIMISATION", "texte": { "fr": "Parfois", "en": "Sometimes" } },
-      { "code": "jamais", "gravite": "rouge", "action": "ACT-MINIMISATION", "texte": { "fr": "Jamais", "en": "Never" } }
+      {
+        "code": "toujours",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Toujours",
+          "en": "Always"
+        }
+      },
+      {
+        "code": "parfois",
+        "gravite": "orange",
+        "action": "ACT-MINIMISATION",
+        "texte": {
+          "fr": "Parfois",
+          "en": "Sometimes"
+        }
+      },
+      {
+        "code": "jamais",
+        "gravite": "rouge",
+        "action": "ACT-MINIMISATION",
+        "texte": {
+          "fr": "Jamais",
+          "en": "Never"
+        }
+      }
     ],
-    "correspondances": ["RGPD-PRINCIPE-MINIMISATION", "ISO29100", "OCDE-VIE-PRIVEE"]
+    "correspondances": [
+      "RGPD-PRINCIPE-MINIMISATION",
+      "ISO29100",
+      "OCDE-VIE-PRIVEE"
+    ]
   },
   {
-    "id": "DONNEES-03", "famille": "donnees", "poids": 3,
-    "texte": { "fr": "Des données sensibles (santé, opinions, origine, biométrie, vie sexuelle, condamnations) passent-elles par une IA ?", "en": "Does sensitive data (health, opinions, origin, biometrics, sex life, convictions) go through an AI?" },
+    "id": "DONNEES-03",
+    "famille": "donnees",
+    "poids": 3,
+    "texte": {
+      "fr": "Des données sensibles (santé, opinions, origine, biométrie, vie sexuelle, condamnations) passent-elles par une IA ?",
+      "en": "Does sensitive data (health, opinions, origin, biometrics, sex life, convictions) go through an AI?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "non", "gravite": "vert", "texte": { "fr": "Non", "en": "No" } },
-      { "code": "oui-garanties", "gravite": "orange", "action": "ACT-DONNEES-SENSIBLES", "texte": { "fr": "Oui, avec des garanties spécifiques", "en": "Yes, with specific safeguards" } },
-      { "code": "oui-sans-garantie", "gravite": "rouge", "action": "ACT-DONNEES-SENSIBLES", "texte": { "fr": "Oui, sans garantie particulière", "en": "Yes, without specific safeguards" } }
+      {
+        "code": "non",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      },
+      {
+        "code": "oui-garanties",
+        "gravite": "orange",
+        "action": "ACT-DONNEES-SENSIBLES",
+        "texte": {
+          "fr": "Oui, avec des garanties spécifiques",
+          "en": "Yes, with specific safeguards"
+        }
+      },
+      {
+        "code": "oui-sans-garantie",
+        "gravite": "rouge",
+        "action": "ACT-DONNEES-SENSIBLES",
+        "texte": {
+          "fr": "Oui, sans garantie particulière",
+          "en": "Yes, without specific safeguards"
+        }
+      }
     ],
-    "correspondances": ["RGPD-ART9", "ISO29100"]
+    "correspondances": [
+      "RGPD-ART9",
+      "ISO29100"
+    ]
   },
   {
-    "id": "DONNEES-04", "famille": "donnees", "poids": 3,
-    "texte": { "fr": "Un contrat encadre-t-il ce que chaque fournisseur d'IA fait des données personnelles ?", "en": "Does a contract govern what each AI provider does with personal data?" },
-    "aide": { "fr": "Les offres grand public n'en prévoient généralement pas.", "en": "Consumer plans usually provide none." },
+    "id": "DONNEES-04",
+    "famille": "donnees",
+    "poids": 3,
+    "texte": {
+      "fr": "Un contrat encadre-t-il ce que chaque fournisseur d'IA fait des données personnelles ?",
+      "en": "Does a contract govern what each AI provider does with personal data?"
+    },
+    "aide": {
+      "fr": "Les offres grand public n'en prévoient généralement pas.",
+      "en": "Consumer plans usually provide none."
+    },
     "reponses": [
-      { "code": "tous", "gravite": "vert", "texte": { "fr": "Oui, pour tous les outils", "en": "Yes, for every tool" } },
-      { "code": "certains", "gravite": "orange", "action": "ACT-CONTRATS", "texte": { "fr": "Pour certains", "en": "For some" } },
-      { "code": "aucun", "gravite": "rouge", "action": "ACT-CONTRATS", "texte": { "fr": "Aucun, ou je ne sais pas", "en": "None, or I don't know" } }
+      {
+        "code": "tous",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui, pour tous les outils",
+          "en": "Yes, for every tool"
+        }
+      },
+      {
+        "code": "certains",
+        "gravite": "orange",
+        "action": "ACT-CONTRATS",
+        "texte": {
+          "fr": "Pour certains",
+          "en": "For some"
+        }
+      },
+      {
+        "code": "aucun",
+        "gravite": "rouge",
+        "action": "ACT-CONTRATS",
+        "texte": {
+          "fr": "Aucun, ou je ne sais pas",
+          "en": "None, or I don't know"
+        }
+      }
     ],
-    "correspondances": ["RGPD-ART28", "ISO27701"]
+    "correspondances": [
+      "RGPD-ART28",
+      "ISO27701"
+    ],
+    "cle": true
   },
   {
-    "id": "DONNEES-05", "famille": "donnees", "poids": 2,
-    "texte": { "fr": "Savez-vous dans quels pays vos données sont traitées par les fournisseurs d'IA ?", "en": "Do you know in which countries your data is processed by AI providers?" },
+    "id": "DONNEES-05",
+    "famille": "donnees",
+    "poids": 2,
+    "texte": {
+      "fr": "Savez-vous dans quels pays vos données sont traitées par les fournisseurs d'IA ?",
+      "en": "Do you know in which countries your data is processed by AI providers?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui, pour tous", "en": "Yes, for all" } },
-      { "code": "partiel", "gravite": "orange", "action": "ACT-LOCALISATION", "texte": { "fr": "Partiellement", "en": "Partly" } },
-      { "code": "non", "gravite": "rouge", "action": "ACT-LOCALISATION", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui, pour tous",
+          "en": "Yes, for all"
+        }
+      },
+      {
+        "code": "partiel",
+        "gravite": "orange",
+        "action": "ACT-LOCALISATION",
+        "texte": {
+          "fr": "Partiellement",
+          "en": "Partly"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "rouge",
+        "action": "ACT-LOCALISATION",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["RGPD-ART44", "OCDE-VIE-PRIVEE"]
+    "correspondances": [
+      "RGPD-ART44",
+      "OCDE-VIE-PRIVEE"
+    ]
   },
   {
-    "id": "DONNEES-06", "famille": "donnees", "poids": 2,
-    "texte": { "fr": "Les personnes concernées (clients, salariés, candidats) sont-elles informées que leurs données passent par une IA ?", "en": "Are the people concerned (customers, staff, applicants) told that their data goes through an AI?" },
+    "id": "DONNEES-06",
+    "famille": "donnees",
+    "poids": 2,
+    "texte": {
+      "fr": "Les personnes concernées (clients, salariés, candidats) sont-elles informées que leurs données passent par une IA ?",
+      "en": "Are the people concerned (customers, staff, applicants) told that their data goes through an AI?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "partiel", "gravite": "orange", "action": "ACT-INFORMATION", "texte": { "fr": "Partiellement", "en": "Partly" } },
-      { "code": "non", "gravite": "rouge", "action": "ACT-INFORMATION", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "partiel",
+        "gravite": "orange",
+        "action": "ACT-INFORMATION",
+        "texte": {
+          "fr": "Partiellement",
+          "en": "Partly"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "rouge",
+        "action": "ACT-INFORMATION",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["RGPD-ART13-14", "OCDE-VIE-PRIVEE"]
+    "correspondances": [
+      "RGPD-ART13-14",
+      "OCDE-VIE-PRIVEE"
+    ]
   },
   {
-    "id": "DONNEES-07", "famille": "donnees", "poids": 3,
-    "texte": { "fr": "Une IA prend-elle des décisions sur des personnes (recrutement, crédit, notation, sanction) ?", "en": "Does an AI make decisions about people (hiring, credit, scoring, discipline)?" },
+    "id": "DONNEES-07",
+    "famille": "donnees",
+    "poids": 3,
+    "texte": {
+      "fr": "Une IA prend-elle des décisions sur des personnes (recrutement, crédit, notation, sanction) ?",
+      "en": "Does an AI make decisions about people (hiring, credit, scoring, discipline)?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "non", "gravite": "vert", "texte": { "fr": "Non", "en": "No" } },
-      { "code": "oui-humain", "gravite": "vert", "texte": { "fr": "Oui, avec une vraie décision humaine à la fin", "en": "Yes, with a real human decision at the end" } },
-      { "code": "ne-sait-pas", "gravite": "orange", "action": "ACT-DECISION-HUMAINE", "texte": { "fr": "Je ne sais pas", "en": "I don't know" } },
-      { "code": "oui-sans-humain", "gravite": "rouge", "action": "ACT-DECISION-HUMAINE", "texte": { "fr": "Oui, sans intervention humaine réelle", "en": "Yes, without real human involvement" } }
+      {
+        "code": "non",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      },
+      {
+        "code": "oui-humain",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui, avec une vraie décision humaine à la fin",
+          "en": "Yes, with a real human decision at the end"
+        }
+      },
+      {
+        "code": "ne-sait-pas",
+        "gravite": "orange",
+        "action": "ACT-DECISION-HUMAINE",
+        "texte": {
+          "fr": "Je ne sais pas",
+          "en": "I don't know"
+        }
+      },
+      {
+        "code": "oui-sans-humain",
+        "gravite": "rouge",
+        "action": "ACT-DECISION-HUMAINE",
+        "texte": {
+          "fr": "Oui, sans intervention humaine réelle",
+          "en": "Yes, without real human involvement"
+        }
+      }
     ],
-    "correspondances": ["RGPD-ART22", "AIACT-ANNEXE3", "NIST-AI-RMF"]
+    "correspondances": [
+      "RGPD-ART22",
+      "AIACT-ANNEXE3",
+      "NIST-AI-RMF"
+    ]
   },
   {
-    "id": "DONNEES-08", "famille": "donnees", "poids": 2,
-    "texte": { "fr": "Une durée de conservation des conversations IA est-elle fixée, chez vous et chez le fournisseur ?", "en": "Is a retention period set for AI conversations, on your side and the provider's?" },
+    "id": "DONNEES-08",
+    "famille": "donnees",
+    "poids": 2,
+    "texte": {
+      "fr": "Une durée de conservation des conversations IA est-elle fixée, chez vous et chez le fournisseur ?",
+      "en": "Is a retention period set for AI conversations, on your side and the provider's?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "fixee-appliquee", "gravite": "vert", "texte": { "fr": "Fixée et appliquée", "en": "Set and applied" } },
-      { "code": "fixee-non-appliquee", "gravite": "orange", "action": "ACT-CONSERVATION", "texte": { "fr": "Fixée mais pas appliquée", "en": "Set but not applied" } },
-      { "code": "non", "gravite": "rouge", "action": "ACT-CONSERVATION", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "fixee-appliquee",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Fixée et appliquée",
+          "en": "Set and applied"
+        }
+      },
+      {
+        "code": "fixee-non-appliquee",
+        "gravite": "orange",
+        "action": "ACT-CONSERVATION",
+        "texte": {
+          "fr": "Fixée mais pas appliquée",
+          "en": "Set but not applied"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "rouge",
+        "action": "ACT-CONSERVATION",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["RGPD-PRINCIPE-CONSERVATION", "ISO29100"]
+    "correspondances": [
+      "RGPD-PRINCIPE-CONSERVATION",
+      "ISO29100"
+    ]
   }
 ]

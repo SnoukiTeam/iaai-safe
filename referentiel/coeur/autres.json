@@ -1,177 +1,656 @@
 [
   {
-    "id": "GOUV-01", "famille": "gouvernance", "poids": 3,
-    "texte": { "fr": "Chaque usage IA a-t-il un responsable désigné ?", "en": "Does every AI use have a named owner?" },
+    "id": "GOUV-01",
+    "famille": "gouvernance",
+    "poids": 3,
+    "texte": {
+      "fr": "Chaque usage IA a-t-il un responsable désigné ?",
+      "en": "Does every AI use have a named owner?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "certains", "gravite": "orange", "action": "ACT-RESPONSABLES", "texte": { "fr": "Pour certains usages", "en": "For some uses" } },
-      { "code": "non", "gravite": "rouge", "action": "ACT-RESPONSABLES", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "certains",
+        "gravite": "orange",
+        "action": "ACT-RESPONSABLES",
+        "texte": {
+          "fr": "Pour certains usages",
+          "en": "For some uses"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "rouge",
+        "action": "ACT-RESPONSABLES",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["ISO42001", "NIST-AI-RMF"]
+    "correspondances": [
+      "ISO42001",
+      "NIST-AI-RMF"
+    ]
   },
   {
-    "id": "GOUV-02", "famille": "gouvernance", "poids": 3,
-    "texte": { "fr": "Les personnes qui utilisent l'IA sont-elles formées à ses risques ?", "en": "Are the people who use AI trained on its risks?" },
+    "id": "GOUV-02",
+    "famille": "gouvernance",
+    "poids": 3,
+    "texte": {
+      "fr": "Les personnes qui utilisent l'IA sont-elles formées à ses risques ?",
+      "en": "Are the people who use AI trained on its risks?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "majorite", "gravite": "vert", "texte": { "fr": "Oui, la plupart", "en": "Yes, most of them" } },
-      { "code": "quelques", "gravite": "orange", "action": "ACT-FORMATION", "texte": { "fr": "Quelques-unes", "en": "A few" } },
-      { "code": "non", "gravite": "rouge", "action": "ACT-FORMATION", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "majorite",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui, la plupart",
+          "en": "Yes, most of them"
+        }
+      },
+      {
+        "code": "quelques",
+        "gravite": "orange",
+        "action": "ACT-FORMATION",
+        "texte": {
+          "fr": "Quelques-unes",
+          "en": "A few"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "rouge",
+        "action": "ACT-FORMATION",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["AIACT-ART4", "ISO42001", "OCDE-IA"]
+    "correspondances": [
+      "AIACT-ART4",
+      "ISO42001",
+      "OCDE-IA"
+    ],
+    "cle": true
   },
   {
-    "id": "GOUV-03", "famille": "gouvernance", "poids": 2,
-    "texte": { "fr": "Une charte d'usage de l'IA est-elle diffusée ?", "en": "Has an AI acceptable-use policy been shared?" },
+    "id": "GOUV-03",
+    "famille": "gouvernance",
+    "poids": 2,
+    "texte": {
+      "fr": "Une charte d'usage de l'IA est-elle diffusée ?",
+      "en": "Has an AI acceptable-use policy been shared?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "en-preparation", "gravite": "orange", "action": "ACT-CHARTE", "texte": { "fr": "En préparation", "en": "In progress" } },
-      { "code": "non", "gravite": "rouge", "action": "ACT-CHARTE", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "en-preparation",
+        "gravite": "orange",
+        "action": "ACT-CHARTE",
+        "texte": {
+          "fr": "En préparation",
+          "en": "In progress"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "rouge",
+        "action": "ACT-CHARTE",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["ISO42001"]
+    "correspondances": [
+      "ISO42001"
+    ]
   },
   {
-    "id": "GOUV-04", "famille": "gouvernance", "poids": 2,
-    "texte": { "fr": "Pour chaque usage, est-il écrit ce que l'IA peut faire seule et ce qui exige un humain ?", "en": "For each use, is it written down what the AI may do alone and what needs a human?" },
+    "id": "GOUV-04",
+    "famille": "gouvernance",
+    "poids": 2,
+    "texte": {
+      "fr": "Pour chaque usage, est-il écrit ce que l'IA peut faire seule et ce qui exige un humain ?",
+      "en": "For each use, is it written down what the AI may do alone and what needs a human?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "partiel", "gravite": "orange", "action": "ACT-LIMITES-ECRITES", "texte": { "fr": "Partiellement", "en": "Partly" } },
-      { "code": "non", "gravite": "orange", "action": "ACT-LIMITES-ECRITES", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "partiel",
+        "gravite": "orange",
+        "action": "ACT-LIMITES-ECRITES",
+        "texte": {
+          "fr": "Partiellement",
+          "en": "Partly"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "orange",
+        "action": "ACT-LIMITES-ECRITES",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["ISO42001", "OWASP-LLM06"]
+    "correspondances": [
+      "ISO42001",
+      "OWASP-LLM06"
+    ]
   },
   {
-    "id": "REGLES-01", "famille": "regles", "poids": 2,
-    "texte": { "fr": "Les règles métier (processus, critères d'acceptation, erreurs connues) sont-elles fournies aux IA ?", "en": "Are business rules (processes, acceptance criteria, known errors) given to the AI tools?" },
+    "id": "REGLES-01",
+    "famille": "regles",
+    "poids": 2,
+    "texte": {
+      "fr": "Les règles métier (processus, critères d'acceptation, erreurs connues) sont-elles fournies aux IA ?",
+      "en": "Are business rules (processes, acceptance criteria, known errors) given to the AI tools?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "partiel", "gravite": "orange", "action": "ACT-REGLES-METIER", "texte": { "fr": "Partiellement", "en": "Partly" } },
-      { "code": "non", "gravite": "orange", "action": "ACT-REGLES-METIER", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "partiel",
+        "gravite": "orange",
+        "action": "ACT-REGLES-METIER",
+        "texte": {
+          "fr": "Partiellement",
+          "en": "Partly"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "orange",
+        "action": "ACT-REGLES-METIER",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["ISO42001"]
+    "correspondances": [
+      "ISO42001"
+    ]
   },
   {
-    "id": "REGLES-02", "famille": "regles", "poids": 3,
-    "texte": { "fr": "Un humain vérifie-t-il les résultats de l'IA avant qu'ils sortent de l'entreprise ?", "en": "Does a person check AI output before it leaves the organisation?" },
+    "id": "REGLES-02",
+    "famille": "regles",
+    "poids": 3,
+    "texte": {
+      "fr": "Un humain vérifie-t-il les résultats de l'IA avant qu'ils sortent de l'entreprise ?",
+      "en": "Does a person check AI output before it leaves the organisation?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "toujours", "gravite": "vert", "texte": { "fr": "Toujours", "en": "Always" } },
-      { "code": "parfois", "gravite": "orange", "action": "ACT-POINT-CONTROLE", "texte": { "fr": "Parfois", "en": "Sometimes" } },
-      { "code": "jamais", "gravite": "rouge", "action": "ACT-POINT-CONTROLE", "texte": { "fr": "Jamais", "en": "Never" } }
+      {
+        "code": "toujours",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Toujours",
+          "en": "Always"
+        }
+      },
+      {
+        "code": "parfois",
+        "gravite": "orange",
+        "action": "ACT-POINT-CONTROLE",
+        "texte": {
+          "fr": "Parfois",
+          "en": "Sometimes"
+        }
+      },
+      {
+        "code": "jamais",
+        "gravite": "rouge",
+        "action": "ACT-POINT-CONTROLE",
+        "texte": {
+          "fr": "Jamais",
+          "en": "Never"
+        }
+      }
     ],
-    "correspondances": ["ISO42001", "OWASP-LLM09", "NIST-AI-RMF"]
+    "correspondances": [
+      "ISO42001",
+      "OWASP-LLM09",
+      "NIST-AI-RMF"
+    ],
+    "cle": true
   },
   {
-    "id": "REGLES-03", "famille": "regles", "poids": 1,
-    "texte": { "fr": "Mesurez-vous la part des résultats de l'IA qu'il faut corriger ou refaire ?", "en": "Do you measure the share of AI output that must be corrected or redone?" },
-    "aide": { "fr": "C'est le taux de reprise.", "en": "This is the rework rate." },
+    "id": "REGLES-03",
+    "famille": "regles",
+    "poids": 1,
+    "texte": {
+      "fr": "Mesurez-vous la part des résultats de l'IA qu'il faut corriger ou refaire ?",
+      "en": "Do you measure the share of AI output that must be corrected or redone?"
+    },
+    "aide": {
+      "fr": "C'est le taux de reprise.",
+      "en": "This is the rework rate."
+    },
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "non", "gravite": "orange", "action": "ACT-TAUX-REPRISE", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "orange",
+        "action": "ACT-TAUX-REPRISE",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["ISO42001"]
+    "correspondances": [
+      "ISO42001"
+    ]
   },
   {
-    "id": "DEP-01", "famille": "dependance", "poids": 2,
-    "texte": { "fr": "Pourriez-vous changer de modèle ou de fournisseur d'IA sans tout reconstruire ?", "en": "Could you switch AI model or provider without rebuilding everything?" },
+    "id": "DEP-01",
+    "famille": "dependance",
+    "poids": 2,
+    "texte": {
+      "fr": "Pourriez-vous changer de modèle ou de fournisseur d'IA sans tout reconstruire ?",
+      "en": "Could you switch AI model or provider without rebuilding everything?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "difficilement", "gravite": "orange", "action": "ACT-PORTABILITE", "texte": { "fr": "Difficilement", "en": "With difficulty" } },
-      { "code": "non", "gravite": "rouge", "action": "ACT-PORTABILITE", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "difficilement",
+        "gravite": "orange",
+        "action": "ACT-PORTABILITE",
+        "texte": {
+          "fr": "Difficilement",
+          "en": "With difficulty"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "rouge",
+        "action": "ACT-PORTABILITE",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["ISO42001"]
+    "correspondances": [
+      "ISO42001"
+    ]
   },
   {
-    "id": "DEP-02", "famille": "dependance", "poids": 2,
-    "texte": { "fr": "Avez-vous une solution de repli si un fournisseur coupe le service ou augmente fortement ses prix ?", "en": "Do you have a fallback if a provider cuts service or sharply raises prices?" },
+    "id": "DEP-02",
+    "famille": "dependance",
+    "poids": 2,
+    "texte": {
+      "fr": "Avez-vous une solution de repli si un fournisseur coupe le service ou augmente fortement ses prix ?",
+      "en": "Do you have a fallback if a provider cuts service or sharply raises prices?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "partielle", "gravite": "orange", "action": "ACT-REPLI", "texte": { "fr": "Partielle", "en": "Partial" } },
-      { "code": "aucune", "gravite": "rouge", "action": "ACT-REPLI", "texte": { "fr": "Aucune", "en": "None" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "partielle",
+        "gravite": "orange",
+        "action": "ACT-REPLI",
+        "texte": {
+          "fr": "Partielle",
+          "en": "Partial"
+        }
+      },
+      {
+        "code": "aucune",
+        "gravite": "rouge",
+        "action": "ACT-REPLI",
+        "texte": {
+          "fr": "Aucune",
+          "en": "None"
+        }
+      }
     ],
-    "correspondances": ["ISO27001"]
+    "correspondances": [
+      "ISO27001"
+    ]
   },
   {
-    "id": "DEP-03", "famille": "dependance", "poids": 1,
-    "texte": { "fr": "Suivez-vous les changements de conditions et de tarifs de vos fournisseurs d'IA ?", "en": "Do you track changes to your AI providers' terms and prices?" },
+    "id": "DEP-03",
+    "famille": "dependance",
+    "poids": 1,
+    "texte": {
+      "fr": "Suivez-vous les changements de conditions et de tarifs de vos fournisseurs d'IA ?",
+      "en": "Do you track changes to your AI providers' terms and prices?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "non", "gravite": "orange", "action": "ACT-VEILLE-FOURNISSEURS", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "orange",
+        "action": "ACT-VEILLE-FOURNISSEURS",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
     "correspondances": []
   },
   {
-    "id": "BUDGET-01", "famille": "budget", "poids": 2,
-    "texte": { "fr": "Un plafond de dépense est-il fixé par usage IA et par mois ?", "en": "Is a spending cap set per AI use and per month?" },
+    "id": "BUDGET-01",
+    "famille": "budget",
+    "poids": 2,
+    "texte": {
+      "fr": "Un plafond de dépense est-il fixé par usage IA et par mois ?",
+      "en": "Is a spending cap set per AI use and per month?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "par-usage", "gravite": "vert", "texte": { "fr": "Oui, par usage", "en": "Yes, per use" } },
-      { "code": "global", "gravite": "orange", "action": "ACT-PLAFONDS", "texte": { "fr": "Un plafond global seulement", "en": "An overall cap only" } },
-      { "code": "aucun", "gravite": "rouge", "action": "ACT-PLAFONDS", "texte": { "fr": "Aucun", "en": "None" } }
+      {
+        "code": "par-usage",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui, par usage",
+          "en": "Yes, per use"
+        }
+      },
+      {
+        "code": "global",
+        "gravite": "orange",
+        "action": "ACT-PLAFONDS",
+        "texte": {
+          "fr": "Un plafond global seulement",
+          "en": "An overall cap only"
+        }
+      },
+      {
+        "code": "aucun",
+        "gravite": "rouge",
+        "action": "ACT-PLAFONDS",
+        "texte": {
+          "fr": "Aucun",
+          "en": "None"
+        }
+      }
     ],
-    "correspondances": ["OWASP-LLM10"]
+    "correspondances": [
+      "OWASP-LLM10"
+    ]
   },
   {
-    "id": "BUDGET-02", "famille": "budget", "poids": 2,
-    "texte": { "fr": "Mesurez-vous le coût par résultat livré, et pas seulement la facture totale ?", "en": "Do you measure cost per delivered result, not just the total bill?" },
+    "id": "BUDGET-02",
+    "famille": "budget",
+    "poids": 2,
+    "texte": {
+      "fr": "Mesurez-vous le coût par résultat livré, et pas seulement la facture totale ?",
+      "en": "Do you measure cost per delivered result, not just the total bill?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "total", "gravite": "orange", "action": "ACT-COUT-RESULTAT", "texte": { "fr": "Seulement le coût total", "en": "Total cost only" } },
-      { "code": "non", "gravite": "orange", "action": "ACT-COUT-RESULTAT", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "total",
+        "gravite": "orange",
+        "action": "ACT-COUT-RESULTAT",
+        "texte": {
+          "fr": "Seulement le coût total",
+          "en": "Total cost only"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "orange",
+        "action": "ACT-COUT-RESULTAT",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
     "correspondances": []
   },
   {
-    "id": "BUDGET-03", "famille": "budget", "poids": 1,
-    "texte": { "fr": "Tous les abonnements IA payés par l'organisation ou ses salariés sont-ils recensés ?", "en": "Are all AI subscriptions paid by the organisation or its staff listed?" },
+    "id": "BUDGET-03",
+    "famille": "budget",
+    "poids": 1,
+    "texte": {
+      "fr": "Tous les abonnements IA payés par l'organisation ou ses salariés sont-ils recensés ?",
+      "en": "Are all AI subscriptions paid by the organisation or its staff listed?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "partiel", "gravite": "orange", "action": "ACT-ABONNEMENTS", "texte": { "fr": "Partiellement", "en": "Partly" } },
-      { "code": "non", "gravite": "orange", "action": "ACT-ABONNEMENTS", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "partiel",
+        "gravite": "orange",
+        "action": "ACT-ABONNEMENTS",
+        "texte": {
+          "fr": "Partiellement",
+          "en": "Partly"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "orange",
+        "action": "ACT-ABONNEMENTS",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
     "correspondances": []
   },
   {
-    "id": "PROP-01", "famille": "propriete", "poids": 2,
-    "texte": { "fr": "Avez-vous lu ce que disent les conditions des fournisseurs sur la propriété des résultats produits ?", "en": "Have you read what provider terms say about who owns the output?" },
+    "id": "PROP-01",
+    "famille": "propriete",
+    "poids": 2,
+    "texte": {
+      "fr": "Avez-vous lu ce que disent les conditions des fournisseurs sur la propriété des résultats produits ?",
+      "en": "Have you read what provider terms say about who owns the output?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "partiel", "gravite": "orange", "action": "ACT-CONDITIONS-PROPRIETE", "texte": { "fr": "Pour certains outils", "en": "For some tools" } },
-      { "code": "non", "gravite": "orange", "action": "ACT-CONDITIONS-PROPRIETE", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "partiel",
+        "gravite": "orange",
+        "action": "ACT-CONDITIONS-PROPRIETE",
+        "texte": {
+          "fr": "Pour certains outils",
+          "en": "For some tools"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "orange",
+        "action": "ACT-CONDITIONS-PROPRIETE",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["DROIT-AUTEUR"]
+    "correspondances": [
+      "DROIT-AUTEUR"
+    ]
   },
   {
-    "id": "PROP-02", "famille": "propriete", "poids": 3,
-    "texte": { "fr": "Des mesures empêchent-elles la saisie de secrets d'affaires dans une IA externe ?", "en": "Do measures prevent trade secrets from being entered into an external AI?" },
-    "aide": { "fr": "Un secret d'affaires n'est protégé que si des mesures raisonnables ont été prises pour le garder secret.", "en": "A trade secret is protected only if reasonable steps were taken to keep it secret." },
+    "id": "PROP-02",
+    "famille": "propriete",
+    "poids": 3,
+    "texte": {
+      "fr": "Des mesures empêchent-elles la saisie de secrets d'affaires dans une IA externe ?",
+      "en": "Do measures prevent trade secrets from being entered into an external AI?"
+    },
+    "aide": {
+      "fr": "Un secret d'affaires n'est protégé que si des mesures raisonnables ont été prises pour le garder secret.",
+      "en": "A trade secret is protected only if reasonable steps were taken to keep it secret."
+    },
     "reponses": [
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui, documentées", "en": "Yes, documented" } },
-      { "code": "partielles", "gravite": "orange", "action": "ACT-SECRETS", "texte": { "fr": "Partielles", "en": "Partial" } },
-      { "code": "aucune", "gravite": "rouge", "action": "ACT-SECRETS", "texte": { "fr": "Aucune", "en": "None" } }
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui, documentées",
+          "en": "Yes, documented"
+        }
+      },
+      {
+        "code": "partielles",
+        "gravite": "orange",
+        "action": "ACT-SECRETS",
+        "texte": {
+          "fr": "Partielles",
+          "en": "Partial"
+        }
+      },
+      {
+        "code": "aucune",
+        "gravite": "rouge",
+        "action": "ACT-SECRETS",
+        "texte": {
+          "fr": "Aucune",
+          "en": "None"
+        }
+      }
     ],
-    "correspondances": ["SECRET-AFFAIRES"]
+    "correspondances": [
+      "SECRET-AFFAIRES"
+    ]
   },
   {
-    "id": "PROP-03", "famille": "propriete", "poids": 1,
-    "texte": { "fr": "Quand vous fournissez à l'IA des contenus de tiers (textes, images), vérifiez-vous vos droits ?", "en": "When you give the AI third-party content (texts, images), do you check your rights?" },
+    "id": "PROP-03",
+    "famille": "propriete",
+    "poids": 1,
+    "texte": {
+      "fr": "Quand vous fournissez à l'IA des contenus de tiers (textes, images), vérifiez-vous vos droits ?",
+      "en": "When you give the AI third-party content (texts, images), do you check your rights?"
+    },
     "aide": null,
     "reponses": [
-      { "code": "pas-de-contenu-tiers", "gravite": "na", "texte": { "fr": "Nous ne le faisons pas", "en": "We don't do this" } },
-      { "code": "oui", "gravite": "vert", "texte": { "fr": "Oui", "en": "Yes" } },
-      { "code": "parfois", "gravite": "orange", "action": "ACT-DROITS-TIERS", "texte": { "fr": "Parfois", "en": "Sometimes" } },
-      { "code": "non", "gravite": "orange", "action": "ACT-DROITS-TIERS", "texte": { "fr": "Non", "en": "No" } }
+      {
+        "code": "pas-de-contenu-tiers",
+        "gravite": "na",
+        "texte": {
+          "fr": "Nous ne le faisons pas",
+          "en": "We don't do this"
+        }
+      },
+      {
+        "code": "oui",
+        "gravite": "vert",
+        "texte": {
+          "fr": "Oui",
+          "en": "Yes"
+        }
+      },
+      {
+        "code": "parfois",
+        "gravite": "orange",
+        "action": "ACT-DROITS-TIERS",
+        "texte": {
+          "fr": "Parfois",
+          "en": "Sometimes"
+        }
+      },
+      {
+        "code": "non",
+        "gravite": "orange",
+        "action": "ACT-DROITS-TIERS",
+        "texte": {
+          "fr": "Non",
+          "en": "No"
+        }
+      }
     ],
-    "correspondances": ["DROIT-AUTEUR"]
+    "correspondances": [
+      "DROIT-AUTEUR"
+    ]
   }
 ]

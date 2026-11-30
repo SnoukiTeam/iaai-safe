@@ -54,12 +54,13 @@
     var cats = def.categories.map(function (c) {
       return {
         id: c.id,
+        groupe: c.groupe || null,
         motifs: c.motifs.map(function (m) { return new RegExp(m, c.mots ? 'gi' : 'g'); }),
         validation: VALIDATIONS[c.validation] || null
       };
     });
     var mots = (motsFournis || []).filter(function (m) { return m.length >= 3; }).map(echapper);
-    if (mots.length) cats.push({ id: 'mots-fournis', motifs: [new RegExp('\\b(?:' + mots.join('|') + ')\\b', 'gi')], validation: null });
+    if (mots.length) cats.push({ id: 'mots-fournis', groupe: 'clients', motifs: [new RegExp('\\b(?:' + mots.join('|') + ')\\b', 'gi')], validation: null });
     return cats;
   }
 
@@ -131,6 +132,9 @@
   function analyser(donnees, cats) {
     var u = unites(donnees);
     var parCat = {};
+    var groupes = {};
+    var groupeDe = {};
+    cats.forEach(function (c) { groupeDe[c.id] = c.groupe; });
     var avec = 0;
     u.convs.forEach(function (textes) {
       var trouve = {};
@@ -140,6 +144,9 @@
       });
       var cles = Object.keys(trouve);
       if (cles.length) avec++;
+      var vus = {};
+      cles.forEach(function (k) { if (groupeDe[k]) vus[groupeDe[k]] = true; });
+      Object.keys(vus).forEach(function (g) { groupes[g] = (groupes[g] || 0) + 1; });
       cles.forEach(function (k) {
         var e = parCat[k] || (parCat[k] = { conversations: 0, occurrences: 0 });
         e.conversations++;
@@ -153,7 +160,9 @@
       source: u.source,
       conversations: u.convs.length,
       conversations_avec_donnees: avec,
+      mots_recherches: cats.some(function (c) { return c.id === 'mots-fournis'; }),
       categories: categories,
+      groupes: (function () { var o = {}; Object.keys(groupes).sort().forEach(function (k) { o[k] = groupes[k]; }); return o; })(),
       suggestion: { 'FUITE-02': avec ? 'oui' : 'non-verifie' },
       note: 'Comptes uniquement. Aucune valeur trouvée n’est conservée.'
     };

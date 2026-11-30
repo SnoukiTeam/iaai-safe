@@ -1,47 +1,362 @@
 {
   "_lisez_moi": "Liste fermée et publique de tout ce que le collecteur du poste peut regarder. Rien d'autre n'est lu. {HOME}, {APPDATA} et {LOCALAPPDATA} sont remplacés par les dossiers de l'utilisateur. Les applications ne sont que constatées (présence), jamais ouvertes. Dans les fichiers de configuration, seuls sont extraits : le nom des serveurs MCP, leur type, le nom de la commande et le NOM des variables d'environnement (jamais leur valeur).",
   "applications": [
-    { "id": "chatgpt", "nom": "ChatGPT", "macos": ["/Applications/ChatGPT.app", "{HOME}/Applications/ChatGPT.app"], "windows": ["{LOCALAPPDATA}/Programs/ChatGPT"] },
-    { "id": "claude", "nom": "Claude", "macos": ["/Applications/Claude.app", "{HOME}/Applications/Claude.app"], "windows": ["{LOCALAPPDATA}/AnthropicClaude"] },
-    { "id": "copilot", "nom": "Microsoft Copilot", "macos": ["/Applications/Microsoft Copilot.app", "/Applications/Copilot.app"], "windows": [] },
-    { "id": "perplexity", "nom": "Perplexity", "macos": ["/Applications/Perplexity.app"], "windows": ["{LOCALAPPDATA}/Programs/Perplexity"] },
-    { "id": "cursor", "nom": "Cursor", "macos": ["/Applications/Cursor.app"], "windows": ["{LOCALAPPDATA}/Programs/cursor"] },
-    { "id": "windsurf", "nom": "Windsurf", "macos": ["/Applications/Windsurf.app"], "windows": ["{LOCALAPPDATA}/Programs/Windsurf"] },
-    { "id": "lm-studio", "nom": "LM Studio", "macos": ["/Applications/LM Studio.app"], "windows": ["{LOCALAPPDATA}/Programs/LM Studio"] },
-    { "id": "ollama", "nom": "Ollama", "macos": ["/Applications/Ollama.app"], "windows": ["{LOCALAPPDATA}/Programs/Ollama"] },
-    { "id": "jan", "nom": "Jan", "macos": ["/Applications/Jan.app"], "windows": ["{LOCALAPPDATA}/Programs/jan"] }
+    {
+      "id": "chatgpt",
+      "nom": "ChatGPT",
+      "macos": [
+        "/Applications/ChatGPT.app",
+        "{HOME}/Applications/ChatGPT.app"
+      ],
+      "windows": [
+        "{LOCALAPPDATA}/Programs/ChatGPT"
+      ],
+      "grand_public": true
+    },
+    {
+      "id": "claude",
+      "nom": "Claude",
+      "macos": [
+        "/Applications/Claude.app",
+        "{HOME}/Applications/Claude.app"
+      ],
+      "windows": [
+        "{LOCALAPPDATA}/AnthropicClaude"
+      ],
+      "grand_public": true
+    },
+    {
+      "id": "copilot",
+      "nom": "Microsoft Copilot",
+      "macos": [
+        "/Applications/Microsoft Copilot.app",
+        "/Applications/Copilot.app"
+      ],
+      "windows": [],
+      "grand_public": true
+    },
+    {
+      "id": "perplexity",
+      "nom": "Perplexity",
+      "macos": [
+        "/Applications/Perplexity.app"
+      ],
+      "windows": [
+        "{LOCALAPPDATA}/Programs/Perplexity"
+      ],
+      "grand_public": true
+    },
+    {
+      "id": "cursor",
+      "nom": "Cursor",
+      "macos": [
+        "/Applications/Cursor.app"
+      ],
+      "windows": [
+        "{LOCALAPPDATA}/Programs/cursor"
+      ]
+    },
+    {
+      "id": "windsurf",
+      "nom": "Windsurf",
+      "macos": [
+        "/Applications/Windsurf.app"
+      ],
+      "windows": [
+        "{LOCALAPPDATA}/Programs/Windsurf"
+      ]
+    },
+    {
+      "id": "lm-studio",
+      "nom": "LM Studio",
+      "macos": [
+        "/Applications/LM Studio.app"
+      ],
+      "windows": [
+        "{LOCALAPPDATA}/Programs/LM Studio"
+      ],
+      "modele_local": true
+    },
+    {
+      "id": "ollama",
+      "nom": "Ollama",
+      "macos": [
+        "/Applications/Ollama.app"
+      ],
+      "windows": [
+        "{LOCALAPPDATA}/Programs/Ollama"
+      ],
+      "modele_local": true
+    },
+    {
+      "id": "jan",
+      "nom": "Jan",
+      "macos": [
+        "/Applications/Jan.app"
+      ],
+      "windows": [
+        "{LOCALAPPDATA}/Programs/jan"
+      ],
+      "modele_local": true
+    }
   ],
   "commandes": [
-    { "id": "claude-code", "nom": "Claude Code", "commande": "claude" },
-    { "id": "codex", "nom": "Codex CLI", "commande": "codex" },
-    { "id": "gemini-cli", "nom": "Gemini CLI", "commande": "gemini" },
-    { "id": "ollama-cli", "nom": "Ollama", "commande": "ollama" },
-    { "id": "aider", "nom": "Aider", "commande": "aider" },
-    { "id": "lm-studio-cli", "nom": "LM Studio", "commande": "lms" }
+    {
+      "id": "claude-code",
+      "nom": "Claude Code",
+      "commande": "claude"
+    },
+    {
+      "id": "codex",
+      "nom": "Codex CLI",
+      "commande": "codex"
+    },
+    {
+      "id": "gemini-cli",
+      "nom": "Gemini CLI",
+      "commande": "gemini"
+    },
+    {
+      "id": "ollama-cli",
+      "nom": "Ollama",
+      "commande": "ollama",
+      "modele_local": true
+    },
+    {
+      "id": "aider",
+      "nom": "Aider",
+      "commande": "aider"
+    },
+    {
+      "id": "lm-studio-cli",
+      "nom": "LM Studio",
+      "commande": "lms",
+      "modele_local": true
+    }
   ],
   "configurations": [
-    { "id": "claude-desktop", "outil": "Claude Desktop", "format": "json", "cle": "mcpServers",
-      "macos": ["{HOME}/Library/Application Support/Claude/claude_desktop_config.json"],
-      "windows": ["{APPDATA}/Claude/claude_desktop_config.json"],
-      "linux": ["{HOME}/.config/Claude/claude_desktop_config.json"] },
-    { "id": "claude-code", "outil": "Claude Code", "format": "json", "cle": "mcpServers", "aussi_dans_projets": true,
-      "tous": ["{HOME}/.claude.json"] },
-    { "id": "cursor", "outil": "Cursor", "format": "json", "cle": "mcpServers",
-      "tous": ["{HOME}/.cursor/mcp.json"] },
-    { "id": "windsurf", "outil": "Windsurf", "format": "json", "cle": "mcpServers",
-      "tous": ["{HOME}/.codeium/windsurf/mcp_config.json"] },
-    { "id": "vscode", "outil": "Visual Studio Code", "format": "json", "cle": "servers",
-      "macos": ["{HOME}/Library/Application Support/Code/User/mcp.json"],
-      "windows": ["{APPDATA}/Code/User/mcp.json"],
-      "linux": ["{HOME}/.config/Code/User/mcp.json"] },
-    { "id": "gemini-cli", "outil": "Gemini CLI", "format": "json", "cle": "mcpServers",
-      "tous": ["{HOME}/.gemini/settings.json"] },
-    { "id": "codex", "outil": "Codex CLI", "format": "toml", "cle": "mcp_servers",
-      "tous": ["{HOME}/.codex/config.toml"] }
+    {
+      "id": "claude-desktop",
+      "outil": "Claude Desktop",
+      "format": "json",
+      "cle": "mcpServers",
+      "macos": [
+        "{HOME}/Library/Application Support/Claude/claude_desktop_config.json"
+      ],
+      "windows": [
+        "{APPDATA}/Claude/claude_desktop_config.json"
+      ],
+      "linux": [
+        "{HOME}/.config/Claude/claude_desktop_config.json"
+      ]
+    },
+    {
+      "id": "claude-code",
+      "outil": "Claude Code",
+      "format": "json",
+      "cle": "mcpServers",
+      "aussi_dans_projets": true,
+      "tous": [
+        "{HOME}/.claude.json"
+      ]
+    },
+    {
+      "id": "cursor",
+      "outil": "Cursor",
+      "format": "json",
+      "cle": "mcpServers",
+      "tous": [
+        "{HOME}/.cursor/mcp.json"
+      ]
+    },
+    {
+      "id": "windsurf",
+      "outil": "Windsurf",
+      "format": "json",
+      "cle": "mcpServers",
+      "tous": [
+        "{HOME}/.codeium/windsurf/mcp_config.json"
+      ]
+    },
+    {
+      "id": "vscode",
+      "outil": "Visual Studio Code",
+      "format": "json",
+      "cle": "servers",
+      "macos": [
+        "{HOME}/Library/Application Support/Code/User/mcp.json"
+      ],
+      "windows": [
+        "{APPDATA}/Code/User/mcp.json"
+      ],
+      "linux": [
+        "{HOME}/.config/Code/User/mcp.json"
+      ]
+    },
+    {
+      "id": "gemini-cli",
+      "outil": "Gemini CLI",
+      "format": "json",
+      "cle": "mcpServers",
+      "tous": [
+        "{HOME}/.gemini/settings.json"
+      ]
+    },
+    {
+      "id": "codex",
+      "outil": "Codex CLI",
+      "format": "toml",
+      "cle": "mcp_servers",
+      "tous": [
+        "{HOME}/.codex/config.toml"
+      ]
+    }
+  ],
+  "categories_serveurs": {
+    "_lisez_moi": "Mots repérés dans le nom, la commande ou le paquet d'un serveur MCP pour en déduire ce qu'il peut faire. Seule la catégorie sort, jamais les arguments.",
+    "donnees-privees": [
+      "agenda",
+      "airtable",
+      "base",
+      "bitbucket",
+      "box",
+      "calendar",
+      "calendrier",
+      "clients",
+      "confluence",
+      "contacts",
+      "courriel",
+      "courriels",
+      "crm",
+      "database",
+      "db",
+      "documents",
+      "donnees",
+      "drive",
+      "dropbox",
+      "email",
+      "fichier",
+      "fichiers",
+      "files",
+      "filesystem",
+      "fs",
+      "gdrive",
+      "github",
+      "gitlab",
+      "gmail",
+      "hubspot",
+      "imap",
+      "intercom",
+      "jira",
+      "linear",
+      "mail",
+      "memory",
+      "messagerie",
+      "mongo",
+      "mongodb",
+      "mysql",
+      "notion",
+      "obsidian",
+      "onedrive",
+      "outlook",
+      "postgres",
+      "postgresql",
+      "salesforce",
+      "sharepoint",
+      "slack",
+      "sqlite",
+      "stripe",
+      "supabase",
+      "teams",
+      "zendesk"
+    ],
+    "contenu-externe": [
+      "brave",
+      "browser",
+      "courriel",
+      "courriels",
+      "crawl",
+      "crawler",
+      "discord",
+      "email",
+      "exa",
+      "fetch",
+      "firecrawl",
+      "gmail",
+      "http",
+      "imap",
+      "internet",
+      "mail",
+      "messagerie",
+      "navigateur",
+      "outlook",
+      "playwright",
+      "puppeteer",
+      "recherche",
+      "rss",
+      "scrape",
+      "scraper",
+      "search",
+      "slack",
+      "tavily",
+      "teams",
+      "telegram",
+      "web",
+      "youtube"
+    ],
+    "sortie": [
+      "browser",
+      "courriel",
+      "courriels",
+      "discord",
+      "email",
+      "envoi",
+      "fetch",
+      "github",
+      "gitlab",
+      "gmail",
+      "http",
+      "mail",
+      "messagerie",
+      "notification",
+      "notifications",
+      "outlook",
+      "playwright",
+      "puppeteer",
+      "slack",
+      "smtp",
+      "teams",
+      "telegram",
+      "twilio",
+      "webhook",
+      "whatsapp"
+    ]
+  },
+  "lanceurs": [
+    "npx",
+    "uvx",
+    "pipx",
+    "bunx",
+    "pnpm",
+    "yarn",
+    "docker",
+    "podman"
   ],
   "variables_cles": [
-    "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY", "MISTRAL_API_KEY",
-    "COHERE_API_KEY", "GROQ_API_KEY", "HF_TOKEN", "HUGGINGFACE_API_KEY", "AZURE_OPENAI_API_KEY",
-    "DEEPSEEK_API_KEY", "PERPLEXITY_API_KEY", "XAI_API_KEY", "OPENROUTER_API_KEY", "TOGETHER_API_KEY"
+    "OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY",
+    "GOOGLE_API_KEY",
+    "GEMINI_API_KEY",
+    "MISTRAL_API_KEY",
+    "COHERE_API_KEY",
+    "GROQ_API_KEY",
+    "HF_TOKEN",
+    "HUGGINGFACE_API_KEY",
+    "AZURE_OPENAI_API_KEY",
+    "DEEPSEEK_API_KEY",
+    "PERPLEXITY_API_KEY",
+    "XAI_API_KEY",
+    "OPENROUTER_API_KEY",
+    "TOGETHER_API_KEY"
   ]
 }

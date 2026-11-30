@@ -157,3 +157,8 @@ th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--bord
   h3 { break-after: avoid; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.bloc-revue { border: 1px solid var(--bord); border-radius: 10px; padding: 14px 16px; margin: 16px 0; }
+.bloc-revue h3 { margin-top: 0; }
+.etat-chargement { font-weight: 600; }
+.sources { text-align: center; margin: 10px 0 0; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: .88rem; background: var(--fond); padding: 2px 6px; border-radius: 4px; word-break: break-all; }

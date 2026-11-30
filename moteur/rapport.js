@@ -4,7 +4,8 @@
  * l'affiche en Markdown. C'est ce script, et non l'IA, qui donne le score.
  *
  * Usage :
- *   node rapport.js saisie.json [--langue fr|en] [--resultat resultat.json] [--rapport rapport.md]
+ *   node rapport.js [saisie.json] [--inventaire inventaire.json] [--analyse analyse-export.json]
+ *                   [--langue fr|en] [--resultat resultat.json] [--rapport rapport.md]
  *
  * saisie.json : soit { "format": "diagnostic-ia/1", "saisie": {...} }, soit directement la saisie.
  * Aucune dépendance, aucun accès réseau. Ne lit que les fichiers indiqués.
@@ -42,6 +43,7 @@ function rapportMarkdown(REF, TX, r, saisie, langue) {
   const l = [];
   l.push(`# ${t.titre}`, '');
   l.push(`**${t.score}${sep}${r.score === null ? '—' : r.score} ${t.sur_100}** — ${niveau ? L(niveau.libelle) : t.non_evalue}`, '');
+  l.push(`${r.automatique.poste ? t.source_poste_oui : t.source_poste_non} · ${r.automatique.export ? t.source_export_oui : t.source_export_non} · ${f('source_questions', { n: r.couverture.repondues })}`, '');
   if (r.plafondsAppliques.length && r.score < r.scoreBrut) {
     const p = r.plafondsAppliques.map((id) => REF.meta.score.plafonds.find((x) => x.id === id)).sort((a, b) => a.plafond - b.plafond)[0];
     l.push(`> ${t.plafond}${sep}${L(p.explication)} ${f('score_brut', { s: r.scoreBrut })}`, '');
@@ -74,7 +76,11 @@ function rapportMarkdown(REF, TX, r, saisie, langue) {
   r.constats.forEach((c) => {
     let titre;
     if (c.source === 'question') titre = L(REF.questions.find((q) => q.id === c.id).texte);
-    else {
+    else if (c.source === 'auto') {
+      const ctl = REF.controles.controles.find((x) => x.id === c.id);
+      const preuve = L(ctl.preuve).replace(/\{(\w+)\}/g, (_, k) => (r.automatique.faits[k] === undefined ? '' : r.automatique.faits[k]));
+      titre = `${L(ctl.texte)} — ${t.trouve_par_revue}${sep}${preuve}`;
+    } else {
       const m = r.molecules.find((x) => x.id === c.usage);
       titre = `${m ? m.nom : c.usage} : ${L(REF.usages.regles.find((x) => x.id === c.regle).texte)}`;
     }
@@ -114,15 +120,20 @@ function main(argv) {
     if (argv[i] === '--langue') args.langue = argv[++i];
     else if (argv[i] === '--resultat') args.resultat = argv[++i];
     else if (argv[i] === '--rapport') args.rapport = argv[++i];
+    else if (argv[i] === '--inventaire') args.inventaire = argv[++i];
+    else if (argv[i] === '--analyse') args.analyse = argv[++i];
     else pos.push(argv[i]);
   }
-  if (!pos[0] || !['fr', 'en'].includes(args.langue)) {
-    console.error('Usage : node rapport.js saisie.json [--langue fr|en] [--resultat resultat.json] [--rapport rapport.md]');
+  if ((!pos[0] && !args.inventaire && !args.analyse) || !['fr', 'en'].includes(args.langue)) {
+    console.error('Usage : node rapport.js [saisie.json] [--inventaire inventaire.json] [--analyse analyse-export.json] [--langue fr|en] [--resultat resultat.json] [--rapport rapport.md]');
     return 2;
   }
   const { Moteur, REF, TX } = charger();
-  const brut = JSON.parse(fs.readFileSync(pos[0], 'utf8'));
-  const saisie = brut && brut.format === 'diagnostic-ia/1' ? brut.saisie : brut;
+  const brut = pos[0] ? JSON.parse(fs.readFileSync(pos[0], 'utf8')) : {};
+  const saisie = Object.assign({}, brut && brut.format === 'diagnostic-ia/1' ? brut.saisie : brut);
+  // Les résultats de la revue locale sont lus depuis leurs fichiers, tels quels.
+  if (args.inventaire) saisie.inventaire = JSON.parse(fs.readFileSync(args.inventaire, 'utf8'));
+  if (args.analyse) saisie.analyseExport = JSON.parse(fs.readFileSync(args.analyse, 'utf8'));
   const r = Moteur.evaluer(REF, saisie);
   if (r.erreurs.length) {
     console.error('Réponses non reconnues :');

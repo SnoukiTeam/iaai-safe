@@ -118,5 +118,48 @@ test('pays en minuscules reconnu', () => {
   assert.strictEqual(Moteur.evaluer(ref, { profil: { pays: 'fr' } }).pack.id, 'ue');
 });
 
+console.log('Revue automatique');
+const INVENTAIRE = {
+  format: 'inventaire-poste/1', systeme: 'macos',
+  applications: [{ id: 'chatgpt', nom: 'ChatGPT', grand_public: true, modele_local: false }],
+  commandes: [{ id: 'claude-code', nom: 'Claude Code', modele_local: false }],
+  configurations: [{
+    id: 'claude-desktop', outil: 'Claude Desktop', nb_serveurs: 3, nb_distants: 1, trois_elements: true,
+    serveurs: [
+      { nom: 'fichiers', type: 'local', commande: 'npx', categories: ['donnees-privees'], lanceur: true, version_epinglee: false, variables: [], entetes: [] },
+      { nom: 'notion', type: 'local', commande: 'npx', categories: ['donnees-privees'], lanceur: true, version_epinglee: true, variables: ['NOTION_TOKEN'], entetes: [] },
+      { nom: 'recherche', type: 'distant', commande: null, categories: ['contenu-externe', 'sortie'], lanceur: false, version_epinglee: null, variables: [], entetes: ['Authorization'] }
+    ]
+  }],
+  variables_cles: ['OPENAI_API_KEY']
+};
+const ANALYSE = { format: 'analyse-export/1', conversations: 40, conversations_avec_donnees: 12, mots_recherches: false, groupes: { personnel: 9, sensible: 3 }, categories: {} };
+test('revue seule, sans aucune question : des constats et un score', () => {
+  const r = Moteur.evaluer(ref, { inventaire: INVENTAIRE, analyseExport: ANALYSE });
+  const ids = r.constats.map((c) => c.id + ':' + c.gravite);
+  for (const attendu of ['AUTO-SECRETS-CONFIG:rouge', 'AUTO-TROIS-ELEMENTS:rouge', 'AUTO-NON-EPINGLES:orange', 'AUTO-SERVEURS-DISTANTS:orange',
+    'AUTO-CLES-ENVIRONNEMENT:orange', 'AUTO-APPS-GRAND-PUBLIC:orange', 'AUTO-MODELE-LOCAL:orange', 'AUTO-EXPORT-PERSONNEL:rouge', 'AUTO-EXPORT-SENSIBLE:rouge']) {
+    assert.ok(ids.includes(attendu), 'absent : ' + attendu);
+  }
+  assert.ok(!ids.some((x) => x.startsWith('AUTO-EXPORT-CLIENTS')), 'clients non recherchés : contrôle non applicable');
+  assert.strictEqual(r.couverture.repondues, 0);
+  assert.ok(r.score !== null && r.score <= 49);
+  assert.strictEqual(r.automatique.faits.nb_serveurs_secrets, 2);
+  assert.strictEqual(r.actionsPrioritaires.length, 3);
+});
+test('poste propre : contrôles verts, score élevé', () => {
+  const propre = { format: 'inventaire-poste/1', applications: [{ id: 'ollama', nom: 'Ollama', modele_local: true }], commandes: [],
+    configurations: [{ id: 'cursor', outil: 'Cursor', trois_elements: false, serveurs: [{ nom: 'docs', type: 'local', commande: 'npx', categories: [], lanceur: true, version_epinglee: true, variables: [], entetes: [] }] }],
+    variables_cles: [] };
+  const r = Moteur.evaluer(ref, { inventaire: propre });
+  assert.deepStrictEqual(r.constats, []);
+  assert.strictEqual(r.score, 100);
+});
+test('inventaire au mauvais format : ignoré', () => {
+  const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
+  assert.strictEqual(r.automatique.poste, false);
+  assert.strictEqual(r.score, null);
+});
+
 console.log(`\n${reussis} réussi(s), ${echecs} échec(s).`);
 process.exit(echecs ? 1 : 0);
