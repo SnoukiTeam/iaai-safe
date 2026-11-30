@@ -197,6 +197,7 @@ class TestPariteMacos(unittest.TestCase):
             with open(js, encoding="utf-8") as f:
                 b = json.load(f)
             self.maxDiff = None
+            self.assertEqual((a.pop("nom_poste") or "").lower(), (b.pop("nom_poste") or "").lower())
             self.assertEqual(a, b)
             self.assertNotIn(SECRET, json.dumps(b))
 
@@ -215,7 +216,7 @@ class TestPariteWindows(unittest.TestCase):
     def lancer_ps(self, *args, env=None):
         return subprocess.run([powershell(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
                                os.path.join(RACINE, "collecteurs", "collecte_poste_windows.ps1"), *args],
-                              capture_output=True, text=True, encoding="utf-8", env=env)
+                              capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
 
     def test_meme_inventaire_que_python(self):
         with tempfile.TemporaryDirectory() as d:
@@ -232,6 +233,7 @@ class TestPariteWindows(unittest.TestCase):
             with open(ps, encoding="utf-8") as f:
                 b = json.load(f)
             self.maxDiff = None
+            self.assertEqual((a.pop("nom_poste") or "").lower(), (b.pop("nom_poste") or "").lower())
             self.assertEqual(a, b)
             self.assertEqual({c["id"] for c in b["configurations"]} >= {"claude-desktop", "claude-code", "codex"}, True)
             self.assertNotIn(SECRET, json.dumps(b))

@@ -37,6 +37,14 @@ function Valeur($obj, [string]$cle) {
   if ($obj -is [System.Management.Automation.PSCustomObject]) { $p = $obj.PSObject.Properties[$cle]; if ($p) { return ,$p.Value } }
   return $null
 }
+# Liste d'éléments, jamais un tableau imbriqué ni $null (une liste vide donne zéro tour de boucle).
+function Liste($obj, [string]$cle) {
+  $v = Valeur $obj $cle
+  $l = New-Object System.Collections.ArrayList
+  if ($null -eq $v) { return ,($l.ToArray()) }
+  if (EstListe $v) { foreach ($x in $v) { if ($null -ne $x) { [void]$l.Add($x) } } } else { [void]$l.Add($v) }
+  return ,($l.ToArray())
+}
 function EstObjet($x) { return ($x -is [System.Collections.IDictionary]) -or ($x -is [System.Management.Automation.PSCustomObject]) }
 function EstListe($x) { return ($x -is [System.Array]) -or ($x -is [System.Collections.IList] -and -not ($x -is [System.Collections.IDictionary])) }
 function Utilisateur() {
@@ -186,7 +194,7 @@ function PorteeFichiers($args_) {
     $net = $c.TrimEnd('/', '\'); if (-not $net) { $net = '/' }
     if (@('/', '~', '/Users', '/home', 'C:\Users') -ccontains $net -or [regex]::IsMatch($net, '^[A-Za-z]:$')) {
       if ($net -eq '/' -or [regex]::IsMatch($net, '^[A-Za-z]:$')) { $portee = 'disque'; break } else { $portee = 'dossier-personnel' }
-    } elseif ($script:Perso -and ([System.IO.Path]::GetFullPath($net).TrimEnd('\') -eq $script:Perso.TrimEnd('\'))) { $portee = 'dossier-personnel' }
+    } elseif ($script:Perso -and ((Developper $net @{}).TrimEnd('\') -eq $script:Perso.TrimEnd('\'))) { $portee = 'dossier-personnel' }
   }
   $aff = @($chemins | ForEach-Object { if ($_.StartsWith('~')) { $_ } else { CheminAffiche $_ } } | Select-Object -First 10)
   return @($portee, $aff)
@@ -195,7 +203,7 @@ function ResumerServeurs($table, $liste) {
   $serveurs = New-Object System.Collections.ArrayList
   if (-not (EstObjet $table)) { return ,($serveurs.ToArray()) }
   $catsDef = [ordered]@{}
-  foreach ($k in (Cles $liste.categories_serveurs)) { if (-not $k.StartsWith('_')) { $catsDef[$k] = @(Valeur $liste.categories_serveurs $k) } }
+  foreach ($k in (Cles $liste.categories_serveurs)) { if (-not $k.StartsWith('_')) { $catsDef[$k] = Liste $liste.categories_serveurs $k } }
   $lanceurs = @($liste.lanceurs)
   $motsFichiers = @($liste.serveurs_fichiers)
   foreach ($nom in (Trier (Cles $table))) {
@@ -241,7 +249,7 @@ function LireReglages($entree, [string]$chemin) {
   if ($entree.id -eq 'claude-code-reglages') {
     $perms = Valeur ($texte | ConvertFrom-Json) 'permissions'
     $mode = Valeur $perms 'defaultMode'
-    $allow = @(@(Valeur $perms 'allow') | Where-Object { $null -ne $_ } | ForEach-Object { [string]$_ })
+    $allow = @((Liste $perms 'allow') | Where-Object { $null -ne $_ } | ForEach-Object { [string]$_ })
     return [ordered]@{
       mode = if (@('default', 'acceptEdits', 'plan', 'bypassPermissions', 'dontAsk') -ccontains $mode) { $mode } elseif ($mode) { 'autre' } else { $null }
       commandes_sans_validation = [bool](@($allow | Where-Object { @('Bash', 'Bash(*)', 'Bash(*:*)') -ccontains $_ }).Count)
@@ -266,9 +274,10 @@ function RegionDepuis($texte) {
 # ---------- collecte ----------
 function Developper([string]$modele, $rempl) {
   foreach ($k in $rempl.Keys) { $modele = $modele.Replace($k, $rempl[$k]) }
-  return [System.IO.Path]::GetFullPath($modele.Replace('/', '\'))
+  $modele = $modele.Replace('/', '\')
+  try { return [System.IO.Path]::GetFullPath($modele) } catch { return $modele }
 }
-function CheminsPour($entree, [string]$sys) { return ,(@(Valeur $entree 'tous') + @(Valeur $entree $sys) | Where-Object { $null -ne $_ }) }
+function CheminsPour($entree, [string]$sys) { return ,([object[]](Liste $entree 'tous') + [object[]](Liste $entree $sys)) }
 function CommandeExiste([string]$nom) { return [bool](Get-Command $nom -CommandType Application -ErrorAction SilentlyContinue) }
 
 function Collecter([string]$sys, $liste) {
@@ -278,7 +287,7 @@ function Collecter([string]$sys, $liste) {
   $r = [ordered]@{ format = 'inventaire-poste/1'; systeme = $sys; applications = New-Object System.Collections.ArrayList; commandes = New-Object System.Collections.ArrayList
     configurations = New-Object System.Collections.ArrayList; variables_cles = New-Object System.Collections.ArrayList; elements_regardes = New-Object System.Collections.ArrayList; erreurs = New-Object System.Collections.ArrayList }
   foreach ($app in @($liste.applications)) {
-    foreach ($modele in @(Valeur $app $sys)) {
+    foreach ($modele in (Liste $app $sys)) {
       if ($null -eq $modele) { continue }
       [void]$r.elements_regardes.Add('application:' + $app.id)
       if (Existe (Developper $modele $rempl)) {
@@ -323,7 +332,7 @@ function Collecter([string]$sys, $liste) {
     }
   }
   $r.reglages_agents = New-Object System.Collections.ArrayList
-  foreach ($entree in @(Valeur $liste 'reglages_agents')) {
+  foreach ($entree in (Liste $liste 'reglages_agents')) {
     if ($null -eq $entree) { continue }
     foreach ($modele in (CheminsPour $entree $sys)) {
       $chemin = Developper $modele $rempl
@@ -351,13 +360,13 @@ function Plan([string]$sys, $liste) {
   $rempl = [ordered]@{ '{HOME}' = $script:Perso; '{APPDATA}' = (Join-Path $script:Perso 'AppData\Roaming'); '{LOCALAPPDATA}' = (Join-Path $script:Perso 'AppData\Local') }
   $l = New-Object System.Collections.ArrayList
   [void]$l.Add('Le collecteur regardera uniquement :'); [void]$l.Add(''); [void]$l.Add('Applications (présence seulement) :')
-  foreach ($a in @($liste.applications)) { foreach ($m in @(Valeur $a $sys)) { if ($m) { [void]$l.Add('  - ' + (CheminAffiche (Developper $m $rempl))) } } }
+  foreach ($a in @($liste.applications)) { foreach ($m in (Liste $a $sys)) { if ($m) { [void]$l.Add('  - ' + (CheminAffiche (Developper $m $rempl))) } } }
   [void]$l.Add(''); [void]$l.Add('Commandes (présence dans le PATH) : ' + (@($liste.commandes | ForEach-Object { $_.commande }) -join ', ')); [void]$l.Add('')
   [void]$l.Add('Fichiers de configuration (noms des serveurs MCP et des variables, jamais les valeurs) :')
   foreach ($c in @($liste.configurations)) { foreach ($m in (CheminsPour $c $sys)) { [void]$l.Add('  - ' + (CheminAffiche (Developper $m $rempl))) } }
   [void]$l.Add(''); [void]$l.Add("Variables d'environnement (présence du nom seulement) : " + (@($liste.variables_cles) -join ', '))
   [void]$l.Add(''); [void]$l.Add("Réglages d'agents (seulement ce qu'ils peuvent faire sans demander) :")
-  foreach ($e in @(Valeur $liste 'reglages_agents')) { if ($null -eq $e) { continue }; foreach ($m in (CheminsPour $e $sys)) { [void]$l.Add('  - ' + (CheminAffiche (Developper $m $rempl))) } }
+  foreach ($e in (Liste $liste 'reglages_agents')) { if ($null -eq $e) { continue }; foreach ($m in (CheminsPour $e $sys)) { [void]$l.Add('  - ' + (CheminAffiche (Developper $m $rempl))) } }
   [void]$l.Add(''); [void]$l.Add("Nom de l'ordinateur (pour l'en-tête du rapport local).")
   [void]$l.Add(''); [void]$l.Add('Pays proposé (à confirmer) : variables ' + (@($liste.region.variables) -join ', '))
   [void]$l.Add(''); [void]$l.Add('Jamais lus : profils de navigateur, historiques, mots de passe, valeurs des clés, autres dossiers.')
