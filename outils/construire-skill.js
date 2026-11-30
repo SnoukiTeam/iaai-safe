@@ -1,5 +1,5 @@
 // Fabrique, à partir du référentiel :
-//  - dist/skill/diagnostic-usages-ia/ : le skill (format SKILL.md), autonome ;
+//  - dist/skill/iaai-safe/ : le skill (format SKILL.md), autonome ;
 //  - dist/prompt-universel-fr.md et -en.md : à coller dans n'importe quel assistant IA.
 'use strict';
 const fs = require('fs');
@@ -10,7 +10,7 @@ const { valider } = require('./valider');
 
 const RACINE = path.join(__dirname, '..');
 const DIST = path.join(RACINE, 'dist');
-const NOM = 'diagnostic-usages-ia';
+const NOM = 'iaai-safe';
 const SKILL = path.join(DIST, 'skill', NOM);
 
 const ref = compiler();
@@ -110,7 +110,7 @@ ecrire('EMPREINTES.txt', fichiers.map((f) =>
 function prompt(langue) {
   const fr = langue === 'fr';
   const entete = fr ? [
-    '# Diagnostic des usages de l\'IA — prompt universel',
+    '# iaai safe — prompt universel',
     '',
     'Copiez tout ce texte dans votre assistant IA (ChatGPT, Claude, Gemini, Le Chat, Copilot…).',
     '',
@@ -123,7 +123,7 @@ function prompt(langue) {
     '4. Ne me demande jamais de te donner de données personnelles, de clés ou de mots de passe : seulement des réponses aux questions.',
     ''
   ] : [
-    '# AI use diagnostic — universal prompt',
+    '# iaai safe — universal prompt',
     '',
     'Paste all of this text into your AI assistant (ChatGPT, Claude, Gemini, Le Chat, Copilot…).',
     '',

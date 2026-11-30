@@ -7,3 +7,6 @@ collecteurs/chemins-poste.json
 collecteurs/detecteurs.json
 node_modules/
 *.log
+
+# Textes de communication en préparation (non publiés)
+communication/

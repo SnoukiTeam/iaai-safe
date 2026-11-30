@@ -1,7 +1,6 @@
-# Diagnostic des usages de l'IA · AI use diagnostic
+# iaai safe
 
-*Nom définitif à venir. Version de travail. Une initiative Snouki.*
-*Final name to come. Working version. A Snouki initiative.*
+*Êtes-vous en sécurité avec l'IA ? Une initiative Snouki. · Are you safe with AI? A Snouki initiative.*
 
 ---
 
@@ -66,7 +65,7 @@ Les 14 contrôles sont décrits dans [`referentiel/coeur/controles.json`](refere
 
 ### Utiliser
 
-**Avec un agent IA sur votre poste (le plus simple).** Copiez le dossier [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) dans le dossier de skills de votre outil (pour Claude Code : `~/.claude/skills/`), puis demandez « fais la revue des risques IA de mon poste ». L'agent affiche ce qu'il va regarder **sans rien lire**, attend votre accord, lance la revue, vous montre les dangers trouvés, pose 5 questions et fait calculer le rapport par le moteur, jamais par l'IA.
+**Avec un agent IA sur votre poste (le plus simple).** Copiez le dossier [`dist/skill/iaai-safe/`](dist/skill/iaai-safe/) dans le dossier de skills de votre outil (pour Claude Code : `~/.claude/skills/`), puis demandez « fais la revue des risques IA de mon poste ». L'agent affiche ce qu'il va regarder **sans rien lire**, attend votre accord, lance la revue, vous montre les dangers trouvés, pose 5 questions et fait calculer le rapport par le moteur, jamais par l'IA.
 
 **Sans agent.** Téléchargez le dossier [`dist/revue-locale/`](dist/revue-locale/) et double-cliquez sur le lanceur de votre système, ou ouvrez `diagnostic.html` et cliquez sur « Lancer la revue » :
 - pour le poste, rien à installer : `osascript -l JavaScript collecte_poste_macos.js --sortie inventaire.json` (macOS), `powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --sortie inventaire.json` (Windows) ou `python3 collecte_poste.py --sortie inventaire.json` (Linux) ; ajoutez `--plan` pour voir d'abord ce qui sera regardé ; chargez ensuite le fichier dans la page ;
@@ -121,7 +120,7 @@ npm run tout        # les quatre à la suite
 **[Licence Snouki 1.0](LICENCE.md)** — licence propriétaire de SnoukiTeam.
 
 - **Gratuit pour tous**, particuliers, entreprises et **groupes de sociétés** (toutes leurs entités), y compris à des fins commerciales : utiliser, installer, adapter, redistribuer.
-- **Seule contrepartie : la mention** « Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0 », à conserver dans les copies et au pied des rapports, et à citer dans les documents qui s'appuient sur l'outil. Pour un groupe, une mention dans sa documentation interne de déploiement suffit pour toutes ses entités.
+- **Seule contrepartie : la mention** « iaai safe — © SnoukiTeam — Licence Snouki 1.0 », à conserver dans les copies et au pied des rapports, et à citer dans les documents qui s'appuient sur l'outil. Pour un groupe, une mention dans sa documentation interne de déploiement suffit pour toutes ses entités.
 - SnoukiTeam reste propriétaire de l'outil et du référentiel ; le nom et les marques ne sont pas concédés.
 
 Les versions publiées avant cette licence restent sous Apache 2.0 (code) et Creative Commons BY 4.0 (référentiel).
@@ -136,7 +135,7 @@ A free, open, **automatic local review of AI risks**. With no upfront questionna
 
 License: [Snouki License 1.0](LICENCE.md) — free for everyone, including groups of companies; the only condition is the attribution mention.
 
-Use the skill in [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) with an AI agent on your computer, or the [`dist/revue-locale/`](dist/revue-locale/) folder without one (open `diagnostic.html`, run the collector for your system: `osascript -l JavaScript collecte_poste_macos.js`, `powershell -File collecte_poste_windows.ps1` or `python3 collecte_poste.py`, with `--sortie inventaire.json`; nothing to install; load the file). The page's Content Security Policy blocks every outbound connection. Not legal advice, not a certification.
+Use the skill in [`dist/skill/iaai-safe/`](dist/skill/iaai-safe/) with an AI agent on your computer, or the [`dist/revue-locale/`](dist/revue-locale/) folder without one (open `diagnostic.html`, run the collector for your system: `osascript -l JavaScript collecte_poste_macos.js`, `powershell -File collecte_poste_windows.ps1` or `python3 collecte_poste.py`, with `--sortie inventaire.json`; nothing to install; load the file). The page's Content Security Policy blocks every outbound connection. Not legal advice, not a certification.
 
 The score comes from a deterministic engine: same answers, same score, everywhere. An AI may run the conversation but **never computes the score**. A universal core (OECD, ISO, NIST, OWASP) is complemented by territory packs that state their maturity level.
 

@@ -23,11 +23,11 @@ jobs:
           mkdir -p sortie
           (cd dist && zip -r -X ../sortie/revue-locale.zip revue-locale)
           (cd dist && zip -r -X ../sortie/parc.zip parc)
-          (cd dist/skill && zip -r -X ../../sortie/skill-diagnostic-usages-ia.zip diagnostic-usages-ia)
+          (cd dist/skill && zip -r -X ../../sortie/skill-iaai-safe.zip iaai-safe)
           cp dist/diagnostic.html sortie/diagnostic.html
           (cd sortie && sha256sum * > EMPREINTES-SHA256.txt)
       - name: Publication
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" sortie/* --title "Diagnostic des usages de l'IA $GITHUB_REF_NAME" --notes-file .github/NOTES-VERSION.md
+          gh release create "$GITHUB_REF_NAME" sortie/* --title "iaai safe $GITHUB_REF_NAME" --notes-file .github/NOTES-VERSION.md

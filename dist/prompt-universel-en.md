@@ -1,4 +1,4 @@
-# AI use diagnostic — universal prompt
+# iaai safe — universal prompt
 
 Paste all of this text into your AI assistant (ChatGPT, Claude, Gemini, Le Chat, Copilot…).
 

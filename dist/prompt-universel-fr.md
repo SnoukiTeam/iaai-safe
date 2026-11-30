@@ -1,4 +1,4 @@
-# Diagnostic des usages de l'IA — prompt universel
+# iaai safe — prompt universel
 
 Copiez tout ce texte dans votre assistant IA (ChatGPT, Claude, Gemini, Le Chat, Copilot…).
 

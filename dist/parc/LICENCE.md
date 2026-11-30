@@ -1,6 +1,6 @@
 # Licence Snouki 1.0
 
-**Diagnostic des usages de l'IA — © 2026 SnoukiTeam (Snouki)**
+**iaai safe — © 2026 SnoukiTeam (Snouki)**
 
 *Version française faisant foi. Une traduction anglaise suit, à titre informatif.*
 
@@ -26,9 +26,11 @@ SnoukiTeam autorise, gratuitement, pour le monde entier et pour toute la durée 
 En échange, et sans autre condition, vous vous engagez à :
 
 1. **conserver**, dans toute copie ou version adaptée, le présent fichier et la mention suivante :
-   > Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0
+   > iaai safe — © SnoukiTeam — Licence Snouki 1.0
 2. **ne pas retirer** cette mention du pied des rapports produits par l'Œuvre ;
 3. **citer** cette mention dans tout document, présentation, formation ou service qui s'appuie sur l'Œuvre ou sur son référentiel.
+
+L'Œuvre s'appelait auparavant « Diagnostic des usages de l'IA » : les copies et rapports qui portent l'ancienne mention restent conformes.
 
 **Pour un groupe** : une seule mention dans la documentation interne de déploiement du groupe suffit pour l'ensemble de ses entités, en plus de la mention conservée au pied des rapports.
 
@@ -56,14 +58,14 @@ Les versions de l'Œuvre publiées avant l'adoption de la présente licence rest
 
 # Snouki License 1.0 (English, for information)
 
-**AI use diagnostic — © 2026 SnoukiTeam (Snouki)**
+**iaai safe — © 2026 SnoukiTeam (Snouki)**
 
 *The French version is authoritative.*
 
 1. **Scope.** This license covers the whole repository: software, framework (`referentiel/`) and documentation ("the Work").
 2. **Ownership.** The Work is and remains the property of SnoukiTeam. No rights are assigned; only the permissions below are granted.
 3. **What you may do, free of charge.** Any individual or legal entity, **including a group of companies and each of its entities**, may worldwide and for the full term of the rights: use the Work privately or professionally, commercially or not; copy and install it on as many computers as needed; adapt, translate and integrate it into its own processes or tools; redistribute it, as is or adapted.
-4. **The only condition: the mention.** You must (1) keep this file and the mention "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0" in every copy or adapted version; (2) not remove that mention from the footer of reports the Work produces; (3) cite that mention in any document, presentation, training or service relying on the Work or its framework. **For a group**, a single mention in the group's internal deployment documentation covers all its entities, in addition to the mention kept in report footers.
+4. **The only condition: the mention.** You must (1) keep this file and the mention "iaai safe — © SnoukiTeam — Licence Snouki 1.0" in every copy or adapted version; (2) not remove that mention from the footer of reports the Work produces; (3) cite that mention in any document, presentation, training or service relying on the Work or its framework. **For a group**, a single mention in the group's internal deployment documentation covers all its entities, in addition to the mention kept in report footers. The Work was formerly named "Diagnostic des usages de l'IA" ("AI use diagnostic"); copies and reports carrying the former mention remain compliant.
 5. **Name and trademarks.** No rights are granted to the project name or to SnoukiTeam's trademarks, logos or labels. An adapted version must be presented as such and must not suggest it comes from or is endorsed by SnoukiTeam.
 6. **No warranty.** The Work is provided "as is", without warranty. It is a decision aid, **not legal advice**, and certifies no compliance. To the extent permitted by law, SnoukiTeam is not liable for any damage arising from its use.
 7. **Termination.** Rights end automatically upon breach of section 4, and are restored if the breach is cured within 30 days of notice.

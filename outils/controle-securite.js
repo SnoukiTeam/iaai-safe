@@ -124,7 +124,7 @@ for (const f of fs.readdirSync(path.join(RACINE, 'lanceurs'))) {
 }
 
 // Le skill fabriqué ne doit contenir que les fichiers attendus (aucun binaire, aucun exécutable).
-const SKILL = path.join(RACINE, 'dist/skill/diagnostic-usages-ia');
+const SKILL = path.join(RACINE, 'dist/skill/iaai-safe');
 if (fs.existsSync(SKILL)) {
   const lister = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? lister(path.join(d, e.name)) : [path.join(d, e.name)]));
   for (const f of lister(SKILL)) {

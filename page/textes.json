@@ -1,9 +1,9 @@
 {
   "fr": {
-    "titre": "Diagnostic des usages de l'IA",
-    "sous_titre": "Revue locale des risques de l'IA. Rien ne sort.",
+    "titre": "iaai safe",
+    "sous_titre": "Êtes-vous en sécurité avec l'IA ? Revue locale, rien ne sort.",
     "langue_autre": "English",
-    "nom_provisoire": "Nom du projet à venir — version de travail",
+    "nom_provisoire": "Version de travail",
     "etapes": [
       "Accueil",
       "Profil",
@@ -246,7 +246,7 @@
     "acces_macos": "macOS protège la liste des programmes qui ont un accès complet au disque, et l'outil ne la lit pas (ce serait le comportement d'un logiciel malveillant). Vérifiez-la vous-même : Réglages Système › Confidentialité et sécurité › Accès complet au disque, puis Accessibilité et Enregistrement de l'écran. Si votre application Terminal y figure, les agents lancés depuis le terminal (Claude Code, Codex…) héritent de cet accès.",
     "oui_court": "Oui",
     "non_court": "Non",
-    "mention_licence": "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0",
+    "mention_licence": "iaai safe — © SnoukiTeam — Licence Snouki 1.0",
     "entete_poste": "Poste analysé : {p}",
     "entete_sans_poste": "Poste : non analysé",
     "entete_date": "Rapport du {d}",
@@ -482,10 +482,10 @@
     }
   },
   "en": {
-    "titre": "AI use diagnostic",
-    "sous_titre": "Local review of AI risks. Nothing leaves.",
+    "titre": "iaai safe",
+    "sous_titre": "Are you safe with AI? Local review, nothing leaves.",
     "langue_autre": "Français",
-    "nom_provisoire": "Project name to come — working version",
+    "nom_provisoire": "Working version",
     "etapes": [
       "Welcome",
       "Profile",
@@ -728,7 +728,7 @@
     "acces_macos": "macOS protects the list of programs with full disk access, and the tool does not read it (that is what malware does). Check it yourself: System Settings › Privacy & Security › Full Disk Access, then Accessibility and Screen Recording. If your Terminal app is listed, agents run from the terminal (Claude Code, Codex…) inherit that access.",
     "oui_court": "Yes",
     "non_court": "No",
-    "mention_licence": "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0",
+    "mention_licence": "iaai safe — © SnoukiTeam — Licence Snouki 1.0",
     "entete_poste": "Computer reviewed: {p}",
     "entete_sans_poste": "Computer: not reviewed",
     "entete_date": "Report of {d}",

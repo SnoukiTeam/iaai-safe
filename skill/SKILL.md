@@ -1,5 +1,5 @@
 ---
-name: diagnostic-usages-ia
+name: iaai-safe
 description: Local review of AI risks on the user's computer and in their AI conversation history. Automatically finds plain-text secrets in AI agent configurations, uncontrolled or unpinned agent tools, agents able to leak data (private data + outside content + outbound channel), AI keys in the environment, and personal or sensitive data already given to ChatGPT, Claude or Gemini; then asks at most 5 questions and produces a scored report with a 30-day plan. Use when the user asks to audit, review, scan or check their AI usage, AI risks, shadow AI, MCP servers, agent configuration, GDPR/RGPD exposure, or what their AI history contains. French and English. Nothing leaves the machine.
 ---
 
@@ -54,7 +54,7 @@ If Node is missing: tell the user to open `assets/diagnostic.html`, click "Start
 Present: the score and level (or "partial result" and what would complete it), the cap explanation if any, the priority actions, the **GDPR / AI Act obligations triggered by the review** with their article and reason, then offer the full plan. Remind the user that `diagnostic-ia/` holds sensitive information about their organisation, and suggest re-running in 30 days to measure progress. On a later run, add `--precedent diagnostic-ia/resultat.json` to the step 7 command (it is read before being overwritten): the report then opens with an "Evolution" section (score change, dangers fixed, new and remaining, risk map changes, decisions per tool). Present that section first. End: decision aid, not legal advice or certification.
 
 ### License
-This skill is under the Snouki License 1.0 (`LICENCE.md`): free for everyone, including groups of companies; the only condition is keeping the mention "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0", which `rapport.js` adds at the foot of every report. Never remove it.
+This skill is under the Snouki License 1.0 (`LICENCE.md`): free for everyone, including groups of companies; the only condition is keeping the mention "iaai safe — © SnoukiTeam — Licence Snouki 1.0", which `rapport.js` adds at the foot of every report. Never remove it.
 
 ### Phone and evidence (only if the user asks)
 - **Phone**: a phone cannot be scanned. Guide the user with `assets/diagnostic.html` ("This phone"), or ask the questions listed in `scripts/referentiel.json` under `mobile.verifications` for their platform (iPhone or Android), showing where to look. Store answers in `saisie.json` as `"mobile": { "plateforme": "ios" | "android", "reponses": { "MOB-…": "code" } }`.
