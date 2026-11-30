@@ -20,7 +20,7 @@ Examiner les postes des salariés est un moyen de contrôle, même sans lire leu
 | Chaque poste | **Rien à installer.** Une version du script existe pour chaque système, avec l'outil déjà présent : macOS → `collecte_poste_macos.js` (JavaScript lancé par `osascript`, fourni avec macOS) ; Windows → `collecte_poste_windows.ps1` (Windows PowerShell 5.1, fourni avec Windows 10 et 11) ; Linux → `collecte_poste.py` (Python 3.8+, généralement présent). Les trois lisent la même liste et produisent le même inventaire, vérifié par des tests de parité. |
 | Chaque poste | Le dossier `collecteur/` (le script du système et `chemins-poste.json`, qui doit rester à côté de lui), copié par exemple dans `/Library/Application Support/diagnostic-ia/` (macOS) ou `C:\Program Files\diagnostic-ia\` (Windows). |
 | Un partage de l'entreprise | Un dossier où **les utilisateurs peuvent déposer mais pas lire** les fichiers des autres, et que l'équipe sécurité peut lire. |
-| Le poste d'analyse | **Node.js 18 ou plus**, et ce dossier `parc/`. |
+| Le poste d'analyse | **Un navigateur** et ce dossier `parc/` (la page `diagnostic.html`). Node.js n'est utile que pour automatiser la synthèse en ligne de commande. |
 
 Vérifiez l'intégrité des fichiers avec `EMPREINTES.txt` (`shasum -a 256 <fichier>`), et ajoutez si besoin leurs empreintes à la liste d'autorisation de votre EDR.
 
@@ -97,21 +97,25 @@ Tâche lancée dans la session de chaque utilisateur (par exemple un service uti
 
 ## 4. La synthèse du parc
 
-Sur le poste d'analyse, une fois les inventaires déposés :
+Sur le poste d'analyse, une fois les inventaires déposés, **ouvrez `diagnostic.html`** (dans ce dossier) et cliquez sur **« Service informatique : synthèse d'un parc »** :
+
+1. **Choisir le dossier des inventaires** : le dossier du partage (ou une copie). Seuls les fichiers `inventaire-P-….json` sont retenus.
+2. Facultatif : **les réponses de l'organisation** (`organisation.json` : pays et réponses aux 5 questions clés, valables pour toute l'organisation ; modèle dans `modeles/organisation.json`).
+3. Facultatif, à partir de la deuxième campagne : **la synthèse précédente** (`parc-resultat.json`) pour voir l'évolution.
+4. **Calculer la synthèse** : les chiffres clés, les dangers par nombre de postes et les postes à corriger s'affichent. Trois boutons enregistrent :
+   - `parc.md` : rapport complet pour l'équipe sécurité (dangers, outils d'IA du parc, postes à corriger sous leur identifiant, plan d'action, obligations, ce qui n'a pas été vérifié) ;
+   - `direction-parc.md` : une page pour la direction, sans aucun poste nommé ;
+   - `parc-resultat.json` : à garder pour la campagne suivante.
+
+Tout est calculé dans le navigateur : la page n'a aucun accès réseau (sa politique de sécurité l'interdit) et ne fait que lire les fichiers choisis.
+
+**Détail d'un poste à corriger** (chemins, serveurs, étapes) : dans la même page, « Lancer la revue », puis chargez son fichier `inventaire-P-….json`. Pour retrouver de quel poste il s'agit, l'équipe sécurité recalcule l'identifiant avec la clé (point 2).
+
+**En ligne de commande** (automatisation, avec Node.js 18+) :
 
 ```bash
 node parc.js /chemin/du/partage --organisation organisation.json --langue fr \
-  --rapport parc.md --direction direction-parc.md --resultat parc-2026-11.json
-```
-
-- `organisation.json` contient le pays et les réponses aux 5 questions clés, valables pour toute l'organisation (modèle : `modeles/organisation.json`).
-- `parc.md` : rapport complet pour l'équipe sécurité (dangers par nombre de postes, outils d'IA du parc, postes à corriger en priorité sous leur identifiant, plan d'action, obligations, ce qui n'a pas été vérifié).
-- `direction-parc.md` : une page pour la direction, sans aucun poste nommé.
-- Campagne suivante : ajoutez `--precedent parc-2026-11.json` pour voir l'évolution.
-
-Détail d'un poste à corriger (chemins, serveurs, étapes) :
-
-```bash
+  --rapport parc.md --direction direction-parc.md --resultat parc-2026-11.json [--precedent parc-2026-10.json]
 node rapport.js --inventaire /chemin/du/partage/inventaire-P-xxxxxxxxxxxx.json --rapport poste.md
 ```
 
@@ -130,4 +134,4 @@ node rapport.js --inventaire /chemin/du/partage/inventaire-P-xxxxxxxxxxxx.json -
 3. Generate a company key; pass it as `DIAG_IA_CLE_PARC`.
 4. Run the collector with `--parc <share>` **as the signed-in user** (Jamf: `sudo -u` the console user; Intune: "run as signed-in user"; GPO: logon script):
    macOS `osascript -l JavaScript collecte_poste_macos.js`, Windows `powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1`, Linux `python3 collecte_poste.py`.
-5. On the analysis computer: `node parc.js <share> --organisation organisation.json --rapport parc.md --direction direction-parc.md --resultat parc.json` (add `--precedent` next time).
+5. On the analysis computer, open `diagnostic.html` › "IT team: summary of a fleet of computers", choose the share folder (plus `organisation.json` and the previous result if any) and save the three reports. Nothing to install; `node parc.js` remains available for automation.

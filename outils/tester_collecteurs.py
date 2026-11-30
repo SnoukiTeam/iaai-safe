@@ -244,13 +244,11 @@ class TestPariteWindows(unittest.TestCase):
         self.assertEqual(r.stdout.strip(), collecte_poste.identifiant_poste(cle, "pc-compta", "paul"), r.stderr)
 
     def test_mode_restreint_explique(self):
-        """Sous AppLocker / WDAC (mode restreint), le script s'arrête avec une explication, sans rien lire."""
-        env = dict(os.environ, __PSLockdownPolicy="4")
-        mode = subprocess.run([powershell(), "-NoProfile", "-Command", "$ExecutionContext.SessionState.LanguageMode"],
-                              capture_output=True, text=True, errors="replace", env=env).stdout.strip()
-        if mode != "ConstrainedLanguage":
-            self.skipTest("mode restreint non simulable ici : " + mode)
-        r = self.lancer_ps("--plan", env=env)
+        """En mode restreint (imposé par AppLocker / WDAC), le script s'arrête avec une explication, sans rien lire."""
+        script = os.path.join(RACINE, "collecteurs", "collecte_poste_windows.ps1")
+        commande = "$ExecutionContext.SessionState.LanguageMode = 'ConstrainedLanguage'; & '" + script + "' --plan; exit $LASTEXITCODE"
+        r = subprocess.run([powershell(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", commande],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
         self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
         self.assertIn("mode restreint", r.stdout)
 

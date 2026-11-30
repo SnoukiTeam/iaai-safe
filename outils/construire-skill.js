@@ -209,6 +209,7 @@ for (const [src, dst] of [
   ['lanceurs/lancer-revue-linux.sh', 'collecteur/lancer-revue-linux.sh'],
 
   ['referentiel/chemins-poste.json', 'collecteur/chemins-poste.json'],
+  ['dist/diagnostic.html', 'diagnostic.html'],
   ['moteur/parc.js', 'parc.js'],
   ['moteur/parc-synthese.js', 'parc-synthese.js'],
   ['moteur/rapport.js', 'rapport.js'],

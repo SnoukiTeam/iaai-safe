@@ -1,0 +1,33 @@
+name: version
+
+# Publie une version téléchargeable quand une étiquette v* est poussée :
+# les dossiers fabriqués sont zippés, avec leurs empreintes SHA-256.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run tout
+      - name: Archives
+        run: |
+          mkdir -p sortie
+          (cd dist && zip -r -X ../sortie/revue-locale.zip revue-locale)
+          (cd dist && zip -r -X ../sortie/parc.zip parc)
+          (cd dist/skill && zip -r -X ../../sortie/skill-diagnostic-usages-ia.zip diagnostic-usages-ia)
+          cp dist/diagnostic.html sortie/diagnostic.html
+          (cd sortie && sha256sum * > EMPREINTES-SHA256.txt)
+      - name: Publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" sortie/* --title "Diagnostic des usages de l'IA $GITHUB_REF_NAME" --notes-file .github/NOTES-VERSION.md

@@ -5,7 +5,31 @@
 
 ---
 
-## Français
+## Êtes-vous en sécurité avec l'IA ?
+
+ChatGPT, Claude, Copilot, Cursor… Savez-vous **quelle IA peut lire tous les fichiers de votre ordinateur**, **où traînent des clés d'accès écrites en clair**, **quel agent agit sans vous demander**, et **quelles données personnelles sont déjà parties** dans vos conversations ?
+
+Cet outil gratuit vous le dit en quelques minutes, **sans que rien ne quitte votre ordinateur**.
+
+### ⬇️ [Télécharger la revue de mon poste](https://github.com/SnoukiTeam/diagnostic-usages-ia/releases/latest/download/revue-locale.zip)
+
+1. Décompressez le fichier.
+2. Double-cliquez sur **« Lancer la revue - Mac »** ou **« Lancer la revue - Windows »** (Linux : `lancer-revue-linux.sh`).
+3. Le lanceur montre ce qu'il va regarder et vous demande votre accord. La page s'ouvre ensuite avec vos résultats : les dangers trouvés, le fichier ou l'outil en cause, comment corriger, et ce que disent le RGPD et l'AI Act.
+
+**Rien à installer. Rien n'est envoyé.** Au premier lancement, votre ordinateur peut demander une confirmation, parce que le fichier vient d'Internet : sur Mac, clic droit › Ouvrir ; sur Windows, « Informations complémentaires › Exécuter quand même ».
+
+### 🏢 [Télécharger le kit entreprise (tout le parc)](https://github.com/SnoukiTeam/diagnostic-usages-ia/releases/latest/download/parc.zip)
+
+Pour le service informatique : la revue de tous les postes en une fois avec Intune, Jamf ou une stratégie de groupe, sous identifiants pseudonymisés, puis la synthèse dans la page (rien à installer non plus). Guide : [`parc/DEPLOIEMENT.md`](parc/DEPLOIEMENT.md).
+
+Gratuit pour tous, y compris les groupes de sociétés ; seule contrepartie : la mention de la [licence](LICENCE.md). Ni avis juridique ni certification : un premier état des lieux, concret.
+
+*In English: [download the review of my computer](https://github.com/SnoukiTeam/diagnostic-usages-ia/releases/latest/download/revue-locale.zip), unzip, double-click the launcher for your system. Nothing to install, nothing is sent. [Company kit](https://github.com/SnoukiTeam/diagnostic-usages-ia/releases/latest/download/parc.zip).*
+
+---
+
+## Français : en détail
 
 Une **revue locale et automatique des risques de l'IA**, gratuite et ouverte. Sans questionnaire préalable, elle examine **votre poste** et **l'historique de vos conversations IA**, révèle les dangers, puis ne pose que **5 questions** sur ce qu'aucune analyse ne peut voir. Elle remet un score, les dangers trouvés avec leurs preuves et un plan d'action sur 30 jours. **Rien ne sort de votre machine.**
 
@@ -44,13 +68,13 @@ Les 14 contrôles sont décrits dans [`referentiel/coeur/controles.json`](refere
 
 **Avec un agent IA sur votre poste (le plus simple).** Copiez le dossier [`dist/skill/diagnostic-usages-ia/`](dist/skill/diagnostic-usages-ia/) dans le dossier de skills de votre outil (pour Claude Code : `~/.claude/skills/`), puis demandez « fais la revue des risques IA de mon poste ». L'agent affiche ce qu'il va regarder **sans rien lire**, attend votre accord, lance la revue, vous montre les dangers trouvés, pose 5 questions et fait calculer le rapport par le moteur, jamais par l'IA.
 
-**Sans agent.** Téléchargez le dossier [`dist/revue-locale/`](dist/revue-locale/), ouvrez `diagnostic.html` et cliquez sur « Lancer la revue » :
+**Sans agent.** Téléchargez le dossier [`dist/revue-locale/`](dist/revue-locale/) et double-cliquez sur le lanceur de votre système, ou ouvrez `diagnostic.html` et cliquez sur « Lancer la revue » :
 - pour le poste, rien à installer : `osascript -l JavaScript collecte_poste_macos.js --sortie inventaire.json` (macOS), `powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --sortie inventaire.json` (Windows) ou `python3 collecte_poste.py --sortie inventaire.json` (Linux) ; ajoutez `--plan` pour voir d'abord ce qui sera regardé ; chargez ensuite le fichier dans la page ;
 - pour les conversations : chargez l'export ChatGPT, Claude ou Gemini directement dans la page, y compris sur smartphone.
 
 **Depuis un assistant en ligne.** Les prompts universels ([FR](dist/prompt-universel-fr.md), [EN](dist/prompt-universel-en.md)) font passer le questionnaire dans n'importe quel assistant ; la page calcule ensuite le score. C'est la porte la moins complète : un assistant en ligne ne peut pas examiner votre poste.
 
-**Pour toute une entreprise : la revue de parc.** Le dossier [`dist/parc/`](dist/parc/) permet au service informatique de lancer la revue sur tous les postes en une fois, avec ses outils habituels (Intune, Jamf, stratégie de groupe), dans la session de chaque collaborateur. Chaque poste dépose un inventaire sous un **identifiant pseudonymisé** ; `parc.js` calcule ensuite, sur place : dangers par nombre de postes, outils d'IA du parc, postes à corriger en priorité, plan d'action, obligations, synthèse pour la direction et évolution d'une campagne à l'autre. Guide : [`parc/DEPLOIEMENT.md`](parc/DEPLOIEMENT.md) ; modèles d'information des salariés et de consultation du CSE fournis.
+**Pour toute une entreprise : la revue de parc.** Le dossier [`dist/parc/`](dist/parc/) permet au service informatique de lancer la revue sur tous les postes en une fois, avec ses outils habituels (Intune, Jamf, stratégie de groupe), dans la session de chaque collaborateur. Chaque poste dépose un inventaire sous un **identifiant pseudonymisé** ; la page `diagnostic.html` (lien « Service informatique : synthèse d'un parc ») ou `parc.js` calcule ensuite, sur place : dangers par nombre de postes, outils d'IA du parc, postes à corriger en priorité, plan d'action, obligations, synthèse pour la direction et évolution d'une campagne à l'autre. Guide : [`parc/DEPLOIEMENT.md`](parc/DEPLOIEMENT.md) ; modèles d'information des salariés et de consultation du CSE fournis.
 
 **Approfondir.** Le questionnaire complet (36 questions), les usages décrits un par un et les obligations de l'Union européenne restent disponibles, facultatifs, pour un DPO ou un consultant.
 
