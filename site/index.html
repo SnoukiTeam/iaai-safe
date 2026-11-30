@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>iaai safe — Êtes-vous en sécurité avec l'IA ?</title>
+<meta name="description" content="Revue gratuite des risques de l'IA sur votre ordinateur : quelle IA lit vos fichiers, où traînent vos clés, quel agent agit sans demander. Rien n'est envoyé.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="haut">
+  <div class="cadre barre">
+    <span class="marque">iaai&nbsp;safe</span>
+    <nav><a href="#comment">Comment ça marche</a><a href="#entreprise">Entreprises</a><a href="#english" lang="en">English</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="cadre accroche">
+    <h1>Êtes-vous en sécurité avec l'IA&nbsp;?</h1>
+    <p class="chapeau">ChatGPT, Claude, Copilot, Cursor… vos équipes s'en servent déjà. iaai safe passe votre ordinateur en revue et vous dit, en quelques minutes, ce qui expose vos données. <strong>Rien ne quitte votre ordinateur.</strong></p>
+    <div class="boutons">
+      <a class="bouton principal" href="https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/revue-locale.zip">Télécharger la revue de mon poste</a>
+      <a class="bouton" href="#entreprise">Kit entreprise</a>
+    </div>
+    <p class="petit">Gratuit · Mac, Windows, Linux · Rien à installer</p>
+  </section>
+
+  <section class="cadre">
+    <h2>Les quatre questions qu'il règle</h2>
+    <div class="grille quatre">
+      <article><h3>Quelle IA peut lire tous vos fichiers&nbsp;?</h3><p>Les agents et assistants qui ont accès au disque entier ou à votre dossier personnel, nommés un par un.</p></article>
+      <article><h3>Où traînent vos clés d'accès&nbsp;?</h3><p>Les clés et mots de passe écrits en clair dans les réglages des outils d'IA : le fichier exact, jamais la valeur.</p></article>
+      <article><h3>Quel agent agit sans demander&nbsp;?</h3><p>Les agents réglés pour exécuter des commandes ou modifier des fichiers sans validation humaine.</p></article>
+      <article><h3>Quelles données sont déjà parties&nbsp;?</h3><p>Si vous chargez l'export de vos conversations : données personnelles, de santé, bancaires ou secrets déjà confiés à l'IA.</p></article>
+    </div>
+  </section>
+
+  <section class="cadre" id="comment">
+    <h2>Trois étapes</h2>
+    <ol class="etapes">
+      <li><strong>Téléchargez et décompressez</strong> le dossier.</li>
+      <li><strong>Double-cliquez</strong> sur « Lancer la revue - Mac » ou « Lancer la revue - Windows ». Il vous montre d'abord ce qu'il va regarder et attend votre accord.</li>
+      <li><strong>Lisez vos résultats</strong> dans la page qui s'ouvre : les dangers, l'outil ou le fichier en cause, comment corriger, et ce que disent le RGPD et l'AI Act (article, risque, sanction).</li>
+    </ol>
+    <p class="petit">Au premier lancement, votre ordinateur peut demander une confirmation, car le fichier vient d'Internet : sur Mac, clic droit › Ouvrir ; sur Windows, « Informations complémentaires › Exécuter quand même ».</p>
+  </section>
+
+  <section class="cadre deux">
+    <div>
+      <h2>Ce qu'il fait</h2>
+      <ul class="liste oui">
+        <li>Il examine une liste fermée et publiée d'emplacements.</li>
+        <li>Il ne relève que des noms et des nombres.</li>
+        <li>Il pose au plus 5 questions sur ce qu'aucune analyse ne peut voir.</li>
+        <li>Il remet un score, les dangers avec leurs preuves et un plan sur 30 jours.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ce qu'il ne fait jamais</h2>
+      <ul class="liste non">
+        <li>Envoyer quoi que ce soit : aucune connexion, aucun compte, aucun traceur.</li>
+        <li>Lire vos documents, courriels, mots de passe ou valeurs de clés.</li>
+        <li>Modifier votre ordinateur.</li>
+        <li>Certifier votre conformité ou remplacer un juriste.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cadre encart" id="entreprise">
+    <h2>Pour toute une entreprise</h2>
+    <p>Le service informatique lance la revue sur tous les postes en une fois, avec ses outils habituels (Intune, Jamf, stratégie de groupe). Chaque poste dépose un inventaire sous un <strong>identifiant pseudonymisé</strong>. La synthèse se calcule ensuite dans la page, sans rien installer : dangers par nombre de postes, outils d'IA du parc, postes à corriger en priorité, page pour la direction, évolution d'une campagne à l'autre.</p>
+    <p>Modèles fournis : note d'information des salariés et consultation du CSE.</p>
+    <div class="boutons">
+      <a class="bouton principal" href="https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/parc.zip">Télécharger le kit entreprise</a>
+      <a class="bouton" href="https://github.com/SnoukiTeam/iaai-safe/blob/main/parc/DEPLOIEMENT.md">Guide de déploiement</a>
+    </div>
+  </section>
+
+  <section class="cadre">
+    <h2>Vérifiable</h2>
+    <p>Le code est lisible par tous, sans binaire. Chaque version publie les empreintes SHA-256 de ses fichiers, et les tests tournent à chaque modification sur Mac, Windows et Linux.</p>
+    <p><a href="https://github.com/SnoukiTeam/iaai-safe">Voir le code et les versions sur GitHub</a></p>
+  </section>
+
+  <section class="cadre anglais" id="english" lang="en">
+    <h2>Are you safe with AI?</h2>
+    <p>iaai safe reviews your computer and tells you which AI can read all your files, where access keys sit in plain text, which agent acts without asking, and which personal data has already gone into your AI conversations. Free, for Mac, Windows and Linux. Nothing to install, nothing leaves your computer.</p>
+    <div class="boutons">
+      <a class="bouton principal" href="https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/revue-locale.zip">Download the review</a>
+      <a class="bouton" href="https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/parc.zip">Company kit</a>
+    </div>
+  </section>
+</main>
+
+<footer class="bas">
+  <div class="cadre">
+    <p>Ni avis juridique, ni certification : un premier état des lieux, concret. Référentiel en version de travail, non relu par un juriste.</p>
+    <p>Gratuit pour tous, y compris les groupes de sociétés. iaai safe — © SnoukiTeam — Licence Snouki 1.0 · <a href="https://github.com/SnoukiTeam/iaai-safe/blob/main/LICENCE.md">Licence</a></p>
+    <p>Ce site ne dépose aucun cookie et ne charge aucune ressource extérieure.</p>
+  </div>
+</footer>
+</body>
+</html>
