@@ -4,12 +4,12 @@
   <!-- Les deux i forment un V : deux barres obliques et leurs points ; un a droit est incrusté dans chaque barre. -->
   <g fill="#ffffff">
     <polygon points="44,50 90,50 120,103.7 150,50 196,50 120,186"/>
-    <circle cx="55.3" cy="30" r="12"/>
-    <circle cx="184.7" cy="30" r="12"/>
+    <circle cx="67" cy="30" r="12"/>
+    <circle cx="173" cy="30" r="12"/>
   </g>
   <g fill="#0b5cad" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="40" text-anchor="middle" dominant-baseline="central">
-    <text x="84.5" y="80">a</text>
-    <text x="155.5" y="80">a</text>
+    <text x="92" y="92">a</text>
+    <text x="148" y="92">a</text>
   </g>
   <!-- Signature : @™ puis le logo Snouki (lettres en blanc sur fond bleu, chien orange d'origine). -->
   <text x="62" y="222" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">@™</text>
