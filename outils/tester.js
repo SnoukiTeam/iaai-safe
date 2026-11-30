@@ -246,7 +246,7 @@ test('tableau des accès : portée des fichiers, commandes, validation', () => {
   const r2 = Moteur.evaluer(ref, { inventaire: inv2 });
   assert.strictEqual(r2.automatique.faits.nb_outils_ia, r2.automatique.acces.length, 'le décompte suit le tableau');
 });
-test('carte des dangers, périmètre, fiches molécules, indicateurs et rôles', () => {
+test('carte des dangers, périmètre, fiches par outil, indicateurs et rôles', () => {
   const inv = Object.assign({}, INVENTAIRE, { systeme: 'macos', elements_regardes: ['application:chatgpt', 'commande:claude-code', 'configuration:claude-desktop'] });
   const r = Moteur.evaluer(ref, { inventaire: inv });
   const carte = Object.fromEntries(r.carte.map((c) => [c.id, c.etat]));

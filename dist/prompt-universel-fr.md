@@ -227,9 +227,9 @@ _Un secret d'affaires n'est protégé que si des mesures raisonnables ont été 
 - `parfois` — Parfois (orange)
 - `non` — Non (orange)
 
-# Uses (molecules) · Usages
+# Uses · Usages
 
-Each use is one molecule: one task, one tool, some data. Fields:
+Each use: one task, one AI tool, some data. Fields:
 
 - `nom` — Use name / Nom de l'usage — free text, short
 - `outil` — AI tool used / Outil IA utilisé — free text, short

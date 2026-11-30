@@ -40,7 +40,7 @@ function questionnaire(langue, seulementCles) {
 }
 
 function usagesMd() {
-  const l = ['# Uses (molecules) · Usages', '', 'Each use is one molecule: one task, one tool, some data. Fields:', ''];
+  const l = ['# Uses · Usages', '', 'Each use: one task, one AI tool, some data. Fields:', ''];
   for (const [cle, c] of Object.entries(ref.usages.champs)) {
     let ligne = `- \`${cle}\` — ${c.libelle.en} / ${c.libelle.fr}`;
     if (c.type === 'choix') ligne += ' — ' + Object.entries(c.valeurs).map(([v, lib]) => `\`${v}\` (${lib.en})`).join(', ');

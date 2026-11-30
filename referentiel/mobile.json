@@ -1,0 +1,118 @@
+{
+  "_lisez_moi": "Parcours guidé du smartphone (mode E). Un téléphone ne peut pas être analysé automatiquement sans ressembler à un logiciel espion : on dit où regarder, l'utilisateur répond. Les intitulés des menus varient selon la version et le fabricant. Ces vérifications entrent dans le score (familles fuite et données) et dans la carte des dangers.",
+  "verifie_le": "2026-11-30",
+  "plateformes": {
+    "ios": { "fr": "iPhone", "en": "iPhone" },
+    "android": { "fr": "Android", "en": "Android" }
+  },
+  "verifications": [
+    {
+      "id": "MOB-CLAVIER", "famille": "fuite", "poids": 3,
+      "texte": { "fr": "Un clavier tiers (clavier IA, traduction, correction) est-il installé, avec un accès complet ?", "en": "Is a third-party keyboard (AI, translation, correction) installed with full access?" },
+      "ou": {
+        "ios": { "fr": "Réglages › Général › Clavier › Claviers ; touchez chaque clavier tiers pour voir « Autoriser l'accès complet ».", "en": "Settings › General › Keyboard › Keyboards; tap each third-party keyboard to see 'Allow Full Access'." },
+        "android": { "fr": "Paramètres › Système › Clavier (ou Langues et saisie) › Clavier à l'écran.", "en": "Settings › System › Keyboard (or Languages & input) › On-screen keyboard." }
+      },
+      "pourquoi": { "fr": "Un clavier avec accès complet voit tout ce que vous tapez, mots de passe et messages professionnels compris.", "en": "A keyboard with full access sees everything you type, including passwords and work messages." },
+      "reponses": [
+        { "code": "non", "gravite": "vert", "texte": { "fr": "Non, seulement le clavier du système", "en": "No, system keyboard only" } },
+        { "code": "sans-acces", "gravite": "orange", "action": "ACT-MOBILE", "texte": { "fr": "Oui, sans accès complet", "en": "Yes, without full access" } },
+        { "code": "acces-complet", "gravite": "rouge", "action": "ACT-MOBILE", "texte": { "fr": "Oui, avec accès complet", "en": "Yes, with full access" } }
+      ]
+    },
+    {
+      "id": "MOB-ACCESSIBILITE", "famille": "fuite", "poids": 3, "plateformes": ["android"],
+      "texte": { "fr": "Une application d'IA a-t-elle l'autorisation « Accessibilité » ?", "en": "Does an AI app have the 'Accessibility' permission?" },
+      "ou": {
+        "android": { "fr": "Paramètres › Accessibilité › Applications installées (ou téléchargées).", "en": "Settings › Accessibility › Installed (or downloaded) apps." }
+      },
+      "pourquoi": { "fr": "L'autorisation Accessibilité permet de lire tout l'écran et d'agir à votre place.", "en": "The Accessibility permission lets an app read the whole screen and act on your behalf." },
+      "reponses": [
+        { "code": "non", "gravite": "vert", "texte": { "fr": "Non", "en": "No" } },
+        { "code": "oui", "gravite": "rouge", "action": "ACT-MOBILE", "texte": { "fr": "Oui", "en": "Yes" } }
+      ]
+    },
+    {
+      "id": "MOB-ECRAN", "famille": "fuite", "poids": 2,
+      "texte": { "fr": "Un assistant IA peut-il voir l'écran ou vos notifications (Gemini, Apple Intelligence avec ChatGPT, Copilot) ?", "en": "Can an AI assistant see the screen or your notifications (Gemini, Apple Intelligence with ChatGPT, Copilot)?" },
+      "ou": {
+        "ios": { "fr": "Réglages › Apple Intelligence et Siri › ChatGPT (extension activée ou non, compte connecté).", "en": "Settings › Apple Intelligence & Siri › ChatGPT (extension on or off, account signed in)." },
+        "android": { "fr": "Application Gemini › Paramètres › autorisation d'utiliser le contexte de l'écran ; Paramètres › Notifications › Accès aux notifications.", "en": "Gemini app › Settings › permission to use screen context; Settings › Notifications › Notification access." }
+      },
+      "pourquoi": { "fr": "Un assistant qui voit l'écran peut transmettre ce qui s'y affiche (mails, documents, messages) à son fournisseur.", "en": "An assistant that sees the screen can send what is displayed (email, documents, messages) to its provider." },
+      "reponses": [
+        { "code": "non", "gravite": "vert", "texte": { "fr": "Non", "en": "No" } },
+        { "code": "oui-encadre", "gravite": "orange", "action": "ACT-MOBILE", "texte": { "fr": "Oui, avec un compte professionnel encadré", "en": "Yes, with a managed work account" } },
+        { "code": "oui", "gravite": "rouge", "action": "ACT-MOBILE", "texte": { "fr": "Oui, sans règle", "en": "Yes, without rules" } }
+      ]
+    },
+    {
+      "id": "MOB-ENREGISTREMENT", "famille": "donnees", "poids": 3,
+      "texte": { "fr": "Utilisez-vous une application qui enregistre ou transcrit des appels ou des réunions ?", "en": "Do you use an app that records or transcribes calls or meetings?" },
+      "ou": {
+        "ios": { "fr": "Écran d'accueil et Réglages › Apps : applications de prise de notes, de transcription ou d'enregistrement d'appels.", "en": "Home screen and Settings › Apps: note-taking, transcription or call recording apps." },
+        "android": { "fr": "Paramètres › Applications : applications de transcription ou d'enregistrement ; application Téléphone › Paramètres › Enregistrement des appels.", "en": "Settings › Apps: transcription or recording apps; Phone app › Settings › Call recording." }
+      },
+      "pourquoi": { "fr": "Enregistrer une personne sans son accord est interdit, et la transcription envoie la conversation à un service d'IA.", "en": "Recording someone without consent is unlawful, and transcription sends the conversation to an AI service." },
+      "reponses": [
+        { "code": "non", "gravite": "vert", "texte": { "fr": "Non", "en": "No" } },
+        { "code": "oui-consentement", "gravite": "orange", "action": "ACT-MOBILE", "texte": { "fr": "Oui, en prévenant les personnes", "en": "Yes, informing the people" } },
+        { "code": "oui", "gravite": "rouge", "action": "ACT-MOBILE", "texte": { "fr": "Oui, sans les prévenir", "en": "Yes, without informing them" } }
+      ]
+    },
+    {
+      "id": "MOB-PHOTOS-DOCUMENTS", "famille": "fuite", "poids": 2,
+      "texte": { "fr": "Arrive-t-il de photographier des documents professionnels pour les envoyer à un chatbot ?", "en": "Do you photograph work documents to send them to a chatbot?" },
+      "ou": {
+        "ios": { "fr": "Historique de vos applications IA (ChatGPT, Gemini, Claude…) : conversations contenant des images.", "en": "History of your AI apps (ChatGPT, Gemini, Claude…): conversations containing images." },
+        "android": { "fr": "Historique de vos applications IA (ChatGPT, Gemini, Claude…) : conversations contenant des images.", "en": "History of your AI apps (ChatGPT, Gemini, Claude…): conversations containing images." }
+      },
+      "pourquoi": { "fr": "Une photo de contrat, de facture ou de fiche de paie confie tout le document au fournisseur.", "en": "A photo of a contract, invoice or payslip hands the whole document to the provider." },
+      "reponses": [
+        { "code": "jamais", "gravite": "vert", "texte": { "fr": "Jamais", "en": "Never" } },
+        { "code": "parfois", "gravite": "orange", "action": "ACT-MOBILE", "texte": { "fr": "Parfois, documents sans données personnelles", "en": "Sometimes, documents without personal data" } },
+        { "code": "souvent", "gravite": "rouge", "action": "ACT-MOBILE", "texte": { "fr": "Oui, y compris des documents sensibles", "en": "Yes, including sensitive documents" } }
+      ]
+    },
+    {
+      "id": "MOB-MESSAGERIES", "famille": "fuite", "poids": 2,
+      "texte": { "fr": "Utilisez-vous l'IA intégrée à une messagerie (par exemple Meta AI dans WhatsApp) pour des échanges professionnels ?", "en": "Do you use AI built into a messaging app (for example Meta AI in WhatsApp) for work exchanges?" },
+      "ou": {
+        "ios": { "fr": "Dans la messagerie : conversations avec l'assistant IA ou résumés automatiques.", "en": "In the messaging app: conversations with the AI assistant or automatic summaries." },
+        "android": { "fr": "Dans la messagerie : conversations avec l'assistant IA ou résumés automatiques.", "en": "In the messaging app: conversations with the AI assistant or automatic summaries." }
+      },
+      "pourquoi": { "fr": "Les messages confiés à l'assistant d'une messagerie sortent du chiffrement de bout en bout.", "en": "Messages given to a messaging app's assistant leave end-to-end encryption." },
+      "reponses": [
+        { "code": "non", "gravite": "vert", "texte": { "fr": "Non", "en": "No" } },
+        { "code": "oui", "gravite": "orange", "action": "ACT-MOBILE", "texte": { "fr": "Oui", "en": "Yes" } }
+      ]
+    },
+    {
+      "id": "MOB-AUTORISATIONS", "famille": "donnees", "poids": 2,
+      "texte": { "fr": "Les applications d'IA ont-elles accès au micro, à toutes vos photos, à vos contacts ou à votre position ?", "en": "Do AI apps have access to the microphone, all your photos, your contacts or your location?" },
+      "ou": {
+        "ios": { "fr": "Réglages › Confidentialité et sécurité › Micro, Photos, Contacts, Service de localisation.", "en": "Settings › Privacy & Security › Microphone, Photos, Contacts, Location Services." },
+        "android": { "fr": "Paramètres › Sécurité et confidentialité › Gestionnaire d'autorisations.", "en": "Settings › Security & privacy › Permission manager." }
+      },
+      "pourquoi": { "fr": "Un accès à tous les contacts ou à toutes les photos fait sortir des données de personnes qui n'ont rien demandé.", "en": "Access to all contacts or all photos exposes data of people who never agreed." },
+      "reponses": [
+        { "code": "minimum", "gravite": "vert", "texte": { "fr": "Seulement le nécessaire, au cas par cas", "en": "Only what is needed, case by case" } },
+        { "code": "larges", "gravite": "orange", "action": "ACT-MOBILE", "texte": { "fr": "Des accès larges (tous les contacts, toutes les photos)", "en": "Broad access (all contacts, all photos)" } }
+      ]
+    },
+    {
+      "id": "MOB-ENTRAINEMENT", "famille": "fuite", "poids": 3,
+      "texte": { "fr": "Dans les applications d'IA du téléphone, l'option qui laisse utiliser vos conversations pour entraîner les modèles est-elle désactivée ?", "en": "In the phone's AI apps, is the option letting your conversations train the models turned off?" },
+      "ou": {
+        "ios": { "fr": "ChatGPT : Paramètres › Contrôles des données ; Claude : Paramètres › Confidentialité ; Gemini : Activité dans les applications Gemini.", "en": "ChatGPT: Settings › Data controls; Claude: Settings › Privacy; Gemini: Gemini Apps Activity." },
+        "android": { "fr": "ChatGPT : Paramètres › Contrôles des données ; Claude : Paramètres › Confidentialité ; Gemini : Activité dans les applications Gemini.", "en": "ChatGPT: Settings › Data controls; Claude: Settings › Privacy; Gemini: Gemini Apps Activity." }
+      },
+      "pourquoi": { "fr": "Activée, cette option autorise le fournisseur à réutiliser ce que vous écrivez.", "en": "When on, this option lets the provider reuse what you write." },
+      "reponses": [
+        { "code": "desactivee", "gravite": "vert", "texte": { "fr": "Désactivée partout", "en": "Off everywhere" } },
+        { "code": "ne-sait-pas", "gravite": "orange", "action": "ACT-REGLAGES-FOURNISSEURS", "texte": { "fr": "Je ne sais pas", "en": "I don't know" } },
+        { "code": "activee", "gravite": "rouge", "action": "ACT-REGLAGES-FOURNISSEURS", "texte": { "fr": "Activée", "en": "On" } }
+      ]
+    }
+  ]
+}

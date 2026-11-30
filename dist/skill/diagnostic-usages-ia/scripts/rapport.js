@@ -125,7 +125,7 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
       if (saisie.inventaire && saisie.inventaire.systeme === 'macos') l.push(`> ${t.acces_macos}`, '');
     }
   }
-  // Piloter : une fiche molécule et une décision par IA trouvée.
+  // Piloter : une fiche et une décision par outil d'IA trouvé.
   const mols = r.automatique.molecules || [];
   if (mols.length) {
     l.push(`## ${t.pilotage_titre}`, '', t.pilotage_intro, '');

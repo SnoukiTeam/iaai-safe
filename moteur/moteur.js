@@ -297,7 +297,7 @@
     return { verifie: verifie, nonVerifie: nonVerifie };
   }
 
-  // ---------- piloter : une fiche molécule et une décision par IA trouvée ----------
+  // ---------- piloter : une fiche et une décision par outil d'IA trouvé ----------
   // Les quatre conditions du manuel : tâche précise, données limitées, outils déclarés, budget et trace.
   function moleculesPoste(tableau, saisie) {
     var reponses = saisie.reponses || {};
@@ -395,7 +395,7 @@
       });
     });
 
-    // 2. Règles appliquées à chaque usage (chaque usage est une molécule)
+    // 2. Règles appliquées à chaque usage (chaque usage déclaré)
     var molecules = usages.map(function (u, index) {
       var idUsage = u.id || ('usage-' + (index + 1));
       var declenchees = [];

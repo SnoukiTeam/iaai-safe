@@ -227,9 +227,9 @@ _A trade secret is protected only if reasonable steps were taken to keep it secr
 - `parfois` — Sometimes (orange)
 - `non` — No (orange)
 
-# Uses (molecules) · Usages
+# Uses · Usages
 
-Each use is one molecule: one task, one tool, some data. Fields:
+Each use: one task, one AI tool, some data. Fields:
 
 - `nom` — Use name / Nom de l'usage — free text, short
 - `outil` — AI tool used / Outil IA utilisé — free text, short

@@ -104,7 +104,7 @@ Versionnement : `MZ-2027.1`, `MZ-2027.2`… Chaque rapport indique la version ut
 
 - Module ES unique, sans dépendance, environ 1 500 lignes visées.
 - **Fonction pure** : `evaluer(referentiel, profil, reponses, inventaire, preuves) → resultat`. Aucune horloge, aucun hasard, aucun accès réseau ou fichier.
-- Produit : score sur 100 (calculé sur le cœur seul, donc comparable entre pays), sous-scores par famille, constats triés (rouge fuite et RGPD toujours en tête), molécules qui réunissent les trois éléments, décision garder / réduire / arrêter par usage, plan à 30 jours, statut de chaque exigence (non évaluée / déclarée / prouvée).
+- Produit : score sur 100 (calculé sur le cœur seul, donc comparable entre pays), sous-scores par famille, constats triés (rouge fuite et RGPD toujours en tête), agents qui réunissent les trois éléments, décision garder / réduire / arrêter par usage, plan à 30 jours, statut de chaque exigence (non évaluée / déclarée / prouvée).
 - **Banc d'essai** : 10 entreprises fictives dans 5 pays, chacune avec ses réponses et le résultat attendu. Toute modification du moteur ou du référentiel doit les repasser.
 
 ## 5. Couche 3 : les collecteurs (lecture locale)
@@ -124,7 +124,7 @@ Sortie : `inventaire.json`, structuré (aucun texte libre recopié), chaînes tr
 - Contient le moteur, le référentiel compilé, les langues, l'interface et le générateur de rapport.
 - Fonctionne hors ligne, ouverte depuis le disque ou depuis le site.
 - Modes A et F ; importe aussi les fichiers JSON produits par le skill pour calculer et afficher le rapport.
-- Carte moléculaire en SVG, sans bibliothèque externe.
+- Carte des accès en SVG, sans bibliothèque externe.
 - Accessibilité WCAG 2.2 AA ; impression propre ; fonctionne sur smartphone.
 - Politique de sécurité du contenu (CSP) qui interdit toute connexion sortante : même un code modifié ne pourrait rien envoyer.
 

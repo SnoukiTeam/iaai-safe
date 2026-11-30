@@ -1,18 +1,18 @@
 {
-  "_lisez_moi": "Pilotage selon le manuel : quatre indicateurs par molécule (chapitre 6) et quatre rôles (chapitre 5). L'état vient des réponses ; sans réponse, l'indicateur est « non mesuré » et le rôle « à désigner ».",
+  "_lisez_moi": "Pilotage selon le manuel : quatre indicateurs par usage de l'IA (chapitre 6) et quatre rôles (chapitre 5). L'état vient des réponses ; sans réponse, l'indicateur est « non mesuré » et le rôle « à désigner ».",
   "indicateurs": [
     { "id": "cout-resultat", "mesure_si": { "question": "BUDGET-02", "reponses": ["oui"] },
       "libelle": { "fr": "Coût par résultat livré", "en": "Cost per delivered result" },
       "comment": { "fr": "Dépense mensuelle de l'outil divisée par le nombre de résultats réellement utilisés (et non par le nombre d'appels).", "en": "The tool's monthly spend divided by the number of results actually used (not the number of calls)." } },
     { "id": "reprise", "mesure_si": { "question": "REGLES-03", "reponses": ["oui"] },
       "libelle": { "fr": "Taux de reprise", "en": "Rework rate" },
-      "comment": { "fr": "Part des résultats corrigés ou refaits. Au-dessus du seuil après deux cycles de correction : arrêter ou remplacer la molécule.", "en": "Share of results corrected or redone. Above the threshold after two correction cycles: stop or replace the molecule." } },
+      "comment": { "fr": "Part des résultats corrigés ou refaits. Au-dessus du seuil après deux cycles de correction : arrêter ou remplacer cet usage.", "en": "Share of results corrected or redone. Above the threshold after two correction cycles: stop or replace this use." } },
     { "id": "depassement", "mesure_si": { "question": "BUDGET-01", "reponses": ["par-usage"] },
       "libelle": { "fr": "Dépassement de budget", "en": "Budget overrun" },
       "comment": { "fr": "Écart entre la dépense du mois et le plafond fixé pour cet usage.", "en": "Gap between the month's spend and the cap set for this use." } },
     { "id": "temps-libere", "mesure_si": null,
       "libelle": { "fr": "Temps humain libéré", "en": "Human time freed" },
-      "comment": { "fr": "Heures gagnées par mois sur la tâche. Une molécule coûteuse qui libère beaucoup d'heures peut être rentable ; une molécule bon marché qui oblige à tout refaire ne l'est pas.", "en": "Hours saved per month on the task. A costly molecule that frees many hours can pay off; a cheap one that forces everything to be redone does not." } }
+      "comment": { "fr": "Heures gagnées par mois sur la tâche. Un outil coûteux qui libère beaucoup d'heures peut être rentable ; un outil bon marché qui oblige à tout refaire ne l'est pas.", "en": "Hours saved per month on the task. A costly tool that frees many hours can pay off; a cheap one that forces everything to be redone does not." } }
   ],
   "roles": [
     { "id": "sponsor", "designe_si": null,

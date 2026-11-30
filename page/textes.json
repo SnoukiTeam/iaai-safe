@@ -61,7 +61,7 @@
     "repondues": "{n} sur {t} questions répondues",
     "effacer": "Effacer la réponse",
     "usages_titre": "Vos usages de l'IA",
-    "usages_aide": "Chaque usage est une molécule : une tâche, un outil, des données. Ajoutez les principaux, même approximativement.",
+    "usages_aide": "Pour chaque usage : la tâche, l'outil d'IA, les données. Ajoutez les principaux, même approximativement.",
     "ajouter_usage": "Ajouter cet usage",
     "retirer": "Retirer",
     "aucun_usage": "Aucun usage ajouté pour l'instant.",
@@ -274,8 +274,8 @@
       "etat": "État",
       "comment": "Pour l'évaluer"
     },
-    "pilotage_titre": "Piloter : une fiche molécule par IA",
-    "pilotage_intro": "Une molécule est prête pour la production quand ses quatre conditions sont remplies : une tâche précise, des données limitées, des outils déclarés et maîtrisés, un budget et une trace.",
+    "pilotage_titre": "Piloter : une fiche par outil d'IA",
+    "pilotage_intro": "Un outil d'IA est prêt pour la production quand quatre conditions sont remplies : une tâche précise, des données limitées, des outils déclarés et maîtrisés, un budget et une trace.",
     "conditions": {
       "tache": "Tâche précise",
       "donnees": "Données limitées",
@@ -300,7 +300,7 @@
     "pret_oui": "Prête pour la production",
     "pret_non": "Pas prête : conditions à compléter",
     "colonne_raisons": "Pourquoi",
-    "indicateurs_titre": "Les quatre indicateurs à suivre pour chaque molécule",
+    "indicateurs_titre": "Les quatre indicateurs à suivre pour chaque outil d'IA",
     "indicateurs_etats": {
       "mesure": "Mesuré",
       "non-mesure": "Non mesuré"
@@ -440,7 +440,7 @@
     "repondues": "{n} of {t} questions answered",
     "effacer": "Clear answer",
     "usages_titre": "Your AI uses",
-    "usages_aide": "Each use is a molecule: one task, one tool, some data. Add the main ones, even roughly.",
+    "usages_aide": "For each use: the task, the AI tool, the data. Add the main ones, even roughly.",
     "ajouter_usage": "Add this use",
     "retirer": "Remove",
     "aucun_usage": "No use added yet.",
@@ -653,8 +653,8 @@
       "etat": "Status",
       "comment": "To assess it"
     },
-    "pilotage_titre": "Steer: one molecule card per AI",
-    "pilotage_intro": "A molecule is ready for production when its four conditions are met: a precise task, limited data, declared and controlled tools, a budget and a trace.",
+    "pilotage_titre": "Steer: one card per AI tool",
+    "pilotage_intro": "An AI tool is ready for production when four conditions are met: a precise task, limited data, declared and controlled tools, a budget and a trace.",
     "conditions": {
       "tache": "Precise task",
       "donnees": "Limited data",
@@ -679,7 +679,7 @@
     "pret_oui": "Ready for production",
     "pret_non": "Not ready: conditions to complete",
     "colonne_raisons": "Why",
-    "indicateurs_titre": "The four indicators to track for each molecule",
+    "indicateurs_titre": "The four indicators to track for each AI tool",
     "indicateurs_etats": {
       "mesure": "Measured",
       "non-mesure": "Not measured"

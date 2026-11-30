@@ -26,7 +26,7 @@ La revue dresse aussi un **tableau des accès de chaque IA** présente sur le po
 
 **Analyse juridique par territoire** : Union européenne (RGPD, AI Act, et en France le CSE), États-Unis, Royaume-Uni, Suisse, Canada et Québec. Chaque obligation indique le **danger concret et la sanction**, l'article, ce qu'il faut vérifier et l'action ; celles que la revue déclenche par ses preuves passent en premier. Packs en version projet, non relus par un juriste.
 
-**Carte moléculaire du poste** : chaque IA est un atome coloré selon la décision (garder, réduire, arrêter), avec ses capacités (fichiers, commandes, contenu extérieur, envoi) ; un anneau signale les trois éléments d'une fuite.
+**Carte des accès** : quelle IA peut atteindre quoi (tout le disque, dossier personnel, données connectées, contenu extérieur, envoi, commandes), avec la décision proposée pour chaque outil (garder, réduire, arrêter) et des liens rouges pour les accès dangereux.
 
 **Avant / après** : en comparant avec une revue enregistrée, le rapport montre l'évolution du score, les dangers corrigés, nouveaux et persistants, les risques en progrès ou dégradés, et les décisions qui ont changé.
 
@@ -46,7 +46,7 @@ Les 14 contrôles sont décrits dans [`referentiel/coeur/controles.json`](refere
 
 **Depuis un assistant en ligne.** Les prompts universels ([FR](dist/prompt-universel-fr.md), [EN](dist/prompt-universel-en.md)) font passer le questionnaire dans n'importe quel assistant ; la page calcule ensuite le score. C'est la porte la moins complète : un assistant en ligne ne peut pas examiner votre poste.
 
-**Approfondir.** Le questionnaire complet (36 questions), les usages décrits comme des molécules et les obligations de l'Union européenne restent disponibles, facultatifs, pour un DPO ou un consultant.
+**Approfondir.** Le questionnaire complet (36 questions), les usages décrits un par un et les obligations de l'Union européenne restent disponibles, facultatifs, pour un DPO ou un consultant.
 
 La revue ne certifie pas la conformité et ne remplace pas un juriste.
 
