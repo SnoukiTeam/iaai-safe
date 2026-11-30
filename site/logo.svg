@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
   <title id="t">iaai safe — Snouki</title>
   <rect width="240" height="240" rx="44" fill="#0b5cad"/>
-  <!-- Les lettres i a a i dessinent un V : branches hautes, pointe en bas. -->
-  <g fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" text-anchor="middle">
-    <text x="56" y="100" font-size="84">i</text>
-    <text x="93" y="160" font-size="84">a</text>
-    <text x="147" y="160" font-size="84">a</text>
-    <text x="184" y="100" font-size="84">i</text>
+  <!-- Les deux i forment un V : deux barres obliques et leurs points ; un a est incrusté dans chaque barre. -->
+  <g fill="#ffffff">
+    <polygon points="44,50 90,50 120,103.7 150,50 196,50 120,186"/>
+    <circle cx="55.3" cy="30" r="12"/>
+    <circle cx="184.7" cy="30" r="12"/>
   </g>
-  <text x="120" y="214" fill="#ffffff" fill-opacity="0.85" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="3" text-anchor="middle">™ SNOUKI</text>
+  <g fill="#0b5cad" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="50" text-anchor="middle" dominant-baseline="central">
+    <text x="84.9" y="80" transform="rotate(-29.2 84.9 82)">a</text>
+    <text x="155.1" y="80" transform="rotate(29.2 155.1 82)">a</text>
+  </g>
+  <text x="120" y="222" fill="#ffffff" fill-opacity="0.85" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3" text-anchor="middle">™ SNOUKI</text>
 </svg>
