@@ -15,6 +15,7 @@ Usage :
 Bibliothèque standard uniquement. Python 3.8 ou plus.
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -79,11 +80,12 @@ def charger_detecteurs(mots_fournis=None):
             "groupe": c.get("groupe"),
             "motifs": [re.compile(m, drapeaux) for m in c["motifs"]],
             "validation": VALIDATIONS.get(c.get("validation")),
+            "types": c.get("types"),
         })
     if mots_fournis:
         echappes = [re.escape(m) for m in mots_fournis if len(m) >= 3]
         if echappes:
-            cats.append({"id": "mots-fournis", "groupe": "clients", "motifs": [re.compile(r"\b(?:" + "|".join(echappes) + r")\b", re.IGNORECASE)], "validation": None})
+            cats.append({"id": "mots-fournis", "groupe": "clients", "motifs": [re.compile(r"\b(?:" + "|".join(echappes) + r")\b", re.IGNORECASE)], "validation": None, "types": None})
     return cats
 
 
@@ -99,6 +101,44 @@ def analyser_texte(texte, cats):
         if n:
             res[c["id"]] = n
     return res
+
+
+def types_cles(texte, cats):
+    """Nature des clés trouvées (OpenAI, GitHub…), pour savoir où les renouveler."""
+    out = set()
+    for c in cats:
+        if not c.get("types"):
+            continue
+        for i, m in enumerate(c["motifs"]):
+            if i < len(c["types"]) and m.search(texte):
+                out.add(c["types"][i])
+    return out
+
+
+def masquer(texte, cats):
+    """Remplace dans un titre tout ce qui ressemble à une donnée détectée."""
+    t = str(texte)
+    for c in cats:
+        for m in c["motifs"]:
+            t = m.sub("[masqué]", t)
+    return t[:80]
+
+
+ID_VALIDE = re.compile(r"^[A-Za-z0-9-]{8,64}$")
+
+
+def meta_chatgpt(conv):
+    ts = conv.get("create_time")
+    date = None
+    if isinstance(ts, (int, float)) and not isinstance(ts, bool):
+        date = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%d")
+    return conv.get("id") or conv.get("conversation_id"), conv.get("title"), date
+
+
+def meta_claude(conv):
+    d = conv.get("created_at")
+    date = d[:10] if isinstance(d, str) and re.match(r"^\d{4}-\d{2}-\d{2}", d) else None
+    return conv.get("uuid"), conv.get("name"), date
 
 
 # ---------- extraction des textes écrits par l'utilisateur ----------
@@ -147,14 +187,15 @@ def textes_generiques(obj, out=None):
 
 
 def unites(donnees):
-    """Découpe l'export en conversations. Renvoie (source, [liste de textes par conversation])."""
+    """Découpe l'export en conversations.
+    Renvoie (source, [textes par conversation], [(id, titre, date) par conversation])."""
     if isinstance(donnees, list) and donnees and all(isinstance(x, dict) for x in donnees):
         if all("mapping" in x for x in donnees):
-            return "chatgpt", [textes_chatgpt(x) for x in donnees]
+            return "chatgpt", [textes_chatgpt(x) for x in donnees], [meta_chatgpt(x) for x in donnees]
         if all("chat_messages" in x for x in donnees):
-            return "claude", [textes_claude(x) for x in donnees]
-        return "generique", [textes_generiques(x) for x in donnees]
-    return "generique", [textes_generiques(donnees)]
+            return "claude", [textes_claude(x) for x in donnees], [meta_claude(x) for x in donnees]
+        return "generique", [textes_generiques(x) for x in donnees], [(None, None, None) for _ in donnees]
+    return "generique", [textes_generiques(donnees)], [(None, None, None)]
 
 
 def lire_export(chemin):
@@ -173,19 +214,38 @@ def lire_export(chemin):
         return json.load(f)
 
 
-def analyser(donnees, cats):
-    source, convs = unites(donnees)
+ORDRE_GRAVITE = ["secret", "sensible", "clients", "personnel"]
+DETAILS_MAX = 200
+
+
+def analyser(donnees, cats, ordre=None, details_max=None):
+    ordre = ordre or ORDRE_GRAVITE
+    details_max = details_max or DETAILS_MAX
+    source, convs, metas = unites(donnees)
     par_cat = {}
     groupes = {}
+    details = []
     groupe_de = {c["id"]: c.get("groupe") for c in cats}
     avec = 0
-    for textes in convs:
+    for textes, (ident, titre, date) in zip(convs, metas):
         trouve = {}
+        types = set()
         for t in textes:
             for k, n in analyser_texte(t, cats).items():
                 trouve[k] = trouve.get(k, 0) + n
+            if "cle-api" in analyser_texte(t, [c for c in cats if c["id"] == "cle-api"]):
+                types |= types_cles(t, cats)
         if trouve:
             avec += 1
+            grs = sorted(set(groupe_de.get(k) for k in trouve if groupe_de.get(k)))
+            details.append({
+                "id": ident if isinstance(ident, str) and ID_VALIDE.match(ident) else None,
+                "titre": masquer(titre, cats) if isinstance(titre, str) and titre else None,
+                "date": date,
+                "categories": sorted(trouve),
+                "groupes": grs,
+                "types_cles": sorted(types),
+            })
         for gr in set(groupe_de.get(k) for k in trouve if groupe_de.get(k)):
             groupes[gr] = groupes.get(gr, 0) + 1
         for k, n in trouve.items():
@@ -200,9 +260,18 @@ def analyser(donnees, cats):
         "mots_recherches": any(c["id"] == "mots-fournis" for c in cats),
         "categories": {k: par_cat[k] for k in sorted(par_cat)},
         "groupes": {k: groupes[k] for k in sorted(groupes)},
+        "details": trier_details(details, ordre)[:details_max],
+        "details_non_affiches": max(0, len(details) - details_max),
         "suggestion": {"FUITE-02": "oui" if avec else "non-verifie"},
         "note": "Comptes uniquement. Aucune valeur trouvée n'est conservée.",
     }
+
+
+def trier_details(details, ordre):
+    """Les plus graves d'abord, puis les plus récentes."""
+    rang = lambda d: min([ordre.index(g) for g in d["groupes"] if g in ordre] or [len(ordre)])
+    par_date = sorted(details, key=lambda d: d["date"] or "", reverse=True)
+    return sorted(par_date, key=rang)
 
 
 def main(argv=None):

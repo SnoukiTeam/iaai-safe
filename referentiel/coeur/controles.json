@@ -3,100 +3,485 @@
   "motif_secret": "KEY|TOKEN|SECRET|PASSWORD|PASSWD|PWD|AUTH|CREDENTIAL|BEARER|COOKIE|SESSION|PRIVATE",
   "controles": [
     {
-      "id": "AUTO-SECRETS-CONFIG", "famille": "fuite", "poids": 3, "gravite": "rouge", "action": "ACT-SECRETS-CONFIG",
-      "applicable": { "champ": "poste_analyse", "egal": true },
-      "declencheur": { "champ": "nb_serveurs_secrets", "min": 1 },
-      "texte": { "fr": "Des secrets (clés, jetons, mots de passe) sont écrits en clair dans les fichiers de configuration des agents IA.", "en": "Secrets (keys, tokens, passwords) are written in plain text in AI agent configuration files." },
-      "preuve": { "fr": "{nb_serveurs_secrets} serveur(s) MCP concerné(s)", "en": "{nb_serveurs_secrets} MCP server(s) affected" },
-      "correspondances": ["OWASP-LLM02", "ISO27001"]
+      "id": "AUTO-SECRETS-CONFIG",
+      "famille": "fuite",
+      "poids": 3,
+      "gravite": "rouge",
+      "action": "ACT-SECRETS-CONFIG",
+      "applicable": {
+        "champ": "poste_analyse",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "nb_serveurs_secrets",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Des secrets (clés, jetons, mots de passe) sont écrits en clair dans les fichiers de configuration des agents IA.",
+        "en": "Secrets (keys, tokens, passwords) are written in plain text in AI agent configuration files."
+      },
+      "preuve": {
+        "fr": "{nb_serveurs_secrets} serveur(s) MCP concerné(s)",
+        "en": "{nb_serveurs_secrets} MCP server(s) affected"
+      },
+      "correspondances": [
+        "OWASP-LLM02",
+        "ISO27001"
+      ],
+      "etapes": {
+        "fr": [
+          "Ouvrez le fichier indiqué dans un éditeur de texte.",
+          "Dans le bloc du serveur indiqué, la section « env » (ou « headers ») contient la variable nommée : c'est là que la valeur secrète est écrite en clair.",
+          "Renouvelez cette clé à l'endroit indiqué (« Où la renouveler »), avec le minimum de droits et une date d'expiration, puis remplacez l'ancienne valeur dans le fichier.",
+          "Limitez l'accès au fichier : sur macOS ou Linux, « chmod 600 » suivi du chemin du fichier ; sous Windows, Propriétés › Sécurité.",
+          "Vérifiez que ce fichier n'est ni dans un dossier synchronisé (iCloud, Dropbox, OneDrive), ni dans un dépôt Git : si c'est le cas, l'ancienne clé est exposée."
+        ],
+        "en": [
+          "Open the file shown in a text editor.",
+          "In the block of the server shown, the 'env' (or 'headers') section holds the named variable: that is where the secret value is written in plain text.",
+          "Rotate this key where indicated ('Where to rotate it'), with minimal rights and an expiry date, then replace the old value in the file.",
+          "Restrict access to the file: on macOS or Linux, 'chmod 600' followed by the file path; on Windows, Properties › Security.",
+          "Check the file is neither in a synced folder (iCloud, Dropbox, OneDrive) nor in a Git repository: if it is, the old key is exposed."
+        ]
+      }
     },
     {
-      "id": "AUTO-TROIS-ELEMENTS", "famille": "fuite", "poids": 3, "gravite": "rouge", "action": "ACT-TROIS-ELEMENTS",
-      "applicable": { "champ": "poste_analyse", "egal": true },
-      "declencheur": { "champ": "nb_agents_trois_elements", "min": 1 },
-      "texte": { "fr": "Un agent IA dispose à la fois d'un accès à des données privées, d'outils qui lisent du contenu extérieur et d'un moyen d'envoyer vers l'extérieur.", "en": "An AI agent has access to private data, tools reading outside content and a way to send data out, all at once." },
-      "preuve": { "fr": "{nb_agents_trois_elements} outil(s) configuré(s) ainsi", "en": "{nb_agents_trois_elements} tool(s) configured this way" },
-      "correspondances": ["OWASP-LLM01", "OWASP-LLM06"]
+      "id": "AUTO-TROIS-ELEMENTS",
+      "famille": "fuite",
+      "poids": 3,
+      "gravite": "rouge",
+      "action": "ACT-TROIS-ELEMENTS",
+      "applicable": {
+        "champ": "poste_analyse",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "nb_agents_trois_elements",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Un agent IA dispose à la fois d'un accès à des données privées, d'outils qui lisent du contenu extérieur et d'un moyen d'envoyer vers l'extérieur.",
+        "en": "An AI agent has access to private data, tools reading outside content and a way to send data out, all at once."
+      },
+      "preuve": {
+        "fr": "{nb_agents_trois_elements} outil(s) configuré(s) ainsi",
+        "en": "{nb_agents_trois_elements} tool(s) configured this way"
+      },
+      "correspondances": [
+        "OWASP-LLM01",
+        "OWASP-LLM06"
+      ],
+      "etapes": {
+        "fr": [
+          "Ouvrez le fichier indiqué : c'est la configuration de l'agent concerné.",
+          "Repérez les serveurs qui lisent du contenu extérieur ou peuvent envoyer vers l'extérieur (web, messagerie) et ceux qui donnent accès à des données privées : ils sont listés avec leur rôle.",
+          "Retirez de cet agent le serveur web ou de messagerie, ou créez un second profil d'agent sans accès aux données privées pour ces usages.",
+          "Si vous gardez les trois, exigez une validation humaine avant chaque envoi : n'activez jamais « toujours autoriser » pour ces outils.",
+          "Redémarrez l'outil pour appliquer la modification."
+        ],
+        "en": [
+          "Open the file shown: it is the configuration of the agent concerned.",
+          "Find the servers that read outside content or can send data out (web, email) and those giving access to private data: they are listed with their role.",
+          "Remove the web or email server from this agent, or create a second agent profile without private data access for those uses.",
+          "If you keep all three, require human approval before each send: never enable 'always allow' for these tools.",
+          "Restart the tool to apply the change."
+        ]
+      }
     },
     {
-      "id": "AUTO-NON-EPINGLES", "famille": "fuite", "poids": 2, "gravite": "orange", "action": "ACT-EPINGLER",
-      "applicable": { "champ": "nb_serveurs_lanceurs", "min": 1 },
-      "declencheur": { "champ": "nb_serveurs_non_epingles", "min": 1 },
-      "texte": { "fr": "Des outils d'agents sont téléchargés et lancés sans version figée : une mise à jour piégée s'installerait sans contrôle.", "en": "Agent tools are downloaded and run without a pinned version: a malicious update would install unchecked." },
-      "preuve": { "fr": "{nb_serveurs_non_epingles} serveur(s) sur {nb_serveurs_lanceurs}", "en": "{nb_serveurs_non_epingles} of {nb_serveurs_lanceurs} server(s)" },
-      "correspondances": ["OWASP-LLM03"]
+      "id": "AUTO-NON-EPINGLES",
+      "famille": "fuite",
+      "poids": 2,
+      "gravite": "orange",
+      "action": "ACT-EPINGLER",
+      "applicable": {
+        "champ": "nb_serveurs_lanceurs",
+        "min": 1
+      },
+      "declencheur": {
+        "champ": "nb_serveurs_non_epingles",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Des outils d'agents sont téléchargés et lancés sans version figée : une mise à jour piégée s'installerait sans contrôle.",
+        "en": "Agent tools are downloaded and run without a pinned version: a malicious update would install unchecked."
+      },
+      "preuve": {
+        "fr": "{nb_serveurs_non_epingles} serveur(s) sur {nb_serveurs_lanceurs}",
+        "en": "{nb_serveurs_non_epingles} of {nb_serveurs_lanceurs} server(s)"
+      },
+      "correspondances": [
+        "OWASP-LLM03"
+      ],
+      "etapes": {
+        "fr": [
+          "Trouvez la version actuelle du paquet : « npm view <paquet> version » pour npx, la page PyPI du paquet pour uvx, les étiquettes de l'image sur son registre pour Docker.",
+          "Dans le fichier indiqué, remplacez le nom du paquet par la forme proposée, avec cette version.",
+          "Ne changez ensuite de version qu'après avoir lu les notes de version."
+        ],
+        "en": [
+          "Find the package's current version: 'npm view <package> version' for npx, the package's PyPI page for uvx, the image tags on its registry for Docker.",
+          "In the file shown, replace the package name with the suggested form, using that version.",
+          "From then on, change version only after reading the release notes."
+        ]
+      }
     },
     {
-      "id": "AUTO-SERVEURS-DISTANTS", "famille": "fuite", "poids": 2, "gravite": "orange", "action": "ACT-OUTILS-TIERS",
-      "applicable": { "champ": "poste_analyse", "egal": true },
-      "declencheur": { "champ": "nb_serveurs_distants", "min": 1 },
-      "texte": { "fr": "Des agents envoient des données à des serveurs d'outils distants, chez des tiers.", "en": "Agents send data to remote tool servers run by third parties." },
-      "preuve": { "fr": "{nb_serveurs_distants} serveur(s) distant(s)", "en": "{nb_serveurs_distants} remote server(s)" },
-      "correspondances": ["OWASP-LLM03", "RGPD-ART28"]
+      "id": "AUTO-SERVEURS-DISTANTS",
+      "famille": "fuite",
+      "poids": 2,
+      "gravite": "orange",
+      "action": "ACT-OUTILS-TIERS",
+      "applicable": {
+        "champ": "poste_analyse",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "nb_serveurs_distants",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Des agents envoient des données à des serveurs d'outils distants, chez des tiers.",
+        "en": "Agents send data to remote tool servers run by third parties."
+      },
+      "preuve": {
+        "fr": "{nb_serveurs_distants} serveur(s) distant(s)",
+        "en": "{nb_serveurs_distants} remote server(s)"
+      },
+      "correspondances": [
+        "OWASP-LLM03",
+        "RGPD-ART28"
+      ],
+      "etapes": {
+        "fr": [
+          "Identifiez l'éditeur derrière l'hôte indiqué.",
+          "Vérifiez ses conditions : conservation des données, entraînement, pays de traitement, contrat de traitement des données.",
+          "Si l'éditeur est inconnu ou les conditions inacceptables, retirez ce serveur du fichier indiqué."
+        ],
+        "en": [
+          "Identify the vendor behind the host shown.",
+          "Check its terms: data retention, training, processing country, data processing agreement.",
+          "If the vendor is unknown or the terms unacceptable, remove this server from the file shown."
+        ]
+      }
     },
     {
-      "id": "AUTO-CLES-ENVIRONNEMENT", "famille": "fuite", "poids": 1, "gravite": "orange", "action": "ACT-SECRETS-CONFIG",
-      "applicable": { "champ": "poste_analyse", "egal": true },
-      "declencheur": { "champ": "nb_cles_environnement", "min": 1 },
-      "texte": { "fr": "Des clés d'accès à des IA sont présentes dans l'environnement du poste : tout programme lancé peut les lire.", "en": "AI access keys are present in the computer's environment: any program run can read them." },
-      "preuve": { "fr": "{nb_cles_environnement} clé(s) d'IA", "en": "{nb_cles_environnement} AI key(s)" },
-      "correspondances": ["ISO27001"]
+      "id": "AUTO-CLES-ENVIRONNEMENT",
+      "famille": "fuite",
+      "poids": 1,
+      "gravite": "orange",
+      "action": "ACT-SECRETS-CONFIG",
+      "applicable": {
+        "champ": "poste_analyse",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "nb_cles_environnement",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Des clés d'accès à des IA sont présentes dans l'environnement du poste : tout programme lancé peut les lire.",
+        "en": "AI access keys are present in the computer's environment: any program run can read them."
+      },
+      "preuve": {
+        "fr": "{nb_cles_environnement} clé(s) d'IA",
+        "en": "{nb_cles_environnement} AI key(s)"
+      },
+      "correspondances": [
+        "ISO27001"
+      ],
+      "etapes": {
+        "fr": [
+          "Trouvez où la variable est définie : sur macOS ou Linux, cherchez son nom dans ~/.zshrc, ~/.bashrc, ~/.bash_profile et ~/.profile ; sous Windows, Paramètres › Système › Informations système › Paramètres système avancés › Variables d'environnement.",
+          "Retirez la valeur de ce fichier et chargez-la seulement pour le programme qui en a besoin, ou depuis le trousseau du système.",
+          "Si la clé a pu être partagée ou sauvegardée, renouvelez-la à l'endroit indiqué."
+        ],
+        "en": [
+          "Find where the variable is defined: on macOS or Linux, search its name in ~/.zshrc, ~/.bashrc, ~/.bash_profile and ~/.profile; on Windows, Settings › System › About › Advanced system settings › Environment Variables.",
+          "Remove the value from that file and load it only for the program that needs it, or from the system keychain.",
+          "If the key may have been shared or backed up, rotate it where indicated."
+        ]
+      }
     },
     {
-      "id": "AUTO-APPS-GRAND-PUBLIC", "famille": "fuite", "poids": 1, "gravite": "orange", "action": "ACT-COMPTES-PRO",
-      "applicable": { "champ": "poste_analyse", "egal": true },
-      "declencheur": { "champ": "nb_apps_grand_public", "min": 1 },
-      "texte": { "fr": "Des applications d'IA grand public sont installées : vérifier qu'elles sont utilisées avec un compte professionnel encadré.", "en": "Consumer AI apps are installed: check they are used with a managed work account." },
-      "preuve": { "fr": "{nb_apps_grand_public} application(s)", "en": "{nb_apps_grand_public} app(s)" },
-      "correspondances": ["ISO42001"]
+      "id": "AUTO-APPS-GRAND-PUBLIC",
+      "famille": "fuite",
+      "poids": 1,
+      "gravite": "orange",
+      "action": "ACT-COMPTES-PRO",
+      "applicable": {
+        "champ": "poste_analyse",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "nb_apps_grand_public",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Des applications d'IA grand public sont installées : vérifier qu'elles sont utilisées avec un compte professionnel encadré.",
+        "en": "Consumer AI apps are installed: check they are used with a managed work account."
+      },
+      "preuve": {
+        "fr": "{nb_apps_grand_public} application(s)",
+        "en": "{nb_apps_grand_public} app(s)"
+      },
+      "correspondances": [
+        "ISO42001"
+      ],
+      "etapes": {
+        "fr": [
+          "Ouvrez chaque application indiquée, puis les paramètres du compte.",
+          "Vérifiez que vous êtes connecté avec le compte de l'organisation (offre Team ou Entreprise), pas un compte personnel.",
+          "Vérifiez que l'entraînement sur vos données est désactivé (ChatGPT : Paramètres › Contrôles des données ; Claude : Paramètres › Confidentialité)."
+        ],
+        "en": [
+          "Open each app shown, then the account settings.",
+          "Check you are signed in with the organisation's account (Team or Enterprise plan), not a personal account.",
+          "Check training on your data is turned off (ChatGPT: Settings › Data controls; Claude: Settings › Privacy)."
+        ]
+      }
     },
     {
-      "id": "AUTO-OUTILS-DISPERSES", "famille": "gouvernance", "poids": 1, "gravite": "orange", "action": "ACT-INVENTAIRE",
-      "applicable": { "champ": "poste_analyse", "egal": true },
-      "declencheur": { "champ": "nb_outils_ia", "min": 4 },
-      "texte": { "fr": "Beaucoup d'outils d'IA différents sur un même poste : usages dispersés, difficiles à encadrer.", "en": "Many different AI tools on one computer: scattered uses, hard to govern." },
-      "preuve": { "fr": "{nb_outils_ia} outils d'IA", "en": "{nb_outils_ia} AI tools" },
-      "correspondances": ["ISO42001"]
+      "id": "AUTO-OUTILS-DISPERSES",
+      "famille": "gouvernance",
+      "poids": 1,
+      "gravite": "orange",
+      "action": "ACT-INVENTAIRE",
+      "applicable": {
+        "champ": "poste_analyse",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "nb_outils_ia",
+        "min": 4
+      },
+      "texte": {
+        "fr": "Beaucoup d'outils d'IA différents sur un même poste : usages dispersés, difficiles à encadrer.",
+        "en": "Many different AI tools on one computer: scattered uses, hard to govern."
+      },
+      "preuve": {
+        "fr": "{nb_outils_ia} outils d'IA",
+        "en": "{nb_outils_ia} AI tools"
+      },
+      "correspondances": [
+        "ISO42001"
+      ],
+      "etapes": {
+        "fr": [
+          "Pour chaque outil listé, notez à quoi il sert réellement.",
+          "Désinstallez ceux qui font doublon ou ne servent plus.",
+          "Désignez un outil autorisé par usage, et inscrivez-le dans la charte."
+        ],
+        "en": [
+          "For each tool listed, note what it is really used for.",
+          "Uninstall those that duplicate others or are no longer used.",
+          "Name one approved tool per use, and write it into the policy."
+        ]
+      }
     },
     {
-      "id": "AUTO-MODELE-LOCAL", "famille": "dependance", "poids": 1, "gravite": "orange", "action": "ACT-REPLI",
-      "applicable": { "champ": "nb_outils_ia", "min": 1 },
-      "declencheur": { "champ": "modele_local", "egal": false },
-      "texte": { "fr": "Aucun modèle d'IA local sur ce poste : pas de solution de repli ni d'option pour les données sensibles.", "en": "No local AI model on this computer: no fallback and no option for sensitive data." },
-      "preuve": { "fr": "aucun modèle local détecté", "en": "no local model detected" },
-      "correspondances": []
+      "id": "AUTO-MODELE-LOCAL",
+      "famille": "dependance",
+      "poids": 1,
+      "gravite": "orange",
+      "action": "ACT-REPLI",
+      "applicable": {
+        "champ": "nb_outils_ia",
+        "min": 1
+      },
+      "declencheur": {
+        "champ": "modele_local",
+        "egal": false
+      },
+      "texte": {
+        "fr": "Aucun modèle d'IA local sur ce poste : pas de solution de repli ni d'option pour les données sensibles.",
+        "en": "No local AI model on this computer: no fallback and no option for sensitive data."
+      },
+      "preuve": {
+        "fr": "aucun modèle local détecté",
+        "en": "no local model detected"
+      },
+      "correspondances": [],
+      "etapes": {
+        "fr": [
+          "Installez un outil de modèle local (par exemple Ollama ou LM Studio) et un modèle adapté à votre poste.",
+          "Réservez-le aux données rouges (santé, RH, secrets) et comme solution de repli si un fournisseur devient indisponible."
+        ],
+        "en": [
+          "Install a local model tool (for example Ollama or LM Studio) and a model suited to your computer.",
+          "Reserve it for red data (health, HR, secrets) and as a fallback if a provider becomes unavailable."
+        ]
+      }
     },
     {
-      "id": "AUTO-EXPORT-PERSONNEL", "famille": "donnees", "poids": 3, "gravite": "rouge", "action": "ACT-AUDIT-HISTORIQUE",
-      "applicable": { "champ": "export_analyse", "egal": true },
-      "declencheur": { "champ": "export_conv_personnelles", "min": 1 },
-      "texte": { "fr": "Des données personnelles (adresses, téléphones) ont déjà été confiées à l'IA.", "en": "Personal data (emails, phone numbers) has already been given to AI." },
-      "preuve": { "fr": "{export_conv_personnelles} conversation(s) sur {export_conversations}", "en": "{export_conv_personnelles} of {export_conversations} conversation(s)" },
-      "correspondances": ["RGPD-PRINCIPE-MINIMISATION", "OWASP-LLM02"]
+      "id": "AUTO-EXPORT-PERSONNEL",
+      "famille": "donnees",
+      "poids": 3,
+      "gravite": "rouge",
+      "action": "ACT-AUDIT-HISTORIQUE",
+      "applicable": {
+        "champ": "export_analyse",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "export_conv_personnelles",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Des données personnelles (adresses, téléphones) ont déjà été confiées à l'IA.",
+        "en": "Personal data (emails, phone numbers) has already been given to AI."
+      },
+      "preuve": {
+        "fr": "{export_conv_personnelles} conversation(s) sur {export_conversations}",
+        "en": "{export_conv_personnelles} of {export_conversations} conversation(s)"
+      },
+      "correspondances": [
+        "RGPD-PRINCIPE-MINIMISATION",
+        "OWASP-LLM02"
+      ],
+      "etapes": {
+        "fr": [
+          "Ouvrez chaque conversation listée (lien, ou recherche du titre dans l'historique).",
+          "Supprimez-la si elle n'est plus utile (menu « … » › Supprimer). La suppression chez le fournisseur peut prendre plusieurs semaines.",
+          "Si une clé y figure, renouvelez-la immédiatement à l'endroit indiqué.",
+          "S'il s'agit de données de tiers (clients, salariés, patients), consignez l'incident ; s'il y a eu violation de données personnelles, appliquez votre procédure (dans l'Union européenne, notification possible sous 72 heures).",
+          "Vérifiez que l'entraînement sur vos données est désactivé dans les paramètres du compte."
+        ],
+        "en": [
+          "Open each conversation listed (link, or search its title in your history).",
+          "Delete it if no longer needed ('…' menu › Delete). Deletion at the provider may take several weeks.",
+          "If a key appears, rotate it immediately where indicated.",
+          "If third-party data is involved (customers, staff, patients), log the incident; if a personal data breach occurred, follow your procedure (in the EU, notification may be due within 72 hours).",
+          "Check that training on your data is turned off in your account settings."
+        ]
+      }
     },
     {
-      "id": "AUTO-EXPORT-SENSIBLE", "famille": "donnees", "poids": 3, "gravite": "rouge", "action": "ACT-DONNEES-SENSIBLES",
-      "applicable": { "champ": "export_analyse", "egal": true },
-      "declencheur": { "champ": "export_conv_sensibles", "min": 1 },
-      "texte": { "fr": "Des données sensibles (santé, RH, bancaires, numéros d'identification) ont déjà été confiées à l'IA.", "en": "Sensitive data (health, HR, banking, ID numbers) has already been given to AI." },
-      "preuve": { "fr": "{export_conv_sensibles} conversation(s) sur {export_conversations}", "en": "{export_conv_sensibles} of {export_conversations} conversation(s)" },
-      "correspondances": ["RGPD-ART9", "OWASP-LLM02"]
+      "id": "AUTO-EXPORT-SENSIBLE",
+      "famille": "donnees",
+      "poids": 3,
+      "gravite": "rouge",
+      "action": "ACT-DONNEES-SENSIBLES",
+      "applicable": {
+        "champ": "export_analyse",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "export_conv_sensibles",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Des données sensibles (santé, RH, bancaires, numéros d'identification) ont déjà été confiées à l'IA.",
+        "en": "Sensitive data (health, HR, banking, ID numbers) has already been given to AI."
+      },
+      "preuve": {
+        "fr": "{export_conv_sensibles} conversation(s) sur {export_conversations}",
+        "en": "{export_conv_sensibles} of {export_conversations} conversation(s)"
+      },
+      "correspondances": [
+        "RGPD-ART9",
+        "OWASP-LLM02"
+      ],
+      "etapes": {
+        "fr": [
+          "Ouvrez chaque conversation listée (lien, ou recherche du titre dans l'historique).",
+          "Supprimez-la si elle n'est plus utile (menu « … » › Supprimer). La suppression chez le fournisseur peut prendre plusieurs semaines.",
+          "Si une clé y figure, renouvelez-la immédiatement à l'endroit indiqué.",
+          "S'il s'agit de données de tiers (clients, salariés, patients), consignez l'incident ; s'il y a eu violation de données personnelles, appliquez votre procédure (dans l'Union européenne, notification possible sous 72 heures).",
+          "Vérifiez que l'entraînement sur vos données est désactivé dans les paramètres du compte."
+        ],
+        "en": [
+          "Open each conversation listed (link, or search its title in your history).",
+          "Delete it if no longer needed ('…' menu › Delete). Deletion at the provider may take several weeks.",
+          "If a key appears, rotate it immediately where indicated.",
+          "If third-party data is involved (customers, staff, patients), log the incident; if a personal data breach occurred, follow your procedure (in the EU, notification may be due within 72 hours).",
+          "Check that training on your data is turned off in your account settings."
+        ]
+      }
     },
     {
-      "id": "AUTO-EXPORT-SECRETS", "famille": "fuite", "poids": 3, "gravite": "rouge", "action": "ACT-SECRETS-CONFIG",
-      "applicable": { "champ": "export_analyse", "egal": true },
-      "declencheur": { "champ": "export_conv_secrets", "min": 1 },
-      "texte": { "fr": "Des clés ou secrets techniques ont été collés dans des conversations : ils doivent être considérés comme compromis.", "en": "Keys or technical secrets were pasted into conversations: treat them as compromised." },
-      "preuve": { "fr": "{export_conv_secrets} conversation(s)", "en": "{export_conv_secrets} conversation(s)" },
-      "correspondances": ["OWASP-LLM02"]
+      "id": "AUTO-EXPORT-SECRETS",
+      "famille": "fuite",
+      "poids": 3,
+      "gravite": "rouge",
+      "action": "ACT-SECRETS-CONFIG",
+      "applicable": {
+        "champ": "export_analyse",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "export_conv_secrets",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Des clés ou secrets techniques ont été collés dans des conversations : ils doivent être considérés comme compromis.",
+        "en": "Keys or technical secrets were pasted into conversations: treat them as compromised."
+      },
+      "preuve": {
+        "fr": "{export_conv_secrets} conversation(s)",
+        "en": "{export_conv_secrets} conversation(s)"
+      },
+      "correspondances": [
+        "OWASP-LLM02"
+      ],
+      "etapes": {
+        "fr": [
+          "Ouvrez chaque conversation listée (lien, ou recherche du titre dans l'historique).",
+          "Supprimez-la si elle n'est plus utile (menu « … » › Supprimer). La suppression chez le fournisseur peut prendre plusieurs semaines.",
+          "Si une clé y figure, renouvelez-la immédiatement à l'endroit indiqué.",
+          "S'il s'agit de données de tiers (clients, salariés, patients), consignez l'incident ; s'il y a eu violation de données personnelles, appliquez votre procédure (dans l'Union européenne, notification possible sous 72 heures).",
+          "Vérifiez que l'entraînement sur vos données est désactivé dans les paramètres du compte."
+        ],
+        "en": [
+          "Open each conversation listed (link, or search its title in your history).",
+          "Delete it if no longer needed ('…' menu › Delete). Deletion at the provider may take several weeks.",
+          "If a key appears, rotate it immediately where indicated.",
+          "If third-party data is involved (customers, staff, patients), log the incident; if a personal data breach occurred, follow your procedure (in the EU, notification may be due within 72 hours).",
+          "Check that training on your data is turned off in your account settings."
+        ]
+      }
     },
     {
-      "id": "AUTO-EXPORT-CLIENTS", "famille": "propriete", "poids": 2, "gravite": "rouge", "action": "ACT-SECRETS",
-      "applicable": { "champ": "export_mots_recherches", "egal": true },
-      "declencheur": { "champ": "export_conv_clients", "min": 1 },
-      "texte": { "fr": "Des noms de clients ou de projets confidentiels apparaissent dans les conversations avec l'IA.", "en": "Names of clients or confidential projects appear in AI conversations." },
-      "preuve": { "fr": "{export_conv_clients} conversation(s)", "en": "{export_conv_clients} conversation(s)" },
-      "correspondances": ["SECRET-AFFAIRES"]
+      "id": "AUTO-EXPORT-CLIENTS",
+      "famille": "propriete",
+      "poids": 2,
+      "gravite": "rouge",
+      "action": "ACT-SECRETS",
+      "applicable": {
+        "champ": "export_mots_recherches",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "export_conv_clients",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Des noms de clients ou de projets confidentiels apparaissent dans les conversations avec l'IA.",
+        "en": "Names of clients or confidential projects appear in AI conversations."
+      },
+      "preuve": {
+        "fr": "{export_conv_clients} conversation(s)",
+        "en": "{export_conv_clients} conversation(s)"
+      },
+      "correspondances": [
+        "SECRET-AFFAIRES"
+      ],
+      "etapes": {
+        "fr": [
+          "Ouvrez chaque conversation listée (lien, ou recherche du titre dans l'historique).",
+          "Supprimez-la si elle n'est plus utile (menu « … » › Supprimer). La suppression chez le fournisseur peut prendre plusieurs semaines.",
+          "Si une clé y figure, renouvelez-la immédiatement à l'endroit indiqué.",
+          "S'il s'agit de données de tiers (clients, salariés, patients), consignez l'incident ; s'il y a eu violation de données personnelles, appliquez votre procédure (dans l'Union européenne, notification possible sous 72 heures).",
+          "Vérifiez que l'entraînement sur vos données est désactivé dans les paramètres du compte."
+        ],
+        "en": [
+          "Open each conversation listed (link, or search its title in your history).",
+          "Delete it if no longer needed ('…' menu › Delete). Deletion at the provider may take several weeks.",
+          "If a key appears, rotate it immediately where indicated.",
+          "If third-party data is involved (customers, staff, patients), log the incident; if a personal data breach occurred, follow your procedure (in the EU, notification may be due within 72 hours).",
+          "Check that training on your data is turned off in your account settings."
+        ]
+      }
     }
   ]
 }

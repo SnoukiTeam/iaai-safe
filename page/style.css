@@ -162,3 +162,18 @@ th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--bord
 .etat-chargement { font-weight: 600; }
 .sources { text-align: center; margin: 10px 0 0; }
 code { font-family: ui-monospace, Menlo, monospace; font-size: .88rem; background: var(--fond); padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+.detail-constat { margin: 8px 0 4px; }
+.detail-constat summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 32px; }
+.detail-corps { margin: 8px 0 0 4px; padding-left: 12px; border-left: 3px solid var(--bord); }
+.detail-elements { padding-left: 20px; margin: 0; }
+.detail-elements > li { margin-bottom: 10px; }
+.detail { margin: 0; display: grid; gap: 2px; }
+.detail-ligne { display: grid; grid-template-columns: minmax(120px, 30%) 1fr; gap: 8px; }
+.detail dt { color: var(--discret); font-size: .9rem; }
+.detail dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.detail dd ul { margin: 0; padding-left: 18px; }
+.detail-sous-titre { font-weight: 700; margin: 10px 0 4px; }
+.etapes { margin: 0; padding-left: 20px; }
+.etapes li { margin-bottom: 4px; }
+@media (max-width: 560px) { .detail-ligne { grid-template-columns: 1fr; gap: 0; } }
+@media print { .detail-constat { display: block; } .detail-constat summary { display: none; } }

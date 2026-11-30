@@ -26,7 +26,9 @@ let problemes = 0;
 for (const f of FICHIERS) {
   const chemin = path.join(RACINE, f);
   if (!fs.existsSync(chemin)) { console.error(`Fichier absent : ${f} (lancer d'abord la fabrication)`); problemes++; continue; }
-  const texte = fs.readFileSync(chemin, 'utf8');
+  // Seule exception : les modèles de liens vers une conversation, que l'utilisateur peut ouvrir
+  // lui-même (aucune connexion automatique ; la CSP interdit toute requête sortante).
+  const texte = fs.readFileSync(chemin, 'utf8').split('https://chatgpt.com/c/{id}').join('').split('https://claude.ai/chat/{id}').join('');
   for (const [motif, nom] of INTERDITS) {
     if (motif.test(texte)) { console.error(`Interdit dans ${f} : ${nom}`); problemes++; }
   }

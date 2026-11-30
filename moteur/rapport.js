@@ -32,7 +32,7 @@ function charger() {
   };
 }
 
-function rapportMarkdown(REF, TX, r, saisie, langue) {
+function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
   const t = TX[langue];
   const L = (o) => (o ? o[langue] || o.fr : '');
   const f = (cle, v) => String(t[cle]).replace(/\{(\w+)\}/g, (_, k) => (v[k] === undefined ? '' : v[k]));
@@ -85,6 +85,7 @@ function rapportMarkdown(REF, TX, r, saisie, langue) {
       titre = `${m ? m.nom : c.usage} : ${L(REF.usages.regles.find((x) => x.id === c.regle).texte)}`;
     }
     l.push(`- [${g[c.gravite]}] ${titre} _(${c.id} · ${L(fam(c.famille).libelle)})_`);
+    if (c.source === 'auto' && avecDetails) detailsMarkdown(REF, t, L, sep, c).forEach((x) => l.push(x));
   });
   l.push('');
   if (r.plan.length) {
@@ -113,6 +114,49 @@ function rapportMarkdown(REF, TX, r, saisie, langue) {
   return l.join('\n') + '\n';
 }
 
+// Détail concret d'un constat automatique : où, quoi, comment corriger.
+function detailsMarkdown(REF, t, L, sep, c) {
+  const ch = t.champs;
+  const out = [];
+  const cat = (id) => {
+    const d = REF.detecteurs.categories.find((x) => x.id === id);
+    return d ? L(d.libelle) : (id === 'mots-fournis' ? t.f_mots_fournis : id);
+  };
+  const lien = (source, id) => {
+    const m = (REF.detecteurs.liens || {})[source];
+    return m && id && /^[A-Za-z0-9-]{8,64}$/.test(id) ? m.replace('{id}', id) : null;
+  };
+  (c.details || []).forEach((it, i) => {
+    const champs = [];
+    if (it.titre !== undefined || it.date !== undefined) {
+      const u = lien(it.source, it.id);
+      const titre = it.titre || t.sans_titre;
+      champs.push(`${ch.conversation}${sep}${u ? `[${titre}](${u})` : titre}`);
+      if (it.date) champs.push(`${ch.date}${sep}${it.date}`);
+      if ((it.categories || []).length) champs.push(`${ch.categories}${sep}${it.categories.map(cat).join(', ')}`);
+      if ((it.types_cles || []).length) champs.push(`${ch.types_cles}${sep}${it.types_cles.join(', ')}`);
+    }
+    if (it.application) champs.push(`${ch.application}${sep}${it.application}`);
+    if (it.outil) champs.push(`${ch.outil}${sep}${it.outil}`);
+    if (it.fichier) champs.push(`${ch.fichier}${sep}\`${it.fichier}\``);
+    if (it.serveur) champs.push(`${ch.serveur}${sep}\`${it.serveur}\``);
+    if ((it.variables || []).length) champs.push(`${ch.variables}${sep}${it.variables.map((v) => '`' + v + '`').join(', ')}`);
+    if (it.commande) champs.push(`${ch.commande}${sep}\`${it.commande}\``);
+    if (it.paquet) champs.push(`${ch.paquet}${sep}\`${it.paquet}\``);
+    if (it.proposition) champs.push(`${ch.proposition}${sep}\`${it.proposition}\``);
+    if (it.hote) champs.push(`${ch.hote}${sep}\`${it.hote}\``);
+    if (it.variable) champs.push(`${ch.variable}${sep}\`${it.variable}\``);
+    if (it.roles) champs.push(`${ch.roles}${sep}${it.roles.map((r) => '`' + r.serveur + '` (' + r.categories.map((x) => t.roles[x] || x).join(', ') + ')').join(' ; ')}`);
+    if (Array.isArray(it.ou) && it.ou.length) champs.push(`${ch.ou}${sep}${it.ou.map((o) => (o.variable ? '`' + o.variable + '` → ' : o.type ? o.type + ' → ' : '') + L(o.ou)).join(' ; ')}`);
+    else if (it.ou && it.ou.fr) champs.push(`${ch.ou}${sep}${L(it.ou)}`);
+    out.push(`  ${i + 1}. ${champs.join('  \n     ')}`);
+  });
+  const ctl = REF.controles.controles.find((x) => x.id === c.id);
+  out.push(`  - **${t.etapes_titre}**`);
+  L(ctl.etapes).forEach((e, i) => out.push(`    ${i + 1}. ${e}`));
+  return out;
+}
+
 function main(argv) {
   const args = { langue: 'fr' };
   const pos = [];
@@ -139,10 +183,20 @@ function main(argv) {
     console.error('Réponses non reconnues :');
     r.erreurs.forEach((e) => console.error(`  - ${e.id} : ${e.message}`));
   }
-  const md = rapportMarkdown(REF, TX, r, saisie, args.langue);
+  // Le rapport complet (fichiers, serveurs, titres de conversations) est écrit sur le poste.
+  // Ce qui s'affiche à l'écran, et qu'un agent IA lit, se limite au résumé quand un fichier est demandé.
+  const complet = rapportMarkdown(REF, TX, r, saisie, args.langue, true);
   if (args.resultat) fs.writeFileSync(args.resultat, JSON.stringify({ format: 'diagnostic-ia/1', referentiel: REF.meta.version, saisie, resultat: r }, null, 2));
-  if (args.rapport) fs.writeFileSync(args.rapport, md);
-  process.stdout.write(md);
+  if (args.rapport) {
+    fs.writeFileSync(args.rapport, complet);
+    const resume = rapportMarkdown(REF, TX, r, saisie, args.langue, false);
+    const note = args.langue === 'fr'
+      ? `\n> Détail de chaque constat (fichiers, serveurs, conversations, étapes de correction) : ouvrez ${args.rapport} sur votre poste.\n`
+      : `\n> Details for each finding (files, servers, conversations, fix steps): open ${args.rapport} on your computer.\n`;
+    process.stdout.write(resume + note);
+  } else {
+    process.stdout.write(complet);
+  }
   return r.erreurs.length ? 1 : 0;
 }
 

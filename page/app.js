@@ -328,6 +328,80 @@
     return svg;
   }
 
+  // ---------- détail concret d'un constat automatique : où, quoi, comment corriger ----------
+  function lienConversation(source, id) {
+    var modele = (window.DETECTEURS.liens || {})[source];
+    if (!modele || !id || !/^[A-Za-z0-9-]{8,64}$/.test(id)) return null;
+    return modele.replace('{id}', id);
+  }
+  function libelleCategorieDonnees(id) {
+    var c = window.DETECTEURS.categories.filter(function (x) { return x.id === id; })[0];
+    return c ? L(c.libelle) : (id === 'mots-fournis' ? t('f_mots_fournis') : id);
+  }
+  function boutonCopier(texte) {
+    if (!navigator.clipboard) return null;
+    var b = h('button', { type: 'button', classe: 'lien petit', texte: t('copier') });
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(texte).then(function () { b.textContent = t('copie'); }, function () {});
+    });
+    return b;
+  }
+  function ligne(cle, valeur) {
+    if (valeur === null || valeur === undefined || valeur === '' || (Array.isArray(valeur) && !valeur.length)) return null;
+    return h('div', { classe: 'detail-ligne' }, [h('dt', { texte: t('champs')[cle] || cle }), h('dd', null, Array.isArray(valeur) ? valeur : [valeur])]);
+  }
+  function code(texte) { return h('code', { texte: String(texte) }); }
+
+  function rendreElement(item) {
+    var dl = h('dl', { classe: 'detail' });
+    var ajouter = function (n) { if (n) dl.appendChild(n); };
+    if (item.titre !== undefined || item.date !== undefined) {
+      var lien = lienConversation(item.source, item.id);
+      var titre = item.titre || t('sans_titre');
+      ajouter(ligne('conversation', lien
+        ? h('a', { href: lien, target: '_blank', rel: 'noopener noreferrer', texte: titre })
+        : h('span', { texte: titre })));
+      ajouter(ligne('date', item.date));
+      ajouter(ligne('categories', (item.categories || []).map(libelleCategorieDonnees).join(', ')));
+      ajouter(ligne('types_cles', (item.types_cles || []).join(', ')));
+    }
+    ajouter(ligne('application', item.application));
+    ajouter(ligne('outil', item.outil));
+    if (item.fichier) ajouter(ligne('fichier', [code(item.fichier), ' ', boutonCopier(item.fichier)]));
+    ajouter(ligne('serveur', item.serveur ? code(item.serveur) : null));
+    ajouter(ligne('variables', (item.variables || []).length ? item.variables.map(function (v, i) { return h('span', null, [i ? ', ' : '', code(v)]); }) : null));
+    ajouter(ligne('commande', item.commande ? code(item.commande) : null));
+    ajouter(ligne('paquet', item.paquet ? code(item.paquet) : null));
+    ajouter(ligne('proposition', item.proposition ? code(item.proposition) : null));
+    ajouter(ligne('hote', item.hote ? code(item.hote) : null));
+    ajouter(ligne('variable', item.variable ? code(item.variable) : null));
+    if (item.roles) ajouter(ligne('roles', h('ul', null, item.roles.map(function (rl) {
+      return h('li', null, [code(rl.serveur), ' — ' + rl.categories.map(function (c) { return t('roles')[c] || c; }).join(', ')]);
+    }))));
+    if (item.ou && item.ou.length) ajouter(ligne('ou', item.ou.length === 1 && !item.ou[0].variable && !item.ou[0].type
+      ? L(item.ou[0].ou)
+      : h('ul', null, item.ou.map(function (o) { return h('li', null, [o.variable ? code(o.variable) : (o.type || ''), ' : ' + L(o.ou)]); }))));
+    else if (item.ou && item.ou.fr) ajouter(ligne('ou', L(item.ou)));
+    return dl;
+  }
+
+  function detailsConstat(c) {
+    var ctl = REF.controles.controles.filter(function (x) { return x.id === c.id; })[0];
+    var items = c.details || [];
+    var corps = h('div', { classe: 'detail-corps' });
+    if (items.length) {
+      var liste = h('ol', { classe: 'detail-elements' });
+      items.forEach(function (it) { liste.appendChild(h('li', null, [rendreElement(it)])); });
+      corps.appendChild(liste);
+    }
+    corps.appendChild(h('p', { classe: 'detail-sous-titre', texte: t('etapes_titre') }));
+    corps.appendChild(h('ol', { classe: 'etapes' }, L(ctl.etapes).map(function (e) { return h('li', { texte: e }); })));
+    return h('details', { classe: 'detail-constat' }, [
+      h('summary', { texte: items.length ? tf('details_titre', { n: items.length }) : t('etapes_titre') }),
+      corps
+    ]);
+  }
+
   function preuve(controle, faits) {
     return L(controle.preuve).replace(/\{(\w+)\}/g, function (_, k) { return faits[k] === undefined ? '' : String(faits[k]); });
   }
@@ -422,7 +496,8 @@
     if (!r.constats.length) section.appendChild(h('p', { texte: t('aucun_constat') }));
     else section.appendChild(h('ul', { classe: 'constats' }, r.constats.map(function (c) {
       var lib = libelleConstat(c);
-      return h('li', null, [pastille(c.gravite), ' ', h('span', { texte: lib.titre }), h('span', { classe: 'discret', texte: ' — ' + lib.sous + ' · ' + L(famille(c.famille).libelle) })]);
+      return h('li', null, [pastille(c.gravite), ' ', h('span', { texte: lib.titre }), h('span', { classe: 'discret', texte: ' — ' + lib.sous + ' · ' + L(famille(c.famille).libelle) }),
+        c.source === 'auto' ? detailsConstat(c) : null]);
     })));
 
     // Plan
@@ -499,7 +574,7 @@
     if (!auto.length) { zone.appendChild(h('p', { texte: t('revue_rien') })); return; }
     zone.appendChild(h('ul', { classe: 'constats' }, auto.map(function (c) {
       var lib = libelleConstat(c, r);
-      return h('li', null, [pastille(c.gravite), ' ', h('span', { texte: lib.titre }), h('p', { classe: 'discret', texte: lib.sous })]);
+      return h('li', null, [pastille(c.gravite), ' ', h('span', { texte: lib.titre }), h('p', { classe: 'discret', texte: lib.sous }), detailsConstat(c)]);
     })));
   }
 

@@ -63,8 +63,13 @@ function valider(ref) {
     if (!gravites.has(c.gravite)) err(`${c.id} : gravité inconnue`);
     bilingue(c.texte, c.id);
     bilingue(c.preuve, `${c.id}.preuve`);
+    if (!c.etapes || !Array.isArray(c.etapes.fr) || !Array.isArray(c.etapes.en) || c.etapes.fr.length !== c.etapes.en.length || !c.etapes.fr.length) err(`${c.id} : étapes fr/en manquantes ou de longueurs différentes`);
     for (const x of c.correspondances || []) if (!ref.correspondances[x]) err(`${c.id} : correspondance inconnue ${x}`);
   }
+
+  for (const r of ref.renouvellement.par_variable) { try { new RegExp(r.motif, 'i'); } catch (e) { err('renouvellement : motif invalide ' + r.motif); } bilingue(r.ou, 'renouvellement ' + r.motif); }
+  const typesCles = (ref.detecteurs.categories.find((c) => c.id === 'cle-api') || {}).types || [];
+  for (const tc of typesCles) if (!ref.renouvellement.par_type[tc]) err(`renouvellement : type de clé sans indication ${tc}`);
 
   for (const [id, a] of Object.entries(ref.actions)) {
     bilingue(a.titre, `${id}.titre`);

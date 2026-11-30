@@ -69,6 +69,13 @@ class Masque:
             self.utilisateur = ""
         self.courriel = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
+    def chemin(self, texte):
+        """Chemin affichable : le dossier personnel devient ~ (pas de troncature)."""
+        t = str(texte)
+        if self.home and t.startswith(self.home):
+            t = "~" + t[len(self.home):]
+        return t.replace("\\", "/")
+
     def __call__(self, texte):
         t = str(texte)
         if self.home:
@@ -103,16 +110,34 @@ def jetons(*textes):
 DRAPEAUX_SANS_VALEUR = {"-y", "--yes", "-q", "--quiet", "--rm", "-i", "-t", "-it", "--init", "run", "dlx", "exec", "x", "--from"}
 
 
-def version_epinglee(commande, args):
-    """Vrai si le paquet lancé par npx/uvx/docker… porte une version précise.
-    Les arguments sont examinés ici et ne sortent jamais."""
-    paquet = None
+MOTIF_PAQUET = re.compile(r"^[@A-Za-z0-9][A-Za-z0-9._\-/@:=+]{0,80}$")
+MOTIF_SECRET = re.compile(r"(sk-|ghp_|github_pat_|AKIA|AIza|xox[bpa]-|eyJ)|[A-Za-z0-9_\-]{32,}")
+
+
+def paquet_lance(args):
+    """Premier argument qui désigne le paquet ou l'image lancés.
+    Saute la valeur d'une option inconnue (--token XXX) ; renvoie None si ce n'est
+    pas clairement un nom de paquet, pour ne jamais restituer un secret."""
+    sauter = False
     for a in args if isinstance(args, list) else []:
         a = str(a)
-        if a in DRAPEAUX_SANS_VALEUR or a.startswith("-"):
+        if sauter:
+            sauter = False
             continue
-        paquet = a
-        break
+        if a in DRAPEAUX_SANS_VALEUR:
+            continue
+        if a.startswith("-"):
+            sauter = "=" not in a
+            continue
+        if MOTIF_PAQUET.match(a) and not MOTIF_SECRET.search(a):
+            return a
+        return None
+    return None
+
+
+def version_epinglee(commande, args):
+    """Vrai si le paquet lancé par npx/uvx/docker… porte une version précise."""
+    paquet = paquet_lance(args)
     if not paquet:
         return False
     if commande in ("docker", "podman"):
@@ -143,6 +168,8 @@ def resumer_serveurs(table, masque, liste):
         if distant:  # un serveur distant reçoit des données et renvoie du contenu extérieur
             categories = sorted(set(categories) | {"contenu-externe", "sortie"})
         lanceur = (commande or "").lower() in lanceurs
+        url = str(conf.get("url") or conf.get("serverUrl") or conf.get("httpUrl") or "")
+        hote = re.match(r"^[a-z][a-z0-9+.\-]*://([^/:?#@]+)", url, flags=re.IGNORECASE)
         serveurs.append({
             "nom": masque(nom),
             "type": "distant" if distant else "local",
@@ -150,6 +177,8 @@ def resumer_serveurs(table, masque, liste):
             "categories": categories,
             "lanceur": lanceur,
             "version_epinglee": version_epinglee((commande or "").lower(), args) if lanceur else None,
+            "paquet": masque(paquet_lance(args)) if lanceur and paquet_lance(args) else None,
+            "hote": hote.group(1).lower() if hote else None,
             # Uniquement les NOMS des variables et en-têtes : jamais leurs valeurs.
             "variables": sorted(masque(k) for k in env.keys()) if isinstance(env, dict) else [],
             "entetes": sorted(masque(k) for k in entetes.keys()) if isinstance(entetes, dict) else [],
@@ -219,6 +248,7 @@ def collecter(home, sys_id, liste):
                 toutes = set(c for s in serveurs for c in s["categories"])
                 resultat["configurations"].append({
                     "id": conf["id"], "outil": conf["outil"],
+                    "fichier": masque.chemin(chemin),
                     "serveurs": serveurs,
                     "nb_serveurs": len(serveurs),
                     "nb_distants": sum(1 for s in serveurs if s["type"] == "distant"),

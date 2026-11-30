@@ -82,6 +82,87 @@
     return f;
   }
 
+  // ---------- détail concret de chaque constat automatique ----------
+  // Ce qui est concerné, où le trouver et quoi faire. Ces détails restent sur le poste :
+  // ils sont affichés dans la page ou écrits dans le rapport local.
+  function ouRenouveler(ref, nomVariable) {
+    var r = ref.renouvellement;
+    for (var i = 0; i < r.par_variable.length; i++) {
+      if (new RegExp(r.par_variable[i].motif, 'i').test(nomVariable)) return r.par_variable[i].ou;
+    }
+    return r.defaut;
+  }
+
+  function proposerVersion(commande, paquet) {
+    var c = String(commande || '').toLowerCase();
+    var p = paquet || '<paquet>';
+    if (c === 'docker' || c === 'podman') return p + ':<version>';
+    if (c === 'uvx' || c === 'pipx') return p + '==<version>';
+    return p + '@<version>';
+  }
+
+  function serveursDe(inventaire) {
+    var out = [];
+    (Array.isArray(inventaire && inventaire.configurations) ? inventaire.configurations : []).forEach(function (c) {
+      (Array.isArray(c.serveurs) ? c.serveurs : []).forEach(function (s) { out.push({ conf: c, s: s }); });
+    });
+    return out;
+  }
+
+  var GROUPE_DU_CONTROLE = {
+    'AUTO-EXPORT-PERSONNEL': 'personnel', 'AUTO-EXPORT-SENSIBLE': 'sensible',
+    'AUTO-EXPORT-SECRETS': 'secret', 'AUTO-EXPORT-CLIENTS': 'clients'
+  };
+
+  function detailsControle(ref, id, inventaire, analyse) {
+    var motif = new RegExp(ref.controles.motif_secret, 'i');
+    switch (id) {
+      case 'AUTO-SECRETS-CONFIG':
+        return serveursDe(inventaire).map(function (x) {
+          var noms = (x.s.variables || []).concat(x.s.entetes || []).filter(function (n) { return motif.test(String(n)); });
+          if (!noms.length) return null;
+          return { outil: x.conf.outil, fichier: x.conf.fichier || null, serveur: x.s.nom, variables: noms,
+            ou: noms.map(function (n) { return { variable: n, ou: ouRenouveler(ref, n) }; }) };
+        }).filter(Boolean);
+      case 'AUTO-TROIS-ELEMENTS':
+        return (inventaire.configurations || []).filter(function (c) { return c.trois_elements === true; }).map(function (c) {
+          return { outil: c.outil, fichier: c.fichier || null,
+            roles: (c.serveurs || []).filter(function (s) { return (s.categories || []).length; })
+              .map(function (s) { return { serveur: s.nom, categories: s.categories }; }) };
+        });
+      case 'AUTO-NON-EPINGLES':
+        return serveursDe(inventaire).filter(function (x) { return x.s.lanceur === true && x.s.version_epinglee === false; }).map(function (x) {
+          return { outil: x.conf.outil, fichier: x.conf.fichier || null, serveur: x.s.nom, commande: x.s.commande,
+            paquet: x.s.paquet || null, proposition: proposerVersion(x.s.commande, x.s.paquet) };
+        });
+      case 'AUTO-SERVEURS-DISTANTS':
+        return serveursDe(inventaire).filter(function (x) { return x.s.type === 'distant'; }).map(function (x) {
+          return { outil: x.conf.outil, fichier: x.conf.fichier || null, serveur: x.s.nom, hote: x.s.hote || null };
+        });
+      case 'AUTO-CLES-ENVIRONNEMENT':
+        return (inventaire.variables_cles || []).map(function (n) { return { variable: n, ou: ouRenouveler(ref, n) }; });
+      case 'AUTO-APPS-GRAND-PUBLIC':
+        return (inventaire.applications || []).filter(function (a) { return a.grand_public === true; }).map(function (a) { return { application: a.nom }; });
+      case 'AUTO-OUTILS-DISPERSES':
+        var vus = {};
+        (inventaire.applications || []).concat(inventaire.commandes || []).forEach(function (o) { vus[o.nom] = true; });
+        (inventaire.configurations || []).forEach(function (c) { vus[c.outil] = true; });
+        return Object.keys(vus).sort().map(function (n) { return { outil: n }; });
+      case 'AUTO-MODELE-LOCAL':
+        return [];
+      default:
+        var groupe = GROUPE_DU_CONTROLE[id];
+        if (!groupe || !analyse) return [];
+        return (Array.isArray(analyse.details) ? analyse.details : []).filter(function (d) {
+          return (d.groupes || []).indexOf(groupe) !== -1;
+        }).map(function (d) {
+          return { source: analyse.source, id: d.id || null, titre: d.titre || null, date: d.date || null,
+            categories: d.categories || [], types_cles: d.types_cles || [],
+            ou: (d.types_cles || []).map(function (tc) { return { type: tc, ou: ref.renouvellement.par_type[tc] || ref.renouvellement.defaut }; }) };
+        });
+    }
+  }
+
   function familleParId(ref) {
     var m = {};
     ref.meta.familles.forEach(function (f) { m[f.id] = f; });
@@ -147,7 +228,8 @@
       var touche = evaluerCondition(c.declencheur, faits);
       elements.push({
         source: 'auto', id: c.id, famille: c.famille, poids: c.poids,
-        gravite: touche ? c.gravite : 'vert', action: touche ? c.action : null
+        gravite: touche ? c.gravite : 'vert', action: touche ? c.action : null,
+        details: touche ? detailsControle(ref, c.id, saisie.inventaire || {}, saisie.analyseExport) : []
       });
     });
 

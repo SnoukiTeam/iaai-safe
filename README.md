@@ -19,6 +19,8 @@ Une **revue locale et automatique des risques de l'IA**, gratuite et ouverte. Sa
 | Serveurs d'outils distants, chez des tiers | Noms de clients ou de projets que vous indiquez (jamais affichés) |
 | Clés d'IA dans l'environnement, applications grand public, dispersion des outils, absence de modèle local | |
 
+**Chaque constat est actionnable** : il indique le fichier exact, le serveur et la variable concernés, ou la conversation précise (titre, date, lien), l'endroit où renouveler chaque clé, et les étapes de correction. Ces détails restent sur le poste : ils s'affichent dans la page ou dans le rapport local `revue.md`, jamais dans ce que lit l'agent IA, qui ne reçoit qu'un résumé chiffré.
+
 Les 12 contrôles sont décrits dans [`referentiel/coeur/controles.json`](referentiel/coeur/controles.json). Le collecteur ne lit qu'une [liste fermée et publiée](referentiel/chemins-poste.json) d'emplacements et ne restitue que des **noms et des nombres**, jamais une valeur.
 
 ### Utiliser

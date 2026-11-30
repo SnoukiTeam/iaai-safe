@@ -56,11 +56,12 @@
         id: c.id,
         groupe: c.groupe || null,
         motifs: c.motifs.map(function (m) { return new RegExp(m, c.mots ? 'gi' : 'g'); }),
-        validation: VALIDATIONS[c.validation] || null
+        validation: VALIDATIONS[c.validation] || null,
+        types: c.types || null
       };
     });
     var mots = (motsFournis || []).filter(function (m) { return m.length >= 3; }).map(echapper);
-    if (mots.length) cats.push({ id: 'mots-fournis', groupe: 'clients', motifs: [new RegExp('\\b(?:' + mots.join('|') + ')\\b', 'gi')], validation: null });
+    if (mots.length) cats.push({ id: 'mots-fournis', groupe: 'clients', motifs: [new RegExp('\\b(?:' + mots.join('|') + ')\\b', 'gi')], validation: null, types: null });
     return cats;
   }
 
@@ -79,6 +80,38 @@
       if (n) res[c.id] = n;
     });
     return res;
+  }
+
+  function typesCles(texte, cats) {
+    var out = {};
+    cats.forEach(function (c) {
+      if (!c.types) return;
+      c.motifs.forEach(function (m, i) {
+        m.lastIndex = 0;
+        if (i < c.types.length && m.test(texte)) out[c.types[i]] = true;
+        m.lastIndex = 0;
+      });
+    });
+    return out;
+  }
+
+  function masquer(texte, cats) {
+    var t = String(texte);
+    cats.forEach(function (c) { c.motifs.forEach(function (m) { m.lastIndex = 0; t = t.replace(m, '[masqué]'); }); });
+    return t.slice(0, 80);
+  }
+
+  var ID_VALIDE = /^[A-Za-z0-9-]{8,64}$/;
+
+  function metaChatgpt(conv) {
+    var ts = conv.create_time;
+    var date = typeof ts === 'number' ? new Date(ts * 1000).toISOString().slice(0, 10) : null;
+    return { id: conv.id || conv.conversation_id, titre: conv.title, date: date };
+  }
+
+  function metaClaude(conv) {
+    var d = conv.created_at;
+    return { id: conv.uuid, titre: conv.name, date: typeof d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : null };
   }
 
   function textesChatgpt(conv) {
@@ -122,30 +155,62 @@
 
   function unites(donnees) {
     if (Array.isArray(donnees) && donnees.length && donnees.every(estObjet)) {
-      if (donnees.every(function (x) { return 'mapping' in x; })) return { source: 'chatgpt', convs: donnees.map(textesChatgpt) };
-      if (donnees.every(function (x) { return 'chat_messages' in x; })) return { source: 'claude', convs: donnees.map(textesClaude) };
-      return { source: 'generique', convs: donnees.map(function (x) { return textesGeneriques(x); }) };
+      if (donnees.every(function (x) { return 'mapping' in x; })) return { source: 'chatgpt', convs: donnees.map(textesChatgpt), metas: donnees.map(metaChatgpt) };
+      if (donnees.every(function (x) { return 'chat_messages' in x; })) return { source: 'claude', convs: donnees.map(textesClaude), metas: donnees.map(metaClaude) };
+      return { source: 'generique', convs: donnees.map(function (x) { return textesGeneriques(x); }), metas: donnees.map(function () { return {}; }) };
     }
-    return { source: 'generique', convs: [textesGeneriques(donnees)] };
+    return { source: 'generique', convs: [textesGeneriques(donnees)], metas: [{}] };
   }
 
-  function analyser(donnees, cats) {
+  var ORDRE_GRAVITE = ['secret', 'sensible', 'clients', 'personnel'];
+  var DETAILS_MAX = 200;
+
+  function trierDetails(details, ordre) {
+    function rang(d) {
+      var r = d.groupes.map(function (g) { return ordre.indexOf(g); }).filter(function (i) { return i !== -1; });
+      return r.length ? Math.min.apply(null, r) : ordre.length;
+    }
+    var parDate = details.slice().sort(function (a, b) {
+      var x = a.date || '', y = b.date || '';
+      return x < y ? 1 : x > y ? -1 : 0;
+    });
+    return parDate.sort(function (a, b) { return rang(a) - rang(b); });
+  }
+
+  function analyser(donnees, cats, ordre, detailsMax) {
+    ordre = ordre || ORDRE_GRAVITE;
+    detailsMax = detailsMax || DETAILS_MAX;
     var u = unites(donnees);
     var parCat = {};
     var groupes = {};
+    var details = [];
+    var catCle = cats.filter(function (c) { return c.id === 'cle-api'; });
     var groupeDe = {};
     cats.forEach(function (c) { groupeDe[c.id] = c.groupe; });
     var avec = 0;
-    u.convs.forEach(function (textes) {
+    u.convs.forEach(function (textes, index) {
       var trouve = {};
+      var types = {};
       textes.forEach(function (t) {
         var r = analyserTexte(t, cats);
         Object.keys(r).forEach(function (k) { trouve[k] = (trouve[k] || 0) + r[k]; });
+        if (analyserTexte(t, catCle)['cle-api']) Object.assign(types, typesCles(t, cats));
       });
       var cles = Object.keys(trouve);
       if (cles.length) avec++;
       var vus = {};
       cles.forEach(function (k) { if (groupeDe[k]) vus[groupeDe[k]] = true; });
+      if (cles.length) {
+        var m = u.metas[index] || {};
+        details.push({
+          id: typeof m.id === 'string' && ID_VALIDE.test(m.id) ? m.id : null,
+          titre: typeof m.titre === 'string' && m.titre ? masquer(m.titre, cats) : null,
+          date: m.date || null,
+          categories: cles.slice().sort(),
+          groupes: Object.keys(vus).sort(),
+          types_cles: Object.keys(types).sort()
+        });
+      }
       Object.keys(vus).forEach(function (g) { groupes[g] = (groupes[g] || 0) + 1; });
       cles.forEach(function (k) {
         var e = parCat[k] || (parCat[k] = { conversations: 0, occurrences: 0 });
@@ -163,6 +228,8 @@
       mots_recherches: cats.some(function (c) { return c.id === 'mots-fournis'; }),
       categories: categories,
       groupes: (function () { var o = {}; Object.keys(groupes).sort().forEach(function (k) { o[k] = groupes[k]; }); return o; })(),
+      details: trierDetails(details, ordre).slice(0, detailsMax),
+      details_non_affiches: Math.max(0, details.length - detailsMax),
       suggestion: { 'FUITE-02': avec ? 'oui' : 'non-verifie' },
       note: 'Comptes uniquement. Aucune valeur trouvée n’est conservée.'
     };

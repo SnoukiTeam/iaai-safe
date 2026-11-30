@@ -92,7 +92,14 @@
         "\\bAIza[0-9A-Za-z_-]{35}\\b",
         "-----BEGIN [A-Z ]*PRIVATE KEY-----"
       ],
-      "groupe": "secret"
+      "groupe": "secret",
+      "types": [
+        "OpenAI / Anthropic (sk-…)",
+        "AWS (AKIA…)",
+        "GitHub (ghp_…)",
+        "Google (AIza…)",
+        "Clé privée / private key"
+      ]
     },
     {
       "id": "sante",
@@ -120,5 +127,16 @@
       ],
       "groupe": "sensible"
     }
-  ]
+  ],
+  "ordre_gravite": [
+    "secret",
+    "sensible",
+    "clients",
+    "personnel"
+  ],
+  "liens": {
+    "chatgpt": "https://chatgpt.com/c/{id}",
+    "claude": "https://claude.ai/chat/{id}"
+  },
+  "details_max": 200
 }

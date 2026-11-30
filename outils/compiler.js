@@ -22,6 +22,8 @@ function compiler() {
     controles: lire('coeur', 'controles.json'),
     actions: lire('coeur', 'actions.json'),
     correspondances: lire('correspondances.json'),
+    renouvellement: lire('renouvellement.json'),
+    detecteurs: lire('detecteurs.json'),
     packs
   };
 }

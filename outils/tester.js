@@ -147,6 +147,29 @@ test('revue seule, sans aucune question : des constats et un score', () => {
   assert.strictEqual(r.automatique.faits.nb_serveurs_secrets, 2);
   assert.strictEqual(r.actionsPrioritaires.length, 3);
 });
+test('chaque constat automatique dit où et quoi', () => {
+  const inv = JSON.parse(JSON.stringify(INVENTAIRE));
+  inv.configurations[0].fichier = '~/Library/Application Support/Claude/claude_desktop_config.json';
+  inv.configurations[0].serveurs[0].paquet = '@modelcontextprotocol/server-filesystem';
+  inv.configurations[0].serveurs[2].hote = 'mcp.exemple.com';
+  const ana = Object.assign({}, ANALYSE, { source: 'chatgpt', details: [
+    { id: '6650a1b2-0000-4000-8000-000000000002', titre: 'Clé du projet', date: '2024-01-01', categories: ['cle-api'], groupes: ['secret'], types_cles: ['GitHub (ghp_…)'] }] });
+  ana.groupes = Object.assign({}, ana.groupes, { secret: 1 });
+  const r = Moteur.evaluer(ref, { inventaire: inv, analyseExport: ana });
+  const d = (id) => r.constats.find((c) => c.id === id).details;
+  const sec = d('AUTO-SECRETS-CONFIG');
+  assert.strictEqual(sec.length, 2);
+  assert.strictEqual(sec[0].fichier, '~/Library/Application Support/Claude/claude_desktop_config.json');
+  assert.deepStrictEqual(sec.find((x) => x.serveur === 'notion').variables, ['NOTION_TOKEN']);
+  assert.strictEqual(sec.find((x) => x.serveur === 'notion').ou[0].ou.fr, 'Notion › My integrations');
+  assert.strictEqual(d('AUTO-NON-EPINGLES')[0].proposition, '@modelcontextprotocol/server-filesystem@<version>');
+  assert.strictEqual(d('AUTO-SERVEURS-DISTANTS')[0].hote, 'mcp.exemple.com');
+  assert.strictEqual(d('AUTO-TROIS-ELEMENTS')[0].roles.length, 3);
+  assert.strictEqual(d('AUTO-CLES-ENVIRONNEMENT')[0].ou.fr, 'platform.openai.com › API keys');
+  const conv = d('AUTO-EXPORT-SECRETS')[0];
+  assert.strictEqual(conv.titre, 'Clé du projet');
+  assert.ok(conv.ou[0].ou.fr.startsWith('GitHub'));
+});
 test('poste propre : contrôles verts, score élevé', () => {
   const propre = { format: 'inventaire-poste/1', applications: [{ id: 'ollama', nom: 'Ollama', modele_local: true }], commandes: [],
     configurations: [{ id: 'cursor', outil: 'Cursor', trois_elements: false, serveurs: [{ nom: 'docs', type: 'local', commande: 'npx', categories: [], lanceur: true, version_epinglee: true, variables: [], entetes: [] }] }],

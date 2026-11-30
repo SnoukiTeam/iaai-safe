@@ -74,7 +74,9 @@ class TestCollecteurPoste(unittest.TestCase):
         self.assertNotIn(self.home, texte)
         self.assertNotIn("jean.dupont@exemple.fr", texte)
         self.assertNotIn("secret-projet", texte)
-        self.assertNotIn("serveur-fichiers", texte)  # les arguments ne sortent jamais
+        # Seul le nom du paquet sort (pour savoir quoi corriger) ; les autres arguments, jamais.
+        self.assertIn('"paquet": "serveur-fichiers"', texte)
+        self.assertNotIn("--token", texte)
 
     def test_inventaire_utile(self):
         inv = self.lancer()
@@ -109,6 +111,16 @@ class TestCollecteurPoste(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         with open(sortie, encoding="utf-8") as f:
             self.assertEqual(json.load(f)["format"], "inventaire-poste/1")
+
+
+class TestPaquet(unittest.TestCase):
+    def test_jamais_un_secret(self):
+        p = collecte_poste.paquet_lance
+        self.assertEqual(p(["--token", SECRET, "pkg"]), "pkg")
+        self.assertIsNone(p([SECRET]))
+        self.assertIsNone(p(["ghp_" + "a" * 36]))
+        self.assertIsNone(p(["/Users/jean/projet/script.js"]) and None)
+        self.assertEqual(p(["run", "-i", "--rm", "-e", "GITHUB_TOKEN", "ghcr.io/github/github-mcp-server"]), "ghcr.io/github/github-mcp-server")
 
 
 class TestVersions(unittest.TestCase):
@@ -163,6 +175,24 @@ class TestAnalyseExport(unittest.TestCase):
         texte = json.dumps(analyse_export.analyser(self.chatgpt(), self.cats), ensure_ascii=False)
         for v in ("marie.martin", "4111", "FR14", "Durand", nir_valide()):
             self.assertNotIn(v, texte)
+
+    def test_details_concrets_sans_valeur(self):
+        export = [
+            {"id": "6650a1b2-0000-4000-8000-000000000001", "title": "Relance marie.martin@exemple.fr", "create_time": 1735689600,
+             "mapping": {"u": {"message": {"author": {"role": "user"}, "content": {"parts": ["Écris à marie.martin@exemple.fr"]}}}}},
+            {"id": "6650a1b2-0000-4000-8000-000000000002", "title": "Clé du projet", "create_time": 1704067200,
+             "mapping": {"u": {"message": {"author": {"role": "user"}, "content": {"parts": ["Ma clé " + SECRET]}}}}},
+        ]
+        r = analyse_export.analyser(export, self.cats)
+        self.assertEqual(len(r["details"]), 2)
+        premier = r["details"][0]  # le secret passe avant la donnée personnelle, même plus ancien
+        self.assertEqual(premier["id"], "6650a1b2-0000-4000-8000-000000000002")
+        self.assertEqual(premier["date"], "2024-01-01")
+        self.assertEqual(premier["types_cles"], ["OpenAI / Anthropic (sk-…)"])
+        self.assertEqual(r["details"][1]["titre"], "Relance [masqué]")
+        texte = json.dumps(r, ensure_ascii=False)
+        self.assertNotIn("marie.martin", texte)
+        self.assertNotIn(SECRET, texte)
 
     def test_claude_et_pieces_jointes(self):
         export = [{"name": "x", "chat_messages": [

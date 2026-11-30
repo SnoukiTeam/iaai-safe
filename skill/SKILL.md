@@ -34,11 +34,12 @@ Wait for an explicit yes for the computer review, and separately for the export 
 - `python3 scripts/collecte_poste.py --sortie diagnostic-ia/inventaire.json`
 - if accepted: `python3 scripts/analyse_export.py <export path> [--mots <names file>] --sortie diagnostic-ia/analyse-export.json`
 - then immediately compute the findings, with no questions yet:
-  `node scripts/rapport.js --inventaire diagnostic-ia/inventaire.json --analyse diagnostic-ia/analyse-export.json --langue fr`
+  `node scripts/rapport.js --inventaire diagnostic-ia/inventaire.json --analyse diagnostic-ia/analyse-export.json --langue fr --rapport diagnostic-ia/revue.md`
   (drop `--analyse` if there is no export; `--langue en` for English).
+- With `--rapport`, the command prints only a **summary** to you; the **details** of every finding (exact file paths, server and variable names, conversation titles, dates and links, where to rotate each key, step-by-step fixes) are written to `diagnostic-ia/revue.md` for the user. **Do not open, read or quote `revue.md`, `inventaire.json` or `analyse-export.json`**: those details are for the user's eyes, not yours. Tell the user to open `revue.md` (or load the files in `assets/diagnostic.html`, which shows the same details).
 
 ### 5. Show what was found (checkpoint 2)
-Present the review's findings **as computed**: each danger with its evidence (for example "2 MCP servers with secrets in plain text", "9 of 40 conversations contain personal data"). Explain in one line why each matters. Ask whether anything is wrong or must be excluded; if so, tell the user what to change and re-run step 4.
+Present the review's findings **as computed** in the summary: each danger with its evidence count (for example "2 MCP servers with secrets in plain text", "9 of 40 conversations contain personal data") and one line on why it matters. Then point the user to `diagnostic-ia/revue.md`, where each finding lists exactly **which file, which server, which variable, which conversation**, where to rotate each key, and the steps to fix it. Ask whether anything is wrong or must be excluded; if so, re-run step 4.
 
 ### 6. At most 5 key questions
 Load `references/questions-cles-fr.md` or `references/questions-cles-en.md`. Ask the country, then the 5 questions in one message; the user may skip any. These cover what no scan can see (data rule, contracts, personal accounts, human review, training). Write `diagnostic-ia/saisie.json` following `references/format-saisie.md` (profile and answers only, exact codes).

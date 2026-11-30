@@ -1,0 +1,26 @@
+{
+  "_lisez_moi": "Où renouveler une clé, selon le nom de la variable (motif, insensible à la casse) ou la nature d'une clé trouvée dans une conversation. Les chemins d'interface peuvent évoluer : à vérifier régulièrement.",
+  "verifie_le": "2026-11-30",
+  "par_variable": [
+    { "motif": "GITHUB|GH_", "ou": { "fr": "GitHub › Settings › Developer settings › Personal access tokens", "en": "GitHub › Settings › Developer settings › Personal access tokens" } },
+    { "motif": "OPENAI", "ou": { "fr": "platform.openai.com › API keys", "en": "platform.openai.com › API keys" } },
+    { "motif": "ANTHROPIC|CLAUDE", "ou": { "fr": "console.anthropic.com › API Keys", "en": "console.anthropic.com › API Keys" } },
+    { "motif": "GEMINI", "ou": { "fr": "Google AI Studio › Get API key", "en": "Google AI Studio › Get API key" } },
+    { "motif": "GOOGLE|GMAIL|GDRIVE|GCP", "ou": { "fr": "Google Cloud Console › API et services › Identifiants", "en": "Google Cloud Console › APIs & Services › Credentials" } },
+    { "motif": "NOTION", "ou": { "fr": "Notion › My integrations", "en": "Notion › My integrations" } },
+    { "motif": "SLACK", "ou": { "fr": "api.slack.com › Your Apps › OAuth & Permissions", "en": "api.slack.com › Your Apps › OAuth & Permissions" } },
+    { "motif": "AWS", "ou": { "fr": "Console AWS › IAM › Utilisateurs › Identifiants de sécurité", "en": "AWS Console › IAM › Users › Security credentials" } },
+    { "motif": "STRIPE", "ou": { "fr": "Stripe › Développeurs › Clés API", "en": "Stripe › Developers › API keys" } },
+    { "motif": "MISTRAL", "ou": { "fr": "console.mistral.ai › API Keys", "en": "console.mistral.ai › API Keys" } },
+    { "motif": "HF_|HUGGING", "ou": { "fr": "huggingface.co › Settings › Access Tokens", "en": "huggingface.co › Settings › Access Tokens" } },
+    { "motif": "PASSWORD|PASSWD|PWD|DB_|DATABASE|POSTGRES|MYSQL", "ou": { "fr": "changer le mot de passe dans la base de données ou le service concerné", "en": "change the password in the database or service concerned" } }
+  ],
+  "par_type": {
+    "OpenAI / Anthropic (sk-…)": { "fr": "platform.openai.com › API keys ou console.anthropic.com › API Keys", "en": "platform.openai.com › API keys or console.anthropic.com › API Keys" },
+    "AWS (AKIA…)": { "fr": "Console AWS › IAM › Utilisateurs › Identifiants de sécurité", "en": "AWS Console › IAM › Users › Security credentials" },
+    "GitHub (ghp_…)": { "fr": "GitHub › Settings › Developer settings › Personal access tokens", "en": "GitHub › Settings › Developer settings › Personal access tokens" },
+    "Google (AIza…)": { "fr": "Google Cloud Console › API et services › Identifiants", "en": "Google Cloud Console › APIs & Services › Credentials" },
+    "Clé privée / private key": { "fr": "générer une nouvelle paire de clés et retirer l'ancienne clé publique de tous les serveurs", "en": "generate a new key pair and remove the old public key from every server" }
+  },
+  "defaut": { "fr": "le service qui a délivré cette clé", "en": "the service that issued this key" }
+}

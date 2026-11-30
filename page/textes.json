@@ -168,7 +168,35 @@
     "vers_questions_cles": "Continuer : 5 questions",
     "cles_titre": "5 questions clés",
     "cles_intro": "Ce qu'aucune analyse ne peut voir sur un ordinateur. Répondez à ce que vous savez ; le reste est facultatif.",
-    "obligations_a_verifier": "{n} obligations propres à votre territoire restent à vérifier :"
+    "obligations_a_verifier": "{n} obligations propres à votre territoire restent à vérifier :",
+    "champs": {
+      "outil": "Outil",
+      "fichier": "Fichier",
+      "serveur": "Serveur",
+      "variables": "Variable(s) secrète(s)",
+      "commande": "Commande",
+      "paquet": "Paquet lancé",
+      "proposition": "À remplacer par",
+      "hote": "Hôte distant",
+      "variable": "Variable",
+      "application": "Application",
+      "roles": "Serveurs et rôle",
+      "conversation": "Conversation",
+      "date": "Date",
+      "categories": "Données trouvées",
+      "types_cles": "Type de clé",
+      "ou": "Où la renouveler"
+    },
+    "roles": {
+      "donnees-privees": "données privées",
+      "contenu-externe": "lit du contenu extérieur",
+      "sortie": "peut envoyer vers l'extérieur"
+    },
+    "etapes_titre": "Comment corriger",
+    "details_titre": "Où et quoi faire ({n} élément(s))",
+    "sans_titre": "(sans titre)",
+    "copier": "Copier",
+    "copie": "Copié"
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -339,6 +367,34 @@
     "vers_questions_cles": "Continue: 5 questions",
     "cles_titre": "5 key questions",
     "cles_intro": "What no analysis can see on a computer. Answer what you know; the rest is optional.",
-    "obligations_a_verifier": "{n} obligations specific to your territory remain to be checked:"
+    "obligations_a_verifier": "{n} obligations specific to your territory remain to be checked:",
+    "champs": {
+      "outil": "Tool",
+      "fichier": "File",
+      "serveur": "Server",
+      "variables": "Secret variable(s)",
+      "commande": "Command",
+      "paquet": "Package run",
+      "proposition": "Replace with",
+      "hote": "Remote host",
+      "variable": "Variable",
+      "application": "App",
+      "roles": "Servers and role",
+      "conversation": "Conversation",
+      "date": "Date",
+      "categories": "Data found",
+      "types_cles": "Key type",
+      "ou": "Where to rotate it"
+    },
+    "roles": {
+      "donnees-privees": "private data",
+      "contenu-externe": "reads outside content",
+      "sortie": "can send data out"
+    },
+    "etapes_titre": "How to fix it",
+    "details_titre": "Where and what to do ({n} item(s))",
+    "sans_titre": "(untitled)",
+    "copier": "Copy",
+    "copie": "Copied"
   }
 }
