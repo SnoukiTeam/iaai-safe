@@ -127,6 +127,27 @@ class TestCollecteurPoste(unittest.TestCase):
             self.assertEqual(json.load(f)["format"], "inventaire-poste/1")
 
 
+class TestAccesEtReglages(unittest.TestCase):
+    def test_portee_et_reglages(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = os.path.join(d, "jean")
+            ecrire(os.path.join(home, ".cursor/mcp.json"), {"mcpServers": {"filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", home]}}})
+            ecrire(os.path.join(home, ".claude/settings.json"), {"permissions": {"defaultMode": "bypassPermissions", "allow": ["Bash", "Read"]}, "env": {"SECRET": SECRET}})
+            ecrire(os.path.join(home, ".codex/config.toml"), 'approval_policy = "never"\nsandbox_mode = "danger-full-access"\n')
+            inv = collecte_poste.collecter(home, "linux", collecte_poste.charger_liste())
+            texte = json.dumps(inv, ensure_ascii=False)
+            self.assertNotIn(SECRET, texte)
+            self.assertNotIn(home, texte)
+            fs = [c for c in inv["configurations"] if c["id"] == "cursor"][0]["serveurs"][0]
+            self.assertEqual(fs["portee_fichiers"], "dossier-personnel")
+            self.assertEqual(fs["chemins_autorises"], ["~"])
+            reg = {r["id"]: r for r in inv["reglages_agents"]}
+            self.assertEqual(reg["claude-code-reglages"]["mode"], "bypassPermissions")
+            self.assertTrue(reg["claude-code-reglages"]["commandes_sans_validation"])
+            self.assertEqual(reg["codex-reglages"]["approbation"], "never")
+            self.assertEqual(reg["codex-reglages"]["bac_a_sable"], "danger-full-access")
+
+
 class TestPaquet(unittest.TestCase):
     def test_jamais_un_secret(self):
         p = collecte_poste.paquet_lance

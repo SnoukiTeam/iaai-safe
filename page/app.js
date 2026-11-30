@@ -374,6 +374,8 @@
     ajouter(ligne('paquet', item.paquet ? code(item.paquet) : null));
     ajouter(ligne('proposition', item.proposition ? code(item.proposition) : null));
     ajouter(ligne('hote', item.hote ? code(item.hote) : null));
+    ajouter(ligne('portee', item.portee ? (t('acces_fichiers')[item.portee] || item.portee) : null));
+    ajouter(ligne('chemins', (item.chemins || []).length ? item.chemins.map(function (c, i) { return h('span', null, [i ? ', ' : '', code(c)]); }) : null));
     ajouter(ligne('variable', item.variable ? code(item.variable) : null));
     if (item.roles) ajouter(ligne('roles', h('ul', null, item.roles.map(function (rl) {
       return h('li', null, [code(rl.serveur), ' — ' + rl.categories.map(function (c) { return t('roles')[c] || c; }).join(', ')]);
@@ -400,6 +402,36 @@
       h('summary', { texte: items.length ? tf('details_titre', { n: items.length }) : t('etapes_titre') }),
       corps
     ]);
+  }
+
+  function tableauAccesEl(r) {
+    var lignes = r.automatique.acces || [];
+    var titre = r.automatique.nomPoste ? tf('acces_titre_poste', { p: r.automatique.nomPoste }) : t('acces_titre');
+    var bloc = h('div', { classe: 'acces' }, [h('h3', { texte: titre })]);
+    if (!lignes.length) { bloc.appendChild(h('p', { texte: t('acces_aucun') })); return bloc; }
+    var col = t('acces_colonnes');
+    var on = function (b) { return b ? t('oui_court') : t('non_court'); };
+    var tbl = h('table', { classe: 'table-acces' }, [h('thead', null, [h('tr', null,
+      ['outil', 'type', 'fichiers', 'donnees', 'commandes', 'exterieur', 'envoi', 'validation'].map(function (k) { return h('th', { scope: 'col', texte: col[k] }); }))])]);
+    var tb = h('tbody');
+    lignes.forEach(function (l) {
+      var fichiers = t('acces_fichiers')[l.fichiers] || l.fichiers;
+      tb.appendChild(h('tr', { classe: l.alerte ? 'ligne-alerte' : '' }, [
+        h('th', { scope: 'row', 'data-col': col.outil }, [l.alerte ? pastille('rouge') : null, l.alerte ? ' ' : '', l.outil]),
+        h('td', { 'data-col': col.type, texte: t('acces_types')[l.type] || l.type }),
+        h('td', { 'data-col': col.fichiers }, [fichiers].concat(l.chemins.length ? [h('br'), h('span', { classe: 'discret', texte: l.chemins.join(', ') })] : [])),
+        h('td', { 'data-col': col.donnees, texte: l.donnees.length ? l.donnees.join(', ') : '—' }),
+        h('td', { 'data-col': col.commandes, texte: on(l.commandes) }),
+        h('td', { 'data-col': col.exterieur, texte: on(l.exterieur) }),
+        h('td', { 'data-col': col.envoi, texte: on(l.envoi) }),
+        h('td', { 'data-col': col.validation, texte: t('acces_validation')[l.validation] || l.validation })
+      ]));
+    });
+    tbl.appendChild(tb);
+    bloc.appendChild(tbl);
+    var inv = etat.saisie.inventaire;
+    if (inv && inv.systeme === 'macos') bloc.appendChild(h('p', { classe: 'avertissement', texte: t('acces_macos') }));
+    return bloc;
   }
 
   function preuve(controle, faits) {
@@ -450,6 +482,7 @@
       h('span', { classe: 'pastille ' + (r.automatique.export ? 'vert' : 'na'), texte: r.automatique.export ? t('source_export_oui') : t('source_export_non') }), ' ',
       h('span', { classe: 'pastille na', texte: tf('source_questions', { n: r.couverture.repondues }) })
     ]));
+    if (r.automatique.poste) section.appendChild(tableauAccesEl(r));
     if (r.plafondsAppliques.length && r.score < r.scoreBrut) {
       // Seul le plafond le plus bas s'applique réellement : c'est lui qu'on explique.
       var decisif = r.plafondsAppliques
@@ -545,22 +578,25 @@
       var declenchees = r.pack.obligations.filter(function (o) { return o.declenchee || o.gravite === 'rouge' || o.gravite === 'orange'; });
       var autres = r.pack.obligations.filter(function (o) { return declenchees.indexOf(o) === -1 && o.gravite !== 'vert' && o.gravite !== 'na'; });
       var question = function (o) { return packDef.questions.filter(function (x) { return x.id === o.id; })[0]; };
+      // Chaque obligation : le danger concret d'abord, puis l'article, la question à vérifier et l'action.
+      var obligation = function (o, avecPourquoi) {
+        var q = question(o);
+        return h('li', { classe: 'obligation' }, [
+          o.gravite ? pastille(o.gravite) : h('span', { classe: 'pastille orange', texte: t('a_verifier') }), ' ',
+          h('strong', { texte: q.reference }),
+          q.danger ? h('p', null, [h('strong', { texte: t('danger') + ' ' }), L(q.danger)]) : null,
+          avecPourquoi && o.declenchee && q.motif ? h('p', null, [h('strong', { texte: t('pourquoi') + ' ' }), L(q.motif)]) : null,
+          h('p', { classe: 'discret' }, [h('strong', { texte: t('a_verifier_question') + ' ' }), L(q.texte)]),
+          o.gravite !== 'vert' ? h('p', null, [h('strong', { texte: t('a_faire') + ' ' }), L(q.action)]) : null
+        ]);
+      };
       if (declenchees.length) {
         section.appendChild(h('p', { classe: 'detail-sous-titre', texte: tf('obligations_declenchees', { n: declenchees.length }) }));
-        section.appendChild(h('ul', { classe: 'constats' }, declenchees.map(function (o) {
-          var q = question(o);
-          return h('li', null, [
-            o.gravite ? pastille(o.gravite) : h('span', { classe: 'pastille orange', texte: t('a_verifier') }), ' ',
-            h('strong', { texte: q.reference }), ' — ', h('span', { texte: L(q.texte) }),
-            o.declenchee && q.motif ? h('p', { classe: 'discret', texte: t('pourquoi') + ' ' + L(q.motif) }) : null,
-            o.gravite !== 'vert' ? h('p', { texte: t('a_faire') + ' ' + L(q.action) }) : null
-          ]);
-        })));
+        section.appendChild(h('ul', { classe: 'constats' }, declenchees.map(function (o) { return obligation(o, true); })));
       }
-      if (autres.length) section.appendChild(h('p', null, [
-        tf('obligations_a_verifier', { n: autres.length }) + ' ',
-        h('span', { classe: 'discret', texte: autres.map(function (o) { return question(o).reference; }).join(' · ') }), ' ',
-        h('button', { type: 'button', classe: 'lien', texte: t('approfondir'), onclick: function () { aller(4); } })
+      if (autres.length) section.appendChild(h('details', { classe: 'detail-constat' }, [
+        h('summary', { texte: tf('obligations_a_verifier', { n: autres.length }) }),
+        h('ul', { classe: 'constats' }, autres.map(function (o) { return obligation(o, false); }))
       ]));
       if (!r.pack.obligations.length) section.appendChild(h('p', { classe: 'avertissement', texte: L(packDef.avertissement) }));
     }
@@ -602,6 +638,7 @@
     var r = Moteur.evaluer(REF, { profil: s.profil, inventaire: s.inventaire, analyseExport: s.analyseExport });
     var auto = r.constats.filter(function (c) { return c.source === 'auto'; });
     zone.appendChild(h('h3', { texte: tf('revue_trouve', { n: auto.length }) }));
+    if (s.inventaire) zone.appendChild(tableauAccesEl(r));
     if (!auto.length) { zone.appendChild(h('p', { texte: t('revue_rien') })); return; }
     zone.appendChild(h('ul', { classe: 'constats' }, auto.map(function (c) {
       var lib = libelleConstat(c, r);

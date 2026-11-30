@@ -1,0 +1,415 @@
+{
+  "id": "ca",
+  "libelle": {
+    "fr": "Canada",
+    "en": "Canada"
+  },
+  "libelle_analyse": {
+    "fr": "Analyse LPRPDE et Loi 25 (Québec)",
+    "en": "PIPEDA and Quebec Law 25 analysis"
+  },
+  "avertissement": {
+    "fr": "Projet de travail, non relu par un juriste du territoire. Ces questions repèrent des obligations probables ; elles ne remplacent pas un conseil juridique et n'entrent pas dans le score.",
+    "en": "Working draft, not reviewed by a local lawyer. These questions flag likely obligations; they are not legal advice and do not count towards the score."
+  },
+  "questions": [
+    {
+      "id": "CA-01",
+      "reference": "LPRPDE (PIPEDA), annexe 1, principe 4.1.3",
+      "texte": {
+        "fr": "Vos fournisseurs d'IA sont-ils tenus par contrat à un niveau de protection comparable au vôtre ?",
+        "en": "Are your AI providers contractually bound to a comparable level of protection?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "partiel",
+          "gravite": "orange",
+          "texte": {
+            "fr": "En partie",
+            "en": "Partly"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Prévoir par contrat la protection, l'usage limité et la suppression des données.",
+        "en": "Provide by contract for protection, limited use and deletion of data."
+      },
+      "danger": {
+        "fr": "Vous restez responsable des renseignements confiés à un tiers ; plainte au Commissariat à la protection de la vie privée et recours possibles.",
+        "en": "You remain accountable for information given to a third party; complaints to the Privacy Commissioner and court action are possible."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_distants",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
+        "en": "Personal data or remote tools go through an AI provider."
+      }
+    },
+    {
+      "id": "CA-02",
+      "reference": "LPRPDE (PIPEDA), principes 4.2 et 4.3",
+      "texte": {
+        "fr": "Les personnes savent-elles que leurs renseignements passent par une IA, et y ont-elles consenti de façon valable ?",
+        "en": "Do people know their information goes through AI, and have they validly consented?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "partiel",
+          "gravite": "orange",
+          "texte": {
+            "fr": "En partie",
+            "en": "Partly"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Mettre à jour les fins déclarées et recueillir le consentement si nécessaire.",
+        "en": "Update stated purposes and obtain consent where needed."
+      },
+      "danger": {
+        "fr": "Un usage non déclaré ou sans consentement valable est contraire à la loi ; enquête du Commissariat possible.",
+        "en": "An undeclared use or one without valid consent breaches the Act; a Commissioner investigation is possible."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
+        "en": "The review found personal data given to an AI service."
+      }
+    },
+    {
+      "id": "CA-03",
+      "reference": "LPRPDE (PIPEDA), article 10.1",
+      "texte": {
+        "fr": "Savez-vous qu'une atteinte aux mesures de sécurité présentant un risque réel de préjudice grave doit être déclarée au Commissariat et aux personnes, et consignée ?",
+        "en": "Do you know a breach of security safeguards posing a real risk of significant harm must be reported to the Commissioner and to individuals, and recorded?"
+      },
+      "reponses": [
+        {
+          "code": "procedure",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui, procédure écrite",
+            "en": "Yes, written procedure"
+          }
+        },
+        {
+          "code": "connu",
+          "gravite": "orange",
+          "texte": {
+            "fr": "Oui, sans procédure",
+            "en": "Yes, no procedure"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Intégrer les fuites par IA à la procédure de déclaration et tenir le registre des atteintes.",
+        "en": "Add AI leaks to the reporting procedure and keep the breach record."
+      },
+      "danger": {
+        "fr": "Omettre sciemment de déclarer ou de consigner une atteinte est une infraction passible d'une amende jusqu'à 100 000 $ (art. 28).",
+        "en": "Knowingly failing to report or record a breach is an offence punishable by a fine of up to $100,000 (s. 28)."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_secrets",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données sensibles ou des accès ont pu être exposés.",
+        "en": "Sensitive data or access may have been exposed."
+      }
+    },
+    {
+      "id": "CA-QC-01",
+      "reference": "Loi 25 (Québec), article 3.3",
+      "texte": {
+        "fr": "Au Québec : une évaluation des facteurs relatifs à la vie privée (EFVP) a-t-elle été faite pour les systèmes d'IA qui traitent des renseignements personnels ?",
+        "en": "In Quebec: has a privacy impact assessment (PIA) been carried out for AI systems processing personal information?"
+      },
+      "reponses": [
+        {
+          "code": "pas-quebec",
+          "gravite": "na",
+          "texte": {
+            "fr": "Pas au Québec",
+            "en": "Not in Quebec"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Réaliser l'EFVP avant de déployer ou de modifier le système.",
+        "en": "Carry out the PIA before deploying or changing the system."
+      },
+      "danger": {
+        "fr": "Obligatoire pour tout projet de système d'information traitant des renseignements personnels ; sanctions administratives pécuniaires jusqu'à 10 M$ ou 2 % du chiffre d'affaires mondial.",
+        "en": "Mandatory for any information system project processing personal information; administrative monetary penalties up to $10m or 2% of worldwide turnover."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
+        "en": "The review found personal data given to an AI service."
+      }
+    },
+    {
+      "id": "CA-QC-02",
+      "reference": "Loi 25 (Québec), article 17",
+      "texte": {
+        "fr": "Au Québec : avant de communiquer des renseignements à un fournisseur d'IA hors Québec, avez-vous évalué que la protection y sera adéquate ?",
+        "en": "In Quebec: before disclosing information to an AI provider outside Quebec, did you assess that protection there will be adequate?"
+      },
+      "reponses": [
+        {
+          "code": "pas-quebec",
+          "gravite": "na",
+          "texte": {
+            "fr": "Pas au Québec",
+            "en": "Not in Quebec"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Réaliser l'évaluation et l'encadrer par une entente écrite.",
+        "en": "Carry out the assessment and cover it with a written agreement."
+      },
+      "danger": {
+        "fr": "Une communication hors Québec sans évaluation est contraire à la loi ; sanctions jusqu'à 10 M$ ou 2 %.",
+        "en": "A disclosure outside Quebec without assessment breaches the law; penalties up to $10m or 2%."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_distants",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
+        "en": "Personal data or remote tools go through an AI provider."
+      }
+    },
+    {
+      "id": "CA-QC-03",
+      "reference": "Loi 25 (Québec), article 12.1",
+      "texte": {
+        "fr": "Au Québec : les personnes visées par une décision fondée exclusivement sur un traitement automatisé en sont-elles informées, avec la possibilité de faire réviser la décision ?",
+        "en": "In Quebec: are people subject to a decision based exclusively on automated processing informed, with the option of having it reviewed?"
+      },
+      "reponses": [
+        {
+          "code": "pas-de-decision",
+          "gravite": "na",
+          "texte": {
+            "fr": "Aucune décision de ce type",
+            "en": "No such decisions"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Informer au plus tard au moment de la décision et prévoir une révision par une personne.",
+        "en": "Inform at the latest when the decision is made and provide review by a person."
+      },
+      "danger": {
+        "fr": "Obligation expresse ; sanctions administratives jusqu'à 10 M$ ou 2 %.",
+        "en": "Express obligation; administrative penalties up to $10m or 2%."
+      }
+    },
+    {
+      "id": "CA-QC-04",
+      "reference": "Loi 25 (Québec), articles 3.5 et 3.8",
+      "texte": {
+        "fr": "Au Québec : un incident de confidentialité présentant un risque de préjudice sérieux serait-il déclaré à la Commission d'accès à l'information et aux personnes, et inscrit au registre ?",
+        "en": "In Quebec: would a confidentiality incident posing a risk of serious injury be reported to the Commission d'accès à l'information and to individuals, and logged?"
+      },
+      "reponses": [
+        {
+          "code": "pas-quebec",
+          "gravite": "na",
+          "texte": {
+            "fr": "Pas au Québec",
+            "en": "Not in Quebec"
+          }
+        },
+        {
+          "code": "procedure",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui, procédure écrite",
+            "en": "Yes, written procedure"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Intégrer les fuites par IA à la procédure d'incident et tenir le registre.",
+        "en": "Add AI leaks to the incident procedure and keep the register."
+      },
+      "danger": {
+        "fr": "Un incident non déclaré expose aux sanctions administratives et pénales de la loi (jusqu'à 25 M$ ou 4 % pour les infractions pénales).",
+        "en": "An unreported incident exposes you to the Act's administrative and penal sanctions (up to $25m or 4% for penal offences)."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_secrets",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données sensibles ou des accès ont pu être exposés.",
+        "en": "Sensitive data or access may have been exposed."
+      }
+    }
+  ]
+}

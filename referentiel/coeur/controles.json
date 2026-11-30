@@ -3,6 +3,47 @@
   "motif_secret": "KEY|TOKEN|SECRET|PASSWORD|PASSWD|PWD|AUTH|CREDENTIAL|BEARER|COOKIE|SESSION|PRIVATE",
   "controles": [
     {
+      "id": "AUTO-ACCES-TOTAL",
+      "famille": "fuite",
+      "poids": 3,
+      "gravite": "rouge",
+      "action": "ACT-RESTREINDRE-ACCES",
+      "applicable": {
+        "champ": "poste_analyse",
+        "egal": true
+      },
+      "declencheur": {
+        "champ": "nb_acces_total",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Une IA a accès à l'ensemble du disque ou de votre dossier personnel : tous vos fichiers peuvent être lus, et transmis si l'agent dispose d'une sortie.",
+        "en": "An AI has access to the whole disk or your entire home folder: all your files can be read, and sent out if the agent has an outbound channel."
+      },
+      "preuve": {
+        "fr": "{noms_acces_total}",
+        "en": "{noms_acces_total}"
+      },
+      "correspondances": [
+        "OWASP-LLM06",
+        "RGPD-PRINCIPE-MINIMISATION"
+      ],
+      "etapes": {
+        "fr": [
+          "Ouvrez le fichier indiqué.",
+          "Pour un serveur d'accès aux fichiers, remplacez le dossier autorisé (« / » ou votre dossier personnel) par le seul dossier dont la tâche a besoin, par exemple un dossier de projet.",
+          "Pour un agent en ligne de commande, retirez le mode qui lui donne tout le disque (Codex : sandbox_mode = \"danger-full-access\" ; Claude Code : defaultMode = \"bypassPermissions\") et lancez-le depuis le dossier du projet.",
+          "Redémarrez l'outil pour appliquer."
+        ],
+        "en": [
+          "Open the file shown.",
+          "For a file-access server, replace the allowed folder ('/' or your home folder) with only the folder the task needs, for example a project folder.",
+          "For a command-line agent, remove the mode giving it the whole disk (Codex: sandbox_mode = \"danger-full-access\"; Claude Code: defaultMode = \"bypassPermissions\") and run it from the project folder.",
+          "Restart the tool to apply."
+        ]
+      }
+    },
+    {
       "id": "AUTO-SECRETS-CONFIG",
       "famille": "fuite",
       "poids": 3,
@@ -42,6 +83,47 @@
           "Rotate this key where indicated ('Where to rotate it'), with minimal rights and an expiry date, then replace the old value in the file.",
           "Restrict access to the file: on macOS or Linux, 'chmod 600' followed by the file path; on Windows, Properties › Security.",
           "Check the file is neither in a synced folder (iCloud, Dropbox, OneDrive) nor in a Git repository: if it is, the old key is exposed."
+        ]
+      }
+    },
+    {
+      "id": "AUTO-SANS-VALIDATION",
+      "famille": "regles",
+      "poids": 3,
+      "gravite": "rouge",
+      "action": "ACT-VALIDATION-AGENT",
+      "applicable": {
+        "champ": "nb_agents_reglages",
+        "min": 1
+      },
+      "declencheur": {
+        "champ": "nb_sans_validation",
+        "min": 1
+      },
+      "texte": {
+        "fr": "Un agent IA est réglé pour agir sans vous demander : il peut exécuter des commandes ou modifier des fichiers sans validation humaine.",
+        "en": "An AI agent is set to act without asking: it can run commands or change files without human approval."
+      },
+      "preuve": {
+        "fr": "{noms_sans_validation}",
+        "en": "{noms_sans_validation}"
+      },
+      "correspondances": [
+        "OWASP-LLM06",
+        "ISO42001"
+      ],
+      "etapes": {
+        "fr": [
+          "Ouvrez le fichier de réglages indiqué.",
+          "Claude Code : remplacez defaultMode = \"bypassPermissions\" par \"default\", et retirez de « allow » l'autorisation générale « Bash ».",
+          "Codex : remplacez approval_policy = \"never\" par \"on-request\" (ou \"untrusted\").",
+          "Gardez l'exécution sans validation pour des environnements isolés et jetables uniquement."
+        ],
+        "en": [
+          "Open the settings file shown.",
+          "Claude Code: replace defaultMode = \"bypassPermissions\" with \"default\", and remove the blanket \"Bash\" permission from \"allow\".",
+          "Codex: replace approval_policy = \"never\" with \"on-request\" (or \"untrusted\").",
+          "Keep approval-free execution for isolated, disposable environments only."
         ]
       }
     },
@@ -222,8 +304,8 @@
         "en": "Consumer AI apps are installed: check they are used with a managed work account."
       },
       "preuve": {
-        "fr": "{nb_apps_grand_public} application(s)",
-        "en": "{nb_apps_grand_public} app(s)"
+        "fr": "{noms_apps_grand_public}",
+        "en": "{noms_apps_grand_public}"
       },
       "correspondances": [
         "ISO42001"
@@ -260,8 +342,8 @@
         "en": "Many different AI tools on one computer: scattered uses, hard to govern."
       },
       "preuve": {
-        "fr": "{nb_outils_ia} outils d'IA",
-        "en": "{nb_outils_ia} AI tools"
+        "fr": "{nb_outils_ia} outils : {noms_outils}",
+        "en": "{nb_outils_ia} tools: {noms_outils}"
       },
       "correspondances": [
         "ISO42001"

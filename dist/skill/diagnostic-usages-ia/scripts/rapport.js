@@ -64,6 +64,26 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
     });
     l.push('');
   }
+  // Tableau des accès de chaque IA. Dans le résumé (lu par un agent), ni chemins ni noms de sources de données.
+  if (r.automatique.poste) {
+    const titreAcces = avecDetails && r.automatique.nomPoste ? f('acces_titre_poste', { p: r.automatique.nomPoste }) : t.acces_titre;
+    l.push(`## ${titreAcces}`, '');
+    const lignes = r.automatique.acces || [];
+    if (!lignes.length) l.push(t.acces_aucun, '');
+    else {
+      const c = t.acces_colonnes;
+      const on = (b) => (b ? t.oui_court : t.non_court);
+      l.push(`| ${c.outil} | ${c.type} | ${c.fichiers} | ${c.donnees} | ${c.commandes} | ${c.exterieur} | ${c.envoi} | ${c.validation} |`);
+      l.push('|---|---|---|---|---|---|---|---|');
+      lignes.forEach((x) => {
+        const fichiers = (t.acces_fichiers[x.fichiers] || x.fichiers) + (avecDetails && x.chemins.length ? ` (${x.chemins.map((p) => '`' + p + '`').join(', ')})` : '');
+        const donnees = x.donnees.length ? (avecDetails ? x.donnees.join(', ') : String(x.donnees.length)) : '—';
+        l.push(`| ${x.alerte ? '⚠ ' : ''}${x.outil} | ${t.acces_types[x.type] || x.type} | ${fichiers} | ${donnees} | ${on(x.commandes)} | ${on(x.exterieur)} | ${on(x.envoi)} | ${t.acces_validation[x.validation] || x.validation} |`);
+      });
+      l.push('');
+      if (saisie.inventaire && saisie.inventaire.systeme === 'macos') l.push(`> ${t.acces_macos}`, '');
+    }
+  }
   l.push(`## ${t.familles_titre}`, '');
   l.push(`| | ${t.score} |`, '|---|---|');
   REF.meta.familles.forEach((x) => {
@@ -120,17 +140,24 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
     const q = (o) => pack.questions.find((x) => x.id === o.id);
     const declenchees = r.pack.obligations.filter((o) => o.declenchee || o.gravite === 'rouge' || o.gravite === 'orange');
     const autres = r.pack.obligations.filter((o) => !declenchees.includes(o) && o.gravite !== 'vert' && o.gravite !== 'na');
+    const obligation = (o, avecPourquoi) => {
+      const x = q(o);
+      l.push(`- [${o.gravite ? g[o.gravite] : t.a_verifier}] **${x.reference}**`);
+      if (x.danger) l.push(`  - **${t.danger}** ${L(x.danger)}`);
+      if (avecPourquoi && o.declenchee && x.motif) l.push(`  - **${t.pourquoi}** ${L(x.motif)}`);
+      l.push(`  - ${t.a_verifier_question} ${L(x.texte)}`);
+      if (o.gravite !== 'vert') l.push(`  - **${t.a_faire}** ${L(x.action)}`);
+    };
     if (declenchees.length) {
       l.push(`**${f('obligations_declenchees', { n: declenchees.length })}**`, '');
-      declenchees.forEach((o) => {
-        const x = q(o);
-        l.push(`- [${o.gravite ? g[o.gravite] : t.a_verifier}] **${x.reference}** — ${L(x.texte)}`);
-        if (o.declenchee && x.motif) l.push(`  - ${t.pourquoi} ${L(x.motif)}`);
-        if (o.gravite !== 'vert') l.push(`  - ${t.a_faire} ${L(x.action)}`);
-      });
+      declenchees.forEach((o) => obligation(o, true));
       l.push('');
     }
-    if (autres.length) l.push(`${f('obligations_a_verifier', { n: autres.length })} ${autres.map((o) => q(o).reference).join(' · ')}`, '');
+    if (autres.length) {
+      l.push(`**${f('obligations_a_verifier', { n: autres.length })}**`, '');
+      autres.forEach((o) => obligation(o, false));
+      l.push('');
+    }
   }
   l.push(`_${f('couverture', { r: r.couverture.repondues, t: r.couverture.questions, u: r.couverture.usages })}_`);
   l.push(`_${f('referentiel', { v: r.referentiel, statut: L(REF.meta.statut) })}_`);
@@ -168,6 +195,8 @@ function detailsMarkdown(REF, t, L, sep, c) {
     if (it.paquet) champs.push(`${ch.paquet}${sep}\`${it.paquet}\``);
     if (it.proposition) champs.push(`${ch.proposition}${sep}\`${it.proposition}\``);
     if (it.hote) champs.push(`${ch.hote}${sep}\`${it.hote}\``);
+    if (it.portee) champs.push(`${ch.portee}${sep}${t.acces_fichiers[it.portee] || it.portee}`);
+    if ((it.chemins || []).length) champs.push(`${ch.chemins}${sep}${it.chemins.map((p) => '`' + p + '`').join(', ')}`);
     if (it.variable) champs.push(`${ch.variable}${sep}\`${it.variable}\``);
     if (it.roles) champs.push(`${ch.roles}${sep}${it.roles.map((r) => '`' + r.serveur + '` (' + r.categories.map((x) => t.roles[x] || x).join(', ') + ')').join(' ; ')}`);
     if (Array.isArray(it.ou) && it.ou.length) champs.push(`${ch.ou}${sep}${it.ou.map((o) => (o.variable ? '`' + o.variable + '` → ' : o.type ? o.type + ' → ' : '') + L(o.ou)).join(' ; ')}`);

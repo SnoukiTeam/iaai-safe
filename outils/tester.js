@@ -210,6 +210,40 @@ test('pays indiqué par l\'utilisateur prioritaire sur le poste', () => {
   assert.strictEqual(r.profil.pays, 'CA');
   assert.strictEqual(r.profil.paysDeduit, false);
 });
+test('tableau des accès : portée des fichiers, commandes, validation', () => {
+  const inv = {
+    format: 'inventaire-poste/1',
+    applications: [{ id: 'chatgpt', nom: 'ChatGPT', grand_public: true }, { id: 'ollama', nom: 'Ollama', modele_local: true }],
+    commandes: [{ id: 'claude-code', nom: 'Claude Code' }],
+    configurations: [{ id: 'claude-desktop', outil: 'Claude Desktop', fichier: '~/Library/Application Support/Claude/claude_desktop_config.json', trois_elements: false, serveurs: [
+      { nom: 'filesystem', type: 'local', categories: ['donnees-privees'], portee_fichiers: 'dossier-personnel', chemins_autorises: ['~'], variables: [], entetes: [] },
+      { nom: 'gmail', type: 'local', categories: ['donnees-privees', 'contenu-externe', 'sortie'], variables: [], entetes: [] }] }],
+    reglages_agents: [{ id: 'claude-code-reglages', outil: 'Claude Code', fichier: '~/.claude/settings.json', mode: 'bypassPermissions', commandes_sans_validation: false }],
+    variables_cles: []
+  };
+  const r = Moteur.evaluer(ref, { inventaire: inv });
+  const t = Object.fromEntries(r.automatique.acces.map((l) => [l.outil, l]));
+  assert.strictEqual(t['ChatGPT'].fichiers, 'ce-que-vous-donnez');
+  assert.strictEqual(t['Ollama'].type, 'modele-local');
+  assert.strictEqual(t['Claude Desktop'].fichiers, 'dossier-personnel');
+  assert.deepStrictEqual(t['Claude Desktop'].donnees, ['gmail']);
+  assert.ok(t['Claude Desktop'].envoi && t['Claude Desktop'].exterieur);
+  assert.strictEqual(t['Claude Code'].validation, 'jamais');
+  assert.strictEqual(t['Claude Code'].fichiers, 'disque');
+  const ids = r.constats.map((c) => c.id);
+  assert.ok(ids.includes('AUTO-ACCES-TOTAL') && ids.includes('AUTO-SANS-VALIDATION'));
+  const apps = r.constats.find((c) => c.id === 'AUTO-APPS-GRAND-PUBLIC');
+  assert.strictEqual(r.automatique.faits.noms_apps_grand_public, 'ChatGPT');
+  assert.ok(apps);
+  const total = r.constats.find((c) => c.id === 'AUTO-ACCES-TOTAL').details;
+  assert.deepStrictEqual(total.map((x) => x.outil).sort(), ['Claude Code', 'Claude Desktop']);
+  // Avec l'application Claude installée, sa configuration rejoint la même ligne.
+  const inv2 = JSON.parse(JSON.stringify(inv));
+  inv2.applications.push({ id: 'claude', nom: 'Claude', grand_public: true });
+  inv2.configurations[0].application = 'claude';
+  const noms = Moteur.evaluer(ref, { inventaire: inv2 }).automatique.acces.map((l) => l.outil);
+  assert.ok(noms.includes('Claude') && !noms.includes('Claude Desktop'));
+});
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
   assert.strictEqual(r.automatique.poste, false);

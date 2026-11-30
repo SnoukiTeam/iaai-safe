@@ -1,0 +1,431 @@
+{
+  "id": "ch",
+  "libelle": {
+    "fr": "Suisse",
+    "en": "Switzerland"
+  },
+  "libelle_analyse": {
+    "fr": "Analyse LPD (loi fédérale sur la protection des données)",
+    "en": "FADP analysis (Federal Act on Data Protection)"
+  },
+  "avertissement": {
+    "fr": "Projet de travail, non relu par un juriste du territoire. Ces questions repèrent des obligations probables ; elles ne remplacent pas un conseil juridique et n'entrent pas dans le score.",
+    "en": "Working draft, not reviewed by a local lawyer. These questions flag likely obligations; they are not legal advice and do not count towards the score."
+  },
+  "questions": [
+    {
+      "id": "CH-01",
+      "reference": "LPD, article 12",
+      "texte": {
+        "fr": "Les usages IA qui traitent des données personnelles figurent-ils dans votre registre des activités de traitement (obligatoire dès 250 collaborateurs, ou en cas de risque élevé) ?",
+        "en": "Are AI uses processing personal data in your record of processing activities (mandatory from 250 staff, or where risk is high)?"
+      },
+      "reponses": [
+        {
+          "code": "pas-concerne",
+          "gravite": "na",
+          "texte": {
+            "fr": "Pas concerné",
+            "en": "Not applicable"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "partiel",
+          "gravite": "orange",
+          "texte": {
+            "fr": "En partie",
+            "en": "Partly"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Ajouter une entrée de registre par usage IA.",
+        "en": "Add a record entry per AI use."
+      },
+      "danger": {
+        "fr": "Sans registre, vous ne pouvez pas montrer au Préposé fédéral (PFPDT) ce qui est fait des données.",
+        "en": "Without a record you cannot show the Federal Commissioner (FDPIC) what is done with the data."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
+        "en": "The review found personal data given to an AI service."
+      }
+    },
+    {
+      "id": "CH-02",
+      "reference": "LPD, article 9",
+      "texte": {
+        "fr": "Chaque fournisseur d'IA qui traite des données pour vous est-il lié par un contrat de sous-traitance ?",
+        "en": "Is every AI provider processing data for you bound by a processing contract?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "partiel",
+          "gravite": "orange",
+          "texte": {
+            "fr": "En partie",
+            "en": "Partly"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Conclure un contrat de sous-traitance avec chaque fournisseur.",
+        "en": "Conclude a processing contract with each provider."
+      },
+      "danger": {
+        "fr": "Vous restez responsable de ce que fait le fournisseur ; violer intentionnellement les règles sur la sous-traitance est passible d'une amende jusqu'à 250 000 CHF, infligée à la personne responsable (art. 61).",
+        "en": "You remain responsible for what the provider does; intentionally breaching the processing rules is punishable by a fine of up to CHF 250,000, imposed on the responsible individual (Art. 61)."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_distants",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
+        "en": "Personal data or remote tools go through an AI provider."
+      }
+    },
+    {
+      "id": "CH-03",
+      "reference": "LPD, articles 16 et 17",
+      "texte": {
+        "fr": "Les données envoyées à des fournisseurs d'IA à l'étranger vont-elles vers un pays reconnu par le Conseil fédéral, ou sont-elles couvertes par des garanties (clauses contractuelles) ?",
+        "en": "Does data sent to AI providers abroad go to a country recognised by the Federal Council, or is it covered by safeguards (contractual clauses)?"
+      },
+      "reponses": [
+        {
+          "code": "pas-de-transfert",
+          "gravite": "na",
+          "texte": {
+            "fr": "Aucun transfert",
+            "en": "No transfer"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "ne-sait-pas",
+          "gravite": "orange",
+          "texte": {
+            "fr": "Je ne sais pas",
+            "en": "I don't know"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non",
+            "en": "No"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Vérifier le pays de traitement et, si besoin, conclure des clauses contractuelles.",
+        "en": "Check the processing country and, if needed, sign contractual clauses."
+      },
+      "danger": {
+        "fr": "Une communication à l'étranger sans garanties est illicite ; amende jusqu'à 250 000 CHF pour la personne responsable (art. 61).",
+        "en": "A disclosure abroad without safeguards is unlawful; fine up to CHF 250,000 for the responsible individual (Art. 61)."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_distants",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
+        "en": "Personal data or remote tools go through an AI provider."
+      }
+    },
+    {
+      "id": "CH-04",
+      "reference": "LPD, article 22",
+      "texte": {
+        "fr": "Les usages IA susceptibles d'entraîner un risque élevé ont-ils fait l'objet d'une analyse d'impact ?",
+        "en": "Have AI uses likely to involve a high risk had an impact assessment?"
+      },
+      "reponses": [
+        {
+          "code": "pas-concerne",
+          "gravite": "na",
+          "texte": {
+            "fr": "Aucun usage de ce type",
+            "en": "No such use"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Réaliser l'analyse d'impact et, si le risque reste élevé, consulter le PFPDT.",
+        "en": "Carry out the assessment and, if the risk remains high, consult the FDPIC."
+      },
+      "danger": {
+        "fr": "Un traitement à risque élevé sans analyse d'impact viole la loi et expose à des mesures du PFPDT.",
+        "en": "High-risk processing without an assessment breaches the law and exposes you to FDPIC measures."
+      },
+      "declenche_si": {
+        "champ": "export_conv_sensibles",
+        "min": 1
+      },
+      "motif": {
+        "fr": "Des données sensibles (santé, RH, bancaires, identifiants) ont été confiées à l'IA.",
+        "en": "Sensitive data (health, HR, banking, IDs) was given to AI."
+      }
+    },
+    {
+      "id": "CH-05",
+      "reference": "LPD, articles 19 et 21",
+      "texte": {
+        "fr": "Les personnes sont-elles informées de l'usage d'IA et, pour une décision prise uniquement par l'IA, peuvent-elles faire valoir leur point de vue et demander un réexamen humain ?",
+        "en": "Are people informed of AI use and, for a decision taken solely by AI, can they state their view and request human review?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "partiel",
+          "gravite": "orange",
+          "texte": {
+            "fr": "En partie",
+            "en": "Partly"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Compléter l'information et prévoir la possibilité d'un réexamen humain.",
+        "en": "Update notices and provide for human review."
+      },
+      "danger": {
+        "fr": "Manquer intentionnellement au devoir d'informer est passible d'une amende jusqu'à 250 000 CHF pour la personne responsable (art. 60).",
+        "en": "Intentionally failing the duty to inform is punishable by a fine of up to CHF 250,000 for the responsible individual (Art. 60)."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
+        "en": "The review found personal data given to an AI service."
+      }
+    },
+    {
+      "id": "CH-06",
+      "reference": "LPD, article 24",
+      "texte": {
+        "fr": "Savez-vous qu'une violation de la sécurité des données entraînant vraisemblablement un risque élevé doit être annoncée au PFPDT dans les meilleurs délais ?",
+        "en": "Do you know a data security breach likely to lead to a high risk must be reported to the FDPIC as soon as possible?"
+      },
+      "reponses": [
+        {
+          "code": "procedure",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui, procédure écrite",
+            "en": "Yes, written procedure"
+          }
+        },
+        {
+          "code": "connu",
+          "gravite": "orange",
+          "texte": {
+            "fr": "Oui, sans procédure",
+            "en": "Yes, no procedure"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Intégrer les fuites par IA à la procédure d'annonce des violations.",
+        "en": "Add AI leaks to the breach reporting procedure."
+      },
+      "danger": {
+        "fr": "Une violation non annoncée prive les personnes de la possibilité de se protéger et engage votre responsabilité.",
+        "en": "An unreported breach deprives people of the chance to protect themselves and engages your liability."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_secrets",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données sensibles ou des accès ont pu être exposés.",
+        "en": "Sensitive data or access may have been exposed."
+      }
+    },
+    {
+      "id": "CH-07",
+      "reference": "Code pénal, article 162, et LCD, article 6",
+      "texte": {
+        "fr": "Les mesures pour garder vos secrets de fabrication et d'affaires hors des IA externes sont-elles documentées ?",
+        "en": "Are the measures keeping your manufacturing and business secrets out of external AI documented?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "orange",
+          "texte": {
+            "fr": "Non",
+            "en": "No"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Documenter les mesures de protection.",
+        "en": "Document the protection measures."
+      },
+      "danger": {
+        "fr": "Sans volonté de garder le secret démontrable, l'information perd sa protection pénale et civile.",
+        "en": "Without a demonstrable intent to keep it secret, the information loses its criminal and civil protection."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_clients",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_secrets",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des noms de clients ou des secrets ont été confiés à l'IA.",
+        "en": "Client names or secrets were given to AI."
+      }
+    }
+  ]
+}

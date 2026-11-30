@@ -61,6 +61,10 @@
       "motif": {
         "fr": "La revue a trouvé des données personnelles confiées à un service d'IA : ce traitement doit figurer au registre.",
         "en": "The review found personal data given to an AI service: this processing must be in the record."
+      },
+      "danger": {
+        "fr": "Sans registre, vous ne pouvez pas prouver ce que vous faites des données confiées à l'IA : c'est la première pièce demandée lors d'un contrôle. Amende jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial (RGPD, art. 83.4).",
+        "en": "Without a record you cannot prove what you do with data given to AI: it is the first document requested in an inspection. Fine up to €10m or 2% of worldwide turnover (GDPR Art. 83(4))."
       }
     },
     {
@@ -119,6 +123,10 @@
       "motif": {
         "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA : un contrat de sous-traitance est obligatoire.",
         "en": "Personal data or remote tools go through an AI provider: a data processing agreement is mandatory."
+      },
+      "danger": {
+        "fr": "Sans contrat, le fournisseur d'IA peut conserver, réutiliser ou transférer vos données sans limite, et c'est vous qui en répondez. Amende jusqu'à 10 M€ ou 2 % (art. 83.4).",
+        "en": "Without a contract the AI provider may keep, reuse or transfer your data without limits, and you are the one accountable. Fine up to €10m or 2% (Art. 83(4))."
       }
     },
     {
@@ -185,6 +193,10 @@
       "motif": {
         "fr": "Les principaux services d'IA traitent souvent les données hors de l'Union : le fondement du transfert doit être identifié.",
         "en": "Major AI services often process data outside the EU: the transfer mechanism must be identified."
+      },
+      "danger": {
+        "fr": "Des données envoyées hors de l'Union sans fondement valable rendent le transfert illicite et peuvent imposer son arrêt. Amende jusqu'à 20 M€ ou 4 % (art. 83.5).",
+        "en": "Data sent outside the EU without a valid mechanism makes the transfer unlawful and may force it to stop. Fine up to €20m or 4% (Art. 83(5))."
       }
     },
     {
@@ -239,6 +251,10 @@
       "motif": {
         "fr": "Des données sensibles (santé, RH, bancaires, identifiants) ont été confiées à l'IA : une analyse d'impact peut être obligatoire.",
         "en": "Sensitive data (health, HR, banking, IDs) was given to AI: an impact assessment may be mandatory."
+      },
+      "danger": {
+        "fr": "Un traitement à risque élevé lancé sans analyse d'impact est en soi un manquement, et les risques pour les personnes ne sont ni connus ni réduits. Amende jusqu'à 10 M€ ou 2 % (art. 83.4).",
+        "en": "A high-risk processing started without an impact assessment is a breach in itself, and the risks to people are neither known nor reduced. Fine up to €10m or 2% (Art. 83(4))."
       }
     },
     {
@@ -285,6 +301,10 @@
       "motif": {
         "fr": "Des données de personnes passent par l'IA : ces personnes doivent en être informées.",
         "en": "People's data goes through AI: those people must be informed."
+      },
+      "danger": {
+        "fr": "Des personnes qui ignorent que leurs données passent par une IA : manquement à la transparence, et plaintes possibles. Amende jusqu'à 20 M€ ou 4 % (art. 83.5).",
+        "en": "People unaware that their data goes through AI: a transparency breach, and complaints are likely. Fine up to €20m or 4% (Art. 83(5))."
       }
     },
     {
@@ -323,6 +343,10 @@
       "action": {
         "fr": "Prévoir une intervention humaine réelle et une voie de contestation, et l'indiquer aux personnes.",
         "en": "Provide real human intervention and a way to contest, and tell people about it."
+      },
+      "danger": {
+        "fr": "Une décision sur une personne (embauche, crédit, sanction) prise par l'IA sans intervention humaine possible peut être contestée, annulée et sanctionnée. Amende jusqu'à 20 M€ ou 4 % (art. 83.5).",
+        "en": "A decision about a person (hiring, credit, discipline) made by AI with no possible human intervention can be contested, overturned and sanctioned. Fine up to €20m or 4% (Art. 83(5))."
       }
     },
     {
@@ -377,6 +401,10 @@
       "motif": {
         "fr": "Des données sensibles ou des accès ont pu être exposés : évaluez s'il s'agit d'une violation à notifier dans les 72 heures.",
         "en": "Sensitive data or access may have been exposed: assess whether it is a breach to notify within 72 hours."
+      },
+      "danger": {
+        "fr": "Une fuite non évaluée ou non notifiée dans les 72 heures aggrave la sanction et votre responsabilité envers les personnes concernées. Amende jusqu'à 10 M€ ou 2 % (art. 83.4).",
+        "en": "A leak not assessed or not notified within 72 hours aggravates the sanction and your liability towards the people concerned. Fine up to €10m or 2% (Art. 83(4))."
       }
     },
     {
@@ -423,6 +451,10 @@
       "motif": {
         "fr": "Des outils d'IA sont utilisés sur ce poste : l'obligation de maîtrise de l'IA s'applique à ceux qui les utilisent.",
         "en": "AI tools are used on this computer: the AI literacy obligation applies to their users."
+      },
+      "danger": {
+        "fr": "Des utilisateurs non formés multiplient erreurs et fuites ; l'obligation s'applique depuis le 2 février 2025, les sanctions étant fixées par chaque État membre.",
+        "en": "Untrained users multiply errors and leaks; the obligation has applied since 2 February 2025, with penalties set by each Member State."
       }
     },
     {
@@ -461,6 +493,10 @@
       "action": {
         "fr": "Classer chaque usage selon les catégories de l'AI Act et faire vérifier les cas douteux ; un usage à haut risque entraîne des obligations spécifiques pour l'utilisateur (déployeur).",
         "en": "Classify each use under the AI Act categories and have unclear cases checked; a high-risk use brings specific obligations for the deployer."
+      },
+      "danger": {
+        "fr": "Une pratique interdite expose à une amende jusqu'à 35 M€ ou 7 % du chiffre d'affaires mondial (AI Act, art. 99) ; un usage à haut risque impose au déployeur des obligations précises (contrôle humain, journalisation, information).",
+        "en": "A prohibited practice exposes you to fines up to €35m or 7% of worldwide turnover (AI Act Art. 99); a high-risk use imposes specific duties on the deployer (human oversight, logging, information)."
       }
     },
     {
@@ -507,6 +543,10 @@
       "motif": {
         "fr": "Des noms de clients ou des secrets ont été confiés à l'IA : sans mesures de protection documentées, ces informations perdent leur protection juridique.",
         "en": "Client names or secrets were given to AI: without documented protection measures, this information loses legal protection."
+      },
+      "danger": {
+        "fr": "Sans mesures de protection documentées, un secret d'affaires confié à une IA externe perd sa protection juridique : vous ne pourrez plus agir contre son utilisation par d'autres.",
+        "en": "Without documented protection measures, a trade secret given to an external AI loses its legal protection: you can no longer act against its use by others."
       }
     },
     {
@@ -548,6 +588,10 @@
       "action": {
         "fr": "Informer et consulter le CSE sur les outils d'IA qui modifient les conditions de travail.",
         "en": "Inform and consult the works council on AI tools that change working conditions."
+      },
+      "danger": {
+        "fr": "Introduire l'IA sans informer ni consulter le CSE constitue un délit d'entrave (Code du travail, art. L2317-1 : 7 500 € d'amende) et peut conduire le juge à suspendre le projet.",
+        "en": "Introducing AI without informing and consulting the works council is an obstruction offence (French Labour Code Art. L2317-1: €7,500 fine) and a court may suspend the project."
       }
     }
   ],

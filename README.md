@@ -17,11 +17,16 @@ Une **revue locale et automatique des risques de l'IA**, gratuite et ouverte. Sa
 | Agents qui réunissent les **trois éléments d'une fuite** : données privées, contenu extérieur, sortie vers l'extérieur | Données sensibles : santé, RH, bancaires, numéros d'identification |
 | Outils d'agents lancés sans version figée (risque de mise à jour piégée) | Clés et secrets collés dans un chat |
 | Serveurs d'outils distants, chez des tiers | Noms de clients ou de projets que vous indiquez (jamais affichés) |
-| Clés d'IA dans l'environnement, applications grand public, dispersion des outils, absence de modèle local | |
+| IA ayant accès à **tout le disque** ou **tout le dossier personnel**, agents réglés pour **agir sans validation** | |
+| Clés d'IA dans l'environnement, applications grand public (nommées), dispersion des outils, absence de modèle local | |
 
 **Chaque constat est actionnable** : il indique le fichier exact, le serveur et la variable concernés, ou la conversation précise (titre, date, lien), l'endroit où renouveler chaque clé, et les étapes de correction. Ces détails restent sur le poste : ils s'affichent dans la page ou dans le rapport local `revue.md`, jamais dans ce que lit l'agent IA, qui ne reçoit qu'un résumé chiffré.
 
-Les 12 contrôles sont décrits dans [`referentiel/coeur/controles.json`](referentiel/coeur/controles.json). Le collecteur ne lit qu'une [liste fermée et publiée](referentiel/chemins-poste.json) d'emplacements et ne restitue que des **noms et des nombres**, jamais une valeur.
+La revue dresse aussi un **tableau des accès de chaque IA** présente sur le poste : fichiers accessibles, commandes, contenu extérieur, envoi vers l'extérieur, validation humaine.
+
+**Analyse juridique par territoire** : Union européenne (RGPD, AI Act, et en France le CSE), États-Unis, Royaume-Uni, Suisse, Canada et Québec. Chaque obligation indique le **danger concret et la sanction**, l'article, ce qu'il faut vérifier et l'action ; celles que la revue déclenche par ses preuves passent en premier. Packs en version projet, non relus par un juriste.
+
+Les 14 contrôles sont décrits dans [`referentiel/coeur/controles.json`](referentiel/coeur/controles.json). Le collecteur ne lit qu'une [liste fermée et publiée](referentiel/chemins-poste.json) d'emplacements et ne restitue que des **noms et des nombres**, jamais une valeur.
 
 ### Utiliser
 

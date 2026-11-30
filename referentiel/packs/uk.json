@@ -1,0 +1,457 @@
+{
+  "id": "uk",
+  "libelle": {
+    "fr": "Royaume-Uni",
+    "en": "United Kingdom"
+  },
+  "libelle_analyse": {
+    "fr": "Analyse UK GDPR et Data Protection Act",
+    "en": "UK GDPR and Data Protection Act analysis"
+  },
+  "avertissement": {
+    "fr": "Projet de travail, non relu par un juriste du territoire. Ces questions repèrent des obligations probables ; elles ne remplacent pas un conseil juridique et n'entrent pas dans le score.",
+    "en": "Working draft, not reviewed by a local lawyer. These questions flag likely obligations; they are not legal advice and do not count towards the score."
+  },
+  "questions": [
+    {
+      "id": "UK-01",
+      "reference": "UK GDPR, article 30",
+      "texte": {
+        "fr": "Les usages IA qui traitent des données personnelles figurent-ils dans votre registre des traitements ?",
+        "en": "Are AI uses processing personal data in your record of processing?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "partiel",
+          "gravite": "orange",
+          "texte": {
+            "fr": "En partie",
+            "en": "Partly"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Ajouter une entrée de registre par usage IA.",
+        "en": "Add a record entry per AI use."
+      },
+      "danger": {
+        "fr": "Sans registre, impossible de démontrer la conformité à l'ICO ; amende jusqu'à 8,7 M£ ou 2 % du chiffre d'affaires mondial.",
+        "en": "Without a record you cannot demonstrate compliance to the ICO; fine up to £8.7m or 2% of worldwide turnover."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
+        "en": "The review found personal data given to an AI service."
+      }
+    },
+    {
+      "id": "UK-02",
+      "reference": "UK GDPR, article 28",
+      "texte": {
+        "fr": "Chaque fournisseur d'IA qui traite des données personnelles pour vous est-il lié par un contrat de sous-traitance ?",
+        "en": "Is every AI provider processing personal data for you bound by a processor contract?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "partiel",
+          "gravite": "orange",
+          "texte": {
+            "fr": "En partie",
+            "en": "Partly"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Obtenir le contrat de sous-traitance de chaque fournisseur.",
+        "en": "Obtain each provider's processor contract."
+      },
+      "danger": {
+        "fr": "Sans contrat, le fournisseur n'est tenu à rien et vous restez responsable ; amende jusqu'à 8,7 M£ ou 2 %.",
+        "en": "Without a contract the provider owes you nothing and you remain liable; fine up to £8.7m or 2%."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_distants",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
+        "en": "Personal data or remote tools go through an AI provider."
+      }
+    },
+    {
+      "id": "UK-03",
+      "reference": "UK GDPR, chapitre V (transferts internationaux)",
+      "texte": {
+        "fr": "Les transferts de données vers des fournisseurs d'IA hors du Royaume-Uni reposent-ils sur un mécanisme valable (régulations d'adéquation, IDTA ou addendum) ?",
+        "en": "Do transfers to AI providers outside the UK rely on a valid mechanism (adequacy regulations, IDTA or addendum)?"
+      },
+      "reponses": [
+        {
+          "code": "pas-de-transfert",
+          "gravite": "na",
+          "texte": {
+            "fr": "Aucun transfert",
+            "en": "No transfer"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "ne-sait-pas",
+          "gravite": "orange",
+          "texte": {
+            "fr": "Je ne sais pas",
+            "en": "I don't know"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non",
+            "en": "No"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Identifier et documenter le mécanisme de transfert de chaque fournisseur.",
+        "en": "Identify and document each provider's transfer mechanism."
+      },
+      "danger": {
+        "fr": "Un transfert sans mécanisme valable est illicite ; amende jusqu'à 17,5 M£ ou 4 % du chiffre d'affaires mondial.",
+        "en": "A transfer without a valid mechanism is unlawful; fine up to £17.5m or 4% of worldwide turnover."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_distants",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
+        "en": "Personal data or remote tools go through an AI provider."
+      }
+    },
+    {
+      "id": "UK-04",
+      "reference": "UK GDPR, article 35",
+      "texte": {
+        "fr": "Les usages IA à risque élevé ont-ils fait l'objet d'une analyse d'impact (DPIA) ?",
+        "en": "Have high-risk AI uses had a DPIA?"
+      },
+      "reponses": [
+        {
+          "code": "pas-concerne",
+          "gravite": "na",
+          "texte": {
+            "fr": "Aucun usage de ce type",
+            "en": "No such use"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Réaliser la DPIA avant de poursuivre ; l'ICO recommande une DPIA pour la plupart des usages d'IA sur des données personnelles.",
+        "en": "Carry out the DPIA before continuing; the ICO expects one for most AI uses of personal data."
+      },
+      "danger": {
+        "fr": "Un traitement à risque élevé sans DPIA est un manquement en soi ; amende jusqu'à 8,7 M£ ou 2 %.",
+        "en": "High-risk processing without a DPIA is a breach in itself; fine up to £8.7m or 2%."
+      },
+      "declenche_si": {
+        "champ": "export_conv_sensibles",
+        "min": 1
+      },
+      "motif": {
+        "fr": "Des données sensibles (santé, RH, bancaires, identifiants) ont été confiées à l'IA.",
+        "en": "Sensitive data (health, HR, banking, IDs) was given to AI."
+      }
+    },
+    {
+      "id": "UK-05",
+      "reference": "UK GDPR, articles 13 et 14",
+      "texte": {
+        "fr": "Vos mentions d'information indiquent-elles l'usage d'IA sur les données personnelles ?",
+        "en": "Do your privacy notices mention AI use on personal data?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "orange",
+          "texte": {
+            "fr": "Non",
+            "en": "No"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Compléter les mentions d'information.",
+        "en": "Update privacy notices."
+      },
+      "danger": {
+        "fr": "Manquement à la transparence ; amende jusqu'à 17,5 M£ ou 4 %.",
+        "en": "Transparency breach; fine up to £17.5m or 4%."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
+        "en": "The review found personal data given to an AI service."
+      }
+    },
+    {
+      "id": "UK-06",
+      "reference": "UK GDPR, articles 22A à 22D (Data (Use and Access) Act 2025)",
+      "texte": {
+        "fr": "Pour les décisions importantes prises seulement par l'IA, les personnes sont-elles informées et peuvent-elles obtenir une intervention humaine et contester ?",
+        "en": "For significant decisions taken solely by AI, are people informed and able to obtain human intervention and contest?"
+      },
+      "reponses": [
+        {
+          "code": "pas-de-decision",
+          "gravite": "na",
+          "texte": {
+            "fr": "Aucune décision de ce type",
+            "en": "No such decisions"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Mettre en place information, intervention humaine et voie de contestation.",
+        "en": "Put in place notice, human intervention and a way to contest."
+      },
+      "danger": {
+        "fr": "Ces garanties sont obligatoires ; à défaut, la décision est contestable et sanctionnable (jusqu'à 17,5 M£ ou 4 %).",
+        "en": "These safeguards are mandatory; without them the decision can be challenged and sanctioned (up to £17.5m or 4%)."
+      }
+    },
+    {
+      "id": "UK-07",
+      "reference": "UK GDPR, articles 33 et 34",
+      "texte": {
+        "fr": "Savez-vous qu'une fuite de données personnelles par une IA peut devoir être notifiée à l'ICO sous 72 heures ?",
+        "en": "Do you know a personal data leak through AI may have to be reported to the ICO within 72 hours?"
+      },
+      "reponses": [
+        {
+          "code": "procedure",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui, procédure écrite",
+            "en": "Yes, written procedure"
+          }
+        },
+        {
+          "code": "connu",
+          "gravite": "orange",
+          "texte": {
+            "fr": "Oui, sans procédure",
+            "en": "Yes, no procedure"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Intégrer les fuites par IA à la procédure de gestion des violations.",
+        "en": "Add AI leaks to the breach procedure."
+      },
+      "danger": {
+        "fr": "Une violation non notifiée aggrave la sanction ; amende jusqu'à 8,7 M£ ou 2 %.",
+        "en": "An unreported breach aggravates the sanction; fine up to £8.7m or 2%."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_secrets",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données sensibles ou des accès ont pu être exposés.",
+        "en": "Sensitive data or access may have been exposed."
+      }
+    },
+    {
+      "id": "UK-08",
+      "reference": "Trade Secrets (Enforcement, etc.) Regulations 2018",
+      "texte": {
+        "fr": "Les mesures pour garder vos secrets d'affaires hors des IA externes sont-elles documentées ?",
+        "en": "Are the measures keeping your trade secrets out of external AI documented?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "orange",
+          "texte": {
+            "fr": "Non",
+            "en": "No"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Documenter les mesures raisonnables de protection.",
+        "en": "Document the reasonable protection measures."
+      },
+      "danger": {
+        "fr": "Sans mesures raisonnables, l'information perd sa qualité de secret d'affaires et sa protection.",
+        "en": "Without reasonable steps, the information loses its trade secret status and protection."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_clients",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_secrets",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des noms de clients ou des secrets ont été confiés à l'IA.",
+        "en": "Client names or secrets were given to AI."
+      }
+    }
+  ]
+}

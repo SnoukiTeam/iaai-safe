@@ -85,6 +85,7 @@ function valider(ref) {
       ids.add(q.id);
       bilingue(q.texte, q.id);
       bilingue(q.action, `${q.id}.action`);
+      bilingue(q.danger, `${q.id}.danger`);
       if (q.declenche_si) bilingue(q.motif, `${q.id}.motif`);
       for (const r of q.reponses) {
         if (!gravites.has(r.gravite)) err(`${q.id}/${r.code} : gravité inconnue`);

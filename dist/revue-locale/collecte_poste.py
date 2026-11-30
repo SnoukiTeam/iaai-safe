@@ -151,12 +151,35 @@ def version_epinglee(commande, args):
     return bool(m)
 
 
+def portee_fichiers(args, home, masque):
+    """Dossiers donnés à un serveur d'accès aux fichiers, et portée de l'accès :
+    « disque » (racine), « dossier-personnel » (tout ~), « dossiers » (dossiers précis)."""
+    chemins = []
+    for a in args if isinstance(args, list) else []:
+        a = str(a)
+        if a.startswith("/") or a.startswith("~") or re.match(r"^[A-Za-z]:[\\/]", a):
+            chemins.append(a)
+    if not chemins:
+        return None, []
+    portee = "dossiers"
+    for c in chemins:
+        net = c.rstrip("/\\") or "/"
+        if net in ("/", "~") or re.match(r"^[A-Za-z]:$", net) or net in ("/Users", "/home", "C:\\Users"):
+            portee = "disque" if net in ("/",) or re.match(r"^[A-Za-z]:$", net) else "dossier-personnel"
+            if portee == "disque":
+                break
+        elif home and os.path.normpath(net) == os.path.normpath(home):
+            portee = "dossier-personnel"
+    return portee, [c if c.startswith("~") else masque.chemin(c) for c in chemins][:10]
+
+
 def resumer_serveurs(table, masque, liste):
     serveurs = []
     if not isinstance(table, dict):
         return serveurs
     cats_def = {k: set(v) for k, v in liste.get("categories_serveurs", {}).items() if not k.startswith("_")}
     lanceurs = set(liste.get("lanceurs", []))
+    mots_fichiers = set(liste.get("serveurs_fichiers", []))
     for nom in sorted(table.keys()):
         conf = table[nom] if isinstance(table[nom], dict) else {}
         env = conf.get("env") or conf.get("environment") or {}
@@ -169,6 +192,9 @@ def resumer_serveurs(table, masque, liste):
         if distant:  # un serveur distant reçoit des données et renvoie du contenu extérieur
             categories = sorted(set(categories) | {"contenu-externe", "sortie"})
         lanceur = (commande or "").lower() in lanceurs
+        portee, chemins_autorises = (None, [])
+        if mots & mots_fichiers:
+            portee, chemins_autorises = portee_fichiers(args, masque.home, masque)
         url = str(conf.get("url") or conf.get("serverUrl") or conf.get("httpUrl") or "")
         hote = re.match(r"^[a-z][a-z0-9+.\-]*://([^/:?#@]+)", url, flags=re.IGNORECASE)
         serveurs.append({
@@ -180,6 +206,8 @@ def resumer_serveurs(table, masque, liste):
             "version_epinglee": version_epinglee((commande or "").lower(), args) if lanceur else None,
             "paquet": masque(paquet_lance(args)) if lanceur and paquet_lance(args) else None,
             "hote": hote.group(1).lower() if hote else None,
+            "portee_fichiers": portee,
+            "chemins_autorises": chemins_autorises,
             # Uniquement les NOMS des variables et en-têtes : jamais leurs valeurs.
             "variables": sorted(masque(k) for k in env.keys()) if isinstance(env, dict) else [],
             "entetes": sorted(masque(k) for k in entetes.keys()) if isinstance(entetes, dict) else [],
@@ -221,6 +249,37 @@ def detecter_region(home, sys_id, liste, rempl):
             except Exception:
                 pass
     return None, None
+
+
+VALEURS_CLAUDE = {"default", "acceptEdits", "plan", "bypassPermissions", "dontAsk"}
+VALEURS_CODEX_APPROBATION = {"untrusted", "on-failure", "on-request", "never"}
+VALEURS_CODEX_BAC = {"read-only", "workspace-write", "danger-full-access"}
+
+
+def lire_reglages(entree, chemin):
+    """N'extrait que les quelques réglages qui disent ce qu'un agent peut faire sans demander."""
+    with open(chemin, encoding="utf-8") as f:
+        texte = f.read()
+    if entree["id"] == "claude-code-reglages":
+        perms = (json.loads(texte).get("permissions") or {})
+        mode = perms.get("defaultMode")
+        allow = [str(x) for x in (perms.get("allow") or [])]
+        return {
+            "mode": mode if mode in VALEURS_CLAUDE else ("autre" if mode else None),
+            "commandes_sans_validation": any(a in ("Bash", "Bash(*)", "Bash(*:*)") for a in allow),
+        }
+    if entree["id"] == "codex-reglages":
+        try:
+            import tomllib
+            d = tomllib.loads(texte)
+        except ImportError:
+            d = dict(re.findall(r'^\s*(approval_policy|sandbox_mode)\s*=\s*"([^"]*)"', texte, flags=re.MULTILINE))
+        ap, sb = d.get("approval_policy"), d.get("sandbox_mode")
+        return {
+            "approbation": ap if ap in VALEURS_CODEX_APPROBATION else ("autre" if ap else None),
+            "bac_a_sable": sb if sb in VALEURS_CODEX_BAC else ("autre" if sb else None),
+        }
+    return {}
 
 
 def collecter(home, sys_id, liste):
@@ -275,6 +334,7 @@ def collecter(home, sys_id, liste):
                 toutes = set(c for s in serveurs for c in s["categories"])
                 resultat["configurations"].append({
                     "id": conf["id"], "outil": conf["outil"],
+                    "application": conf.get("application"),
                     "fichier": masque.chemin(chemin),
                     "serveurs": serveurs,
                     "nb_serveurs": len(serveurs),
@@ -284,6 +344,22 @@ def collecter(home, sys_id, liste):
                 })
             except Exception as e:  # fichier illisible : on le signale sans le recopier
                 resultat["erreurs"].append({"configuration": conf["id"], "erreur": type(e).__name__})
+
+    resultat["reglages_agents"] = []
+    for entree in liste.get("reglages_agents", []):
+        for modele in chemins_pour(entree, sys_id):
+            chemin = developper(modele, rempl)
+            resultat["elements_regardes"].append("reglages:" + entree["id"])
+            if not os.path.isfile(chemin):
+                continue
+            try:
+                r = lire_reglages(entree, chemin)
+                r.update({"id": entree["id"], "outil": entree["outil"], "fichier": masque.chemin(chemin)})
+                resultat["reglages_agents"].append(r)
+            except Exception as e:
+                resultat["erreurs"].append({"reglages": entree["id"], "erreur": type(e).__name__})
+
+    resultat["nom_poste"] = masque.chemin(platform.node() or "") or None
 
     region, source = detecter_region(home, sys_id, liste, rempl)
     resultat["region_systeme"] = region
@@ -313,6 +389,13 @@ def plan(home, sys_id, liste):
             lignes.append("  - " + developper(m, rempl).replace(home, "~"))
     lignes.append("")
     lignes.append("Variables d'environnement (présence du nom seulement) : " + ", ".join(liste["variables_cles"]))
+    lignes.append("")
+    lignes.append("Réglages d'agents (seulement ce qu'ils peuvent faire sans demander) :")
+    for entree in liste.get("reglages_agents", []):
+        for m in chemins_pour(entree, sys_id):
+            lignes.append("  - " + developper(m, rempl).replace(home, "~") + " : " + entree.get("_extrait", ""))
+    lignes.append("")
+    lignes.append("Nom de l'ordinateur (pour l'en-tête du rapport local).")
     reg = liste.get("region") or {}
     lignes.append("")
     lignes.append("Pays proposé (à confirmer) : variables " + ", ".join(reg.get("variables", []))

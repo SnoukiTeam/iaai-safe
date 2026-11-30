@@ -4,174 +4,462 @@
     {
       "id": "fr-cabinet-comptable",
       "description": "Cabinet comptable de 25 personnes, France. ChatGPT sur comptes personnels pour les courriers clients.",
-      "profil": { "pays": "FR", "taille": "pme", "secteur": "droit-chiffre" },
+      "profil": {
+        "pays": "FR",
+        "taille": "pme",
+        "secteur": "droit-chiffre"
+      },
       "base": "bonnes-pratiques",
-      "reponses": { "FUITE-01": "non", "FUITE-05": "jamais-verifie", "FUITE-07": "courant", "DONNEES-04": "aucun" },
+      "reponses": {
+        "FUITE-01": "non",
+        "FUITE-05": "jamais-verifie",
+        "FUITE-07": "courant",
+        "DONNEES-04": "aucun"
+      },
       "usages": [
-        { "id": "courriers", "nom": "Courriers clients", "outil": "ChatGPT", "offre": "grand-public", "donnees": "orange", "compte": "perso", "entrainement": "inconnu", "contenuExterne": false, "sortieExterne": true, "controleHumain": true, "plafondBudget": false }
+        {
+          "id": "courriers",
+          "nom": "Courriers clients",
+          "outil": "ChatGPT",
+          "offre": "grand-public",
+          "donnees": "orange",
+          "compte": "perso",
+          "entrainement": "inconnu",
+          "contenuExterne": false,
+          "sortieExterne": true,
+          "controleHumain": true,
+          "plafondBudget": false
+        }
       ],
-      "packReponses": { "UE-02": "non", "UE-FR-01": "non" },
+      "packReponses": {
+        "UE-02": "non",
+        "UE-FR-01": "non"
+      },
       "attendu": {
         "score_max": 49,
-        "rouges_inclus": ["FUITE-01", "FUITE-05", "FUITE-07", "DONNEES-04", "U-ORANGE-GRAND-PUBLIC@courriers", "U-COMPTE-PERSO@courriers"],
-        "decisions": { "courriers": "reduire" },
-        "pack": "ue", "a_venir": false,
-        "plafonds": ["PLAFOND-FUITE-DONNEES"],
-        "obligations_incluses": ["UE-02", "UE-FR-01"],
-        "premiere_semaine_inclut": ["ACT-REGLE-DONNEES", "ACT-COMPTES-PRO"]
+        "rouges_inclus": [
+          "FUITE-01",
+          "FUITE-05",
+          "FUITE-07",
+          "DONNEES-04",
+          "U-ORANGE-GRAND-PUBLIC@courriers",
+          "U-COMPTE-PERSO@courriers"
+        ],
+        "decisions": {
+          "courriers": "reduire"
+        },
+        "pack": "ue",
+        "a_venir": false,
+        "plafonds": [
+          "PLAFOND-FUITE-DONNEES"
+        ],
+        "obligations_incluses": [
+          "UE-02",
+          "UE-FR-01"
+        ],
+        "premiere_semaine_inclut": [
+          "ACT-REGLE-DONNEES",
+          "ACT-COMPTES-PRO"
+        ]
       }
     },
     {
       "id": "fr-cabinet-medical",
       "description": "Cabinet médical de 4 personnes, France. Transcription des consultations avec un outil grand public.",
-      "profil": { "pays": "FR", "taille": "tpe", "secteur": "sante" },
+      "profil": {
+        "pays": "FR",
+        "taille": "tpe",
+        "secteur": "sante"
+      },
       "base": "bonnes-pratiques",
-      "reponses": { "DONNEES-03": "oui-sans-garantie", "DONNEES-02": "jamais" },
+      "reponses": {
+        "DONNEES-03": "oui-sans-garantie",
+        "DONNEES-02": "jamais"
+      },
       "usages": [
-        { "id": "transcription", "nom": "Transcription des consultations", "outil": "Application mobile", "offre": "grand-public", "donnees": "rouge", "compte": "pro", "entrainement": "inconnu", "contenuExterne": false, "sortieExterne": false, "controleHumain": true, "plafondBudget": true }
+        {
+          "id": "transcription",
+          "nom": "Transcription des consultations",
+          "outil": "Application mobile",
+          "offre": "grand-public",
+          "donnees": "rouge",
+          "compte": "pro",
+          "entrainement": "inconnu",
+          "contenuExterne": false,
+          "sortieExterne": false,
+          "controleHumain": true,
+          "plafondBudget": true
+        }
       ],
       "attendu": {
         "score_max": 49,
-        "rouges_inclus": ["DONNEES-03", "DONNEES-02", "U-ROUGE-HORS-LOCAL@transcription"],
-        "oranges_inclus": ["U-ENTRAINEMENT@transcription"],
-        "decisions": { "transcription": "arreter" },
+        "rouges_inclus": [
+          "DONNEES-03",
+          "DONNEES-02",
+          "U-ROUGE-HORS-LOCAL@transcription"
+        ],
+        "oranges_inclus": [
+          "U-ENTRAINEMENT@transcription"
+        ],
+        "decisions": {
+          "transcription": "arreter"
+        },
         "pack": "ue",
-        "plafonds": ["PLAFOND-FUITE-DONNEES"]
+        "plafonds": [
+          "PLAFOND-FUITE-DONNEES"
+        ]
       }
     },
     {
       "id": "de-pme-industrielle",
       "description": "PME industrielle de 180 personnes, Allemagne. Bonnes pratiques ; modèle interne pour les données sensibles.",
-      "profil": { "pays": "DE", "taille": "pme", "secteur": "industrie" },
+      "profil": {
+        "pays": "DE",
+        "taille": "pme",
+        "secteur": "industrie"
+      },
       "base": "bonnes-pratiques",
       "reponses": {},
       "usages": [
-        { "id": "maintenance", "nom": "Analyse des rapports de maintenance", "outil": "Modèle interne", "offre": "local", "donnees": "rouge", "compte": "pro", "entrainement": "desactive", "contenuExterne": false, "sortieExterne": false, "controleHumain": true, "plafondBudget": true },
-        { "id": "offres", "nom": "Rédaction des offres commerciales", "outil": "Copilot", "offre": "entreprise", "donnees": "orange", "compte": "pro", "entrainement": "desactive", "contenuExterne": false, "sortieExterne": true, "controleHumain": true, "plafondBudget": false }
+        {
+          "id": "maintenance",
+          "nom": "Analyse des rapports de maintenance",
+          "outil": "Modèle interne",
+          "offre": "local",
+          "donnees": "rouge",
+          "compte": "pro",
+          "entrainement": "desactive",
+          "contenuExterne": false,
+          "sortieExterne": false,
+          "controleHumain": true,
+          "plafondBudget": true
+        },
+        {
+          "id": "offres",
+          "nom": "Rédaction des offres commerciales",
+          "outil": "Copilot",
+          "offre": "entreprise",
+          "donnees": "orange",
+          "compte": "pro",
+          "entrainement": "desactive",
+          "contenuExterne": false,
+          "sortieExterne": true,
+          "controleHumain": true,
+          "plafondBudget": false
+        }
       ],
       "attendu": {
         "score_min": 80,
         "aucun_rouge": true,
-        "oranges_inclus": ["U-SANS-PLAFOND@offres"],
-        "decisions": { "maintenance": "garder", "offres": "garder" },
+        "oranges_inclus": [
+          "U-SANS-PLAFOND@offres"
+        ],
+        "decisions": {
+          "maintenance": "garder",
+          "offres": "garder"
+        },
         "pack": "ue",
-        "obligations_exclues": ["UE-FR-01"],
+        "obligations_exclues": [
+          "UE-FR-01"
+        ],
         "plafonds": []
       }
     },
     {
       "id": "de-agence-marketing",
       "description": "Agence marketing de 40 personnes, Allemagne. Un agent lit les courriels entrants, consulte le CRM et répond seul.",
-      "profil": { "pays": "DE", "taille": "pme", "secteur": "services" },
+      "profil": {
+        "pays": "DE",
+        "taille": "pme",
+        "secteur": "services"
+      },
       "base": "bonnes-pratiques",
-      "reponses": { "FUITE-10": "oui", "FUITE-03": "oui-large" },
+      "reponses": {
+        "FUITE-10": "oui",
+        "FUITE-03": "oui-large"
+      },
       "usages": [
-        { "id": "agent-courriels", "nom": "Agent de réponse aux courriels", "outil": "Agent maison", "offre": "entreprise", "donnees": "orange", "compte": "pro", "entrainement": "desactive", "contenuExterne": true, "sortieExterne": true, "controleHumain": false, "plafondBudget": true }
+        {
+          "id": "agent-courriels",
+          "nom": "Agent de réponse aux courriels",
+          "outil": "Agent maison",
+          "offre": "entreprise",
+          "donnees": "orange",
+          "compte": "pro",
+          "entrainement": "desactive",
+          "contenuExterne": true,
+          "sortieExterne": true,
+          "controleHumain": false,
+          "plafondBudget": true
+        }
       ],
       "attendu": {
         "score_max": 49,
-        "rouges_inclus": ["FUITE-10", "FUITE-03", "U-TROIS-ELEMENTS@agent-courriels"],
-        "oranges_inclus": ["U-SANS-CONTROLE@agent-courriels"],
-        "decisions": { "agent-courriels": "arreter" },
+        "rouges_inclus": [
+          "FUITE-10",
+          "FUITE-03",
+          "U-TROIS-ELEMENTS@agent-courriels"
+        ],
+        "oranges_inclus": [
+          "U-SANS-CONTROLE@agent-courriels"
+        ],
+        "decisions": {
+          "agent-courriels": "arreter"
+        },
         "premiere_action": "ACT-CONNECTEURS"
       }
     },
     {
       "id": "us-startup-saas",
       "description": "Start-up SaaS de 30 personnes, États-Unis. Aucune règle, aucun contrôle.",
-      "profil": { "pays": "US", "taille": "pme", "secteur": "logiciel" },
+      "profil": {
+        "pays": "US",
+        "taille": "pme",
+        "secteur": "logiciel"
+      },
       "base": "mauvaises-pratiques",
       "reponses": {},
       "usages": [
-        { "id": "support", "nom": "Support client", "outil": "ChatGPT", "offre": "grand-public", "donnees": "orange", "compte": "perso", "entrainement": "actif", "contenuExterne": true, "sortieExterne": true, "controleHumain": false, "plafondBudget": false }
+        {
+          "id": "support",
+          "nom": "Support client",
+          "outil": "ChatGPT",
+          "offre": "grand-public",
+          "donnees": "orange",
+          "compte": "perso",
+          "entrainement": "actif",
+          "contenuExterne": true,
+          "sortieExterne": true,
+          "controleHumain": false,
+          "plafondBudget": false
+        }
       ],
       "attendu": {
         "score_max": 39,
         "niveau": "critique",
-        "rouges_inclus": ["FUITE-01", "DONNEES-01", "GOUV-01", "BUDGET-01", "U-TROIS-ELEMENTS@support"],
-        "decisions": { "support": "arreter" },
-        "pack": "generique", "a_venir": true
+        "rouges_inclus": [
+          "FUITE-01",
+          "DONNEES-01",
+          "GOUV-01",
+          "BUDGET-01",
+          "U-TROIS-ELEMENTS@support"
+        ],
+        "decisions": {
+          "support": "arreter"
+        },
+        "pack": "us",
+        "a_venir": false,
+        "obligations_incluses": [
+          "US-01",
+          "US-02",
+          "US-04"
+        ]
       }
     },
     {
       "id": "us-cabinet-avocats",
       "description": "Cabinet d'avocats de 60 personnes, États-Unis. Bonnes pratiques, mais enfermé chez un fournisseur unique.",
-      "profil": { "pays": "US", "taille": "pme", "secteur": "droit-chiffre" },
+      "profil": {
+        "pays": "US",
+        "taille": "pme",
+        "secteur": "droit-chiffre"
+      },
       "base": "bonnes-pratiques",
-      "reponses": { "DEP-01": "non", "DEP-02": "aucune" },
+      "reponses": {
+        "DEP-01": "non",
+        "DEP-02": "aucune"
+      },
       "usages": [],
       "attendu": {
-        "score_min": 60, "score_max": 69,
-        "rouges_inclus": ["DEP-01", "DEP-02"],
-        "rouges_exclus_familles": ["fuite", "donnees"],
-        "plafonds": ["PLAFOND-AUTRE"],
-        "pack": "generique", "a_venir": true
+        "score_min": 60,
+        "score_max": 69,
+        "rouges_inclus": [
+          "DEP-01",
+          "DEP-02"
+        ],
+        "rouges_exclus_familles": [
+          "fuite",
+          "donnees"
+        ],
+        "plafonds": [
+          "PLAFOND-AUTRE"
+        ],
+        "pack": "us",
+        "a_venir": false,
+        "obligations_incluses": [
+          "US-01",
+          "US-02",
+          "US-04"
+        ]
       }
     },
     {
       "id": "ca-organisme-public",
       "description": "Organisme public de 300 personnes, Québec. Bonnes pratiques, mais publie des contenus IA sans relecture.",
-      "profil": { "pays": "CA", "taille": "eti", "secteur": "public" },
+      "profil": {
+        "pays": "CA",
+        "taille": "eti",
+        "secteur": "public"
+      },
       "base": "bonnes-pratiques",
-      "reponses": { "FUITE-11": "jamais" },
+      "reponses": {
+        "FUITE-11": "jamais"
+      },
       "usages": [],
       "attendu": {
         "score_max": 49,
-        "rouges_inclus": ["FUITE-11"],
-        "plafonds": ["PLAFOND-FUITE-DONNEES"],
-        "pack": "generique", "a_venir": true
+        "rouges_inclus": [
+          "FUITE-11"
+        ],
+        "plafonds": [
+          "PLAFOND-FUITE-DONNEES"
+        ],
+        "pack": "ca",
+        "a_venir": false,
+        "obligations_incluses": [
+          "CA-01",
+          "CA-QC-01"
+        ]
       }
     },
     {
       "id": "ca-ecommerce",
       "description": "Site de commerce en ligne de 12 personnes, Canada. Fiches produits publiées sans relecture, aucun plafond de dépense.",
-      "profil": { "pays": "CA", "taille": "tpe", "secteur": "commerce" },
+      "profil": {
+        "pays": "CA",
+        "taille": "tpe",
+        "secteur": "commerce"
+      },
       "base": "bonnes-pratiques",
-      "reponses": { "BUDGET-01": "aucun" },
+      "reponses": {
+        "BUDGET-01": "aucun"
+      },
       "usages": [
-        { "id": "fiches", "nom": "Fiches produits", "outil": "Claude", "offre": "entreprise", "donnees": "vert", "compte": "pro", "entrainement": "desactive", "contenuExterne": false, "sortieExterne": true, "controleHumain": false, "plafondBudget": false }
+        {
+          "id": "fiches",
+          "nom": "Fiches produits",
+          "outil": "Claude",
+          "offre": "entreprise",
+          "donnees": "vert",
+          "compte": "pro",
+          "entrainement": "desactive",
+          "contenuExterne": false,
+          "sortieExterne": true,
+          "controleHumain": false,
+          "plafondBudget": false
+        }
       ],
       "attendu": {
         "score_max": 69,
-        "rouges_inclus": ["BUDGET-01"],
-        "oranges_inclus": ["U-SANS-CONTROLE@fiches", "U-SANS-PLAFOND@fiches"],
-        "rouges_exclus_familles": ["fuite", "donnees"],
-        "decisions": { "fiches": "reduire" },
-        "plafonds": ["PLAFOND-AUTRE"]
+        "rouges_inclus": [
+          "BUDGET-01"
+        ],
+        "oranges_inclus": [
+          "U-SANS-CONTROLE@fiches",
+          "U-SANS-PLAFOND@fiches"
+        ],
+        "rouges_exclus_familles": [
+          "fuite",
+          "donnees"
+        ],
+        "decisions": {
+          "fiches": "reduire"
+        },
+        "plafonds": [
+          "PLAFOND-AUTRE"
+        ]
       }
     },
     {
       "id": "jp-independant",
       "description": "Traducteur indépendant, Japon. Répond à une partie des questions seulement.",
-      "profil": { "pays": "JP", "taille": "independant", "secteur": "services" },
+      "profil": {
+        "pays": "JP",
+        "taille": "independant",
+        "secteur": "services"
+      },
       "base": "sans-base",
-      "reponses": { "FUITE-01": "oui-appliquee", "FUITE-05": "desactive-partout", "FUITE-07": "non", "DONNEES-02": "toujours", "DONNEES-04": "tous", "BUDGET-01": "par-usage" },
+      "reponses": {
+        "FUITE-01": "oui-appliquee",
+        "FUITE-05": "desactive-partout",
+        "FUITE-07": "non",
+        "DONNEES-02": "toujours",
+        "DONNEES-04": "tous",
+        "BUDGET-01": "par-usage"
+      },
       "usages": [
-        { "id": "traduction", "nom": "Prétraduction", "outil": "DeepL", "offre": "entreprise", "donnees": "orange", "compte": "pro", "entrainement": "desactive", "contenuExterne": false, "sortieExterne": false, "controleHumain": true, "plafondBudget": true }
+        {
+          "id": "traduction",
+          "nom": "Prétraduction",
+          "outil": "DeepL",
+          "offre": "entreprise",
+          "donnees": "orange",
+          "compte": "pro",
+          "entrainement": "desactive",
+          "contenuExterne": false,
+          "sortieExterne": false,
+          "controleHumain": true,
+          "plafondBudget": true
+        }
       ],
       "attendu": {
         "score_min": 95,
         "aucun_rouge": true,
-        "decisions": { "traduction": "garder" },
-        "pack": "generique", "a_venir": false,
+        "decisions": {
+          "traduction": "garder"
+        },
+        "pack": "generique",
+        "a_venir": false,
         "couverture_max": 6
       }
     },
     {
       "id": "jp-grand-groupe",
       "description": "Grand groupe de 5 000 personnes, Japon. Beaucoup de points à surveiller, aucun danger rouge.",
-      "profil": { "pays": "JP", "taille": "grande-entreprise", "secteur": "industrie" },
+      "profil": {
+        "pays": "JP",
+        "taille": "grande-entreprise",
+        "secteur": "industrie"
+      },
       "base": "bonnes-pratiques",
-      "reponses": { "FUITE-01": "oui-mal-connue", "FUITE-04": "controle-partiel", "FUITE-06": "sans-regle", "FUITE-08": "non-verifiees", "DONNEES-01": "partielle", "DONNEES-05": "partiel", "GOUV-02": "quelques", "REGLES-03": "non", "BUDGET-02": "total", "DEP-03": "non" },
+      "reponses": {
+        "FUITE-01": "oui-mal-connue",
+        "FUITE-04": "controle-partiel",
+        "FUITE-06": "sans-regle",
+        "FUITE-08": "non-verifiees",
+        "DONNEES-01": "partielle",
+        "DONNEES-05": "partiel",
+        "GOUV-02": "quelques",
+        "REGLES-03": "non",
+        "BUDGET-02": "total",
+        "DEP-03": "non"
+      },
       "usages": [
-        { "id": "synthese", "nom": "Synthèse de réunions", "outil": "Copilot", "offre": "entreprise", "donnees": "orange", "compte": "pro", "entrainement": "inconnu", "contenuExterne": false, "sortieExterne": false, "controleHumain": true, "plafondBudget": false }
+        {
+          "id": "synthese",
+          "nom": "Synthèse de réunions",
+          "outil": "Copilot",
+          "offre": "entreprise",
+          "donnees": "orange",
+          "compte": "pro",
+          "entrainement": "inconnu",
+          "contenuExterne": false,
+          "sortieExterne": false,
+          "controleHumain": true,
+          "plafondBudget": false
+        }
       ],
       "attendu": {
-        "score_min": 60, "score_max": 79,
+        "score_min": 60,
+        "score_max": 79,
         "niveau": "fragile",
         "aucun_rouge": true,
-        "decisions": { "synthese": "reduire" },
-        "plafonds": ["PLAFOND-ORANGES-FUITE-DONNEES"]
+        "decisions": {
+          "synthese": "reduire"
+        },
+        "plafonds": [
+          "PLAFOND-ORANGES-FUITE-DONNEES"
+        ]
       }
     }
   ]

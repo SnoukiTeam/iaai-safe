@@ -43,6 +43,69 @@
     };
   }
 
+  // ---------- tableau des accès de chaque IA présente sur le poste ----------
+  // Une ligne par outil : ce qu'il peut lire, exécuter, recevoir de l'extérieur, envoyer,
+  // et s'il demande une validation humaine.
+  var RANG_PORTEE = { disque: 3, 'dossier-personnel': 2, dossiers: 1 };
+  function tableauAcces(inventaire) {
+    if (!inventaire || inventaire.format !== 'inventaire-poste/1') return [];
+    var lignes = {};
+    function ligne(nom, type) {
+      if (!lignes[nom]) lignes[nom] = { outil: nom, type: type, fichiers: type === 'modele-local' ? 'aucun' : 'ce-que-vous-donnez',
+        chemins: [], donnees: [], commandes: false, exterieur: false, envoi: false, validation: 'sans-objet', serveurs: 0 };
+      return lignes[nom];
+    }
+    (inventaire.applications || []).forEach(function (a) { ligne(a.nom, a.modele_local ? 'modele-local' : 'application'); });
+    (inventaire.commandes || []).forEach(function (c) {
+      var l = ligne(c.nom, c.modele_local ? 'modele-local' : 'agent');
+      if (!c.modele_local) { l.type = 'agent'; l.fichiers = 'dossier-de-travail'; l.commandes = true; l.validation = 'par-action'; }
+    });
+    var appParId = {};
+    (inventaire.applications || []).forEach(function (a) { appParId[a.id] = a.nom; });
+    (inventaire.configurations || []).forEach(function (conf) {
+      // La configuration d'une application installée (Claude Desktop pour Claude…) complète sa ligne.
+      var l = ligne(appParId[conf.application] || conf.outil, 'agent');
+      if (l.type !== 'modele-local') l.type = 'agent';
+      if (l.validation === 'sans-objet') l.validation = 'par-outil';
+      (conf.serveurs || []).forEach(function (s) {
+        l.serveurs++;
+        var cats = s.categories || [];
+        if (s.portee_fichiers) {
+          var actuel = RANG_PORTEE[l.fichiers] || 0;
+          if (RANG_PORTEE[s.portee_fichiers] > actuel) l.fichiers = s.portee_fichiers;
+          (s.chemins_autorises || []).forEach(function (c) { if (l.chemins.indexOf(c) === -1) l.chemins.push(c); });
+        } else if (cats.indexOf('donnees-privees') !== -1 && l.donnees.indexOf(s.nom) === -1) l.donnees.push(s.nom);
+        if (cats.indexOf('execution') !== -1) l.commandes = true;
+        if (cats.indexOf('contenu-externe') !== -1) l.exterieur = true;
+        if (cats.indexOf('sortie') !== -1) l.envoi = true;
+      });
+    });
+    (inventaire.reglages_agents || []).forEach(function (r) {
+      var l = ligne(r.outil, 'agent');
+      l.type = 'agent';
+      l.commandes = true;
+      l.fichier_reglages = r.fichier || null;
+      if (r.id === 'claude-code-reglages') {
+        if (r.mode === 'bypassPermissions') { l.validation = 'jamais'; l.fichiers = 'disque'; }
+        else if (r.commandes_sans_validation) l.validation = 'jamais';
+        else if (l.validation === 'sans-objet') l.validation = 'par-action';
+        if (l.fichiers === 'ce-que-vous-donnez') l.fichiers = 'dossier-de-travail';
+      }
+      if (r.id === 'codex-reglages') {
+        if (r.approbation === 'never') l.validation = 'jamais';
+        else if (r.approbation) l.validation = 'par-action';
+        if (r.bac_a_sable === 'danger-full-access') l.fichiers = 'disque';
+        else if (r.bac_a_sable === 'read-only') l.fichiers = 'lecture-dossier';
+        else if (l.fichiers === 'ce-que-vous-donnez') l.fichiers = 'dossier-de-travail';
+      }
+    });
+    return Object.keys(lignes).sort().map(function (k) {
+      var l = lignes[k];
+      l.alerte = l.fichiers === 'disque' || l.fichiers === 'dossier-personnel' || l.validation === 'jamais';
+      return l;
+    });
+  }
+
   // ---------- faits établis par la revue locale (sans question) ----------
   function faitsAutomatiques(ref, inventaire, analyse) {
     var f = { poste_analyse: false, export_analyse: false, export_mots_recherches: false };
@@ -68,6 +131,18 @@
       f.nb_apps_grand_public = apps.filter(function (a) { return a.grand_public === true; }).length;
       f.nb_outils_ia = Object.keys(noms).length + confs.filter(function (c) { return !noms[c.outil]; }).length;
       f.modele_local = apps.concat(cmds).some(function (o) { return o.modele_local === true; });
+      // Noms (outils et applications, jamais de chemins) pour des preuves lisibles.
+      f.noms_apps_grand_public = apps.filter(function (a) { return a.grand_public === true; }).map(function (a) { return a.nom; }).join(', ');
+      var tableau = tableauAcces(inventaire);
+      f.noms_outils = tableau.map(function (l) { return l.outil; }).join(', ');
+      var total = tableau.filter(function (l) { return l.fichiers === 'disque' || l.fichiers === 'dossier-personnel'; });
+      f.nb_acces_total = total.length;
+      f.noms_acces_total = total.map(function (l) { return l.outil; }).join(', ');
+      var reglages = Array.isArray(inventaire.reglages_agents) ? inventaire.reglages_agents : [];
+      f.nb_agents_reglages = reglages.length;
+      var sansValidation = tableau.filter(function (l) { return l.validation === 'jamais'; });
+      f.nb_sans_validation = sansValidation.length;
+      f.noms_sans_validation = sansValidation.map(function (l) { return l.outil; }).join(', ');
     }
     if (analyse && analyse.format === 'analyse-export/1') {
       var g = analyse.groupes || {};
@@ -150,6 +225,17 @@
         return Object.keys(vus).sort().map(function (n) { return { outil: n }; });
       case 'AUTO-MODELE-LOCAL':
         return [];
+      case 'AUTO-ACCES-TOTAL':
+        return tableauAcces(inventaire).filter(function (l) { return l.fichiers === 'disque' || l.fichiers === 'dossier-personnel'; }).map(function (l) {
+          var noms = {};
+          (inventaire.applications || []).forEach(function (a) { noms[a.id] = a.nom; });
+          var conf = (inventaire.configurations || []).filter(function (c) { return (noms[c.application] || c.outil) === l.outil; })[0];
+          return { outil: l.outil, fichier: (conf && conf.fichier) || l.fichier_reglages || null, portee: l.fichiers, chemins: l.chemins };
+        });
+      case 'AUTO-SANS-VALIDATION':
+        return tableauAcces(inventaire).filter(function (l) { return l.validation === 'jamais'; }).map(function (l) {
+          return { outil: l.outil, fichier: l.fichier_reglages || null };
+        });
       default:
         var groupe = GROUPE_DU_CONTROLE[id];
         if (!groupe || !analyse) return [];
@@ -360,6 +446,8 @@
       actionsPrioritaires: plan.slice(0, nbPrio).map(function (p) { return p.action; }),
       pack: { id: pack.id, maturite: pack.maturite, aVenir: pack.aVenir, obligations: obligations },
       automatique: {
+        nomPoste: (saisie.inventaire && saisie.inventaire.format === 'inventaire-poste/1' && saisie.inventaire.nom_poste) || null,
+        acces: tableauAcces(saisie.inventaire),
         poste: faits.poste_analyse,
         export: faits.export_analyse,
         faits: faits,
@@ -399,7 +487,7 @@
     return null;
   }
 
-  var Moteur = { evaluer: evaluer, choisirPack: choisirPack, evaluerCondition: evaluerCondition, version: '0.1.0' };
+  var Moteur = { evaluer: evaluer, choisirPack: choisirPack, evaluerCondition: evaluerCondition, tableauAcces: tableauAcces, version: '0.1.0' };
   if (typeof module !== 'undefined' && module.exports) module.exports = Moteur;
   else racine.Moteur = Moteur;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

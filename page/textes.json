@@ -168,7 +168,7 @@
     "vers_questions_cles": "Continuer : 5 questions",
     "cles_titre": "5 questions clés",
     "cles_intro": "Ce qu'aucune analyse ne peut voir sur un ordinateur. Répondez à ce que vous savez ; le reste est facultatif.",
-    "obligations_a_verifier": "Autres obligations à vérifier si vous êtes concerné ({n}) :",
+    "obligations_a_verifier": "Autres obligations à vérifier si vous êtes concerné ({n})",
     "champs": {
       "outil": "Outil",
       "fichier": "Fichier",
@@ -185,7 +185,9 @@
       "date": "Date",
       "categories": "Données trouvées",
       "types_cles": "Type de clé",
-      "ou": "Où la renouveler"
+      "ou": "Où la renouveler",
+      "portee": "Portée",
+      "chemins": "Dossiers autorisés"
     },
     "roles": {
       "donnees-privees": "données privées",
@@ -205,7 +207,45 @@
     "obligations_declenchees": "{n} obligation(s) déclenchée(s) par ce que la revue a trouvé :",
     "a_verifier": "À vérifier",
     "pourquoi": "Pourquoi :",
-    "a_faire": "À faire :"
+    "a_faire": "À faire :",
+    "danger": "Danger :",
+    "a_verifier_question": "À vérifier :",
+    "acces_titre": "Ce que chaque IA peut faire sur ce poste",
+    "acces_titre_poste": "Ce que chaque IA peut faire sur « {p} »",
+    "acces_colonnes": {
+      "outil": "IA",
+      "type": "Type",
+      "fichiers": "Fichiers",
+      "donnees": "Autres données",
+      "commandes": "Commandes",
+      "exterieur": "Contenu extérieur",
+      "envoi": "Peut envoyer",
+      "validation": "Validation humaine"
+    },
+    "acces_types": {
+      "application": "Application",
+      "agent": "Agent",
+      "modele-local": "Modèle local"
+    },
+    "acces_fichiers": {
+      "aucun": "Aucun",
+      "ce-que-vous-donnez": "Ce que vous lui donnez",
+      "dossier-de-travail": "Dossier où il est lancé",
+      "lecture-dossier": "Lecture du dossier où il est lancé",
+      "dossiers": "Dossiers précis",
+      "dossier-personnel": "Tout votre dossier personnel",
+      "disque": "Tout le disque"
+    },
+    "acces_validation": {
+      "sans-objet": "—",
+      "par-outil": "Demande pour chaque outil",
+      "par-action": "Demande avant d'agir",
+      "jamais": "Jamais : agit seul"
+    },
+    "acces_aucun": "Aucune IA détectée sur ce poste.",
+    "acces_macos": "macOS protège la liste des programmes qui ont un accès complet au disque, et l'outil ne la lit pas (ce serait le comportement d'un logiciel malveillant). Vérifiez-la vous-même : Réglages Système › Confidentialité et sécurité › Accès complet au disque, puis Accessibilité et Enregistrement de l'écran. Si votre application Terminal y figure, les agents lancés depuis le terminal (Claude Code, Codex…) héritent de cet accès.",
+    "oui_court": "Oui",
+    "non_court": "Non"
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -376,7 +416,7 @@
     "vers_questions_cles": "Continue: 5 questions",
     "cles_titre": "5 key questions",
     "cles_intro": "What no analysis can see on a computer. Answer what you know; the rest is optional.",
-    "obligations_a_verifier": "Other obligations to check if they apply to you ({n}):",
+    "obligations_a_verifier": "Other obligations to check if they apply to you ({n})",
     "champs": {
       "outil": "Tool",
       "fichier": "File",
@@ -393,7 +433,9 @@
       "date": "Date",
       "categories": "Data found",
       "types_cles": "Key type",
-      "ou": "Where to rotate it"
+      "ou": "Where to rotate it",
+      "portee": "Scope",
+      "chemins": "Allowed folders"
     },
     "roles": {
       "donnees-privees": "private data",
@@ -413,6 +455,44 @@
     "obligations_declenchees": "{n} obligation(s) triggered by what the review found:",
     "a_verifier": "To check",
     "pourquoi": "Why:",
-    "a_faire": "To do:"
+    "a_faire": "To do:",
+    "danger": "Danger:",
+    "a_verifier_question": "To check:",
+    "acces_titre": "What each AI can do on this computer",
+    "acces_titre_poste": "What each AI can do on \"{p}\"",
+    "acces_colonnes": {
+      "outil": "AI",
+      "type": "Type",
+      "fichiers": "Files",
+      "donnees": "Other data",
+      "commandes": "Commands",
+      "exterieur": "Outside content",
+      "envoi": "Can send out",
+      "validation": "Human approval"
+    },
+    "acces_types": {
+      "application": "App",
+      "agent": "Agent",
+      "modele-local": "Local model"
+    },
+    "acces_fichiers": {
+      "aucun": "None",
+      "ce-que-vous-donnez": "What you give it",
+      "dossier-de-travail": "Folder it is run from",
+      "lecture-dossier": "Read-only, folder it is run from",
+      "dossiers": "Specific folders",
+      "dossier-personnel": "Your entire home folder",
+      "disque": "The whole disk"
+    },
+    "acces_validation": {
+      "sans-objet": "—",
+      "par-outil": "Asks for each tool",
+      "par-action": "Asks before acting",
+      "jamais": "Never: acts alone"
+    },
+    "acces_aucun": "No AI detected on this computer.",
+    "acces_macos": "macOS protects the list of programs with full disk access, and the tool does not read it (that is what malware does). Check it yourself: System Settings › Privacy & Security › Full Disk Access, then Accessibility and Screen Recording. If your Terminal app is listed, agents run from the terminal (Claude Code, Codex…) inherit that access.",
+    "oui_court": "Yes",
+    "non_court": "No"
   }
 }

@@ -1,42 +1,464 @@
 {
-  "ACT-REGLE-DONNEES": { "effort": "faible", "titre": { "fr": "Écrire la règle des trois couleurs de données", "en": "Write the three-colour data rule" }, "detail": { "fr": "Une page : ce qui est vert (toute IA), orange (offre entreprise avec contrat), rouge (modèle interne ou pas d'IA). La diffuser et la rappeler dans chaque outil.", "en": "One page: what is green (any AI), amber (business plan with contract), red (in-house model or no AI). Share it and repeat it in every tool." } },
-  "ACT-AUDIT-HISTORIQUE": { "effort": "moyen", "titre": { "fr": "Mesurer ce qui a déjà été donné aux IA", "en": "Measure what has already been given to AI tools" }, "detail": { "fr": "Exporter l'historique des conversations des principaux comptes et l'analyser localement. Supprimer chez le fournisseur ce qui ne devait pas y être, et documenter.", "en": "Export the conversation history of the main accounts and analyse it locally. Delete at the provider what should not be there, and document it." } },
-  "ACT-CONNECTEURS": { "effort": "moyen", "titre": { "fr": "Réduire les connecteurs au strict nécessaire", "en": "Cut connectors down to what is needed" }, "detail": { "fr": "Lister chaque connecteur IA, ses droits et sa tâche. Retirer les droits inutiles ; un connecteur ne lit que ce dont sa tâche a besoin.", "en": "List each AI connector, its permissions and its task. Remove unneeded permissions; a connector reads only what its task needs." } },
-  "ACT-OUTILS-TIERS": { "effort": "moyen", "titre": { "fr": "Créer la liste des outils IA approuvés", "en": "Create the approved AI tools list" }, "detail": { "fr": "Extensions, serveurs MCP, plugins : seuls ceux de la liste sont autorisés. Chaque ajout est vérifié par une personne désignée.", "en": "Extensions, MCP servers, plugins: only listed ones are allowed. Each addition is checked by a named person." } },
-  "ACT-REGLAGES-FOURNISSEURS": { "effort": "faible", "titre": { "fr": "Désactiver l'entraînement chez chaque fournisseur", "en": "Turn off training at every provider" }, "detail": { "fr": "Vérifier outil par outil le réglage d'entraînement, l'historique et la durée de conservation. Noter la date de vérification : ces réglages changent.", "en": "Check each tool's training, history and retention settings. Record the date checked: these settings change." } },
-  "ACT-LIENS-PARTAGE": { "effort": "faible", "titre": { "fr": "Encadrer les liens de partage", "en": "Control share links" }, "detail": { "fr": "Désactiver le partage public quand c'est possible, et supprimer les liens existants qui contiennent des données internes.", "en": "Disable public sharing where possible and delete existing links containing internal data." } },
-  "ACT-COMPTES-PRO": { "effort": "moyen", "titre": { "fr": "Passer aux comptes professionnels", "en": "Move to work accounts" }, "detail": { "fr": "Fournir un accès professionnel encadré aux outils utiles, puis interdire les comptes personnels pour le travail.", "en": "Provide controlled work access to useful tools, then ban personal accounts for work." } },
-  "ACT-EXTENSIONS": { "effort": "faible", "titre": { "fr": "Faire l'inventaire des extensions IA", "en": "Inventory AI browser extensions" }, "detail": { "fr": "Chaque personne relève ses extensions IA ; on retire celles qui lisent les pages sans nécessité.", "en": "Each person lists their AI extensions; remove those reading pages without need." } },
-  "ACT-MOBILE": { "effort": "faible", "titre": { "fr": "Encadrer l'IA sur smartphone", "en": "Control AI on phones" }, "detail": { "fr": "Pas de clavier IA tiers sur un téléphone professionnel ; pas d'enregistrement d'appel sans consentement ; pas de photo de document confidentiel dans un chatbot.", "en": "No third-party AI keyboard on work phones; no call recording without consent; no photos of confidential documents in chatbots." } },
-  "ACT-TROIS-ELEMENTS": { "effort": "fort", "titre": { "fr": "Couper les agents qui réunissent les trois éléments", "en": "Split agents that combine the three elements" }, "detail": { "fr": "Séparer en deux molécules : l'une lit le contenu extérieur sans données internes, l'autre agit sur les données internes sans sortie libre. Un point de contrôle humain entre les deux.", "en": "Split into two molecules: one reads outside content without internal data, the other acts on internal data with no free outbound channel. A human checkpoint between them." } },
-  "ACT-RELECTURE-PUBLICATION": { "effort": "faible", "titre": { "fr": "Relire avant de publier", "en": "Review before publishing" }, "detail": { "fr": "Tout contenu produit par IA est relu par une personne désignée avant publication, avec une vérification des données personnelles.", "en": "All AI-generated content is reviewed by a named person before publication, including a personal-data check." } },
-  "ACT-PLAN-FUITE": { "effort": "moyen", "titre": { "fr": "Écrire et tester le plan de réaction", "en": "Write and test the response plan" }, "detail": { "fr": "Qui prévenir, quoi documenter, comment demander la suppression au fournisseur, et les délais légaux de notification applicables. Le tester une fois par an.", "en": "Who to alert, what to document, how to request deletion from the provider, and the applicable legal notification deadlines. Test it yearly." } },
-  "ACT-INVENTAIRE": { "effort": "moyen", "titre": { "fr": "Dresser l'inventaire des usages IA", "en": "Build the AI use inventory" }, "detail": { "fr": "Pour chaque usage : tâche, outil, données, responsable, budget. C'est la liste des molécules.", "en": "For each use: task, tool, data, owner, budget. This is the list of molecules." } },
-  "ACT-MINIMISATION": { "effort": "moyen", "titre": { "fr": "Retirer les données personnelles avant envoi", "en": "Strip personal data before sending" }, "detail": { "fr": "Remplacer noms, adresses et identifiants par des repères neutres avant d'envoyer à l'IA, et les remettre ensuite si nécessaire.", "en": "Replace names, addresses and identifiers with neutral placeholders before sending to the AI, and restore them afterwards if needed." } },
-  "ACT-DONNEES-SENSIBLES": { "effort": "fort", "titre": { "fr": "Sortir les données sensibles des IA externes", "en": "Remove sensitive data from external AI" }, "detail": { "fr": "Les données sensibles ne vont que vers un modèle interne, ou pas d'IA. Faire vérifier le fondement juridique par un spécialiste.", "en": "Sensitive data goes only to an in-house model, or no AI. Have the legal basis checked by a specialist." } },
-  "ACT-CONTRATS": { "effort": "moyen", "titre": { "fr": "Signer les contrats de traitement des données", "en": "Sign data processing agreements" }, "detail": { "fr": "Pour chaque outil qui traite des données personnelles : offre entreprise et contrat qui précise usages, sécurité, localisation, sous-traitants et suppression.", "en": "For each tool processing personal data: business plan and a contract covering use, security, location, sub-processors and deletion." } },
-  "ACT-LOCALISATION": { "effort": "faible", "titre": { "fr": "Connaître le pays de traitement", "en": "Know where data is processed" }, "detail": { "fr": "Relever pour chaque fournisseur le pays d'hébergement et de traitement, et le fondement des transferts éventuels.", "en": "Record each provider's hosting and processing country, and the basis for any transfers." } },
-  "ACT-INFORMATION": { "effort": "faible", "titre": { "fr": "Informer les personnes concernées", "en": "Inform the people concerned" }, "detail": { "fr": "Mettre à jour les mentions d'information (clients, salariés, candidats) pour indiquer l'usage d'IA et ses finalités.", "en": "Update privacy notices (customers, staff, applicants) to mention AI use and purposes." } },
-  "ACT-DECISION-HUMAINE": { "effort": "moyen", "titre": { "fr": "Remettre un humain dans la décision", "en": "Put a person back in the decision" }, "detail": { "fr": "Toute décision qui affecte une personne est prise par un humain qui peut s'écarter de la proposition de l'IA, avec une voie de recours.", "en": "Any decision affecting a person is made by someone who can depart from the AI's proposal, with a way to appeal." } },
-  "ACT-CONSERVATION": { "effort": "faible", "titre": { "fr": "Fixer les durées de conservation", "en": "Set retention periods" }, "detail": { "fr": "Choisir une durée pour les conversations, l'appliquer chez soi et dans les réglages des fournisseurs.", "en": "Choose a retention period for conversations and apply it in-house and in provider settings." } },
-  "ACT-RESPONSABLES": { "effort": "faible", "titre": { "fr": "Nommer un responsable par usage", "en": "Name an owner per use" }, "detail": { "fr": "Une personne répond de chaque molécule : données, budget, résultats, incidents.", "en": "One person answers for each molecule: data, budget, results, incidents." } },
-  "ACT-FORMATION": { "effort": "moyen", "titre": { "fr": "Former les utilisateurs aux risques", "en": "Train users on the risks" }, "detail": { "fr": "Une heure suffit pour commencer : couleurs des données, comptes pro, réglages, règle des trois éléments.", "en": "One hour is enough to start: data colours, work accounts, settings, the three-element rule." } },
-  "ACT-CHARTE": { "effort": "faible", "titre": { "fr": "Diffuser une charte d'usage de l'IA", "en": "Share an AI acceptable-use policy" }, "detail": { "fr": "Deux pages : outils autorisés, données autorisées, contrôles obligatoires, à qui signaler un problème.", "en": "Two pages: allowed tools, allowed data, mandatory checks, who to report problems to." } },
-  "ACT-LIMITES-ECRITES": { "effort": "faible", "titre": { "fr": "Écrire les limites de chaque usage", "en": "Write each use's limits" }, "detail": { "fr": "Pour chaque molécule : ce qu'elle fait seule, ce qui exige un humain, ce qu'elle ne fait jamais.", "en": "For each molecule: what it does alone, what needs a person, what it never does." } },
-  "ACT-REGLES-METIER": { "effort": "moyen", "titre": { "fr": "Donner les règles métier aux IA", "en": "Give business rules to the AI" }, "detail": { "fr": "Rassembler processus, critères d'acceptation et erreurs connues, et les fournir à chaque molécule.", "en": "Collect processes, acceptance criteria and known errors, and give them to each molecule." } },
-  "ACT-POINT-CONTROLE": { "effort": "faible", "titre": { "fr": "Placer un point de contrôle humain", "en": "Add a human checkpoint" }, "detail": { "fr": "Avant toute sortie vers l'extérieur, une personne vérifie le résultat selon des règles simples et écrites.", "en": "Before anything goes outside, a person checks the output against simple written rules." } },
-  "ACT-TAUX-REPRISE": { "effort": "faible", "titre": { "fr": "Mesurer le taux de reprise", "en": "Measure the rework rate" }, "detail": { "fr": "Compter les résultats corrigés ou refaits. Une molécule qui reste au-dessus du seuil après deux cycles est arrêtée ou remplacée.", "en": "Count corrected or redone outputs. A molecule still above the threshold after two cycles is stopped or replaced." } },
-  "ACT-PORTABILITE": { "effort": "fort", "titre": { "fr": "Rendre les usages indépendants du modèle", "en": "Make uses model-independent" }, "detail": { "fr": "Placer une couche entre vos usages et les modèles, pour pouvoir changer de modèle sans tout reconstruire.", "en": "Put a layer between your uses and the models so you can switch models without rebuilding." } },
-  "ACT-REPLI": { "effort": "moyen", "titre": { "fr": "Prévoir une solution de repli", "en": "Plan a fallback" }, "detail": { "fr": "Pour chaque usage critique : un autre fournisseur ou un modèle interne testé, et une procédure manuelle.", "en": "For each critical use: another tested provider or in-house model, and a manual procedure." } },
-  "ACT-VEILLE-FOURNISSEURS": { "effort": "faible", "titre": { "fr": "Suivre conditions et tarifs", "en": "Track terms and prices" }, "detail": { "fr": "Un rappel trimestriel pour relire les conditions et tarifs de chaque fournisseur.", "en": "A quarterly reminder to reread each provider's terms and prices." } },
-  "ACT-PLAFONDS": { "effort": "faible", "titre": { "fr": "Fixer un plafond par usage", "en": "Set a cap per use" }, "detail": { "fr": "Un plafond de dépense par usage et par mois, avec alerte avant dépassement.", "en": "A spending cap per use and per month, with an alert before it is exceeded." } },
-  "ACT-COUT-RESULTAT": { "effort": "moyen", "titre": { "fr": "Mesurer le coût par résultat", "en": "Measure cost per result" }, "detail": { "fr": "Diviser la dépense de chaque usage par le nombre de résultats réellement utilisés, et non par le nombre d'appels.", "en": "Divide each use's spend by the number of results actually used, not by the number of calls." } },
-  "ACT-ABONNEMENTS": { "effort": "faible", "titre": { "fr": "Recenser les abonnements IA", "en": "List AI subscriptions" }, "detail": { "fr": "Relever les abonnements payés, y compris ceux remboursés en notes de frais.", "en": "List paid subscriptions, including those claimed as expenses." } },
-  "ACT-CONDITIONS-PROPRIETE": { "effort": "faible", "titre": { "fr": "Lire les clauses de propriété", "en": "Read the ownership clauses" }, "detail": { "fr": "Relever pour chaque fournisseur qui détient les droits sur les résultats et ce qu'il peut faire de vos contenus. Garder la trace de ce qui a été fourni et produit.", "en": "Record for each provider who holds rights to the output and what it may do with your content. Keep a record of what was provided and produced." } },
-  "ACT-SECRETS": { "effort": "moyen", "titre": { "fr": "Protéger les secrets d'affaires", "en": "Protect trade secrets" }, "detail": { "fr": "Identifier les informations secrètes, interdire leur saisie dans une IA externe, et documenter ces mesures : c'est ce qui permet de les défendre.", "en": "Identify secret information, ban it from external AI, and document these measures: that is what makes them defensible." } },
-  "ACT-DROITS-TIERS": { "effort": "faible", "titre": { "fr": "Vérifier les droits sur les contenus fournis", "en": "Check rights on content provided" }, "detail": { "fr": "Ne fournir à l'IA que des contenus que vous avez le droit d'utiliser ainsi.", "en": "Only give the AI content you have the right to use that way." } },
-  "ACT-ROUGE-LOCAL": { "effort": "fort", "titre": { "fr": "Ramener les données rouges en interne", "en": "Bring red data in-house" }, "detail": { "fr": "Les données sensibles ne quittent pas l'organisation : modèle interne, ou pas d'IA pour cet usage.", "en": "Sensitive data does not leave the organisation: in-house model, or no AI for this use." } },
-  "ACT-SECRETS-CONFIG": { "effort": "faible", "titre": { "fr": "Retirer les secrets en clair et les renouveler", "en": "Remove plain-text secrets and rotate them" }, "detail": { "fr": "Déplacer les clés et jetons vers le trousseau du système ou un gestionnaire de secrets, puis les renouveler : une clé restée en clair, ou collée dans une conversation, doit être considérée comme compromise.", "en": "Move keys and tokens to the system keychain or a secrets manager, then rotate them: a key left in plain text, or pasted into a conversation, must be treated as compromised." } },
-  "ACT-EPINGLER": { "effort": "faible", "titre": { "fr": "Figer la version des outils d'agents", "en": "Pin agent tool versions" }, "detail": { "fr": "Indiquer une version précise pour chaque outil lancé par un agent (par exemple paquet@1.4.2), et ne la changer qu'après vérification.", "en": "Specify an exact version for each tool an agent launches (for example package@1.4.2), and change it only after review." } },
-  "ACT-OFFRE-ENTREPRISE": { "effort": "moyen", "titre": { "fr": "Passer cet usage sur une offre entreprise", "en": "Move this use to a business plan" }, "detail": { "fr": "Offre avec contrat de traitement des données, entraînement désactivé et localisation connue, ou retrait des données personnelles.", "en": "Plan with a data processing agreement, training off and known location, or remove the personal data." } }
+  "ACT-REGLE-DONNEES": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Écrire la règle des trois couleurs de données",
+      "en": "Write the three-colour data rule"
+    },
+    "detail": {
+      "fr": "Une page : ce qui est vert (toute IA), orange (offre entreprise avec contrat), rouge (modèle interne ou pas d'IA). La diffuser et la rappeler dans chaque outil.",
+      "en": "One page: what is green (any AI), amber (business plan with contract), red (in-house model or no AI). Share it and repeat it in every tool."
+    }
+  },
+  "ACT-AUDIT-HISTORIQUE": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Mesurer ce qui a déjà été donné aux IA",
+      "en": "Measure what has already been given to AI tools"
+    },
+    "detail": {
+      "fr": "Exporter l'historique des conversations des principaux comptes et l'analyser localement. Supprimer chez le fournisseur ce qui ne devait pas y être, et documenter.",
+      "en": "Export the conversation history of the main accounts and analyse it locally. Delete at the provider what should not be there, and document it."
+    }
+  },
+  "ACT-CONNECTEURS": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Réduire les connecteurs au strict nécessaire",
+      "en": "Cut connectors down to what is needed"
+    },
+    "detail": {
+      "fr": "Lister chaque connecteur IA, ses droits et sa tâche. Retirer les droits inutiles ; un connecteur ne lit que ce dont sa tâche a besoin.",
+      "en": "List each AI connector, its permissions and its task. Remove unneeded permissions; a connector reads only what its task needs."
+    }
+  },
+  "ACT-OUTILS-TIERS": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Créer la liste des outils IA approuvés",
+      "en": "Create the approved AI tools list"
+    },
+    "detail": {
+      "fr": "Extensions, serveurs MCP, plugins : seuls ceux de la liste sont autorisés. Chaque ajout est vérifié par une personne désignée.",
+      "en": "Extensions, MCP servers, plugins: only listed ones are allowed. Each addition is checked by a named person."
+    }
+  },
+  "ACT-REGLAGES-FOURNISSEURS": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Désactiver l'entraînement chez chaque fournisseur",
+      "en": "Turn off training at every provider"
+    },
+    "detail": {
+      "fr": "Vérifier outil par outil le réglage d'entraînement, l'historique et la durée de conservation. Noter la date de vérification : ces réglages changent.",
+      "en": "Check each tool's training, history and retention settings. Record the date checked: these settings change."
+    }
+  },
+  "ACT-LIENS-PARTAGE": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Encadrer les liens de partage",
+      "en": "Control share links"
+    },
+    "detail": {
+      "fr": "Désactiver le partage public quand c'est possible, et supprimer les liens existants qui contiennent des données internes.",
+      "en": "Disable public sharing where possible and delete existing links containing internal data."
+    }
+  },
+  "ACT-COMPTES-PRO": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Passer aux comptes professionnels",
+      "en": "Move to work accounts"
+    },
+    "detail": {
+      "fr": "Fournir un accès professionnel encadré aux outils utiles, puis interdire les comptes personnels pour le travail.",
+      "en": "Provide controlled work access to useful tools, then ban personal accounts for work."
+    }
+  },
+  "ACT-EXTENSIONS": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Faire l'inventaire des extensions IA",
+      "en": "Inventory AI browser extensions"
+    },
+    "detail": {
+      "fr": "Chaque personne relève ses extensions IA ; on retire celles qui lisent les pages sans nécessité.",
+      "en": "Each person lists their AI extensions; remove those reading pages without need."
+    }
+  },
+  "ACT-MOBILE": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Encadrer l'IA sur smartphone",
+      "en": "Control AI on phones"
+    },
+    "detail": {
+      "fr": "Pas de clavier IA tiers sur un téléphone professionnel ; pas d'enregistrement d'appel sans consentement ; pas de photo de document confidentiel dans un chatbot.",
+      "en": "No third-party AI keyboard on work phones; no call recording without consent; no photos of confidential documents in chatbots."
+    }
+  },
+  "ACT-TROIS-ELEMENTS": {
+    "effort": "fort",
+    "titre": {
+      "fr": "Couper les agents qui réunissent les trois éléments",
+      "en": "Split agents that combine the three elements"
+    },
+    "detail": {
+      "fr": "Séparer en deux molécules : l'une lit le contenu extérieur sans données internes, l'autre agit sur les données internes sans sortie libre. Un point de contrôle humain entre les deux.",
+      "en": "Split into two molecules: one reads outside content without internal data, the other acts on internal data with no free outbound channel. A human checkpoint between them."
+    }
+  },
+  "ACT-RELECTURE-PUBLICATION": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Relire avant de publier",
+      "en": "Review before publishing"
+    },
+    "detail": {
+      "fr": "Tout contenu produit par IA est relu par une personne désignée avant publication, avec une vérification des données personnelles.",
+      "en": "All AI-generated content is reviewed by a named person before publication, including a personal-data check."
+    }
+  },
+  "ACT-PLAN-FUITE": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Écrire et tester le plan de réaction",
+      "en": "Write and test the response plan"
+    },
+    "detail": {
+      "fr": "Qui prévenir, quoi documenter, comment demander la suppression au fournisseur, et les délais légaux de notification applicables. Le tester une fois par an.",
+      "en": "Who to alert, what to document, how to request deletion from the provider, and the applicable legal notification deadlines. Test it yearly."
+    }
+  },
+  "ACT-INVENTAIRE": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Dresser l'inventaire des usages IA",
+      "en": "Build the AI use inventory"
+    },
+    "detail": {
+      "fr": "Pour chaque usage : tâche, outil, données, responsable, budget. C'est la liste des molécules.",
+      "en": "For each use: task, tool, data, owner, budget. This is the list of molecules."
+    }
+  },
+  "ACT-MINIMISATION": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Retirer les données personnelles avant envoi",
+      "en": "Strip personal data before sending"
+    },
+    "detail": {
+      "fr": "Remplacer noms, adresses et identifiants par des repères neutres avant d'envoyer à l'IA, et les remettre ensuite si nécessaire.",
+      "en": "Replace names, addresses and identifiers with neutral placeholders before sending to the AI, and restore them afterwards if needed."
+    }
+  },
+  "ACT-DONNEES-SENSIBLES": {
+    "effort": "fort",
+    "titre": {
+      "fr": "Sortir les données sensibles des IA externes",
+      "en": "Remove sensitive data from external AI"
+    },
+    "detail": {
+      "fr": "Les données sensibles ne vont que vers un modèle interne, ou pas d'IA. Faire vérifier le fondement juridique par un spécialiste.",
+      "en": "Sensitive data goes only to an in-house model, or no AI. Have the legal basis checked by a specialist."
+    }
+  },
+  "ACT-CONTRATS": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Signer les contrats de traitement des données",
+      "en": "Sign data processing agreements"
+    },
+    "detail": {
+      "fr": "Pour chaque outil qui traite des données personnelles : offre entreprise et contrat qui précise usages, sécurité, localisation, sous-traitants et suppression.",
+      "en": "For each tool processing personal data: business plan and a contract covering use, security, location, sub-processors and deletion."
+    }
+  },
+  "ACT-LOCALISATION": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Connaître le pays de traitement",
+      "en": "Know where data is processed"
+    },
+    "detail": {
+      "fr": "Relever pour chaque fournisseur le pays d'hébergement et de traitement, et le fondement des transferts éventuels.",
+      "en": "Record each provider's hosting and processing country, and the basis for any transfers."
+    }
+  },
+  "ACT-INFORMATION": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Informer les personnes concernées",
+      "en": "Inform the people concerned"
+    },
+    "detail": {
+      "fr": "Mettre à jour les mentions d'information (clients, salariés, candidats) pour indiquer l'usage d'IA et ses finalités.",
+      "en": "Update privacy notices (customers, staff, applicants) to mention AI use and purposes."
+    }
+  },
+  "ACT-DECISION-HUMAINE": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Remettre un humain dans la décision",
+      "en": "Put a person back in the decision"
+    },
+    "detail": {
+      "fr": "Toute décision qui affecte une personne est prise par un humain qui peut s'écarter de la proposition de l'IA, avec une voie de recours.",
+      "en": "Any decision affecting a person is made by someone who can depart from the AI's proposal, with a way to appeal."
+    }
+  },
+  "ACT-CONSERVATION": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Fixer les durées de conservation",
+      "en": "Set retention periods"
+    },
+    "detail": {
+      "fr": "Choisir une durée pour les conversations, l'appliquer chez soi et dans les réglages des fournisseurs.",
+      "en": "Choose a retention period for conversations and apply it in-house and in provider settings."
+    }
+  },
+  "ACT-RESPONSABLES": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Nommer un responsable par usage",
+      "en": "Name an owner per use"
+    },
+    "detail": {
+      "fr": "Une personne répond de chaque molécule : données, budget, résultats, incidents.",
+      "en": "One person answers for each molecule: data, budget, results, incidents."
+    }
+  },
+  "ACT-FORMATION": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Former les utilisateurs aux risques",
+      "en": "Train users on the risks"
+    },
+    "detail": {
+      "fr": "Une heure suffit pour commencer : couleurs des données, comptes pro, réglages, règle des trois éléments.",
+      "en": "One hour is enough to start: data colours, work accounts, settings, the three-element rule."
+    }
+  },
+  "ACT-CHARTE": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Diffuser une charte d'usage de l'IA",
+      "en": "Share an AI acceptable-use policy"
+    },
+    "detail": {
+      "fr": "Deux pages : outils autorisés, données autorisées, contrôles obligatoires, à qui signaler un problème.",
+      "en": "Two pages: allowed tools, allowed data, mandatory checks, who to report problems to."
+    }
+  },
+  "ACT-LIMITES-ECRITES": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Écrire les limites de chaque usage",
+      "en": "Write each use's limits"
+    },
+    "detail": {
+      "fr": "Pour chaque molécule : ce qu'elle fait seule, ce qui exige un humain, ce qu'elle ne fait jamais.",
+      "en": "For each molecule: what it does alone, what needs a person, what it never does."
+    }
+  },
+  "ACT-REGLES-METIER": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Donner les règles métier aux IA",
+      "en": "Give business rules to the AI"
+    },
+    "detail": {
+      "fr": "Rassembler processus, critères d'acceptation et erreurs connues, et les fournir à chaque molécule.",
+      "en": "Collect processes, acceptance criteria and known errors, and give them to each molecule."
+    }
+  },
+  "ACT-POINT-CONTROLE": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Placer un point de contrôle humain",
+      "en": "Add a human checkpoint"
+    },
+    "detail": {
+      "fr": "Avant toute sortie vers l'extérieur, une personne vérifie le résultat selon des règles simples et écrites.",
+      "en": "Before anything goes outside, a person checks the output against simple written rules."
+    }
+  },
+  "ACT-TAUX-REPRISE": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Mesurer le taux de reprise",
+      "en": "Measure the rework rate"
+    },
+    "detail": {
+      "fr": "Compter les résultats corrigés ou refaits. Une molécule qui reste au-dessus du seuil après deux cycles est arrêtée ou remplacée.",
+      "en": "Count corrected or redone outputs. A molecule still above the threshold after two cycles is stopped or replaced."
+    }
+  },
+  "ACT-PORTABILITE": {
+    "effort": "fort",
+    "titre": {
+      "fr": "Rendre les usages indépendants du modèle",
+      "en": "Make uses model-independent"
+    },
+    "detail": {
+      "fr": "Placer une couche entre vos usages et les modèles, pour pouvoir changer de modèle sans tout reconstruire.",
+      "en": "Put a layer between your uses and the models so you can switch models without rebuilding."
+    }
+  },
+  "ACT-REPLI": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Prévoir une solution de repli",
+      "en": "Plan a fallback"
+    },
+    "detail": {
+      "fr": "Pour chaque usage critique : un autre fournisseur ou un modèle interne testé, et une procédure manuelle.",
+      "en": "For each critical use: another tested provider or in-house model, and a manual procedure."
+    }
+  },
+  "ACT-VEILLE-FOURNISSEURS": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Suivre conditions et tarifs",
+      "en": "Track terms and prices"
+    },
+    "detail": {
+      "fr": "Un rappel trimestriel pour relire les conditions et tarifs de chaque fournisseur.",
+      "en": "A quarterly reminder to reread each provider's terms and prices."
+    }
+  },
+  "ACT-PLAFONDS": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Fixer un plafond par usage",
+      "en": "Set a cap per use"
+    },
+    "detail": {
+      "fr": "Un plafond de dépense par usage et par mois, avec alerte avant dépassement.",
+      "en": "A spending cap per use and per month, with an alert before it is exceeded."
+    }
+  },
+  "ACT-COUT-RESULTAT": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Mesurer le coût par résultat",
+      "en": "Measure cost per result"
+    },
+    "detail": {
+      "fr": "Diviser la dépense de chaque usage par le nombre de résultats réellement utilisés, et non par le nombre d'appels.",
+      "en": "Divide each use's spend by the number of results actually used, not by the number of calls."
+    }
+  },
+  "ACT-ABONNEMENTS": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Recenser les abonnements IA",
+      "en": "List AI subscriptions"
+    },
+    "detail": {
+      "fr": "Relever les abonnements payés, y compris ceux remboursés en notes de frais.",
+      "en": "List paid subscriptions, including those claimed as expenses."
+    }
+  },
+  "ACT-CONDITIONS-PROPRIETE": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Lire les clauses de propriété",
+      "en": "Read the ownership clauses"
+    },
+    "detail": {
+      "fr": "Relever pour chaque fournisseur qui détient les droits sur les résultats et ce qu'il peut faire de vos contenus. Garder la trace de ce qui a été fourni et produit.",
+      "en": "Record for each provider who holds rights to the output and what it may do with your content. Keep a record of what was provided and produced."
+    }
+  },
+  "ACT-SECRETS": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Protéger les secrets d'affaires",
+      "en": "Protect trade secrets"
+    },
+    "detail": {
+      "fr": "Identifier les informations secrètes, interdire leur saisie dans une IA externe, et documenter ces mesures : c'est ce qui permet de les défendre.",
+      "en": "Identify secret information, ban it from external AI, and document these measures: that is what makes them defensible."
+    }
+  },
+  "ACT-DROITS-TIERS": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Vérifier les droits sur les contenus fournis",
+      "en": "Check rights on content provided"
+    },
+    "detail": {
+      "fr": "Ne fournir à l'IA que des contenus que vous avez le droit d'utiliser ainsi.",
+      "en": "Only give the AI content you have the right to use that way."
+    }
+  },
+  "ACT-ROUGE-LOCAL": {
+    "effort": "fort",
+    "titre": {
+      "fr": "Ramener les données rouges en interne",
+      "en": "Bring red data in-house"
+    },
+    "detail": {
+      "fr": "Les données sensibles ne quittent pas l'organisation : modèle interne, ou pas d'IA pour cet usage.",
+      "en": "Sensitive data does not leave the organisation: in-house model, or no AI for this use."
+    }
+  },
+  "ACT-SECRETS-CONFIG": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Retirer les secrets en clair et les renouveler",
+      "en": "Remove plain-text secrets and rotate them"
+    },
+    "detail": {
+      "fr": "Déplacer les clés et jetons vers le trousseau du système ou un gestionnaire de secrets, puis les renouveler : une clé restée en clair, ou collée dans une conversation, doit être considérée comme compromise.",
+      "en": "Move keys and tokens to the system keychain or a secrets manager, then rotate them: a key left in plain text, or pasted into a conversation, must be treated as compromised."
+    }
+  },
+  "ACT-EPINGLER": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Figer la version des outils d'agents",
+      "en": "Pin agent tool versions"
+    },
+    "detail": {
+      "fr": "Indiquer une version précise pour chaque outil lancé par un agent (par exemple paquet@1.4.2), et ne la changer qu'après vérification.",
+      "en": "Specify an exact version for each tool an agent launches (for example package@1.4.2), and change it only after review."
+    }
+  },
+  "ACT-OFFRE-ENTREPRISE": {
+    "effort": "moyen",
+    "titre": {
+      "fr": "Passer cet usage sur une offre entreprise",
+      "en": "Move this use to a business plan"
+    },
+    "detail": {
+      "fr": "Offre avec contrat de traitement des données, entraînement désactivé et localisation connue, ou retrait des données personnelles.",
+      "en": "Plan with a data processing agreement, training off and known location, or remove the personal data."
+    }
+  },
+  "ACT-RESTREINDRE-ACCES": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Limiter l'accès de l'IA aux seuls dossiers nécessaires",
+      "en": "Limit AI access to the folders it needs"
+    },
+    "detail": {
+      "fr": "Une IA ne lit que le dossier de sa tâche, jamais tout le disque ni tout le dossier personnel.",
+      "en": "An AI reads only its task's folder, never the whole disk or home folder."
+    }
+  },
+  "ACT-VALIDATION-AGENT": {
+    "effort": "faible",
+    "titre": {
+      "fr": "Rétablir la validation humaine des agents",
+      "en": "Restore human approval for agents"
+    },
+    "detail": {
+      "fr": "Un agent demande avant d'exécuter une commande ou de modifier un fichier, sauf dans un environnement isolé et jetable.",
+      "en": "An agent asks before running a command or changing a file, except in an isolated, disposable environment."
+    }
+  }
 }

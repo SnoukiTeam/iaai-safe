@@ -1,5 +1,5 @@
 {
-  "_lisez_moi": "Liste fermée et publique de tout ce que le collecteur du poste peut regarder. Rien d'autre n'est lu. {HOME}, {APPDATA} et {LOCALAPPDATA} sont remplacés par les dossiers de l'utilisateur. Les applications ne sont que constatées (présence), jamais ouvertes. Dans les fichiers de configuration, seuls sont extraits : le nom des serveurs MCP, leur type, le nom de la commande et le NOM des variables d'environnement (jamais leur valeur).",
+  "_lisez_moi": "Liste fermée et publique de tout ce que le collecteur du poste peut regarder. Rien d'autre n'est lu. {HOME}, {APPDATA} et {LOCALAPPDATA} sont remplacés par les dossiers de l'utilisateur. Les applications ne sont que constatées (présence), jamais ouvertes. Dans les fichiers de configuration, seuls sont extraits : le nom des serveurs MCP, leur type, le nom de la commande et le NOM des variables d'environnement (jamais leur valeur). Pour les serveurs d'accès aux fichiers, les dossiers autorisés sont restitués (avec ~ pour le dossier personnel) afin de mesurer la portée de l'accès. Dans les réglages d'agents, seules les valeurs listées dans « reglages_agents » sont extraites. Le nom de l'ordinateur est noté pour l'en-tête du rapport local.",
   "applications": [
     {
       "id": "chatgpt",
@@ -148,7 +148,8 @@
       ],
       "linux": [
         "{HOME}/.config/Claude/claude_desktop_config.json"
-      ]
+      ],
+      "application": "claude"
     },
     {
       "id": "claude-code",
@@ -167,7 +168,8 @@
       "cle": "mcpServers",
       "tous": [
         "{HOME}/.cursor/mcp.json"
-      ]
+      ],
+      "application": "cursor"
     },
     {
       "id": "windsurf",
@@ -176,7 +178,8 @@
       "cle": "mcpServers",
       "tous": [
         "{HOME}/.codeium/windsurf/mcp_config.json"
-      ]
+      ],
+      "application": "windsurf"
     },
     {
       "id": "vscode",
@@ -330,6 +333,24 @@
       "twilio",
       "webhook",
       "whatsapp"
+    ],
+    "execution": [
+      "applescript",
+      "automation",
+      "bash",
+      "cmd",
+      "command",
+      "commander",
+      "computer",
+      "desktop-commander",
+      "exec",
+      "powershell",
+      "process",
+      "run",
+      "shell",
+      "ssh",
+      "terminal",
+      "zsh"
     ]
   },
   "lanceurs": [
@@ -369,5 +390,36 @@
     "macos": [
       "{HOME}/Library/Preferences/.GlobalPreferences.plist"
     ]
-  }
+  },
+  "serveurs_fichiers": [
+    "filesystem",
+    "files",
+    "fs",
+    "fichiers",
+    "fichier",
+    "desktop-commander",
+    "commander",
+    "obsidian",
+    "documents"
+  ],
+  "reglages_agents": [
+    {
+      "id": "claude-code-reglages",
+      "outil": "Claude Code",
+      "format": "json",
+      "tous": [
+        "{HOME}/.claude/settings.json"
+      ],
+      "_extrait": "permissions.defaultMode et présence d'une autorisation générale Bash dans permissions.allow"
+    },
+    {
+      "id": "codex-reglages",
+      "outil": "Codex CLI",
+      "format": "toml",
+      "tous": [
+        "{HOME}/.codex/config.toml"
+      ],
+      "_extrait": "approval_policy et sandbox_mode (valeurs connues seulement)"
+    }
+  ]
 }

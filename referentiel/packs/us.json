@@ -1,0 +1,387 @@
+{
+  "id": "us",
+  "libelle": {
+    "fr": "États-Unis",
+    "en": "United States"
+  },
+  "libelle_analyse": {
+    "fr": "Analyse vie privée et IA (droit fédéral et des États)",
+    "en": "Privacy and AI analysis (federal and state law)"
+  },
+  "avertissement": {
+    "fr": "Projet de travail, non relu par un juriste du territoire. Ces questions repèrent des obligations probables ; elles ne remplacent pas un conseil juridique et n'entrent pas dans le score.",
+    "en": "Working draft, not reviewed by a local lawyer. These questions flag likely obligations; they are not legal advice and do not count towards the score."
+  },
+  "questions": [
+    {
+      "id": "US-01",
+      "reference": "FTC Act, section 5",
+      "texte": {
+        "fr": "Ce que vous dites publiquement de votre usage de l'IA et des données (politique de confidentialité, site, contrats) correspond-il à la réalité ?",
+        "en": "Does what you say publicly about your use of AI and data (privacy policy, website, contracts) match reality?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "partiel",
+          "gravite": "orange",
+          "texte": {
+            "fr": "En partie",
+            "en": "Partly"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Comparer la politique de confidentialité avec les usages IA réels et la corriger.",
+        "en": "Compare the privacy policy with actual AI uses and correct it."
+      },
+      "danger": {
+        "fr": "Une promesse non tenue sur les données ou l'IA est une pratique trompeuse : la FTC peut imposer des mesures correctives, parfois jusqu'à la suppression des données et des modèles entraînés avec elles.",
+        "en": "A broken promise about data or AI is a deceptive practice: the FTC can impose remedies, sometimes including deletion of the data and of models trained on it."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
+        "en": "The review found personal data given to an AI service."
+      }
+    },
+    {
+      "id": "US-02",
+      "reference": "California CCPA/CPRA et lois des États sur la vie privée",
+      "texte": {
+        "fr": "Si vous traitez des données de résidents de Californie ou d'autres États dotés d'une loi sur la vie privée, vos fournisseurs d'IA sont-ils liés par un contrat de prestataire (service provider) ?",
+        "en": "If you process data of residents of California or other states with a privacy law, are your AI providers bound by a service provider contract?"
+      },
+      "reponses": [
+        {
+          "code": "pas-concerne",
+          "gravite": "na",
+          "texte": {
+            "fr": "Pas concerné",
+            "en": "Not applicable"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "partiel",
+          "gravite": "orange",
+          "texte": {
+            "fr": "En partie",
+            "en": "Partly"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Signer avec chaque fournisseur un contrat qui limite l'usage des données à votre service.",
+        "en": "Sign with each provider a contract limiting data use to your service."
+      },
+      "danger": {
+        "fr": "Sans contrat, transmettre des données à un fournisseur d'IA peut être traité comme une vente ou un partage, avec obligation d'opposition ; amendes administratives d'environ 2 500 $ par violation, 7 500 $ si intentionnelle, montants révisés périodiquement (Californie).",
+        "en": "Without a contract, sending data to an AI provider may be treated as a sale or share, triggering opt-out duties; administrative fines of about $2,500 per violation, $7,500 if intentional, amounts adjusted periodically (California)."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_personnelles",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_distants",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
+        "en": "Personal data or remote tools go through an AI provider."
+      }
+    },
+    {
+      "id": "US-03",
+      "reference": "Lois sur les décisions automatisées en emploi (ex. New York City Local Law 144)",
+      "texte": {
+        "fr": "Utilisez-vous l'IA pour trier des candidats ou évaluer des salariés ?",
+        "en": "Do you use AI to screen applicants or evaluate employees?"
+      },
+      "reponses": [
+        {
+          "code": "non",
+          "gravite": "na",
+          "texte": {
+            "fr": "Non",
+            "en": "No"
+          }
+        },
+        {
+          "code": "oui-audite",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui, avec audit et information",
+            "en": "Yes, with audit and notice"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Oui, sans audit ni information",
+            "en": "Yes, without audit or notice"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Faire réaliser un audit de biais si la loi locale l'exige, et informer les candidats.",
+        "en": "Have a bias audit performed where local law requires it, and inform applicants."
+      },
+      "danger": {
+        "fr": "Plusieurs villes et États encadrent ces outils : audit de biais, information préalable, droit à une alternative ; à New York, amendes par jour de non-conformité. Risque de discrimination au sens du droit fédéral (Title VII).",
+        "en": "Several cities and states regulate these tools: bias audit, prior notice, right to an alternative; in New York City, fines per day of non-compliance. Discrimination risk under federal law (Title VII)."
+      }
+    },
+    {
+      "id": "US-04",
+      "reference": "HIPAA (Privacy et Security Rules)",
+      "texte": {
+        "fr": "Si vous traitez des données de santé en tant que professionnel de santé ou prestataire, chaque fournisseur d'IA a-t-il signé un Business Associate Agreement ?",
+        "en": "If you handle health data as a covered entity or business associate, has every AI provider signed a Business Associate Agreement?"
+      },
+      "reponses": [
+        {
+          "code": "pas-concerne",
+          "gravite": "na",
+          "texte": {
+            "fr": "Pas concerné",
+            "en": "Not applicable"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Obtenir un BAA ou cesser d'utiliser ce fournisseur pour des données de santé.",
+        "en": "Obtain a BAA or stop using that provider for health data."
+      },
+      "danger": {
+        "fr": "Des données de santé envoyées à une IA sans BAA constituent une divulgation non autorisée : sanctions civiles de l'OCR par violation, et notification de violation possible.",
+        "en": "Health data sent to an AI without a BAA is an unauthorised disclosure: OCR civil penalties per violation, and breach notification may be required."
+      },
+      "declenche_si": {
+        "champ": "export_conv_sensibles",
+        "min": 1
+      },
+      "motif": {
+        "fr": "Des données sensibles (santé, RH, bancaires, identifiants) ont été confiées à l'IA.",
+        "en": "Sensitive data (health, HR, banking, IDs) was given to AI."
+      }
+    },
+    {
+      "id": "US-05",
+      "reference": "Lois des 50 États sur la notification des violations",
+      "texte": {
+        "fr": "Savez-vous quoi faire si des données personnelles ont fuité par une IA (qui notifier, dans quels délais, selon les États) ?",
+        "en": "Do you know what to do if personal data leaked through AI (who to notify, by when, depending on the state)?"
+      },
+      "reponses": [
+        {
+          "code": "procedure",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui, procédure écrite",
+            "en": "Yes, written procedure"
+          }
+        },
+        {
+          "code": "connu",
+          "gravite": "orange",
+          "texte": {
+            "fr": "Oui, sans procédure",
+            "en": "Yes, no procedure"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Intégrer les fuites par IA à la procédure de réponse aux incidents, avec les délais des États concernés.",
+        "en": "Add AI leaks to the incident response procedure, with the deadlines of the states concerned."
+      },
+      "danger": {
+        "fr": "Chaque État impose ses propres délais et destinataires ; une notification tardive ou absente ajoute des sanctions et des actions en justice.",
+        "en": "Each state sets its own deadlines and recipients; late or missing notice adds penalties and lawsuits."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_sensibles",
+            "min": 1
+          },
+          {
+            "champ": "nb_serveurs_secrets",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des données sensibles ou des accès ont pu être exposés.",
+        "en": "Sensitive data or access may have been exposed."
+      }
+    },
+    {
+      "id": "US-06",
+      "reference": "GLBA, Safeguards Rule (16 CFR 314)",
+      "texte": {
+        "fr": "Si vous êtes un établissement financier au sens du GLBA, vos fournisseurs d'IA sont-ils sélectionnés et surveillés dans votre programme de sécurité ?",
+        "en": "If you are a financial institution under GLBA, are your AI providers selected and overseen within your security program?"
+      },
+      "reponses": [
+        {
+          "code": "pas-concerne",
+          "gravite": "na",
+          "texte": {
+            "fr": "Pas concerné",
+            "en": "Not applicable"
+          }
+        },
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "rouge",
+          "texte": {
+            "fr": "Non, ou je ne sais pas",
+            "en": "No, or I don't know"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Ajouter les fournisseurs d'IA à la supervision des prestataires du programme de sécurité.",
+        "en": "Add AI providers to the service provider oversight of the security program."
+      },
+      "danger": {
+        "fr": "La règle impose de superviser les prestataires qui accèdent aux données clients ; la FTC peut agir en cas de manquement.",
+        "en": "The rule requires overseeing service providers that access customer data; the FTC can act on failures."
+      }
+    },
+    {
+      "id": "US-07",
+      "reference": "Defend Trade Secrets Act (18 U.S.C. § 1836)",
+      "texte": {
+        "fr": "Les mesures pour garder vos secrets d'affaires hors des IA externes sont-elles documentées ?",
+        "en": "Are the measures keeping your trade secrets out of external AI documented?"
+      },
+      "reponses": [
+        {
+          "code": "oui",
+          "gravite": "vert",
+          "texte": {
+            "fr": "Oui",
+            "en": "Yes"
+          }
+        },
+        {
+          "code": "non",
+          "gravite": "orange",
+          "texte": {
+            "fr": "Non",
+            "en": "No"
+          }
+        }
+      ],
+      "action": {
+        "fr": "Documenter les mesures raisonnables de protection.",
+        "en": "Document the reasonable protection measures."
+      },
+      "danger": {
+        "fr": "Un secret n'est protégé que si des « mesures raisonnables » ont été prises : sans elles, impossible d'agir contre son utilisation par d'autres.",
+        "en": "A secret is protected only if 'reasonable measures' were taken: without them you cannot act against its use by others."
+      },
+      "declenche_si": {
+        "un_de": [
+          {
+            "champ": "export_conv_clients",
+            "min": 1
+          },
+          {
+            "champ": "export_conv_secrets",
+            "min": 1
+          }
+        ]
+      },
+      "motif": {
+        "fr": "Des noms de clients ou des secrets ont été confiés à l'IA.",
+        "en": "Client names or secrets were given to AI."
+      }
+    }
+  ]
+}
