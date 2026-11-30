@@ -24,6 +24,12 @@ Examiner les postes des salariés est un moyen de contrôle, même sans lire leu
 
 Vérifiez l'intégrité des fichiers avec `EMPREINTES.txt` (`shasum -a 256 <fichier>`), et ajoutez si besoin leurs empreintes à la liste d'autorisation de votre EDR.
 
+### Essayer d'abord sur votre propre poste
+
+Le dossier `collecteur/` contient aussi des **lanceurs à double-cliquer** : `Lancer la revue - Mac.command`, `Lancer la revue - Windows.cmd`, `lancer-revue-linux.sh`. Chacun ouvre une invite dans le bon dossier, montre ce qui sera regardé, demande l'accord, puis écrit `inventaire.json` à côté. Utile pour l'équipe informatique avant la campagne, ou pour un collaborateur qui veut faire la revue lui-même.
+
+Pour le parc entier, on ne double-clique pas : c'est votre outil de déploiement qui lance le script, sans fenêtre, comme décrit au point 3.
+
 ## 2. La clé de parc
 
 Une clé secrète, propre à l'entreprise, sert à pseudonymiser les postes : chaque fichier s'appelle `inventaire-P-xxxxxxxxxxxx.json`, sans nom de machine ni de personne.
