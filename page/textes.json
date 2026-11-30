@@ -337,8 +337,8 @@
     "comparer": "Comparer avec une revue précédente",
     "comparer_aide": "Choisissez le fichier enregistré lors d'une revue antérieure (bouton « Enregistrer le diagnostic »).",
     "comparer_erreur": "Ce fichier ne contient pas de résultat de revue.",
-    "carte_poste_titre": "Carte moléculaire du poste",
-    "carte_poste_aide": "Chaque atome est une IA du poste, coloré selon la décision (vert : garder, orange : réduire, rouge : arrêter). Les petits électrons montrent ce qu'elle peut faire ; un anneau en pointillé signale les trois éléments d'une fuite réunis.",
+    "carte_poste_titre": "Carte des accès : quelle IA peut atteindre quoi",
+    "carte_poste_aide": "À gauche, chaque IA de ce poste et la décision proposée. À droite, ce qu'elle peut atteindre. Un lien rouge signale un accès dangereux.",
     "capacites": {
       "fichiers": "fichiers",
       "commandes": "commandes",
@@ -350,7 +350,33 @@
       "evolution_corriges": "Corrigé",
       "evolution_nouveaux": "Nouveau",
       "evolution_persistants": "Toujours là"
-    }
+    },
+    "carte_col_ia": "IA sur ce poste",
+    "carte_col_acces": "Ce qu'elle peut atteindre",
+    "carte_ressources": {
+      "disque": "Tout le disque",
+      "dossier-personnel": "Tout votre dossier personnel",
+      "dossiers": "Des dossiers précis",
+      "dossier-de-travail": "Le dossier où elle est lancée",
+      "lecture-dossier": "Lecture du dossier de lancement",
+      "ce-que-vous-donnez": "Ce que vous lui donnez",
+      "donnees": "Données connectées (mails, outils)",
+      "exterieur": "Contenu extérieur (web, mails)",
+      "envoi": "Envoi vers l'extérieur",
+      "commandes": "Commandes sur le poste",
+      "aucun": "Rien en dehors du poste"
+    },
+    "decision_courte": {
+      "garder": "Garder",
+      "reduire": "Réduire",
+      "arreter": "Arrêter"
+    },
+    "phrase_atteint": "Peut atteindre : {liste}.",
+    "phrase_validation": "Validation humaine : {v}.",
+    "rien_a_signaler": "Rien à signaler",
+    "legende_rouge": "accès dangereux",
+    "legende_orange": "à surveiller",
+    "legende_gris": "accès limité"
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -690,8 +716,8 @@
     "comparer": "Compare with a previous review",
     "comparer_aide": "Choose the file saved during an earlier review ('Save the diagnostic' button).",
     "comparer_erreur": "This file does not contain a review result.",
-    "carte_poste_titre": "Molecular map of the computer",
-    "carte_poste_aide": "Each atom is an AI on the computer, coloured by decision (green: keep, amber: reduce, red: stop). Small electrons show what it can do; a dashed ring flags the three elements of a leak combined.",
+    "carte_poste_titre": "Access map: which AI can reach what",
+    "carte_poste_aide": "On the left, each AI on this computer and the proposed decision. On the right, what it can reach. A red link flags dangerous access.",
     "capacites": {
       "fichiers": "files",
       "commandes": "commands",
@@ -703,6 +729,32 @@
       "evolution_corriges": "Fixed",
       "evolution_nouveaux": "New",
       "evolution_persistants": "Still there"
-    }
+    },
+    "carte_col_ia": "AI on this computer",
+    "carte_col_acces": "What it can reach",
+    "carte_ressources": {
+      "disque": "The whole disk",
+      "dossier-personnel": "Your entire home folder",
+      "dossiers": "Specific folders",
+      "dossier-de-travail": "The folder it runs in",
+      "lecture-dossier": "Read-only, folder it runs in",
+      "ce-que-vous-donnez": "What you give it",
+      "donnees": "Connected data (email, tools)",
+      "exterieur": "Outside content (web, email)",
+      "envoi": "Sending outside",
+      "commandes": "Commands on the computer",
+      "aucun": "Nothing outside the computer"
+    },
+    "decision_courte": {
+      "garder": "Keep",
+      "reduire": "Reduce",
+      "arreter": "Stop"
+    },
+    "phrase_atteint": "Can reach: {liste}.",
+    "phrase_validation": "Human approval: {v}.",
+    "rien_a_signaler": "Nothing to report",
+    "legende_rouge": "dangerous access",
+    "legende_orange": "to watch",
+    "legende_gris": "limited access"
   }
 }

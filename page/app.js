@@ -491,8 +491,9 @@
     return bloc;
   }
 
-  // Carte moléculaire du poste : une IA = un atome, coloré selon la décision ;
-  // les électrons montrent ses capacités ; anneau pointillé = trois éléments d'une fuite.
+  // Carte « qui peut atteindre quoi » : chaque IA à gauche (nom et décision écrits),
+  // ce qu'elle peut atteindre à droite (en clair), liens colorés selon le danger.
+  var RESSOURCES = ['disque', 'dossier-personnel', 'dossiers', 'dossier-de-travail', 'lecture-dossier', 'ce-que-vous-donnez', 'donnees', 'exterieur', 'envoi', 'commandes', 'aucun'];
   function carteMoleculairePoste(r) {
     var NS = 'http://www.w3.org/2000/svg';
     var s = function (tag, attrs, texte) {
@@ -502,47 +503,74 @@
       return el;
     };
     var mols = r.automatique.molecules || [];
+    if (!mols.length) return null;
     var acces = {};
     (r.automatique.acces || []).forEach(function (a) { acces[a.outil] = a; });
-    var noeuds = mols.map(function (m) {
-      return { nom: m.outil, couleur: m.decision === 'arreter' ? 'rouge' : m.decision === 'reduire' ? 'orange' : 'vert', a: acces[m.outil] || {} };
+    // Liens IA -> ressource, avec leur niveau : rouge (dangereux), orange (à surveiller), gris (limité).
+    var liens = [];
+    mols.forEach(function (m) {
+      var a = acces[m.outil] || {};
+      var ajoute = function (res, niveau) { liens.push({ outil: m.outil, res: res, niveau: niveau }); };
+      if (a.fichiers) ajoute(a.fichiers, a.fichiers === 'disque' || a.fichiers === 'dossier-personnel' ? 'rouge' : a.fichiers === 'ce-que-vous-donnez' ? 'orange' : 'gris');
+      if ((a.donnees || []).length) ajoute('donnees', 'orange');
+      if (a.exterieur) ajoute('exterieur', a.troisElements ? 'rouge' : 'orange');
+      if (a.envoi) ajoute('envoi', a.troisElements ? 'rouge' : 'orange');
+      if (a.commandes) ajoute('commandes', a.validation === 'jamais' ? 'rouge' : 'gris');
     });
-    if (r.automatique.export) {
-      var f = r.automatique.faits;
-      noeuds.push({ nom: t('conversations_noeud'), couleur: (f.export_conv_sensibles || f.export_conv_secrets || f.export_conv_personnelles) ? 'rouge' : 'vert', a: {} });
-    }
-    if (!noeuds.length) return null;
-    var W = 680, H = 460, cx = W / 2, cy = H / 2, R = 150;
-    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': 'cp-t cp-d', 'class': 'carte-svg' });
+    var presentes = RESSOURCES.filter(function (res) { return liens.some(function (l) { return l.res === res; }); });
+    var lib = t('carte_ressources');
+    var W = 760, ligne = 64, haut = 50;
+    var H = haut + Math.max(mols.length, presentes.length) * ligne + 10;
+    var yIA = function (i) { return haut + i * ligne + (Math.max(mols.length, presentes.length) - mols.length) * ligne / 2 + 20; };
+    var yRes = function (i) { return haut + i * ligne + (Math.max(mols.length, presentes.length) - presentes.length) * ligne / 2 + 20; };
+    var xIA = 170, xRes = 480;
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': 'cp-t cp-d', 'class': 'carte-svg carte-acces' });
     svg.appendChild(s('title', { id: 'cp-t' }, t('carte_poste_titre')));
-    svg.appendChild(s('desc', { id: 'cp-d' }, noeuds.map(function (n) { return n.nom + ' : ' + t('gravite_titre')[n.couleur]; }).join(' ; ')));
-    var caps = ['fichiers', 'commandes', 'exterieur', 'envoi'];
-    noeuds.forEach(function (n, i) {
-      var ang = -Math.PI / 2 + (2 * Math.PI * i) / noeuds.length;
-      var x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
-      svg.appendChild(s('line', { x1: cx, y1: cy, x2: x, y2: y, 'class': 'liaison ' + n.couleur }));
-      if (n.a.troisElements) svg.appendChild(s('circle', { cx: x, cy: y, r: 40, 'class': 'anneau' }));
-      var actives = caps.filter(function (c) {
-        if (c === 'fichiers') return ['dossier-de-travail', 'lecture-dossier', 'dossiers', 'dossier-personnel', 'disque'].indexOf(n.a.fichiers) !== -1;
-        return n.a[c] === true;
-      });
-      actives.forEach(function (c, k) {
-        var a2 = ang + Math.PI / 2 + (k - (actives.length - 1) / 2) * 0.55;
-        var ex = x + 34 * Math.cos(a2), ey = y + 34 * Math.sin(a2);
-        var grand = c === 'fichiers' && (n.a.fichiers === 'disque' || n.a.fichiers === 'dossier-personnel');
-        var e = s('circle', { cx: ex, cy: ey, r: grand ? 9 : 6, 'class': 'electron cap-' + c + (grand ? ' electron-alerte' : '') });
-        e.appendChild(s('title', null, t('capacites')[c]));
-        svg.appendChild(e);
-      });
-      svg.appendChild(s('circle', { cx: x, cy: y, r: 26, 'class': 'atome ' + n.couleur }));
-      var nom = n.nom.length > 20 ? n.nom.slice(0, 19) + '…' : n.nom;
-      var dessous = Math.sin(ang) < -0.3 ? -46 : 56;
-      svg.appendChild(s('text', { x: x, y: y + dessous, 'text-anchor': 'middle', 'class': 'etiquette' }, nom));
+    svg.appendChild(s('desc', { id: 'cp-d' }, liens.map(function (l) { return l.outil + ' → ' + lib[l.res]; }).join(' ; ')));
+    svg.appendChild(s('text', { x: xIA, y: 24, 'text-anchor': 'middle', 'class': 'entete-colonne' }, t('carte_col_ia')));
+    svg.appendChild(s('text', { x: xRes + 120, y: 24, 'text-anchor': 'middle', 'class': 'entete-colonne' }, t('carte_col_acces')));
+    // liens d'abord (sous les nœuds)
+    liens.forEach(function (l) {
+      var y1 = yIA(mols.map(function (m) { return m.outil; }).indexOf(l.outil));
+      var y2 = yRes(presentes.indexOf(l.res));
+      var p = s('path', { d: 'M' + (xIA + 24) + ',' + y1 + ' C' + (xIA + 160) + ',' + y1 + ' ' + (xRes - 140) + ',' + y2 + ' ' + xRes + ',' + y2, 'class': 'lien-acces ' + l.niveau });
+      p.appendChild(s('title', null, l.outil + ' → ' + lib[l.res]));
+      svg.appendChild(p);
     });
-    svg.appendChild(s('circle', { cx: cx, cy: cy, r: 40, 'class': 'noyau' }));
-    svg.appendChild(s('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'class': 'etiquette-noyau' }, t('organisation')));
-    return h('div', { classe: 'carte-poste' }, [h('h3', { texte: t('carte_poste_titre') }), h('p', { classe: 'aide', texte: t('carte_poste_aide') }), svg,
-      h('p', { classe: 'legende-capacites' }, caps.map(function (c) { return h('span', { classe: 'legende-cap' }, [h('span', { classe: 'puce cap-' + c, 'aria-hidden': 'true' }), t('capacites')[c]]); }))]);
+    mols.forEach(function (m, i) {
+      var y = yIA(i);
+      var couleur = m.decision === 'arreter' ? 'rouge' : m.decision === 'reduire' ? 'orange' : 'vert';
+      var a = acces[m.outil] || {};
+      if (a.troisElements) svg.appendChild(s('circle', { cx: xIA, cy: y, r: 31, 'class': 'anneau' }));
+      svg.appendChild(s('circle', { cx: xIA, cy: y, r: 22, 'class': 'atome ' + couleur }));
+      svg.appendChild(s('text', { x: xIA - 34, y: y - 3, 'text-anchor': 'end', 'class': 'nom-ia' }, m.outil.length > 18 ? m.outil.slice(0, 17) + '…' : m.outil));
+      svg.appendChild(s('text', { x: xIA - 34, y: y + 15, 'text-anchor': 'end', 'class': 'decision-ia ' + couleur }, t('decision_courte')[m.decision]));
+    });
+    presentes.forEach(function (res, i) {
+      var y = yRes(i);
+      var danger = liens.some(function (l) { return l.res === res && l.niveau === 'rouge'; });
+      svg.appendChild(s('rect', { x: xRes, y: y - 18, width: 268, height: 36, rx: 8, 'class': 'boite-ressource' + (danger ? ' danger' : '') }));
+      svg.appendChild(s('text', { x: xRes + 12, y: y + 5, 'class': 'texte-ressource' }, lib[res]));
+    });
+    // Une phrase par IA, sous la carte.
+    var phrases = h('ul', { classe: 'phrases-ia' }, mols.map(function (m) {
+      var a = acces[m.outil] || {};
+      var atteint = liens.filter(function (l) { return l.outil === m.outil; }).map(function (l) { return lib[l.res].toLowerCase(); });
+      var pourquoi = m.raisons.length ? m.raisons.map(function (x) { return t('raisons')[x]; }).join(' ; ') : t('rien_a_signaler');
+      pourquoi = pourquoi.charAt(0).toUpperCase() + pourquoi.slice(1);
+      var validation = a.validation && a.validation !== 'sans-objet' ? ' ' + tf('phrase_validation', { v: (t('acces_validation')[a.validation] || '').toLowerCase() }) : '';
+      return h('li', null, [
+        h('strong', { texte: m.outil }), ' — ',
+        h('span', { classe: 'decision-texte ' + (m.decision === 'arreter' ? 'rouge' : m.decision === 'reduire' ? 'orange' : 'vert'), texte: t('decision')[m.decision] }),
+        '. ' + tf('phrase_atteint', { liste: atteint.join(', ') || '—' }) + validation + ' ' + pourquoi + '.'
+      ]);
+    }));
+    var legende = h('p', { classe: 'legende-capacites' }, [
+      h('span', { classe: 'legende-cap' }, [h('span', { classe: 'trait rouge', 'aria-hidden': 'true' }), t('legende_rouge')]),
+      h('span', { classe: 'legende-cap' }, [h('span', { classe: 'trait orange', 'aria-hidden': 'true' }), t('legende_orange')]),
+      h('span', { classe: 'legende-cap' }, [h('span', { classe: 'trait gris', 'aria-hidden': 'true' }), t('legende_gris')])
+    ]);
+    return h('div', { classe: 'carte-poste' }, [h('h3', { texte: t('carte_poste_titre') }), h('p', { classe: 'aide', texte: t('carte_poste_aide') }), svg, legende, phrases]);
   }
 
   function libelleCourt(id) {
