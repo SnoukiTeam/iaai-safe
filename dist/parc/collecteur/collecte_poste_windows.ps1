@@ -400,6 +400,7 @@ $noms = @{ '--sortie' = 'sortie'; '--parc' = 'parc'; '--cle-parc' = 'cle'; '--ho
 for ($i = 0; $i -lt $argv.Count; $i++) {
   $o = [string]$argv[$i]
   if ($o -ceq '--plan') { $a.plan = $true }
+  elseif ($o -ceq '--guide') { $a.guide = $true }
   elseif ($o -ceq '--identifiant-pour' -and $i + 2 -lt $argv.Count) { $a.idMachine = [string]$argv[$i + 1]; $a.idUtilisateur = [string]$argv[$i + 2]; $i += 2 }
   elseif ($noms.ContainsKey($o) -and $i + 1 -lt $argv.Count) { $a[$noms[$o]] = [string]$argv[$i + 1]; $i++ }
   else { [Console]::Error.WriteLine('Option inconnue : ' + $o); exit 2 }
@@ -414,6 +415,17 @@ $script:Perso = if ($a.ContainsKey('home')) { Normaliser $a.home } else { $env:U
 $sys = if ($a.ContainsKey('systeme')) { $a.systeme } else { 'windows' }
 $liste = Lire (Join-Path $PSScriptRoot 'chemins-poste.json') | ConvertFrom-Json
 if ($a.plan) { Write-Output (Plan $sys $liste); exit 0 }
+# Mode guidé (lanceur « Lancer la revue - Windows.cmd ») : montre ce qui sera regardé, demande
+# l'accord, écrit inventaire.json à côté du script, puis ouvre la page et le dossier.
+if ($a.ContainsKey('guide')) {
+  Write-Output 'REVUE LOCALE DES RISQUES DE L''IA — rien n''est envoyé, rien n''est modifié.'
+  Write-Output ''
+  Write-Output (Plan $sys $liste)
+  Write-Output ''
+  $rep = Read-Host 'Lancer la revue de ce poste ? (O/N)'
+  if ($rep -notmatch '^\s*[oOyY]') { Write-Output 'Revue annulée. Rien n''a été lu.'; exit 0 }
+  $a.sortie = Join-Path $PSScriptRoot 'inventaire.json'
+}
 $inv = Collecter $sys $liste
 $sortie = if ($a.ContainsKey('sortie')) { $a.sortie } else { $null }
 if ($a.ContainsKey('parc')) {
@@ -425,4 +437,12 @@ if ($a.ContainsKey('parc')) {
 }
 $texte = ConvertTo-Json -InputObject $inv -Depth 12
 if ($sortie) { Ecrire $sortie ($texte + "`n"); Write-Output ('Inventaire écrit : ' + $sortie) } else { Write-Output $texte }
+if ($a.ContainsKey('guide')) {
+  Write-Output ''
+  Write-Output 'Étape suivante : dans la page qui s''ouvre, cliquez sur « Lancer la revue » puis chargez inventaire.json (dossier ouvert à côté).'
+  $page = Join-Path $PSScriptRoot 'diagnostic.html'
+  # Ouvertures locales uniquement : la page et le dossier du script, avec les programmes par défaut.
+  if (EstFichier $page) { Invoke-Item -LiteralPath $page }
+  Invoke-Item -LiteralPath $PSScriptRoot
+}
 exit 0

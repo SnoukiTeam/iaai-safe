@@ -153,12 +153,18 @@ for (const [src, dst] of [
   ['collecteurs/collecte_poste.py', 'collecte_poste.py'],
   ['collecteurs/collecte_poste_macos.js', 'collecte_poste_macos.js'],
   ['collecteurs/collecte_poste_windows.ps1', 'collecte_poste_windows.ps1'],
+  ['lanceurs/Lancer la revue - Mac.command', 'Lancer la revue - Mac.command'],
+  ['lanceurs/Lancer la revue - Windows.cmd', 'Lancer la revue - Windows.cmd'],
+  ['lanceurs/lancer-revue-linux.sh', 'lancer-revue-linux.sh'],
   ['collecteurs/analyse_export.py', 'analyse_export.py'],
   ['referentiel/chemins-poste.json', 'chemins-poste.json'],
   ['referentiel/detecteurs.json', 'detecteurs.json'],
   ['SECURITE.md', 'SECURITE.md'],
   ['LICENCE.md', 'LICENCE.md']
-]) fs.copyFileSync(path.join(RACINE, src), path.join(REVUE, dst));
+]) {
+  fs.copyFileSync(path.join(RACINE, src), path.join(REVUE, dst));
+  if (/\.(command|sh)$/.test(dst)) fs.chmodSync(path.join(REVUE, dst), 0o755); // double-clic sur Mac et Linux
+}
 fs.writeFileSync(path.join(REVUE, 'LISEZMOI.txt'), [
   'REVUE LOCALE DES RISQUES DE L\'IA / LOCAL AI RISK REVIEW',
   '',
@@ -166,10 +172,16 @@ fs.writeFileSync(path.join(REVUE, 'LISEZMOI.txt'), [
   '   Open diagnostic.html in your browser and click "Start the review".',
   '',
   '2. Revue de ce poste, rien à installer / Review this computer, nothing to install.',
-  '   Ajoutez --plan pour voir ce qui sera regardé, sans rien lire / Add --plan to see what will be looked at, reads nothing.',
-  '   macOS   : osascript -l JavaScript collecte_poste_macos.js --sortie inventaire.json',
-  '   Windows : powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --sortie inventaire.json',
-  '   Linux (ou Python 3.8+ partout / or Python 3.8+ anywhere) : python3 collecte_poste.py --sortie inventaire.json',
+  '   Double-cliquez sur le lanceur de votre système / Double-click the launcher for your system:',
+  '     Mac     : « Lancer la revue - Mac.command »',
+  '               (première fois / first time : clic droit › Ouvrir ; si macOS refuse : Réglages Système ›',
+  '                Confidentialité et sécurité › « Ouvrir quand même » / System Settings › Privacy & Security › Open Anyway)',
+  '     Windows : « Lancer la revue - Windows.cmd »',
+  '               (si SmartScreen s\'affiche / if SmartScreen appears : « Informations complémentaires › Exécuter quand même »)',
+  '     Linux   : ./lancer-revue-linux.sh',
+  '   Le lanceur montre ce qui sera regardé, demande votre accord, crée inventaire.json et ouvre la page.',
+  '   The launcher shows what will be looked at, asks for your consent, creates inventaire.json and opens the page.',
+  '   En ligne de commande / From a terminal: collecte_poste_macos.js (osascript -l JavaScript), collecte_poste_windows.ps1, collecte_poste.py, avec / with --plan ou / or --sortie inventaire.json.',
   '   Puis chargez inventaire.json dans la page / Then load inventaire.json in the page.',
   '',
   '3. Conversations IA : chargez l\'export dans la page, ou pour un très gros export :',
@@ -192,6 +204,10 @@ for (const [src, dst] of [
   ['collecteurs/collecte_poste.py', 'collecteur/collecte_poste.py'],
   ['collecteurs/collecte_poste_macos.js', 'collecteur/collecte_poste_macos.js'],
   ['collecteurs/collecte_poste_windows.ps1', 'collecteur/collecte_poste_windows.ps1'],
+  ['lanceurs/Lancer la revue - Mac.command', 'collecteur/Lancer la revue - Mac.command'],
+  ['lanceurs/Lancer la revue - Windows.cmd', 'collecteur/Lancer la revue - Windows.cmd'],
+  ['lanceurs/lancer-revue-linux.sh', 'collecteur/lancer-revue-linux.sh'],
+
   ['referentiel/chemins-poste.json', 'collecteur/chemins-poste.json'],
   ['moteur/parc.js', 'parc.js'],
   ['moteur/rapport.js', 'rapport.js'],
@@ -203,7 +219,10 @@ for (const [src, dst] of [
   ['parc/modeles/organisation.json', 'modeles/organisation.json'],
   ['SECURITE.md', 'SECURITE.md'],
   ['LICENCE.md', 'LICENCE.md']
-]) fs.copyFileSync(path.join(RACINE, src), path.join(PARC, dst));
+]) {
+  fs.copyFileSync(path.join(RACINE, src), path.join(PARC, dst));
+  if (/\.(command|sh)$/.test(dst)) fs.chmodSync(path.join(PARC, dst), 0o755);
+}
 fs.writeFileSync(path.join(PARC, 'referentiel.json'), JSON.stringify(ref));
 fs.writeFileSync(path.join(PARC, 'textes.json'), JSON.stringify(textes));
 const listerParc = (d, base = '') => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? listerParc(path.join(d, e.name), base + e.name + '/') : [base + e.name]));

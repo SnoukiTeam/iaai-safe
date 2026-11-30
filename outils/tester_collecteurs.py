@@ -243,6 +243,16 @@ class TestPariteWindows(unittest.TestCase):
         r = self.lancer_ps("--identifiant-pour", "PC-COMPTA.corp.local", "Paul", "--cle-parc", cle)
         self.assertEqual(r.stdout.strip(), collecte_poste.identifiant_poste(cle, "pc-compta", "paul"), r.stderr)
 
+    def test_lanceur_double_clic_annule(self):
+        """Le lanceur .cmd montre le plan, demande l'accord ; sur « N », rien n'est lu ni écrit."""
+        with tempfile.TemporaryDirectory() as d:
+            for src in ("lanceurs/Lancer la revue - Windows.cmd", "collecteurs/collecte_poste_windows.ps1", "collecteurs/chemins-poste.json"):
+                shutil.copy(os.path.join(RACINE, src), d)
+            r = subprocess.run(["cmd", "/c", os.path.join(d, "Lancer la revue - Windows.cmd")], input="n\r\n\r\n",
+                               capture_output=True, text=True, encoding="utf-8", errors="replace")
+            self.assertIn("Jamais lus", r.stdout, r.stderr)
+            self.assertFalse(os.path.exists(os.path.join(d, "inventaire.json")), r.stdout + r.stderr)
+
     def test_mode_parc(self):
         with tempfile.TemporaryDirectory() as d:
             home = construire_poste_fictif(d)
