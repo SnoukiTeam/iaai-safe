@@ -491,6 +491,112 @@
     return bloc;
   }
 
+  // Carte moléculaire du poste : une IA = un atome, coloré selon la décision ;
+  // les électrons montrent ses capacités ; anneau pointillé = trois éléments d'une fuite.
+  function carteMoleculairePoste(r) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var s = function (tag, attrs, texte) {
+      var el = document.createElementNS(NS, tag);
+      Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+      if (texte) el.textContent = texte;
+      return el;
+    };
+    var mols = r.automatique.molecules || [];
+    var acces = {};
+    (r.automatique.acces || []).forEach(function (a) { acces[a.outil] = a; });
+    var noeuds = mols.map(function (m) {
+      return { nom: m.outil, couleur: m.decision === 'arreter' ? 'rouge' : m.decision === 'reduire' ? 'orange' : 'vert', a: acces[m.outil] || {} };
+    });
+    if (r.automatique.export) {
+      var f = r.automatique.faits;
+      noeuds.push({ nom: t('conversations_noeud'), couleur: (f.export_conv_sensibles || f.export_conv_secrets || f.export_conv_personnelles) ? 'rouge' : 'vert', a: {} });
+    }
+    if (!noeuds.length) return null;
+    var W = 680, H = 460, cx = W / 2, cy = H / 2, R = 150;
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': 'cp-t cp-d', 'class': 'carte-svg' });
+    svg.appendChild(s('title', { id: 'cp-t' }, t('carte_poste_titre')));
+    svg.appendChild(s('desc', { id: 'cp-d' }, noeuds.map(function (n) { return n.nom + ' : ' + t('gravite_titre')[n.couleur]; }).join(' ; ')));
+    var caps = ['fichiers', 'commandes', 'exterieur', 'envoi'];
+    noeuds.forEach(function (n, i) {
+      var ang = -Math.PI / 2 + (2 * Math.PI * i) / noeuds.length;
+      var x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
+      svg.appendChild(s('line', { x1: cx, y1: cy, x2: x, y2: y, 'class': 'liaison ' + n.couleur }));
+      if (n.a.troisElements) svg.appendChild(s('circle', { cx: x, cy: y, r: 40, 'class': 'anneau' }));
+      var actives = caps.filter(function (c) {
+        if (c === 'fichiers') return ['dossier-de-travail', 'lecture-dossier', 'dossiers', 'dossier-personnel', 'disque'].indexOf(n.a.fichiers) !== -1;
+        return n.a[c] === true;
+      });
+      actives.forEach(function (c, k) {
+        var a2 = ang + Math.PI / 2 + (k - (actives.length - 1) / 2) * 0.55;
+        var ex = x + 34 * Math.cos(a2), ey = y + 34 * Math.sin(a2);
+        var grand = c === 'fichiers' && (n.a.fichiers === 'disque' || n.a.fichiers === 'dossier-personnel');
+        var e = s('circle', { cx: ex, cy: ey, r: grand ? 9 : 6, 'class': 'electron cap-' + c + (grand ? ' electron-alerte' : '') });
+        e.appendChild(s('title', null, t('capacites')[c]));
+        svg.appendChild(e);
+      });
+      svg.appendChild(s('circle', { cx: x, cy: y, r: 26, 'class': 'atome ' + n.couleur }));
+      var nom = n.nom.length > 20 ? n.nom.slice(0, 19) + '…' : n.nom;
+      var dessous = Math.sin(ang) < -0.3 ? -46 : 56;
+      svg.appendChild(s('text', { x: x, y: y + dessous, 'text-anchor': 'middle', 'class': 'etiquette' }, nom));
+    });
+    svg.appendChild(s('circle', { cx: cx, cy: cy, r: 40, 'class': 'noyau' }));
+    svg.appendChild(s('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'class': 'etiquette-noyau' }, t('organisation')));
+    return h('div', { classe: 'carte-poste' }, [h('h3', { texte: t('carte_poste_titre') }), h('p', { classe: 'aide', texte: t('carte_poste_aide') }), svg,
+      h('p', { classe: 'legende-capacites' }, caps.map(function (c) { return h('span', { classe: 'legende-cap' }, [h('span', { classe: 'puce cap-' + c, 'aria-hidden': 'true' }), t('capacites')[c]]); }))]);
+  }
+
+  function libelleCourt(id) {
+    var ctl = REF.controles.controles.filter(function (x) { return x.id === id; })[0];
+    if (ctl) return L(ctl.texte);
+    var q = REF.questions.filter(function (x) { return x.id === id; })[0];
+    if (q) return L(q.texte);
+    var base = id.split('@')[0];
+    var rg = REF.usages.regles.filter(function (x) { return x.id === base; })[0];
+    return rg ? L(rg.texte) + (id.indexOf('@') !== -1 ? ' (' + id.split('@')[1] + ')' : '') : id;
+  }
+
+  function evolutionEl(r) {
+    var bloc = h('div', { classe: 'evolution' });
+    if (etat.precedent) {
+      var ev = Moteur.comparer(etat.precedent.resultat, r);
+      var date = t('evolution_date_inconnue');
+      if (etat.precedent.date) { try { date = new Date(etat.precedent.date).toLocaleDateString(etat.langue === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long' }); } catch (e) { date = String(etat.precedent.date).slice(0, 10); } }
+      var signe = ev.ecart === null ? '' : ev.ecart > 0 ? '+' + ev.ecart : String(ev.ecart);
+      bloc.appendChild(h('h3', { texte: t('evolution_titre').replace('{d}', date) }));
+      bloc.appendChild(h('p', { classe: 'evolution-score ' + (ev.ecart > 0 ? 'mieux' : ev.ecart < 0 ? 'pire' : ''), texte: t('evolution_score').replace('{a}', ev.scoreAvant === null ? '—' : ev.scoreAvant).replace('{b}', ev.scoreApres === null ? '—' : ev.scoreApres).replace('{e}', signe) }));
+      [['evolution_corriges', ev.corriges, 'vert'], ['evolution_nouveaux', ev.nouveaux, 'rouge'], ['evolution_persistants', ev.persistants, 'orange']].forEach(function (b) {
+        if (!b[1].length) return;
+        bloc.appendChild(h('p', { classe: 'detail-sous-titre', texte: t(b[0]) + ' (' + b[1].length + ')' }));
+        bloc.appendChild(h('ul', { classe: 'constats' }, b[1].map(function (id) { return h('li', null, [h('span', { classe: 'pastille ' + b[2], texte: t('evolution_badges')[b[0]] }), ' ', libelleCourt(id)]); })));
+      });
+      var changes = ev.carte.filter(function (c) { return c.sens !== 'egal'; });
+      if (changes.length) {
+        bloc.appendChild(h('p', { classe: 'detail-sous-titre', texte: t('evolution_carte') }));
+        bloc.appendChild(h('ul', null, changes.map(function (c) {
+          var d = REF.carte.dangers.filter(function (x) { return x.id === c.id; })[0];
+          return h('li', { texte: L(d.libelle) + ' : ' + t('carte_etats')[c.avant] + ' → ' + t('carte_etats')[c.apres] + ' (' + t('evolution_sens')[c.sens] + ')' });
+        })));
+      }
+      if (ev.decisions.length) {
+        bloc.appendChild(h('p', { classe: 'detail-sous-titre', texte: t('evolution_decisions') }));
+        bloc.appendChild(h('ul', null, ev.decisions.map(function (x) {
+          return h('li', { texte: x.outil + ' : ' + (x.avant ? t('decision')[x.avant] : t('evolution_absent')) + ' → ' + (x.apres ? t('decision')[x.apres] : t('evolution_absent')) });
+        })));
+      }
+    }
+    var fichier = h('input', { type: 'file', id: 'r-precedent', accept: 'application/json,.json', onchange: function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      lireJson(f, function (d) {
+        if (!d || !d.resultat || !Array.isArray(d.resultat.constats)) { window.alert(t('comparer_erreur')); return; }
+        etat.precedent = { resultat: d.resultat, date: d.date || null };
+        aller(5);
+      }, function (m) { window.alert(m); });
+    } });
+    bloc.appendChild(h('div', { classe: 'champ' }, [h('label', { 'for': 'r-precedent', texte: t('comparer') }), h('p', { classe: 'aide', texte: t('comparer_aide') }), fichier]));
+    return bloc;
+  }
+
   function tableauAccesEl(r) {
     var lignes = r.automatique.acces || [];
     var titre = r.automatique.nomPoste ? tf('acces_titre_poste', { p: r.automatique.nomPoste }) : t('acces_titre');
@@ -569,9 +675,12 @@
       h('span', { classe: 'pastille ' + (r.automatique.export ? 'vert' : 'na'), texte: r.automatique.export ? t('source_export_oui') : t('source_export_non') }), ' ',
       h('span', { classe: 'pastille na', texte: tf('source_questions', { n: r.couverture.repondues }) })
     ]));
+    section.appendChild(evolutionEl(r));
     section.appendChild(perimetreEl(r));
     section.appendChild(carteEl(r));
     if (r.automatique.poste) section.appendChild(tableauAccesEl(r));
+    var carteP = carteMoleculairePoste(r);
+    if (carteP) section.appendChild(carteP);
     section.appendChild(pilotageEl(r));
     if (r.plafondsAppliques.length && r.score < r.scoreBrut) {
       // Seul le plafond le plus bas s'applique réellement : c'est lui qu'on explique.
@@ -932,7 +1041,7 @@
   }
 
   function exporter() {
-    var contenu = JSON.stringify({ format: 'diagnostic-ia/1', licence: t('mention_licence'), referentiel: REF.meta.version, saisie: etat.saisie, resultat: etat.resultat }, null, 2);
+    var contenu = JSON.stringify({ format: 'diagnostic-ia/1', licence: t('mention_licence'), referentiel: REF.meta.version, date: new Date().toISOString(), saisie: etat.saisie, resultat: etat.resultat }, null, 2);
     var url = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }));
     var a = h('a', { href: url, download: 'diagnostic-ia.json' });
     document.body.appendChild(a);

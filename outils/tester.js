@@ -309,6 +309,23 @@ test('synthèse direction : une page, aucune donnée sensible', () => {
   assert.ok(md.includes('35 M€') || md.includes('20 M€') || md.includes('10 M€'), 'sanction maximale indiquée');
   assert.ok(md.split('\n').length < 70, 'tient sur une page');
 });
+test('avant / après : dangers corrigés, nouveaux, carte et décisions', () => {
+  const avant = Moteur.evaluer(ref, { inventaire: INVENTAIRE, analyseExport: ANALYSE });
+  const propre = JSON.parse(JSON.stringify(INVENTAIRE));
+  propre.configurations[0].trois_elements = false;
+  propre.configurations[0].serveurs = propre.configurations[0].serveurs.map((s) => Object.assign({}, s, { variables: [], entetes: [], version_epinglee: s.lanceur ? true : null }));
+  propre.variables_cles = [];
+  const apres = Moteur.evaluer(ref, { inventaire: propre, analyseExport: ANALYSE, reponses: { 'BUDGET-02': 'non' } });
+  const c = Moteur.comparer(avant, apres);
+  for (const id of ['AUTO-SECRETS-CONFIG', 'AUTO-TROIS-ELEMENTS', 'AUTO-NON-EPINGLES', 'AUTO-CLES-ENVIRONNEMENT']) assert.ok(c.corriges.includes(id), 'corrigé absent : ' + id);
+  assert.ok(c.nouveaux.includes('BUDGET-02'), 'nouveau constat absent');
+  assert.ok(c.persistants.includes('AUTO-EXPORT-PERSONNEL'));
+  assert.ok(c.ecart > 0, 'le score progresse');
+  assert.strictEqual(c.carte.find((x) => x.id === 'tout-en-acces').sens, 'mieux');
+  assert.strictEqual(c.carte.find((x) => x.id === 'cout-par-appel').sens, 'evalue');
+  assert.deepStrictEqual(c.decisions.map((d) => d.outil), ['Claude Desktop']);
+  assert.strictEqual(Moteur.comparer(null, apres), null);
+});
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
   assert.strictEqual(r.automatique.poste, false);

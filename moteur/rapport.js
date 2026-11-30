@@ -5,7 +5,7 @@
  *
  * Usage :
  *   node rapport.js [saisie.json] [--inventaire inventaire.json] [--analyse analyse-export.json]
- *                   [--langue fr|en] [--resultat resultat.json] [--rapport rapport.md] [--rgpd dossier-rgpd.md] [--direction synthese-direction.md]
+ *                   [--langue fr|en] [--resultat resultat.json] [--rapport rapport.md] [--rgpd dossier-rgpd.md] [--direction synthese-direction.md] [--precedent ancien-resultat.json]
  *
  * saisie.json : soit { "format": "diagnostic-ia/1", "saisie": {...} }, soit directement la saisie.
  * Aucune dépendance, aucun accès réseau. Ne lit que les fichiers indiqués.
@@ -61,6 +61,7 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
     r.couverture.famillesNonEvaluees.forEach((id) => { const x = fam(id); l.push(`> - ${L(x.libelle)}${sep}${L(x.pour_evaluer)}`); });
     l.push('');
   }
+  if (r.evolution) evolutionMarkdown(REF, t, L, sep, r.evolution, langue).forEach((x) => l.push(x));
   l.push(`${r.automatique.poste ? t.source_poste_oui : t.source_poste_non} · ${r.automatique.export ? t.source_export_oui : t.source_export_non} · ${f('source_questions', { n: r.couverture.repondues })}`, '');
   if (r.plafondsAppliques.length && r.score < r.scoreBrut) {
     const p = r.plafondsAppliques.map((id) => REF.meta.score.plafonds.find((x) => x.id === id)).sort((a, b) => a.plafond - b.plafond)[0];
@@ -231,6 +232,44 @@ function rapportMarkdown(REF, TX, r, saisie, langue, avecDetails) {
   return l.join('\n') + '\n';
 }
 
+function libelleConstatCourt(REF, L, id) {
+  const ctl = REF.controles.controles.find((x) => x.id === id);
+  if (ctl) return L(ctl.texte);
+  const q = REF.questions.find((x) => x.id === id);
+  if (q) return L(q.texte);
+  const base = id.split('@')[0];
+  const rg = REF.usages.regles.find((x) => x.id === base);
+  return rg ? L(rg.texte) + (id.includes('@') ? ` (${id.split('@')[1]})` : '') : id;
+}
+
+function evolutionMarkdown(REF, t, L, sep, ev, langue) {
+  const out = [];
+  let date = t.evolution_date_inconnue;
+  if (ev.date) { try { date = new Date(ev.date).toLocaleDateString(langue === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long' }); } catch (e) { date = ev.date.slice(0, 10); } }
+  out.push(`## ${t.evolution_titre.replace('{d}', date)}`, '');
+  const signe = ev.ecart === null ? '' : ev.ecart > 0 ? '+' + ev.ecart : String(ev.ecart);
+  out.push(t.evolution_score.replace('{a}', ev.scoreAvant === null ? '—' : ev.scoreAvant).replace('{b}', ev.scoreApres === null ? '—' : ev.scoreApres).replace('{e}', signe), '');
+  const bloc = (titre, ids) => { if (!ids.length) return; out.push(`**${titre} (${ids.length})**`, ''); ids.forEach((id) => out.push(`- ${libelleConstatCourt(REF, L, id)}`)); out.push(''); };
+  bloc(t.evolution_corriges, ev.corriges);
+  bloc(t.evolution_nouveaux, ev.nouveaux);
+  bloc(t.evolution_persistants, ev.persistants);
+  const changes = ev.carte.filter((c) => c.sens !== 'egal');
+  if (changes.length) {
+    out.push(`**${t.evolution_carte}**`, '');
+    changes.forEach((c) => {
+      const d = REF.carte.dangers.find((x) => x.id === c.id);
+      out.push(`- ${L(d.libelle)}${sep}${t.carte_etats[c.avant]} → ${t.carte_etats[c.apres]} (${t.evolution_sens[c.sens]})`);
+    });
+    out.push('');
+  }
+  if (ev.decisions.length) {
+    out.push(`**${t.evolution_decisions}**`, '');
+    ev.decisions.forEach((x) => out.push(`- ${x.outil}${sep}${x.avant ? t.decision[x.avant] : t.evolution_absent} → ${x.apres ? t.decision[x.apres] : t.evolution_absent}`));
+    out.push('');
+  }
+  return out;
+}
+
 // Détail concret d'un constat automatique : où, quoi, comment corriger.
 function detailsMarkdown(REF, t, L, sep, c) {
   const ch = t.champs;
@@ -287,6 +326,7 @@ function main(argv) {
     else if (argv[i] === '--analyse') args.analyse = argv[++i];
     else if (argv[i] === '--rgpd') args.rgpd = argv[++i];
     else if (argv[i] === '--direction') args.direction = argv[++i];
+    else if (argv[i] === '--precedent') args.precedent = argv[++i];
     else pos.push(argv[i]);
   }
   if ((!pos[0] && !args.inventaire && !args.analyse) || !['fr', 'en'].includes(args.langue)) {
@@ -300,6 +340,13 @@ function main(argv) {
   if (args.inventaire) saisie.inventaire = JSON.parse(fs.readFileSync(args.inventaire, 'utf8'));
   if (args.analyse) saisie.analyseExport = JSON.parse(fs.readFileSync(args.analyse, 'utf8'));
   const r = Moteur.evaluer(REF, saisie);
+  // Revue précédente (fichier --resultat d'une revue antérieure) : lue avant toute écriture.
+  if (args.precedent && fs.existsSync(args.precedent)) {
+    try {
+      const p = JSON.parse(fs.readFileSync(args.precedent, 'utf8'));
+      if (p && p.resultat) r.evolution = Object.assign({ date: p.date || null }, Moteur.comparer(p.resultat, r));
+    } catch (e) { console.error('Revue précédente illisible : ' + args.precedent); }
+  }
   if (r.erreurs.length) {
     console.error('Réponses non reconnues :');
     r.erreurs.forEach((e) => console.error(`  - ${e.id} : ${e.message}`));
@@ -307,7 +354,7 @@ function main(argv) {
   // Le rapport complet (fichiers, serveurs, titres de conversations) est écrit sur le poste.
   // Ce qui s'affiche à l'écran, et qu'un agent IA lit, se limite au résumé quand un fichier est demandé.
   const complet = rapportMarkdown(REF, TX, r, saisie, args.langue, true);
-  if (args.resultat) fs.writeFileSync(args.resultat, JSON.stringify({ format: 'diagnostic-ia/1', licence: TX[args.langue].mention_licence, referentiel: REF.meta.version, saisie, resultat: r }, null, 2));
+  if (args.resultat) fs.writeFileSync(args.resultat, JSON.stringify({ format: 'diagnostic-ia/1', licence: TX[args.langue].mention_licence, referentiel: REF.meta.version, date: new Date().toISOString(), saisie, resultat: r }, null, 2));
   if (args.direction) {
     const Livrables = fs.existsSync(path.join(ICI, 'livrables.js')) ? require(path.join(ICI, 'livrables.js')) : require('./livrables');
     const loc = args.langue === 'fr' ? 'fr-FR' : 'en-GB';

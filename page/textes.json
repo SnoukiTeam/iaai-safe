@@ -317,7 +317,40 @@
     "colonne_question": "Question à laquelle il répond",
     "telecharger_rgpd": "Télécharger le dossier RGPD",
     "synthese_direction": "Synthèse pour la direction (1 page)",
-    "telecharger_direction": "Télécharger la synthèse"
+    "telecharger_direction": "Télécharger la synthèse",
+    "evolution_titre": "Évolution depuis la revue du {d}",
+    "evolution_date_inconnue": "date inconnue",
+    "evolution_score": "Score : {a} → {b} ({e}).",
+    "evolution_corriges": "Dangers corrigés",
+    "evolution_nouveaux": "Nouveaux dangers",
+    "evolution_persistants": "Dangers toujours présents",
+    "evolution_carte": "Carte des risques : ce qui a changé",
+    "evolution_sens": {
+      "mieux": "en progrès",
+      "pire": "dégradé",
+      "evalue": "désormais évalué",
+      "plus-evalue": "plus évalué",
+      "egal": "inchangé"
+    },
+    "evolution_decisions": "Décisions par outil : ce qui a changé",
+    "evolution_absent": "absent",
+    "comparer": "Comparer avec une revue précédente",
+    "comparer_aide": "Choisissez le fichier enregistré lors d'une revue antérieure (bouton « Enregistrer le diagnostic »).",
+    "comparer_erreur": "Ce fichier ne contient pas de résultat de revue.",
+    "carte_poste_titre": "Carte moléculaire du poste",
+    "carte_poste_aide": "Chaque atome est une IA du poste, coloré selon la décision (vert : garder, orange : réduire, rouge : arrêter). Les petits électrons montrent ce qu'elle peut faire ; un anneau en pointillé signale les trois éléments d'une fuite réunis.",
+    "capacites": {
+      "fichiers": "fichiers",
+      "commandes": "commandes",
+      "exterieur": "contenu extérieur",
+      "envoi": "envoi"
+    },
+    "conversations_noeud": "Conversations",
+    "evolution_badges": {
+      "evolution_corriges": "Corrigé",
+      "evolution_nouveaux": "Nouveau",
+      "evolution_persistants": "Toujours là"
+    }
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -637,6 +670,39 @@
     "colonne_question": "Question it answers",
     "telecharger_rgpd": "Download the GDPR file",
     "synthese_direction": "Executive summary (1 page)",
-    "telecharger_direction": "Download the summary"
+    "telecharger_direction": "Download the summary",
+    "evolution_titre": "Change since the review of {d}",
+    "evolution_date_inconnue": "unknown date",
+    "evolution_score": "Score: {a} → {b} ({e}).",
+    "evolution_corriges": "Dangers fixed",
+    "evolution_nouveaux": "New dangers",
+    "evolution_persistants": "Dangers still present",
+    "evolution_carte": "Risk map: what changed",
+    "evolution_sens": {
+      "mieux": "improved",
+      "pire": "worse",
+      "evalue": "now assessed",
+      "plus-evalue": "no longer assessed",
+      "egal": "unchanged"
+    },
+    "evolution_decisions": "Decisions per tool: what changed",
+    "evolution_absent": "absent",
+    "comparer": "Compare with a previous review",
+    "comparer_aide": "Choose the file saved during an earlier review ('Save the diagnostic' button).",
+    "comparer_erreur": "This file does not contain a review result.",
+    "carte_poste_titre": "Molecular map of the computer",
+    "carte_poste_aide": "Each atom is an AI on the computer, coloured by decision (green: keep, amber: reduce, red: stop). Small electrons show what it can do; a dashed ring flags the three elements of a leak combined.",
+    "capacites": {
+      "fichiers": "files",
+      "commandes": "commands",
+      "exterieur": "outside content",
+      "envoi": "sending"
+    },
+    "conversations_noeud": "Conversations",
+    "evolution_badges": {
+      "evolution_corriges": "Fixed",
+      "evolution_nouveaux": "New",
+      "evolution_persistants": "Still there"
+    }
   }
 }

@@ -51,7 +51,7 @@ Load `references/questions-cles-fr.md` or `references/questions-cles-en.md`. The
 
 If Node is missing: tell the user to open `assets/diagnostic.html`, click "Start the review", and load `inventaire.json` (and the export) there.
 
-Present: the score and level (or "partial result" and what would complete it), the cap explanation if any, the priority actions, the **GDPR / AI Act obligations triggered by the review** with their article and reason, then offer the full plan. Remind the user that `diagnostic-ia/` holds sensitive information about their organisation, and suggest re-running in 30 days to measure progress. End: decision aid, not legal advice or certification.
+Present: the score and level (or "partial result" and what would complete it), the cap explanation if any, the priority actions, the **GDPR / AI Act obligations triggered by the review** with their article and reason, then offer the full plan. Remind the user that `diagnostic-ia/` holds sensitive information about their organisation, and suggest re-running in 30 days to measure progress. On a later run, add `--precedent diagnostic-ia/resultat.json` to the step 7 command (it is read before being overwritten): the report then opens with an "Evolution" section (score change, dangers fixed, new and remaining, risk map changes, decisions per tool). Present that section first. End: decision aid, not legal advice or certification.
 
 ### License
 This skill is under the Snouki License 1.0 (`LICENCE.md`): free for everyone, including groups of companies; the only condition is keeping the mention "Diagnostic des usages de l'IA — © SnoukiTeam — Licence Snouki 1.0", which `rapport.js` adds at the foot of every report. Never remove it.

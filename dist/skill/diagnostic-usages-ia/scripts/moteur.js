@@ -325,6 +325,42 @@
     });
   }
 
+  // ---------- avant / après : comparer deux résultats ----------
+  var RANG_ETAT = { rouge: 0, orange: 1, vert: 2 };
+  function comparer(avant, apres) {
+    if (!avant || !apres) return null;
+    var sens = function (a, b) {
+      if (a === b) return 'egal';
+      if (a === 'non-evalue' || a === undefined) return 'evalue';
+      if (b === 'non-evalue' || b === undefined) return 'plus-evalue';
+      return RANG_ETAT[b] > RANG_ETAT[a] ? 'mieux' : 'pire';
+    };
+    var carteAvant = {};
+    (avant.carte || []).forEach(function (c) { carteAvant[c.id] = c.etat; });
+    var dangers = function (r) {
+      var o = {};
+      (r.constats || []).forEach(function (c) { if (c.gravite === 'rouge' || c.gravite === 'orange') o[c.id] = c.gravite; });
+      return o;
+    };
+    var da = dangers(avant), dp = dangers(apres);
+    var decAvant = {};
+    ((avant.automatique && avant.automatique.molecules) || []).forEach(function (m) { decAvant[m.outil] = m.decision; });
+    var decApres = {};
+    ((apres.automatique && apres.automatique.molecules) || []).forEach(function (m) { decApres[m.outil] = m.decision; });
+    var outils = Object.keys(decAvant).concat(Object.keys(decApres).filter(function (o) { return !(o in decAvant); })).sort();
+    return {
+      scoreAvant: avant.score, scoreApres: apres.score,
+      ecart: avant.score !== null && apres.score !== null ? apres.score - avant.score : null,
+      partielAvant: !!avant.partiel, partielApres: !!apres.partiel,
+      carte: (apres.carte || []).map(function (c) { return { id: c.id, avant: carteAvant[c.id] || 'non-evalue', apres: c.etat, sens: sens(carteAvant[c.id] || 'non-evalue', c.etat) }; }),
+      corriges: Object.keys(da).filter(function (id) { return !(id in dp); }).sort(),
+      nouveaux: Object.keys(dp).filter(function (id) { return !(id in da); }).sort(),
+      persistants: Object.keys(dp).filter(function (id) { return id in da; }).sort(),
+      decisions: outils.map(function (o) { return { outil: o, avant: decAvant[o] || null, apres: decApres[o] || null }; })
+        .filter(function (x) { return x.avant !== x.apres; })
+    };
+  }
+
   function familleParId(ref) {
     var m = {};
     ref.meta.familles.forEach(function (f) { m[f.id] = f; });
@@ -576,7 +612,7 @@
     return null;
   }
 
-  var Moteur = { evaluer: evaluer, choisirPack: choisirPack, evaluerCondition: evaluerCondition, tableauAcces: tableauAcces, version: '0.1.0' };
+  var Moteur = { evaluer: evaluer, comparer: comparer, choisirPack: choisirPack, evaluerCondition: evaluerCondition, tableauAcces: tableauAcces, version: '0.1.0' };
   if (typeof module !== 'undefined' && module.exports) module.exports = Moteur;
   else racine.Moteur = Moteur;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
