@@ -290,6 +290,25 @@ test('dossier RGPD : 7 parties, pré-rempli, CSE seulement en France', () => {
   assert.ok(!mdUs.includes('## 5. '), 'pas de note CSE hors de France');
   assert.ok(mdUs.includes('# GDPR file'));
 });
+test('synthèse direction : une page, aucune donnée sensible', () => {
+  const Livrables = require('../moteur/livrables');
+  const TX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'page', 'textes.json'), 'utf8'));
+  const inv = JSON.parse(JSON.stringify(INVENTAIRE));
+  inv.nom_poste = 'MacBook-de-Jean-Dupont';
+  inv.configurations[0].fichier = '~/Library/Application Support/Claude/claude_desktop_config.json';
+  inv.configurations[0].serveurs[0].chemins_autorises = ['~/Clients/Durand'];
+  const ana = Object.assign({}, ANALYSE, { source: 'chatgpt', details: [{ id: '6650a1b2-0000-4000-8000-000000000002', titre: 'Licenciement de Paul', date: '2024-01-01', categories: ['rh'], groupes: ['sensible'], types_cles: [] }] });
+  const saisie = { profil: { pays: 'FR' }, inventaire: inv, analyseExport: ana };
+  const r = Moteur.evaluer(ref, saisie);
+  const md = Livrables.syntheseDirection(ref, r, saisie, 'fr', '30 novembre 2026', '30 décembre 2026', TX.fr);
+  for (const interdit of ['Jean-Dupont', 'claude_desktop_config', 'Durand', 'Licenciement', 'fichiers', 'notion', 'NOTION_TOKEN', 'chatgpt.com']) {
+    assert.ok(!md.includes(interdit), 'donnée sensible dans la synthèse : ' + interdit);
+  }
+  assert.ok(md.includes('## Décisions demandées à la direction'));
+  assert.ok(md.includes('Corriger') || md.includes('corriger'), 'dangers rouges : décision de correction');
+  assert.ok(md.includes('35 M€') || md.includes('20 M€') || md.includes('10 M€'), 'sanction maximale indiquée');
+  assert.ok(md.split('\n').length < 70, 'tient sur une page');
+});
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
   assert.strictEqual(r.automatique.poste, false);

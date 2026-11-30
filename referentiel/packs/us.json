@@ -139,6 +139,11 @@
       "motif": {
         "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
         "en": "Personal data or remote tools go through an AI provider."
+      },
+      "sanction": {
+        "rang": 1,
+        "fr": "environ 7 500 $ par violation intentionnelle (Californie)",
+        "en": "about $7,500 per intentional violation (California)"
       }
     },
     {

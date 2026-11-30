@@ -315,7 +315,9 @@
     "colonne_etat": "État",
     "colonne_role": "Rôle",
     "colonne_question": "Question à laquelle il répond",
-    "telecharger_rgpd": "Télécharger le dossier RGPD"
+    "telecharger_rgpd": "Télécharger le dossier RGPD",
+    "synthese_direction": "Synthèse pour la direction (1 page)",
+    "telecharger_direction": "Télécharger la synthèse"
   },
   "en": {
     "titre": "AI use diagnostic",
@@ -633,6 +635,8 @@
     "colonne_etat": "Status",
     "colonne_role": "Role",
     "colonne_question": "Question it answers",
-    "telecharger_rgpd": "Download the GDPR file"
+    "telecharger_rgpd": "Download the GDPR file",
+    "synthese_direction": "Executive summary (1 page)",
+    "telecharger_direction": "Download the summary"
   }
 }

@@ -203,3 +203,15 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88rem; backgroun
   .table-carte td { border: none; padding: 2px 0; }
   .table-carte th { border: none; font-weight: 700; }
 }
+
+.direction h3 { margin-top: 18px; }
+.carte-direction { list-style: none; padding: 0; columns: 2; column-gap: 24px; }
+.carte-direction li { break-inside: avoid; margin-bottom: 6px; }
+@media (max-width: 560px) { .carte-direction { columns: 1; } }
+@media print {
+  .direction { font-size: 11pt; }
+  .direction h2 { font-size: 16pt; }
+  .direction h3 { font-size: 12pt; margin-top: 10px; }
+  .entete .sous-titre, .entete .provisoire { display: none; }
+  @page { size: A4; margin: 15mm; }
+}

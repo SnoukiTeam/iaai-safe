@@ -26,6 +26,8 @@ La revue dresse aussi un **tableau des accès de chaque IA** présente sur le po
 
 **Analyse juridique par territoire** : Union européenne (RGPD, AI Act, et en France le CSE), États-Unis, Royaume-Uni, Suisse, Canada et Québec. Chaque obligation indique le **danger concret et la sanction**, l'article, ce qu'il faut vérifier et l'action ; celles que la revue déclenche par ses preuves passent en premier. Packs en version projet, non relus par un juriste.
 
+**Synthèse d'une page pour la direction**, sans aucune donnée sensible (ni fichier, ni conversation, ni nom de poste) : état, points à retenir, carte des risques, décision par outil, exposition juridique et sanction maximale, décisions demandées, date de la prochaine revue. Imprimable et téléchargeable.
+
 **Dossier RGPD pré-rempli**, généré localement à partir de la revue : fiches du registre (art. 30), analyses d'impact à mener (art. 35), contrats de sous-traitance à obtenir (art. 28), modèle de charte d'usage de l'IA, note pour le CSE (France), plan de réaction en cas de fuite (art. 33-34), questions au DPO. Les cases que la revue ne peut pas connaître sont marquées « à compléter ».
 
 Les 14 contrôles sont décrits dans [`referentiel/coeur/controles.json`](referentiel/coeur/controles.json). Le collecteur ne lit qu'une [liste fermée et publiée](referentiel/chemins-poste.json) d'emplacements et ne restitue que des **noms et des nombres**, jamais une valeur.

@@ -69,6 +69,11 @@
       "motif": {
         "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
         "en": "The review found personal data given to an AI service."
+      },
+      "sanction": {
+        "rang": 2,
+        "fr": "8,7 M£ ou 2 %",
+        "en": "£8.7m or 2%"
       }
     },
     {
@@ -131,6 +136,11 @@
       "motif": {
         "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
         "en": "Personal data or remote tools go through an AI provider."
+      },
+      "sanction": {
+        "rang": 2,
+        "fr": "8,7 M£ ou 2 %",
+        "en": "£8.7m or 2%"
       }
     },
     {
@@ -201,6 +211,11 @@
       "motif": {
         "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
         "en": "Personal data or remote tools go through an AI provider."
+      },
+      "sanction": {
+        "rang": 4,
+        "fr": "17,5 M£ ou 4 %",
+        "en": "£17.5m or 4%"
       }
     },
     {
@@ -251,6 +266,11 @@
       "motif": {
         "fr": "Des données sensibles (santé, RH, bancaires, identifiants) ont été confiées à l'IA.",
         "en": "Sensitive data (health, HR, banking, IDs) was given to AI."
+      },
+      "sanction": {
+        "rang": 2,
+        "fr": "8,7 M£ ou 2 %",
+        "en": "£8.7m or 2%"
       }
     },
     {
@@ -301,6 +321,11 @@
       "motif": {
         "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
         "en": "The review found personal data given to an AI service."
+      },
+      "sanction": {
+        "rang": 4,
+        "fr": "17,5 M£ ou 4 %",
+        "en": "£17.5m or 4%"
       }
     },
     {
@@ -343,6 +368,11 @@
       "danger": {
         "fr": "Ces garanties sont obligatoires ; à défaut, la décision est contestable et sanctionnable (jusqu'à 17,5 M£ ou 4 %).",
         "en": "These safeguards are mandatory; without them the decision can be challenged and sanctioned (up to £17.5m or 4%)."
+      },
+      "sanction": {
+        "rang": 4,
+        "fr": "17,5 M£ ou 4 %",
+        "en": "£17.5m or 4%"
       }
     },
     {
@@ -401,6 +431,11 @@
       "motif": {
         "fr": "Des données sensibles ou des accès ont pu être exposés.",
         "en": "Sensitive data or access may have been exposed."
+      },
+      "sanction": {
+        "rang": 2,
+        "fr": "8,7 M£ ou 2 %",
+        "en": "£8.7m or 2%"
       }
     },
     {

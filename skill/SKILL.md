@@ -45,9 +45,9 @@ Show the **access table** from the summary first (each AI on the computer: files
 Load `references/questions-cles-fr.md` or `references/questions-cles-en.md`. The review proposes a country from the computer's settings (shown in the summary as "inferred, to be confirmed"): ask the user to confirm or correct it, because it decides which law applies (EU: GDPR and AI Act). Then ask the 5 questions in one message; the user may skip any. These cover what no scan can see (data rule, contracts, personal accounts, human review, training). Write `diagnostic-ia/saisie.json` following `references/format-saisie.md` (profile and answers only, exact codes).
 
 ### 7. Final report
-`node scripts/rapport.js diagnostic-ia/saisie.json --inventaire diagnostic-ia/inventaire.json --analyse diagnostic-ia/analyse-export.json --langue fr --resultat diagnostic-ia/resultat.json --rapport diagnostic-ia/rapport.md --rgpd diagnostic-ia/dossier-rgpd.md`
+`node scripts/rapport.js diagnostic-ia/saisie.json --inventaire diagnostic-ia/inventaire.json --analyse diagnostic-ia/analyse-export.json --langue fr --resultat diagnostic-ia/resultat.json --rapport diagnostic-ia/rapport.md --rgpd diagnostic-ia/dossier-rgpd.md --direction diagnostic-ia/synthese-direction.md`
 
-`dossier-rgpd.md` holds the pre-filled GDPR deliverables (record entries, impact assessments, processing agreements, acceptable-use policy, works council note for France, breach response plan, questions for the DPO). Like `rapport.md`, it is for the user only: do not open or quote it; tell the user where it is and that the "to complete" boxes need their input and their DPO's validation.
+`dossier-rgpd.md` holds the pre-filled GDPR deliverables (record entries, impact assessments, processing agreements, acceptable-use policy, works council note for France, breach response plan, questions for the DPO). `synthese-direction.md` is a one-page executive summary with no sensitive data (no files, servers, conversations or computer name), meant to be shared with management. `dossier-rgpd.md`, like `rapport.md`, is for the user only: do not open or quote it; tell the user where it is and that the "to complete" boxes need their input and their DPO's validation.
 
 If Node is missing: tell the user to open `assets/diagnostic.html`, click "Start the review", and load `inventaire.json` (and the export) there.
 

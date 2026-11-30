@@ -62,7 +62,7 @@
     racine.appendChild(entete());
     racine.appendChild(fil());
     var main = h('main', { id: 'contenu', tabindex: '-1' });
-    var vues = [vueAccueil, vueProfil, vueQuestions, vueUsages, vueObligations, vueResultat, vueRevue, vueQuestionsCles];
+    var vues = [vueAccueil, vueProfil, vueQuestions, vueUsages, vueObligations, vueResultat, vueRevue, vueQuestionsCles, vueDirection];
     main.appendChild(vues[etat.etape]());
     racine.appendChild(main);
     // Mention exigée par la Licence Snouki : présente sur chaque écran et chaque impression.
@@ -93,7 +93,7 @@
 
   // Parcours principal : Accueil › Revue automatique › Questions clés › Résultat.
   // Les écrans « Approfondir » (profil, questionnaire complet, usages, obligations) sont rattachés aux questions.
-  var POSITION = { 0: 0, 6: 1, 7: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 3 };
+  var POSITION = { 0: 0, 6: 1, 7: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 8: 3 };
   function fil() {
     var ol = h('ol', { classe: 'fil' });
     var pos = POSITION[etat.etape];
@@ -698,6 +698,7 @@
       h('button', { type: 'button', classe: 'secondaire', texte: t('imprimer'), onclick: function () { window.print(); } }),
       h('button', { type: 'button', classe: 'principal', texte: t('exporter'), onclick: exporter }),
       h('button', { type: 'button', classe: 'secondaire', texte: t('telecharger_rgpd'), onclick: telechargerRgpd }),
+      h('button', { type: 'button', classe: 'secondaire', texte: t('synthese_direction'), onclick: function () { aller(8); } }),
       h('button', { type: 'button', classe: 'lien', texte: t('nouveau'), onclick: function () {
         etat.saisie = { profil: { pays: '', taille: '', secteur: '' }, reponses: {}, usages: [], packReponses: {} };
         aller(0);
@@ -864,6 +865,54 @@
       zone.appendChild(tbl);
     }
     zone.appendChild(h('p', { classe: 'discret', texte: t('f_note') }));
+  }
+
+  // ---------- 8. synthèse d'une page pour la direction ----------
+  function dates() {
+    var opt = { dateStyle: 'long' };
+    var loc = etat.langue === 'fr' ? 'fr-FR' : 'en-GB';
+    var maintenant = new Date();
+    var plus30 = new Date(maintenant.getTime() + 30 * 24 * 3600 * 1000);
+    try { return [maintenant.toLocaleDateString(loc, opt), plus30.toLocaleDateString(loc, opt)]; }
+    catch (e) { return [maintenant.toISOString().slice(0, 10), plus30.toISOString().slice(0, 10)]; }
+  }
+
+  function vueDirection() {
+    var dd = dates();
+    var d = Livrables.donneesDirection(REF, etat.resultat, etat.saisie, etat.langue, dd[0], dd[1], TX[etat.langue]);
+    var T = REF.livrables[etat.langue];
+    var pas = function (e) { return e === 'non-evalue' ? h('span', { classe: 'pastille na', texte: t('carte_etats')['non-evalue'] }) : pastille(e); };
+    var section = h('section', { classe: 'carte direction' }, [
+      h('h2', { texte: d.titre }),
+      h('p', null, [h('strong', { texte: d.sousTitre })]),
+      h('p', { classe: 'discret', texte: d.confidentialite }),
+      h('h3', { texte: T.d_etat }), h('p', { texte: d.etat }), h('p', { classe: 'discret', texte: d.perimetre }),
+      h('h3', { texte: T.d_messages }),
+      h('ul', { classe: 'constats' }, d.messages.map(function (m) { return h('li', null, [pas(m.etat), ' ', m.texte]); })),
+      h('h3', { texte: T.d_carte }),
+      h('ul', { classe: 'carte-direction' }, d.carte.map(function (c) { return h('li', null, [pas(c.etat), ' ', c.libelle]); }))
+    ]);
+    if (d.ia.length) {
+      section.appendChild(h('h3', { texte: T.d_ia }));
+      section.appendChild(h('ul', null, d.ia.map(function (x) { return h('li', null, [h('strong', { texte: x.outil }), ' : ' + x.decision]); })));
+    }
+    if (d.juridique) {
+      section.appendChild(h('h3', { texte: T.d_juridique }));
+      section.appendChild(h('p', { texte: d.juridique.texte }));
+      if (d.juridique.sanction) section.appendChild(h('p', { texte: d.juridique.sanction }));
+    }
+    section.appendChild(h('h3', { texte: T.d_decisions }));
+    section.appendChild(h('ol', null, d.decisions.map(function (x) { return h('li', { texte: x }); })));
+    section.appendChild(h('p', null, [h('strong', { texte: d.prochaine })]));
+    section.appendChild(h('div', { classe: 'navigation actions' }, [
+      h('button', { type: 'button', classe: 'secondaire', texte: t('precedent'), onclick: function () { aller(5); } }),
+      h('button', { type: 'button', classe: 'principal', texte: t('imprimer'), onclick: function () { window.print(); } }),
+      h('button', { type: 'button', classe: 'secondaire', texte: t('telecharger_direction'), onclick: function () {
+        telecharger(etat.langue === 'fr' ? 'synthese-direction.md' : 'executive-summary.md',
+          Livrables.syntheseDirection(REF, etat.resultat, etat.saisie, etat.langue, dd[0], dd[1], TX[etat.langue]), 'text/markdown');
+      } })
+    ]));
+    return section;
   }
 
   function telecharger(nom, contenu, type) {

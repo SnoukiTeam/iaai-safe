@@ -189,6 +189,11 @@
       "motif": {
         "fr": "Des données sensibles ou des accès ont pu être exposés.",
         "en": "Sensitive data or access may have been exposed."
+      },
+      "sanction": {
+        "rang": 0.8,
+        "fr": "100 000 $",
+        "en": "$100,000"
       }
     },
     {
@@ -247,6 +252,11 @@
       "motif": {
         "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
         "en": "The review found personal data given to an AI service."
+      },
+      "sanction": {
+        "rang": 2,
+        "fr": "10 M$ ou 2 % du CA mondial",
+        "en": "$10m or 2% of worldwide turnover"
       }
     },
     {
@@ -309,6 +319,11 @@
       "motif": {
         "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
         "en": "Personal data or remote tools go through an AI provider."
+      },
+      "sanction": {
+        "rang": 2,
+        "fr": "10 M$ ou 2 % du CA mondial",
+        "en": "$10m or 2% of worldwide turnover"
       }
     },
     {
@@ -351,6 +366,11 @@
       "danger": {
         "fr": "Obligation expresse ; sanctions administratives jusqu'à 10 M$ ou 2 %.",
         "en": "Express obligation; administrative penalties up to $10m or 2%."
+      },
+      "sanction": {
+        "rang": 2,
+        "fr": "10 M$ ou 2 % du CA mondial",
+        "en": "$10m or 2% of worldwide turnover"
       }
     },
     {
@@ -409,6 +429,11 @@
       "motif": {
         "fr": "Des données sensibles ou des accès ont pu être exposés.",
         "en": "Sensitive data or access may have been exposed."
+      },
+      "sanction": {
+        "rang": 4,
+        "fr": "25 M$ ou 4 % du CA mondial",
+        "en": "$25m or 4% of worldwide turnover"
       }
     }
   ]

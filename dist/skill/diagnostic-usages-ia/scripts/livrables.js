@@ -170,7 +170,99 @@
     return l.join('\n') + '\n';
   }
 
-  var Livrables = { dossierRgpd: dossierRgpd };
+  // ---------- synthèse d'une page pour la direction ----------
+  // Aucune donnée sensible : ni chemin, ni nom de serveur, ni conversation, ni nom de poste.
+  function donneesDirection(ref, r, saisie, langue, dateTexte, prochaineTexte, textesUi) {
+    var T = ref.livrables[langue] || ref.livrables.fr;
+    var UI = textesUi || {};
+    var L = function (o) { return o ? (o[langue] || o.fr) : ''; };
+    var reponses = (saisie && saisie.reponses) || {};
+    var danger = function (id) { return L(ref.carte.dangers.filter(function (d) { return d.id === id; })[0].libelle); };
+
+    var etat = r.score === null ? T.d_perimetre_elements.rien
+      : r.partiel ? remplacer(T.d_etat_partiel, { score: r.score, n: r.couverture.famillesEvaluees.length, t: r.couverture.familles })
+        : remplacer(T.d_etat_complet, { score: r.score, niveau: L((ref.meta.score.niveaux.filter(function (n) { return n.id === r.niveau; })[0] || {}).libelle) });
+
+    var elements = [];
+    if (r.automatique.poste) elements.push(T.d_perimetre_elements.poste);
+    if (r.automatique.export) elements.push(remplacer(T.d_perimetre_elements.conversations, { n: r.automatique.faits.export_conversations }));
+    if (r.couverture.repondues) elements.push(remplacer(T.d_perimetre_elements.reponses, { n: r.couverture.repondues }));
+
+    var messages = [];
+    r.carte.filter(function (c) { return c.etat === 'rouge'; }).forEach(function (c) { messages.push({ etat: 'rouge', texte: remplacer(T.d_message_danger, { danger: danger(c.id) }) }); });
+    r.carte.filter(function (c) { return c.etat === 'orange'; }).forEach(function (c) { messages.push({ etat: 'orange', texte: remplacer(T.d_message_surveiller, { danger: danger(c.id) }) }); });
+    messages = messages.slice(0, 3);
+    if (!messages.length) messages.push({ etat: 'vert', texte: T.d_message_rien });
+    var nonEvalues = r.carte.filter(function (c) { return c.etat === 'non-evalue'; });
+    if (nonEvalues.length) messages.push({ etat: 'non-evalue', texte: remplacer(T.d_message_non_evalue, { n: nonEvalues.length, liste: nonEvalues.map(function (c) { var x = danger(c.id); return /^[A-Z]{2,}/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1); }).join(', ') }) });
+
+    var pack = ref.packs[r.pack.id];
+    var declenchees = (r.pack.obligations || []).filter(function (o) { return o.declenchee || o.gravite === 'rouge' || o.gravite === 'orange'; })
+      .map(function (o) { return pack.questions.filter(function (q) { return q.id === o.id; })[0]; }).filter(Boolean);
+    var aVerifier = (r.pack.obligations || []).filter(function (o) { return !o.gravite; }).length;
+    var pire = declenchees.filter(function (q) { return q.sanction; }).sort(function (a, b) { return b.sanction.rang - a.sanction.rang; })[0];
+    var juridique = r.profil.pays ? {
+      texte: declenchees.length
+        ? remplacer(T.d_juridique_declenchees, { n: declenchees.length, liste: declenchees.map(function (q) { return q.reference; }).join(' ; ') })
+        : remplacer(T.d_juridique_aucune, { n: aVerifier }),
+      sanction: pire ? remplacer(T.d_juridique_sanction, { s: L(pire.sanction) }) : null
+    } : null;
+
+    var D = T.d_decisions_lignes;
+    var decisions = [];
+    if (r.carte.some(function (c) { return c.etat === 'rouge'; })) decisions.push(D.corriger);
+    if (!r.automatique.export) decisions.push(D.conversations);
+    if (r.pilotage.roles.some(function (x) { return x.etat === 'a-designer'; })) decisions.push(D.roles);
+    if (reponses['GOUV-03'] !== 'oui') decisions.push(D.charte);
+    if (reponses['GOUV-02'] !== 'majorite') decisions.push(D.formation);
+    if (reponses['BUDGET-01'] !== 'par-usage') decisions.push(D.budget);
+    if (r.pack.id !== 'generique') decisions.push(D.dpo);
+
+    return {
+      titre: T.d_titre,
+      sousTitre: remplacer(T.d_sous_titre, { date: dateTexte }),
+      confidentialite: T.d_confidentialite,
+      etat: etat,
+      perimetre: remplacer(T.d_perimetre, { elements: elements.length ? elements.join(', ') : T.d_perimetre_elements.rien }),
+      messages: messages,
+      carte: r.carte.map(function (c) { return { libelle: danger(c.id), etat: c.etat }; }),
+      ia: (r.automatique.molecules || []).map(function (m) { return { outil: m.outil, decision: T.d_decision_noms[m.decision] }; }),
+      juridique: juridique,
+      decisions: decisions.slice(0, 5),
+      prochaine: remplacer(T.d_prochaine, { date: prochaineTexte }),
+      mention: UI.mention_licence || ''
+    };
+  }
+
+  function markdownDirection(d, T, UI) {
+    var marque = { rouge: '⛔', orange: '⚠', vert: '✓', 'non-evalue': '?' };
+    var etats = (UI && UI.carte_etats) || {};
+    var l = ['# ' + d.titre, '', '**' + d.sousTitre + '**', '', '*' + d.confidentialite + '*', ''];
+    l.push('## ' + T.d_etat, '', d.etat, '', d.perimetre, '');
+    l.push('## ' + T.d_messages, '');
+    d.messages.forEach(function (m) { l.push('- ' + marque[m.etat] + ' ' + m.texte); });
+    l.push('', '## ' + T.d_carte, '');
+    d.carte.forEach(function (c) { l.push('- ' + marque[c.etat] + ' ' + c.libelle + ' — ' + (etats[c.etat] || c.etat)); });
+    if (d.ia.length) {
+      l.push('', '## ' + T.d_ia, '');
+      d.ia.forEach(function (x) { l.push('- ' + remplacer(T.d_ia_ligne, x)); });
+    }
+    if (d.juridique) {
+      l.push('', '## ' + T.d_juridique, '', d.juridique.texte);
+      if (d.juridique.sanction) l.push('', d.juridique.sanction);
+    }
+    l.push('', '## ' + T.d_decisions, '');
+    d.decisions.forEach(function (x, i) { l.push((i + 1) + '. ' + x); });
+    l.push('', d.prochaine, '', '---', '', d.mention);
+    return l.join('\n') + '\n';
+  }
+
+  function syntheseDirection(ref, r, saisie, langue, dateTexte, prochaineTexte, textesUi) {
+    var T = ref.livrables[langue] || ref.livrables.fr;
+    return markdownDirection(donneesDirection(ref, r, saisie, langue, dateTexte, prochaineTexte, textesUi), T, textesUi);
+  }
+
+  var Livrables = { dossierRgpd: dossierRgpd, donneesDirection: donneesDirection, syntheseDirection: syntheseDirection };
   if (typeof module !== 'undefined' && module.exports) module.exports = Livrables;
   else racine.Livrables = Livrables;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

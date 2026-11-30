@@ -139,6 +139,11 @@
       "motif": {
         "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
         "en": "Personal data or remote tools go through an AI provider."
+      },
+      "sanction": {
+        "rang": 1,
+        "fr": "250 000 CHF à titre personnel",
+        "en": "CHF 250,000 personally"
       }
     },
     {
@@ -209,6 +214,11 @@
       "motif": {
         "fr": "Des données personnelles ou des outils distants passent par un prestataire d'IA.",
         "en": "Personal data or remote tools go through an AI provider."
+      },
+      "sanction": {
+        "rang": 1,
+        "fr": "250 000 CHF à titre personnel",
+        "en": "CHF 250,000 personally"
       }
     },
     {
@@ -317,6 +327,11 @@
       "motif": {
         "fr": "La revue a trouvé des données personnelles confiées à un service d'IA.",
         "en": "The review found personal data given to an AI service."
+      },
+      "sanction": {
+        "rang": 1,
+        "fr": "250 000 CHF à titre personnel",
+        "en": "CHF 250,000 personally"
       }
     },
     {
