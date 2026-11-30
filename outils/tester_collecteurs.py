@@ -224,7 +224,7 @@ class TestPariteWindows(unittest.TestCase):
             py, ps = os.path.join(d, "py.json"), os.path.join(d, "ps.json")
             env = env_parite()
             env.update({"APPDATA": os.path.join(home, "AppData", "Roaming"), "LOCALAPPDATA": os.path.join(home, "AppData", "Local")})
-            r1 = subprocess.run([sys.executable, "-I", os.path.join(RACINE, "collecteurs", "collecte_poste.py"), "--home", home, "--systeme", "windows", "--sortie", py], capture_output=True, text=True, env=env)
+            r1 = subprocess.run([sys.executable, "-I", os.path.join(RACINE, "collecteurs", "collecte_poste.py"), "--home", home, "--systeme", "windows", "--sortie", py], capture_output=True, text=True, errors="replace", env=env)
             self.assertEqual(r1.returncode, 0, r1.stderr)
             r2 = self.lancer_ps("--home", home, "--systeme", "windows", "--sortie", ps, env=env)
             self.assertEqual(r2.returncode, 0, r2.stderr + r2.stdout)

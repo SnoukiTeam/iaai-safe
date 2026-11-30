@@ -272,10 +272,18 @@ function RegionDepuis($texte) {
 }
 
 # ---------- collecte ----------
+# Comme os.path.normpath de Python : séparateurs \ et doublons retirés, sans résoudre les noms
+# courts (RUNNER~1) ni lever d'exception, contrairement à GetFullPath sous .NET Framework.
+function Normaliser([string]$p) {
+  $p = $p.Replace('/', '\')
+  $debut = if ($p.StartsWith('\\')) { '\\' } else { '' }
+  $p = $debut + [regex]::Replace($p.Substring($debut.Length), '\\+', '\')
+  if ($p.Length -gt 3 -or ($p.Length -gt 1 -and -not $p.EndsWith(':\'))) { $p = $p.TrimEnd('\') }
+  return $p
+}
 function Developper([string]$modele, $rempl) {
   foreach ($k in $rempl.Keys) { $modele = $modele.Replace($k, $rempl[$k]) }
-  $modele = $modele.Replace('/', '\')
-  try { return [System.IO.Path]::GetFullPath($modele) } catch { return $modele }
+  return Normaliser $modele
 }
 function CheminsPour($entree, [string]$sys) { return ,([object[]](Liste $entree 'tous') + [object[]](Liste $entree $sys)) }
 function CommandeExiste([string]$nom) { return [bool](Get-Command $nom -CommandType Application -ErrorAction SilentlyContinue) }
@@ -399,7 +407,7 @@ if ($a.ContainsKey('idMachine')) {
   Write-Output (IdentifiantPoste $cle $a.idMachine $a.idUtilisateur)
   exit 0
 }
-$script:Perso = if ($a.ContainsKey('home')) { [System.IO.Path]::GetFullPath($a.home).TrimEnd('\') } else { $env:USERPROFILE.TrimEnd('\') }
+$script:Perso = if ($a.ContainsKey('home')) { Normaliser $a.home } else { $env:USERPROFILE.TrimEnd('\') }
 $sys = if ($a.ContainsKey('systeme')) { $a.systeme } else { 'windows' }
 $liste = Lire (Join-Path $PSScriptRoot 'chemins-poste.json') | ConvertFrom-Json
 if ($a.plan) { Write-Output (Plan $sys $liste); exit 0 }
@@ -413,5 +421,5 @@ if ($a.ContainsKey('parc')) {
   $sortie = Join-Path $a.parc ('inventaire-' + $inv.id_poste + '.json')
 }
 $texte = ConvertTo-Json -InputObject $inv -Depth 12
-if ($sortie) { Ecrire ([System.IO.Path]::GetFullPath($sortie)) ($texte + "`n"); Write-Output ('Inventaire écrit : ' + $sortie) } else { Write-Output $texte }
+if ($sortie) { Ecrire $sortie ($texte + "`n"); Write-Output ('Inventaire écrit : ' + $sortie) } else { Write-Output $texte }
 exit 0
