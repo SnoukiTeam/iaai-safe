@@ -225,6 +225,9 @@ function ResumerServeurs($table, $liste) {
     if (@($motsFichiers | Where-Object { $mots.ContainsKey($_) }).Count -gt 0) { $pf = PorteeFichiers $argsConf }
     $hote = [regex]::Match($url, '^[a-z][a-z0-9+.\-]*://([^/:?#@]+)', 'IgnoreCase')
     $paquet = if ($lanceur) { PaquetLance $argsConf } else { $null }
+    # Affectation directe : un tableau d'un seul nom reste un tableau, sans être imbriqué.
+    $vars = [object[]]@(); if (EstObjet $env_) { $vars = Trier (@(Cles $env_) | ForEach-Object { Masquer $_ }) }
+    $hdrs = [object[]]@(); if (EstObjet $entetes) { $hdrs = Trier (@(Cles $entetes) | ForEach-Object { Masquer $_ }) }
     $o = [ordered]@{
       nom = Masquer $nom
       type = if ($distant) { 'distant' } else { 'local' }
@@ -236,8 +239,8 @@ function ResumerServeurs($table, $liste) {
       hote = if ($hote.Success) { $hote.Groups[1].Value.ToLowerInvariant() } else { $null }
       portee_fichiers = $pf[0]
       chemins_autorises = @($pf[1])
-      variables = @(if (EstObjet $env_) { Trier (@(Cles $env_) | ForEach-Object { Masquer $_ }) } else { @() })
-      entetes = @(if (EstObjet $entetes) { Trier (@(Cles $entetes) | ForEach-Object { Masquer $_ }) } else { @() })
+      variables = $vars
+      entetes = $hdrs
     }
     [void]$serveurs.Add($o)
   }
