@@ -18,7 +18,7 @@ Cet outil gratuit vous le dit en quelques minutes, **sans que rien ne quitte vot
 2. **Windows / Linux** : décompressez le dossier et double-cliquez sur **« Lancer la revue - Windows »** (Linux : `lancer-revue-linux.sh`).
 3. Le lanceur montre ce qu'il va regarder et vous demande votre accord. **Vos résultats s'ouvrent ensuite tout seuls** dans le navigateur : les dangers trouvés, le fichier ou l'outil en cause, comment corriger, et ce que disent le RGPD et l'AI Act.
 
-**Rien à installer. Rien n'est envoyé.** [Vérifié par VirusTotal : 0 antivirus sur 65 ne signale de problème](https://www.virustotal.com/gui/file/7b1282a2d2825927810a318a5a479f1a28ae6f3868d59cdee79939fca2877d16). Sur Windows, au premier lancement, l'ordinateur peut demander une confirmation, parce que le fichier vient d'Internet : « Informations complémentaires › Exécuter quand même ».
+**Rien à installer. Rien n'est envoyé.** [Vérifié par VirusTotal : 0 antivirus sur 65 ne signale de problème](https://www.virustotal.com/gui/file/751dcad22c99ac795f6b69d246d3a3517826199b940bb9873e485ba9e0c6bcb8). Sur Windows, au premier lancement, l'ordinateur peut demander une confirmation, parce que le fichier vient d'Internet : « Informations complémentaires › Exécuter quand même ».
 
 ### 🏢 [Télécharger le kit entreprise (tout le parc)](https://github.com/SnoukiTeam/iaai-safe/releases/latest/download/parc.zip)
 
@@ -117,7 +117,7 @@ npm run tout        # les quatre à la suite
 - **Phase 0** : référentiel du cœur (36 questions, 7 règles d'usage, 38 actions), pack UE, moteur, banc d'essai, page web hors ligne en français et en anglais.
 - **Phase 1 (en cours)** : revue automatique d'abord (12 contrôles sur le poste et l'historique des conversations), puis 5 questions clés ; skill, collecteur du poste, analyse locale de l'export (script et page), rapport en ligne de commande, dossier « revue-locale », prompts universels.
 
-À venir : packs États-Unis, Royaume-Uni, Suisse et Canada ; essais du skill avec plusieurs agents et systèmes ; relecture juridique ; audit d'accessibilité ; signature des versions (analyse VirusTotal faite pour chaque version publiée : v0.3.0, 0/65).
+À venir : packs États-Unis, Royaume-Uni, Suisse et Canada ; essais du skill avec plusieurs agents et systèmes ; relecture juridique ; audit d'accessibilité ; signature des versions (analyse VirusTotal faite pour chaque version publiée : v0.4.0, 0/65).
 
 ### Licence
 

@@ -1,6 +1,6 @@
 # iaai safe — World model
 
-*État au 30 novembre 2026 (version publiée v0.3.0). À lire en premier avant toute modification.*
+*État au 30 novembre 2026 (version publiée v0.4.0). À lire en premier avant toute modification.*
 
 Ce document décrit **ce qui dépend de quoi** : les composants, les formats de données qui circulent entre eux, les invariants à ne jamais casser, et pour chaque modification courante, **ce qu'il faut mettre à jour et quel test le vérifie**. Il complète [`ARCHITECTURE.md`](../ARCHITECTURE.md) (la cible et les principes) et [`SECURITE.md`](../SECURITE.md) (les garanties données aux utilisateurs).
 
@@ -92,7 +92,7 @@ Des **collecteurs en lecture seule** (un par système) produisent un inventaire 
 | OVH | domaines iaaisafe.com / .net, DNS, courriel | renouvellement novembre 2027 |
 | Google Search Console (compte Google de l'éditeur) | propriété de domaine iaaisafe.com, validée par l'entrée DNS TXT `google-site-verification` chez OVH ; `site/sitemap.xml`, `site/robots.txt` | ne pas supprimer l'entrée TXT (sinon la propriété est perdue) |
 | Matomo (stats.taomillesimes.com, site **3**, sur le NAS via tunnel Cloudflare) | audience du **site** iaaisafe.com uniquement (`site/stats.js`) : sans cookie, IP tronquées (2 octets), « Ne pas me suivre » respecté, téléchargements .dmg/.zip comptés | ne jamais l'ajouter à `diagnostic.html` ni aux collecteurs (invariant « rien ne sort ») ; CSP du site à garder alignée |
-| VirusTotal | analyse des fichiers publiés (v0.3.0 : revue-locale.zip 0/65, iaai-safe-mac.zip et parc.zip sans alerte) ; le lien figure sur le site, le README et `llms.txt` | **à refaire à chaque nouvelle version, puis mettre à jour le lien partout** (les empreintes changent) |
+| VirusTotal | analyse des fichiers publiés (v0.4.0 : revue-locale.zip 0/65, iaai-safe-mac.zip et parc.zip sans alerte) ; le lien figure sur le site, le README et `llms.txt` | **à refaire à chaque nouvelle version, puis mettre à jour le lien partout** (les empreintes changent) |
 | Aucune bibliothèque | — | le code n'a aucune dépendance npm ni pip |
 
 ## 8. Ce qui reste ouvert
