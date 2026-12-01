@@ -12,8 +12,8 @@ jobs:
     name: Fabrication et tests (Linux)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
       - run: npm run tout
@@ -22,15 +22,15 @@ jobs:
     name: Parité du collecteur macOS (osascript)
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 outils/tester_collecteurs.py TestPariteMacos -v
 
   parite-windows:
     name: Parité du collecteur Windows (PowerShell 5.1)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python outils/tester_collecteurs.py TestPariteWindows -v
