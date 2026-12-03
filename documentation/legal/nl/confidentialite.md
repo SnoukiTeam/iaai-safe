@@ -1,0 +1,380 @@
+# Privacybeleid — iaai safe Famille
+
+> **Ontwerp — versie 1.0 van 02-12-2026, ter goedkeuring door een advocaat vóór de openbare ingebruikname.**
+
+**Versie:** 1.0
+**Van kracht:** vanaf de datum van ingebruikname
+
+> Overeenkomstig de Algemene Verordening Gegevensbescherming (EU) 2016/679 („AVG”) en de gewijzigde Franse wet
+> Informatique et Libertés nr. 78-17 van 6 januari 1978 beschrijft dit beleid hoe persoonsgegevens worden verzameld,
+> gebruikt, gedeeld, bewaard en beschermd in de applicatie iaai safe Famille en op de presentatiewebsite
+> `https://iaaisafe.com`.
+>
+> Met iaai safe Famille kunnen kinderen van 10 tot 16 jaar een conversationele kunstmatige intelligentie (AI)
+> gebruiken in een beschermde omgeving. Omdat deze gegevens minderjarigen betreffen, hanteren wij een eenvoudige
+> regel: **zo weinig mogelijk verzamelen, niets bewaren wat niet nodig is, nooit reclame.** Een versie van dit beleid
+> die voor kinderen is geschreven, staat in artikel 9.
+
+---
+
+## 1. Wie is de verwerkingsverantwoordelijke?
+
+**Verwerkingsverantwoordelijke:** Snouki.fr SAS, uitgever van iaai safe
+**Statutaire zetel:** 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France
+**Handels- en vennootschapsregister (RCS):** Nanterre 882 650 062 (SIREN 882 650 062)
+**Contact functionaris voor gegevensbescherming (FG):** `dpo@iaaisafe.com`
+**Postadres FG:** Snouki.fr SAS — DPO — 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France
+
+**Toezichthoudende autoriteit:** Commission nationale de l'informatique et des libertés (CNIL) — 3 Place de Fontenoy,
+TSA 80715, 75334 Parijs Cedex 07, Frankrijk — `www.cnil.fr`.
+
+---
+
+## 2. Hoe iaai safe Famille werkt, in het kort
+
+- Eén applicatie met twee modi: de **oudermodus** en de **kindmodus**.
+- De **ouder** (drager van het ouderlijk gezag) maakt een account aan met een e-mailadres en een wachtwoord, of door
+  in te loggen met Google of LinkedIn.
+- De **telefoon van het kind** wordt aan het account van de ouder gekoppeld met een **koppelcode** (8 tekens, 10
+  minuten geldig) die de ouder goedkeurt.
+- Vanuit zijn of haar omgeving stelt de ouder de duur van de sessies en de rusturen in.
+- **Ouders lezen de gesprekken van het kind nooit.** Zij ontvangen waarschuwingen (aandachtspunten) en adviezen.
+  **Enige uitzondering:** bij ernstig gevaar kan de zin die de waarschuwing heeft veroorzaakt aan de ouder worden
+  getoond.
+- iaai safe Famille is **geen medisch hulpmiddel**. De applicatie herkent signalen, geen ziekten, en vervangt geen
+  arts, psycholoog of hulpdiensten. Bij gevaar verwijst zij het kind naar de hulpnummers van het land (in Frankrijk
+  bijvoorbeeld: 112, 119, 3114); **zij waarschuwt zelf de hulpdiensten niet.**
+
+---
+
+## 3. Welke gegevens verwerken wij?
+
+### 3.1 Account van de ouder
+
+- E-mailadres, voornaam, gekozen taal;
+- wachtwoord, **uitsluitend gehasht opgeslagen** (nooit leesbaar);
+- datum van aanvaarding van de Gebruiksvoorwaarden en van dit beleid;
+- telefoonnummer (facultatief, voor sms'en);
+- bij inloggen met Google of LinkedIn: de account-ID bij die aanbieder, en het e-mailadres en de voornaam die deze
+  aan ons doorgeeft.
+
+### 3.2 Gezin en instellingen
+
+- Gekoppelde telefoons: naam die de ouder aan de telefoon geeft (bijvoorbeeld „Telefoon van Lea”), platform (iOS,
+  Android, web), gebruiksdata;
+- instellingen: duur van de sessies, rusturen, tijdzone.
+
+### 3.3 Telefoon van het kind
+
+- De telefoon van het kind wordt herkend aan de hand van een **apparaattoken**. Onze server bewaart daarvan **alleen
+  een vingerafdruk (hash)**, waarmee het token niet kan worden gereconstrueerd.
+- Wij vragen **niet naar de achternaam, het e-mailadres, het telefoonnummer of een foto van het kind.**
+
+### 3.4 Gesprekken van het kind met de AI
+
+- **iaai safe bewaart de gesprekken niet.**
+- Tijdens de verwerking van een bericht gaat dit **versleuteld** door een wachtrij op de servers die bij Scaleway SAS
+  in Frankrijk (Parijs) worden gehost. Deze wachtrij wordt **uiterlijk 24 uur** na de verwerking gewist.
+- De geschiedenis van een sessie blijft in het geheugen van de applicatie, **op de telefoon van het kind**, en wordt
+  **aan het einde van de sessie gewist** (bij het sluiten van de applicatie of wanneer de sessietijd verstreken is).
+- Het bericht wordt aan de AI-verwerker (artikel 5) doorgegeven **zonder de naam of het e-mailadres van het kind of
+  de ouder**.
+
+### 3.5 Waarschuwingen en adviezen aan de ouder
+
+- Wanneer een bericht van het kind een risicosignaal bevat, ontvangt de ouder een **waarschuwing** met adviezen
+  (aanbevelingen). De waarschuwing bevat het gesprek niet.
+- **Alleen bij ernstig gevaar** kan de waarschuwing **de zin** bevatten die haar heeft veroorzaakt.
+- Bewaartermijn van de waarschuwingen en adviezen: **12 maanden**.
+
+### 3.6 Bijzondere categorieën van gegevens (art. 9 AVG)
+
+iaai safe streeft er niet naar gevoelige gegevens te verzamelen. Een waarschuwingssignaal kan echter van nature
+**gevoelige informatie** over het kind **onthullen** (gezondheid, ondergaan geweld …). Deze verwerking is **strikt
+beperkt tot de bescherming van het kind**: de ouder informeren en het kind naar passende hulp verwijzen. Zij wordt
+voor geen enkel ander doel gebruikt.
+
+- **Rechtsgrond:** de **uitdrukkelijke toestemming van de ouder** die het ouderlijk gezag uitoefent, verkregen bij de
+  inschrijving (art. 6, lid 1, a, en art. 9, lid 2, a, AVG) en, bij ernstig gevaar voor het kind, de **bescherming van
+  zijn vitale belangen** (art. 6, lid 1, d, en art. 9, lid 2, c, AVG).
+- **Intrekking van de toestemming:** de ouder kan deze toestemming op elk moment intrekken in de eigen omgeving
+  (rubriek ‘Meldingen’) of door te schrijven naar `dpo@iaaisafe.com`. De waarschuwingen aan de ouder stoppen dan; de verwijzing van het kind naar de hulpnummers blijft
+  actief.
+- **Effectbeoordeling (DPIA, art. 35 AVG):** vóór de ingebruikname is een gegevensbeschermingseffectbeoordeling
+  uitgevoerd, omdat de dienst minderjarigen betreft en op een innovatieve technologie berust. Zij wordt bij elke
+  wijziging van de dienst bijgewerkt.
+
+### 3.7 Betalingsgegevens
+
+- Abonnement en opties betaald via het web: verwerkt door Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd). Snouki.fr SAS
+  bewaart het volledige kaartnummer niet; alleen technische identificatiegegevens van Stripe worden bewaard.
+- Abonnement en opties gekocht in de iOS- of Android-applicaties: de betaling wordt door Apple of Google afgehandeld
+  volgens hun eigen regels; wij ontvangen alleen de informatie die nodig is om het abonnement te activeren [precieze
+  lijst — à confirmer].
+- Overzicht van facturen en abonnementen.
+
+### 3.8 Technische gegevens
+
+- Technische serverlogs (IP-adres, datum en tijd van verzoeken) die nodig zijn voor de beveiliging en de goede werking
+  van de dienst, **6 maanden** bewaard [exacte inhoud — à compléter].
+- Op de presentatiewebsite `iaaisafe.com`: bezoekstatistieken via **Matomo, gehost door Snouki, zonder cookies**, met
+  geanonimiseerde IP-adressen en met inachtneming van de browserinstelling „Do Not Track”.
+
+### 3.9 Wat wij nooit verzamelen
+
+- Geen advertentie- of bezoekersmetingscookies in de applicatie;
+- geen advertentie-ID's (IDFA, Android-advertentie-ID);
+- geen locatiegegevens, geen toegang tot de contacten, camera of microfoon van het kind [à confirmer bij elke
+  wijziging van de applicatie].
+
+Details over de opslag in de browser staan in het **Cookiebeleid**.
+
+---
+
+## 4. Waarom verwerken wij deze gegevens? Overzicht van de verwerkingen
+
+| Verwerking | Doel | Gegevens | Rechtsgrond | Bewaartermijn |
+|---|---|---|---|---|
+| Account van de ouder | Account aanmaken en beheren, inloggen mogelijk maken | E-mail, voornaam, taal, gehasht wachtwoord, eventueel Google-/LinkedIn-ID | Uitvoering van de overeenkomst (art. 6, lid 1, b) | Looptijd van de overeenkomst; inactief account: verwijderd na 3 jaar zonder inloggen, na een waarschuwingsmail 30 dagen vooraf; na verwijdering van het account door de ouder: gegevens binnen 30 dagen gewist (behalve facturen) |
+| Bewijs van aanvaarding van de voorwaarden en van de toestemmingen | Aanvaarding van de Voorwaarden en het beleid en de gegeven toestemmingen aantonen | Datum, aanvaarde versie, toestemming van de ouder, instemming van de jongere van 15 jaar of ouder | Wettelijke verplichting en gerechtvaardigd belang (art. 6, lid 1, c en f) | 5 jaar na het einde van het account |
+| Koppeling en instellingen | De telefoon van het kind koppelen, sessieduur en rusturen toepassen | Koppelcode, naam van de telefoon, platform, gebruiksdata, vingerafdruk van het apparaattoken, instellingen, tijdzone | Uitvoering van de met de ouder gesloten overeenkomst (art. 6, lid 1, b) | Koppelcode: 10 minuten; telefoon en instellingen: tot de telefoon wordt verwijderd of het account wordt verwijderd |
+| Antwoorden van de AI aan het kind | Een antwoord geven dat past bij de leeftijd en de toonregels | Bericht van het kind (zonder naam of e-mail) | Uitvoering van de met de ouder gesloten overeenkomst (art. 6, lid 1, b) | Niet bewaard door iaai safe; versleutelde wachtrij uiterlijk 24 uur daarna gewist; sessiegeschiedenis op de telefoon van het kind: gewist aan het einde van de sessie |
+| Waarschuwingen en adviezen aan de ouder | Het kind beschermen: een aandachtspunt melden, naar hulp verwijzen | Soort signaal, datum, adviezen; bij ernstig gevaar de veroorzakende zin | Uitdrukkelijke toestemming van de ouder, verkregen bij de inschrijving (art. 6, lid 1, a, en art. 9, lid 2, a); bij ernstig gevaar bescherming van de vitale belangen van het kind (art. 6, lid 1, d, en art. 9, lid 2, c); DPIA uitgevoerd vóór de ingebruikname (art. 35) | 12 maanden |
+| Facturering en betaling | Abonnement en opties innen, de boekhouding voeren | Formule, opties, facturen, betalingsreferentie | Uitvoering van de overeenkomst en wettelijke verplichting (art. 6, lid 1, b en c) | Facturen en factuurgegevens: 10 jaar (art. L.123-22 Frans Wetboek van Koophandel) |
+| Ondersteuning | Vragen van de ouder beantwoorden | Contact met de ondersteuning | Uitvoering van de overeenkomst (art. 6, lid 1, b) | 3 jaar na het laatste contact |
+| Beveiliging van de dienst | Misbruik en inbraak voorkomen, de werking waarborgen | Technische logs | Gerechtvaardigd belang (art. 6, lid 1, f) | 6 maanden |
+| Statistieken van de website `iaaisafe.com` | Het bezoek aan de presentatiewebsite meten | Geanonimiseerde bezoekgegevens (Matomo, zonder cookies) | Gerechtvaardigd belang (art. 6, lid 1, f), binnen de door de CNIL aanvaarde vrijstelling van toestemming | 13 maanden |
+| Antwoord aan autoriteiten | Ingaan op een wettelijk verzoek | Uitsluitend de gevraagde gegevens | Wettelijke verplichting (art. 6, lid 1, c) | Duur van de procedure |
+
+**Geen reclame, geen commerciële profilering, geen doorverkoop.** De gegevens van gezinnen worden nooit gebruikt om
+reclame te tonen, niet aan het kind en niet aan de ouder.
+
+### 4.1 Geautomatiseerde besluiten (art. 22 AVG)
+
+Het herkennen van een signaal in een bericht gebeurt geautomatiseerd. Dit leidt tot **geen besluit waaraan
+rechtsgevolgen** voor het kind of de ouder verbonden zijn of dat hen **in aanmerkelijke mate treft**: de ouder krijgt
+een aandachtspunt en adviezen, en **de ouder beslist** wat er verder gebeurt. Het gaat dus niet om een uitsluitend op
+geautomatiseerde verwerking gebaseerd besluit in de zin van art. 22 AVG.
+
+---
+
+## 5. Wie heeft toegang tot de gegevens?
+
+### 5.1 Interne ontvangers
+
+Bevoegde medewerkers van Snouki.fr SAS (ondersteuning, techniek, beveiliging, boekhouding), volgens het
+need-to-know-beginsel en gebonden aan geheimhouding. **Niemand bij Snouki.fr SAS leest de gesprekken van kinderen;
+die worden niet bewaard.**
+
+### 5.2 De ouders
+
+De ouder ziet de instellingen, de gekoppelde telefoons, de waarschuwingen en de adviezen. **De ouder ziet de
+gesprekken niet**, behalve de veroorzakende zin bij ernstig gevaar (artikel 3.5).
+
+### 5.3 Verwerkers (art. 28 AVG)
+
+| Verwerker | Rol | Verwerkte gegevens | Locatie | Waarborgen |
+|---|---|---|---|---|
+| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hosting van de servers | Alle gegevens van de dienst | Frankrijk (Parijs), EU | [à compléter] |
+| Anthropic, PBC (AI-model Claude) | De antwoorden van de AI genereren | Bericht van het kind, zonder naam of e-mail van het kind of de ouder; Anthropic ontvangt de identiteit van het kind niet | Verenigde Staten | Verwerkersovereenkomst (DPA) van Anthropic met de modelcontractbepalingen van de Europese Commissie (art. 46 AVG); volgens de commerciële voorwaarden van Anthropic voor de API worden de verzonden gegevens niet gebruikt om zijn modellen te trainen |
+| Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd) | Betaling van de webabonnementen | Betalingsgegevens | Ierland (EU); Stripe kan gegevens doorgeven aan de Verenigde Staten | Modelcontractbepalingen van de Europese Commissie |
+| Prelude (prelude.so) | Verzending van sms'en aan de ouder (bijvoorbeeld verificatiecodes of meldingen), als de ouder een telefoonnummer opgeeft | Telefoonnummer van de ouder en inhoud van de sms, nooit de inhoud van een gesprek van het kind | [à confirmer] | [à confirmer] |
+| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Verzending van de service-e-mails (wachtwoordherstel enz.) vanaf `contact@iaaisafe.com` | E-mailadres, inhoud van het bericht | Frankrijk, EU | [à confirmer] |
+
+### 5.4 Diensten van derden die voor eigen rekening handelen
+
+- **Google en LinkedIn**: kiest de ouder ervoor via een van deze aanbieders in te loggen, dan wordt hij of zij naar
+  die aanbieder doorgestuurd; die aanbieder past zijn eigen cookies en zijn eigen privacybeleid toe.
+- **Apple en Google (App Store, Google Play)**: distributie van de applicatie en, in voorkomend geval, in-app-aankopen,
+  volgens hun eigen regels en beleid.
+
+[Precieze kwalificatie van elk (zelfstandig verwerkingsverantwoordelijke of verwerker) — à confirmer.]
+
+### 5.5 Geen verkoop van gegevens
+
+Persoonsgegevens worden niet verkocht, verhuurd of voor commerciële doeleinden aan derden overgedragen.
+
+### 5.6 Autoriteiten
+
+Gegevens kunnen op wettelijk verzoek aan de bevoegde autoriteiten worden verstrekt, onder de door de wet bepaalde
+voorwaarden. iaai safe waarschuwt zelf de hulpdiensten niet (artikel 2).
+
+---
+
+## 6. Doorgifte buiten de Europese Unie
+
+De servers worden gehost bij Scaleway SAS in Frankrijk (Parijs). De AI-verwerker **Anthropic, PBC** is gevestigd in
+de **Verenigde Staten**: het bericht van het kind wordt aan Anthropic doorgegeven om het antwoord te genereren, zonder
+de naam of het e-mailadres van het kind of de ouder; Anthropic ontvangt de identiteit van het kind niet. Deze
+doorgifte wordt gewaarborgd door de **verwerkersovereenkomst (DPA) van Anthropic**, die de door de Europese Commissie
+vastgestelde **modelcontractbepalingen** bevat (art. 46 AVG). Volgens de commerciële voorwaarden van Anthropic voor de
+API worden de verzonden gegevens **niet gebruikt om zijn modellen te trainen**.
+
+De betaaldienstverlener **Stripe** (Stripe Payments Europe, Ltd.) is gevestigd in Ierland (EU); Stripe kan gegevens
+doorgeven aan de Verenigde Staten. Deze doorgifte wordt gewaarborgd door de modelcontractbepalingen van de Europese
+Commissie.
+
+Doorgiften in verband met het inloggen via Google of LinkedIn en met de appwinkels vallen onder de eigen waarborgen
+van die bedrijven [à confirmer].
+
+---
+
+## 7. Hoe lang bewaren wij de gegevens?
+
+| Categorie | Termijn |
+|---|---|
+| Gesprekken van het kind | **Niet bewaard** door iaai safe |
+| Bericht in verwerking (versleutelde wachtrij) | Uiterlijk 24 uur |
+| Sessiegeschiedenis op de telefoon van het kind | Gewist aan het einde van de sessie (bij het sluiten van de applicatie of wanneer de sessietijd verstreken is) |
+| Koppelcode | 10 minuten |
+| Gekoppelde telefoons, vingerafdruk van het token, instellingen | Tot de ouder de telefoon verwijdert of het account wordt verwijderd |
+| Actief account van de ouder | Looptijd van de overeenkomst |
+| Inactief account van de ouder | Verwijderd na 3 jaar zonder inloggen, na een waarschuwingsmail 30 dagen vooraf |
+| Gegevens na verwijdering van het account door de ouder | Binnen 30 dagen gewist, behalve facturen |
+| Waarschuwingen en adviezen | 12 maanden |
+| Bewijs van aanvaarding van de voorwaarden en van de toestemmingen | 5 jaar na het einde van het account |
+| Facturen en factuurgegevens | 10 jaar (boekhoudkundige verplichting, art. L.123-22 Frans Wetboek van Koophandel) |
+| Technische serverlogs | 6 maanden |
+| Contact met de ondersteuning | 3 jaar na het laatste contact |
+| Matomo-statistieken van de website | 13 maanden |
+| Sessietoken van de ouder in de browser | 7 dagen |
+
+Na afloop van deze termijnen worden de gegevens verwijderd of geanonimiseerd.
+
+---
+
+## 8. Hoe beschermen wij de gegevens?
+
+- Versleutelde verbindingen (HTTPS) tussen de applicatie en onze servers;
+- wachtwoorden uitsluitend gehasht opgeslagen;
+- apparaattoken van het kind uitsluitend als vingerafdruk opgeslagen;
+- versleutelde berichten in de wachtrij, die uiterlijk 24 uur daarna wordt gewist;
+- minimalisatie: geen naam of e-mail van het kind, geen bewaring van gesprekken;
+- beperkte toegangsrechten (minimale rechten) en geheimhoudingsplicht;
+- register van verwerkingsactiviteiten (art. 30 AVG);
+- [overige technische en organisatorische maatregelen — à compléter].
+
+**Bij een inbreuk in verband met persoonsgegevens** die waarschijnlijk een risico inhoudt voor uw rechten en
+vrijheden, melden wij dit binnen 72 uur aan de CNIL en informeren wij u, wanneer de wet dat vereist, zonder onnodige
+vertraging (art. 33 en 34 AVG).
+
+---
+
+## 9. Kinderen
+
+### 9.1 Juridisch kader
+
+- Het account wordt aangemaakt door de **ouder die het ouderlijk gezag uitoefent** en die namens het kind toestemming
+  geeft (art. 8 AVG).
+- In Frankrijk is de leeftijd vanaf welke een minderjarige zelfstandig toestemming kan geven voor de verwerking van
+  zijn of haar gegevens voor een onlinedienst **15 jaar** (art. 45 loi Informatique et Libertés). De ouder maakt het
+  account aan voor al zijn of haar kinderen:
+  - voor een kind van **10 tot en met 14 jaar** volstaat de toestemming van de ouder;
+  - **vanaf 15 jaar** geeft de jongere **ook zelf zijn of haar instemming**, op de eigen telefoon, bij het koppelen,
+    na een uitleg in eenvoudige woorden. De jongere kan zijn of haar rechten zelf uitoefenen (artikel 10), met name
+    vragen om wissing van de gegevens die hem of haar betreffen, door te schrijven naar `dpo@iaaisafe.com`.
+- Het kind wordt geïnformeerd in woorden die bij zijn of haar leeftijd passen (art. 12 AVG): zie hieronder.
+- De beschermingsregels van iaai safe worden momenteel met de overheid afgestemd; de antwoordfiches worden door
+  professionals goedgekeurd.
+
+### 9.2 Voor jou, in eenvoudige woorden
+
+> **Wat je moet weten over je gegevens**
+>
+> - iaai safe is een app waarmee je met een kunstmatige intelligentie kunt praten. **Het is een machine, geen mens.**
+> - **Je ouders lezen je gesprekken niet.** Ook bij iaai safe leest niemand ze.
+> - **Wij bewaren je gesprekken niet.** Je bericht gaat door onze computers zolang het antwoord wordt voorbereid,
+>   beschermd met een geheime code, en wordt daarna gewist (uiterlijk na één dag). Je gesprekken van de sessie
+>   blijven alleen op je telefoon, en ze worden gewist aan het einde van de sessie.
+> - Om je te antwoorden, wordt je bericht naar een bedrijf gestuurd dat de kunstmatige intelligentie laat werken
+>   (Anthropic, in de Verenigde Staten). **Wij geven dat bedrijf niet je naam en niet je e-mailadres.** Het gebruikt
+>   je berichten niet om zijn kunstmatige intelligentie te trainen.
+> - Als je iets schrijft waaruit blijkt dat je misschien **in gevaar** bent, krijgen je ouders een waarschuwing met
+>   tips om je te helpen. Ze zien niet het hele gesprek. Alleen als het gevaar heel ernstig is, kunnen ze de zin
+>   zien die de waarschuwing heeft veroorzaakt.
+> - Als je in gevaar bent, geeft de app je nummers om te bellen (in Frankrijk: **112** voor noodgevallen, **119**
+>   voor kinderen in gevaar, **3114** als je hele sombere gedachten hebt). De app kan niet voor jou hulp bellen: bel
+>   zelf, of praat met een volwassene die je vertrouwt.
+> - **Geen reclame**, nooit. Wij verkopen niets over jou.
+> - Ben je **15 jaar of ouder**, dan vragen we ook **jouw instemming**, op je telefoon, wanneer die aan de telefoon van
+>   je ouder wordt gekoppeld. We leggen je eerst alles uit in eenvoudige woorden.
+> - Je hebt rechten: weten wat wij over jou hebben, het laten verbeteren of wissen. Vraag het aan je ouder, of schrijf
+>   zelf naar `dpo@iaaisafe.com`. Ben je 15 jaar of ouder, dan kun je zelf vragen om je gegevens te wissen.
+
+---
+
+## 10. Uw rechten
+
+Overeenkomstig de AVG (hoofdstuk III) heeft u de volgende rechten. Voor een minderjarig kind worden zij uitgeoefend
+door de ouder die het ouderlijk gezag uitoefent; het kind kan ons ook rechtstreeks schrijven. **Vanaf 15 jaar** kan
+de jongere zijn of haar rechten zelf uitoefenen, met name vragen om wissing van de gegevens die hem of haar betreffen.
+
+- **Recht van inzage** (art. 15): weten of gegevens over u worden verwerkt en daarvan een kopie krijgen.
+- **Recht op rectificatie** (art. 16): onjuiste gegevens verbeteren; de meeste kunnen rechtstreeks in de
+  ouderomgeving worden gewijzigd.
+- **Recht op gegevenswissing** (art. 17): verzoeken om verwijdering van de gegevens, onder voorbehoud van wettelijke
+  verplichtingen (facturen gedurende 10 jaar). De ouder kan bovendien op elk moment een gekoppelde telefoon
+  verwijderen.
+- **Recht op beperking van de verwerking** (art. 18): verzoeken om een verwerking tijdelijk stop te zetten.
+- **Recht van bezwaar** (art. 21): bezwaar maken tegen een verwerking op grond van gerechtvaardigd belang.
+- **Recht op overdraagbaarheid** (art. 20): de verstrekte gegevens ontvangen in een gestructureerde, machineleesbare
+  vorm [exportmethode — à compléter].
+- **Intrekking van toestemming**: op elk moment, zonder dat dit afbreuk doet aan de rechtmatigheid van de eerdere
+  verwerking. Trekt de ouder de toestemming voor waarschuwingen in, dan stoppen deze; de verwijzing van het kind naar
+  de hulpnummers blijft actief.
+- **Instructies voor na het overlijden** (art. 85 loi Informatique et Libertés): aangeven wat er na uw overlijden met
+  uw gegevens moet gebeuren.
+- **Klacht bij de CNIL**: `www.cnil.fr` of 3 Place de Fontenoy, TSA 80715, 75334 Parijs Cedex 07, Frankrijk.
+
+**Hoe u uw rechten uitoefent:** schrijf naar de FG via `dpo@iaaisafe.com` of per post naar Snouki.fr SAS — DPO —
+110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France. Wij kunnen u vragen uw identiteit of uw hoedanigheid van drager van het ouderlijk gezag aan te tonen. Wij
+antwoorden binnen **1 maand** (te verlengen met 2 maanden bij complexiteit, na voorafgaande kennisgeving). Het
+antwoord is **kosteloos**, behalve bij kennelijk ongegronde of buitensporige verzoeken (art. 12, lid 5, AVG).
+
+---
+
+## 11. Wijzigingen van dit beleid
+
+Dit beleid kan worden gewijzigd om rekening te houden met de regelgeving, de applicatie of onze activiteiten. Elke
+belangrijke wijziging wordt **ten minste 30 dagen vóór de inwerkingtreding** per e-mail aan de ouder meegedeeld, met
+een samenvatting van de wijzigingen; is de ouder het er niet mee eens, dan kan hij of zij het account vóór die datum
+verwijderen.
+
+---
+
+## 12. Taal
+
+Dit beleid is beschikbaar in het Frans, Engels, Duits, Spaans, Italiaans en Nederlands. **Bij verschillen tussen de
+versies is de Franse versie doorslaggevend.**
+
+---
+
+## 13. Conformiteitsoverzicht — verplichte informatie (art. 13 AVG)
+
+| Vereiste | Artikel |
+|---|---|
+| Identiteit van de verwerkingsverantwoordelijke | § 1 |
+| Contactgegevens van de FG | § 1 |
+| Doeleinden en rechtsgronden | § 4 |
+| Ontvangers van de gegevens | § 5 |
+| Doorgifte buiten de EU en waarborgen | § 6 |
+| Bewaartermijnen | § 7 |
+| Rechten van de betrokkenen | § 10 |
+| Recht om een klacht in te dienen | § 10 |
+| Geautomatiseerde besluiten | § 4.1 |
+| Op kinderen afgestemde informatie (art. 12) | § 9.2 |
+
+Zie ook: **Gebruiksvoorwaarden**, **Algemene verkoopvoorwaarden**, **Cookiebeleid**, **Juridische informatie**
+(`https://iaaisafe.com/legal/nl/<page>.html`).
+
+---
+
+## Bijlage — Versiegeschiedenis
+
+| Versie | Datum | Wijzigingen |
+|---|---|---|
+| v1.0 | 02-12-2026 | Eerste versie (ontwerp) |
+
+---
+
+*Voor vragen: `dpo@iaaisafe.com`.*

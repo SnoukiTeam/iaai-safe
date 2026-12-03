@@ -1,0 +1,371 @@
+# Privacy Policy — iaai safe Famille
+
+> **Draft — version 1.0 of 02/12/2026, to be reviewed by a lawyer before public launch.**
+
+**Version:** 1.0
+**Effective:** from the launch date of the service
+
+> In accordance with the General Data Protection Regulation (EU) 2016/679 ("GDPR") and the French Data Protection Act
+> No. 78-17 of 6 January 1978, as amended (loi Informatique et Libertés), this Policy describes how personal data is
+> collected, used, shared, retained and protected in the iaai safe Famille application and on the presentation website
+> `https://iaaisafe.com`.
+>
+> iaai safe Famille allows children aged 10 to 16 to use a conversational artificial intelligence (AI) in a protected
+> environment. Because this data concerns minors, we apply a simple rule: **collect as little as possible, keep
+> nothing that is not necessary, never show advertising.** A version of this Policy written for children appears in
+> Article 9.
+
+---
+
+## 1. Who is the data controller?
+
+**Data controller:** Snouki.fr SAS, publisher of iaai safe
+**Registered office:** 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France
+**Trade and Companies Register (RCS):** Nanterre 882 650 062 (SIREN 882 650 062)
+**DPO contact:** `dpo@iaaisafe.com`
+**DPO postal address:** Snouki.fr SAS — DPO — 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France
+
+**Supervisory authority:** Commission nationale de l'informatique et des libertés (CNIL) — 3 Place de Fontenoy,
+TSA 80715, 75334 Paris Cedex 07, France — `www.cnil.fr`.
+
+---
+
+## 2. How iaai safe Famille works, in brief
+
+- A single application with two modes: **parent mode** and **child mode**.
+- The **parent** (holder of parental authority) creates an account with an e-mail address and a password, or by
+  signing in with Google or LinkedIn.
+- The **child's phone** is linked to the parent's account by a **pairing code** (8 characters, valid for 10 minutes),
+  which the parent approves.
+- From their space, the parent sets the length of sessions and quiet hours.
+- **Parents never read the child's conversations.** They receive alerts (points of attention) and advice. **Sole
+  exception:** in the event of serious danger, the sentence that triggered the alert may be shown to the parent.
+- iaai safe Famille is **not a medical device**. It detects signals, not illnesses, and does not replace a doctor, a
+  psychologist or the emergency services. In the event of danger, it directs the child to the helpline numbers of the
+  country (for example in France: 112, 119, 3114); **it does not itself alert the emergency services.**
+
+---
+
+## 3. What data do we process?
+
+### 3.1 Parent account
+
+- E-mail address, first name, chosen language;
+- password, **stored only in hashed form** (never in plain text);
+- date of acceptance of the Terms of Use and of this Policy;
+- phone number (optional, for SMS messages);
+- when signing in with Google or LinkedIn: the account identifier with that provider, as well as the e-mail address
+  and first name it sends us.
+
+### 3.2 Family and settings
+
+- Paired phones: name given to the phone by the parent (for example "Lea's phone"), platform (iOS, Android, web),
+  dates of use;
+- settings: session length, quiet hours, time zone.
+
+### 3.3 The child's phone
+
+- The child's phone is recognised by a **device token**. Our server keeps **only a fingerprint (hash)** of it, from
+  which the token cannot be reconstructed.
+- We do **not ask for the child's surname, e-mail address, phone number or photo.**
+
+### 3.4 The child's conversations with the AI
+
+- **iaai safe does not retain conversations.**
+- While a message is being processed, it passes **encrypted** through a queue on the servers hosted by Scaleway
+  SAS in France (Paris). This queue is **deleted no later than 24 hours** after processing.
+- The history of a session remains in the application's memory, **on the child's phone**, and it is
+  **deleted at the end of the session** (when the application is closed or the session time runs out).
+- The message is sent to the AI processor (Article 5) **without the name or e-mail address of the child or the
+  parent**.
+
+### 3.5 Alerts and advice to the parent
+
+- When a child's message shows a risk signal, an **alert** is sent to the parent together with advice
+  (recommendations). The alert does not contain the conversation.
+- In the event of **serious danger only**, the alert may contain **the sentence** that triggered it.
+- Retention period for alerts and advice: **12 months**.
+
+### 3.6 Special categories of data (Art. 9 GDPR)
+
+iaai safe does not seek to collect sensitive data. However, an alert signal may by its nature **reveal sensitive
+information** about the child (health, violence suffered, etc.). This processing is **strictly limited to protecting
+the child**: informing the parent and directing the child to appropriate help. It is used for no other purpose.
+
+- **Legal basis:** the **explicit consent of the parent** holding parental authority, collected at sign-up
+  (Art. 6(1)(a) and 9(2)(a) GDPR) and, in the event of serious danger to the child, the **protection of the child's
+  vital interests** (Art. 6(1)(d) and 9(2)(c) GDPR).
+- **Withdrawal of consent:** the parent may withdraw this consent at any time from their space ("Alerts" section) or by writing
+  to `dpo@iaaisafe.com`. Alerts
+  to the parent then stop; the app still directs the child to helplines.
+- **Impact assessment (DPIA, Art. 35 GDPR):** a data protection impact assessment was carried out before the service
+  was launched, because the service concerns minors and relies on innovative technology. It is kept up to date with
+  each change to the service.
+
+### 3.7 Payment data
+
+- Subscription and options paid on the web: processed by Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland — PCI-DSS Level 1 certified). Snouki.fr SAS does
+  not store the full bank card number; only Stripe technical identifiers are kept.
+- Subscription and options purchased in the iOS or Android applications: payment is processed by Apple or Google
+  under their own rules; we only receive the information needed to activate the subscription [precise list — à
+  confirmer].
+- History of invoices and subscriptions.
+
+### 3.8 Technical data
+
+- Server technical logs (IP address, date and time of requests) needed for the security and proper functioning of
+  the service, kept for **6 months** [exact content — à compléter].
+- On the presentation website `iaaisafe.com`: visit statistics by **Matomo hosted by Snouki, without cookies**, with
+  anonymised IP addresses and respect of the browser's "Do Not Track" setting.
+
+### 3.9 What we never collect
+
+- No advertising or audience measurement cookies in the application;
+- no advertising identifiers (IDFA, Android advertising ID);
+- no geolocation, no access to the child's contacts, camera or microphone [à confirmer with each change to the
+  application].
+
+Details of storage in the browser are set out in the **Cookie Policy**.
+
+---
+
+## 4. Why do we process this data? Table of processing operations
+
+| Processing | Purpose | Data | Legal basis | Retention period |
+|---|---|---|---|---|
+| Parent account | Create and manage the account, enable sign-in | E-mail, first name, language, hashed password, Google/LinkedIn identifier where applicable | Performance of the contract (Art. 6(1)(b)) | Term of the contract; inactive account: deleted after 3 years without sign-in, following a warning e-mail sent 30 days beforehand; after deletion of the account by the parent: data erased within 30 days (except invoices) |
+| Proof of acceptance of the terms and of consents | Prove acceptance of the Terms and the Policy, and the consents given | Date, accepted version, parent's consent, agreement of a teenager aged 15 or over | Legal obligation and legitimate interest (Art. 6(1)(c) and (f)) | 5 years after the account ends |
+| Pairing and settings | Link the child's phone, apply session length and quiet hours | Pairing code, phone name, platform, dates of use, device token fingerprint, settings, time zone | Performance of the contract concluded with the parent (Art. 6(1)(b)) | Pairing code: 10 minutes; phone and settings: until the phone is removed or the account is deleted |
+| AI replies to the child | Produce a reply suited to the child's age and to the tone rules | Child's message (without name or e-mail) | Performance of the contract concluded with the parent (Art. 6(1)(b)) | Not retained by iaai safe; encrypted queue deleted no later than 24 h afterwards; session history on the child's phone: deleted at the end of the session |
+| Alerts and advice to the parent | Protect the child: report a point of attention, direct to help | Type of signal, date, advice; in the event of serious danger, the triggering sentence | Explicit consent of the parent, collected at sign-up (Art. 6(1)(a) and 9(2)(a)); in the event of serious danger, protection of the child's vital interests (Art. 6(1)(d) and 9(2)(c)); DPIA carried out before launch (Art. 35) | 12 months |
+| Invoicing and payment | Collect the subscription and options, keep the accounts | Plan, options, invoices, payment reference | Performance of the contract and legal obligation (Art. 6(1)(b) and (c)) | Invoices and billing data: 10 years (Art. L.123-22 French Commercial Code) |
+| Support | Answer the parent's questions | Exchanges with support | Performance of the contract (Art. 6(1)(b)) | 3 years after the last exchange |
+| Security of the service | Prevent abuse and intrusions, ensure operation | Technical logs | Legitimate interest (Art. 6(1)(f)) | 6 months |
+| Statistics of the `iaaisafe.com` website | Measure traffic on the presentation website | Anonymised visit data (Matomo, without cookies) | Legitimate interest (Art. 6(1)(f)), within the consent exemption accepted by the CNIL | 13 months |
+| Responses to authorities | Respond to a lawful request | Only the data requested | Legal obligation (Art. 6(1)(c)) | Duration of the proceedings |
+
+**No advertising, no commercial profiling, no resale.** Families' data is never used to show advertising, either to
+the child or to the parent.
+
+### 4.1 Automated decisions (Art. 22 GDPR)
+
+The detection of a signal in a message is carried out automatically. It produces **no decision producing legal
+effects** concerning the child or the parent, nor one that **significantly affects** them: it gives the parent a point
+of attention and advice, and **it is the parent who decides** what to do next. It is therefore not a decision based
+solely on automated processing within the meaning of Art. 22 GDPR.
+
+---
+
+## 5. Who has access to the data?
+
+### 5.1 Internal recipients
+
+Authorised staff of Snouki.fr SAS (support, technical, security, accounting), on a "need to know" basis and bound by
+confidentiality. **No one at Snouki.fr SAS reads children's conversations, which are not retained.**
+
+### 5.2 Parents
+
+The parent sees the settings, the paired phones, the alerts and the advice. **They do not see the conversations**,
+except for the triggering sentence in the event of serious danger (Article 3.5).
+
+### 5.3 Processors (Art. 28 GDPR)
+
+| Processor | Role | Data processed | Location | Safeguards |
+|---|---|---|---|---|
+| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Server hosting | All service data | France (Paris), EU | [à compléter] |
+| Anthropic, PBC (Claude AI model) | Produce the AI's replies | Child's message, without the name or e-mail of the child or the parent; Anthropic does not receive the child's identity | United States | Anthropic's data processing addendum (DPA) incorporating the European Commission's standard contractual clauses (Art. 46 GDPR); under Anthropic's commercial terms applicable to the API, the data sent is not used to train its models |
+| Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland — PCI-DSS Level 1 certified) | Payment of web subscriptions | Payment data | Ireland (EU); Stripe may transfer data to the United States | Standard contractual clauses of the European Commission |
+| Prelude (prelude.so) | Sending SMS messages to the parent (for example verification codes or alerts), if the parent provides a phone number | Parent's phone number and SMS content, never the content of a child's conversation | [à confirmer] | [à confirmer] |
+| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Sending service e-mails (password reset, etc.) from `contact@iaaisafe.com` | E-mail address, message content | France, EU | [à confirmer] |
+
+### 5.4 Third-party services acting on their own behalf
+
+- **Google and LinkedIn**: if the parent chooses to sign in with one of these providers, they are redirected to it;
+  that provider applies its own cookies and its own privacy policy.
+- **Apple and Google (App Store, Google Play)**: distribution of the application and, where applicable, in-app
+  purchases, under their own rules and policies.
+
+[Exact characterisation of each (independent controller or processor) — à confirmer.]
+
+### 5.5 No sale of data
+
+No personal data is sold, rented or transferred to third parties for commercial purposes.
+
+### 5.6 Authorities
+
+Data may be disclosed to the competent authorities upon lawful request, under the conditions laid down by law.
+iaai safe does not itself alert the emergency services (Article 2).
+
+---
+
+## 6. Transfers outside the European Union
+
+The servers are hosted by Scaleway SAS in France (Paris). The AI processor **Anthropic, PBC** is established in the
+**United States**: the child's message is sent to it to produce the reply, without the name or e-mail address of the
+child or the parent; Anthropic does not receive the child's identity. This transfer is governed by **Anthropic's data
+processing addendum (DPA)**, which incorporates the **standard contractual clauses** adopted by the European
+Commission (Art. 46 GDPR). Under Anthropic's commercial terms applicable to the API, the data sent **is not used to
+train its models**.
+
+**Stripe** (Stripe Payments Europe, Ltd.), which processes web payments, is established in Ireland (EU); it may transfer data to
+the United States. This transfer is governed by the standard contractual clauses of the European Commission.
+
+Transfers related to Google or LinkedIn sign-in and to the app stores are subject to those companies' own safeguards
+[à confirmer].
+
+---
+
+## 7. How long do we keep the data?
+
+| Category | Period |
+|---|---|
+| Child's conversations | **Not retained** by iaai safe |
+| Message being processed (encrypted queue) | No later than 24 hours |
+| Session history on the child's phone | Deleted at the end of the session (when the application is closed or the session time runs out) |
+| Pairing code | 10 minutes |
+| Paired phones, token fingerprint, settings | Until the parent removes the phone or the account is deleted |
+| Active parent account | Term of the contract |
+| Inactive parent account | Deleted after 3 years without sign-in, following a warning e-mail sent 30 days beforehand |
+| Data after deletion of the account by the parent | Erased within 30 days, except invoices |
+| Alerts and advice | 12 months |
+| Proof of acceptance of the terms and of consents | 5 years after the account ends |
+| Invoices and billing data | 10 years (accounting obligation, Art. L.123-22 French Commercial Code) |
+| Server technical logs | 6 months |
+| Exchanges with support | 3 years after the last exchange |
+| Matomo statistics for the website | 13 months |
+| Parent's session token in the browser | 7 days |
+
+After these periods, data is deleted or anonymised.
+
+---
+
+## 8. How do we protect the data?
+
+- Encrypted connections (HTTPS) between the application and our servers;
+- passwords stored only in hashed form;
+- the child's device token stored only as a fingerprint;
+- messages encrypted in the queue, which is deleted no later than 24 hours afterwards;
+- minimisation: no name or e-mail of the child, no retention of conversations;
+- limited access rights (least privilege) and confidentiality obligations;
+- record of processing activities (Art. 30 GDPR);
+- [other technical and organisational measures — à compléter].
+
+**In the event of a personal data breach** likely to result in a risk to your rights and freedoms, we notify the CNIL
+within 72 hours and, where required by law, we inform you without undue delay (Art. 33 and 34 GDPR).
+
+---
+
+## 9. Children
+
+### 9.1 Legal framework
+
+- The account is created by the **parent holding parental authority**, who consents on behalf of the child (Art. 8
+  GDPR).
+- In France, the age from which a minor may consent alone to the processing of their data for an online service is
+  **15** (Art. 45 of the loi Informatique et Libertés). The parent creates the account for all their children:
+  - for a child aged **10 to 14**, the parent's consent is sufficient;
+  - **from the age of 15**, the teenager **also gives their own agreement**, on their phone, at the time of pairing,
+    after an explanation in simple words. They may exercise their rights themselves (Article 10), in particular ask
+    for the erasure of data concerning them, by writing to `dpo@iaaisafe.com`.
+- The child is informed in words suited to their age (Art. 12 GDPR): see below.
+- iaai safe's protection rules are being reviewed with the public authorities; the response sheets are validated by
+  professionals.
+
+### 9.2 For you, in simple words
+
+> **What you should know about your data**
+>
+> - iaai safe is an app that lets you talk with an artificial intelligence. **It is a machine, not a person.**
+> - **Your parents do not read your conversations.** Nobody at iaai safe reads them either.
+> - **We do not keep your conversations.** Your message goes through our computers while the answer is being
+>   prepared, protected by a secret code, and then it is deleted (at the latest after one day). Your conversations
+>   from the session stay only on your phone, and they are deleted at the end of the session.
+> - To answer you, your message is sent to a company that runs the artificial intelligence (Anthropic, in the United
+>   States). **We do not give it your name or your e-mail address.** It does not use your messages to train its
+>   artificial intelligence.
+> - If you write something that shows you might be **in danger**, your parents receive an alert with advice to help
+>   you. They do not see the whole conversation. Only if the danger is very serious can they see the sentence that
+>   triggered the alert.
+> - If you are in danger, the app gives you numbers to call (in France: **112** for emergencies, **119** for children
+>   in danger, **3114** if you have dark thoughts). The app cannot call for help for you: call them yourself, or talk
+>   to an adult you trust.
+> - **No advertising**, ever. We do not sell anything about you.
+> - If you are **15 or older**, we also ask for **your agreement**, on your phone, when it is linked to your parent's
+>   phone. We explain everything to you first, in simple words.
+> - You have rights: to know what we have about you, to have it corrected or deleted. Ask your parent, or write
+>   yourself to `dpo@iaaisafe.com`. If you are 15 or older, you can ask us yourself to delete your data.
+
+---
+
+## 10. Your rights
+
+In accordance with the GDPR (Chapter III), you have the following rights. For a minor child, they are exercised by
+the parent holding parental authority; the child may also write to us directly. **From the age of 15**, the teenager
+may exercise their rights themselves, in particular ask for the erasure of data concerning them.
+
+- **Right of access** (Art. 15): find out whether data concerning you is processed and obtain a copy.
+- **Right to rectification** (Art. 16): correct inaccurate data; most of it can be changed directly in the parent
+  space.
+- **Right to erasure** (Art. 17): request deletion of the data, subject to legal obligations (invoices for 10 years).
+  The parent may also remove a paired phone at any time.
+- **Right to restriction** (Art. 18): request that processing be temporarily suspended.
+- **Right to object** (Art. 21): object to processing based on legitimate interest.
+- **Right to data portability** (Art. 20): receive the data provided in a structured, machine-readable format [export
+  method — à compléter].
+- **Withdrawal of consent**: at any time, without affecting the lawfulness of prior processing. If the parent
+  withdraws their consent to alerts, alerts stop; the app still directs the child to helplines.
+- **Post-mortem instructions** (Art. 85 loi Informatique et Libertés): specify what should happen to your data after
+  your death.
+- **Complaint to the CNIL**: `www.cnil.fr` or 3 Place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, France.
+
+**How to exercise your rights:** write to the DPO at `dpo@iaaisafe.com` or by post to Snouki.fr SAS — DPO —
+110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France. We may ask you to prove your identity or your status as holder of parental authority. We reply within
+**1 month** (which may be extended by 2 months if the request is complex, with prior notice). The reply is **free of
+charge**, unless the request is manifestly unfounded or excessive (Art. 12(5) GDPR).
+
+---
+
+## 11. Changes to this Policy
+
+This Policy may change to reflect regulations, the application or our business. Any significant change is notified
+to the parent by e-mail **at least 30 days before it takes effect**, with a summary of the changes; if they disagree,
+they may delete their account before that date.
+
+---
+
+## 12. Language
+
+This Policy is available in French, English, German, Spanish, Italian and Dutch. **In the event of any discrepancy
+between versions, the French version prevails.**
+
+---
+
+## 13. Compliance table — mandatory information (Art. 13 GDPR)
+
+| Requirement | Article |
+|---|---|
+| Identity of the controller | § 1 |
+| DPO contact details | § 1 |
+| Purposes and legal bases | § 4 |
+| Recipients of the data | § 5 |
+| Transfers outside the EU and safeguards | § 6 |
+| Retention periods | § 7 |
+| Data subjects' rights | § 10 |
+| Right to lodge a complaint | § 10 |
+| Automated decisions | § 4.1 |
+| Information suited to children (Art. 12) | § 9.2 |
+
+See also: **Terms of Use**, **Terms of Sale**, **Cookie Policy**, **Legal Notice**
+(`https://iaaisafe.com/legal/en/<page>.html`).
+
+---
+
+## Appendix — Version history
+
+| Version | Date | Changes |
+|---|---|---|
+| v1.0 | 02/12/2026 | Initial version (draft) |
+
+---
+
+*For any question: `dpo@iaaisafe.com`.*
