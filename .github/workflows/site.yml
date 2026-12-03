@@ -1,10 +1,8 @@
 name: site
 
-# Publie le dossier site/ (page d'accueil iaaisafe.com) avec GitHub Pages.
+# Ancienne publication du dossier site/ avec GitHub Pages. Depuis le 3 décembre 2026, iaaisafe.com est servi par
+# le serveur Scaleway d'iaai safe (copie de site/ par rsync) : ce workflow ne se lance plus qu'à la main.
 on:
-  push:
-    branches: [main]
-    paths: ['site/**', '.github/workflows/site.yml']
   workflow_dispatch:
 
 permissions:
