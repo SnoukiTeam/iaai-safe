@@ -7,20 +7,20 @@
 > vertrouwen in de digitale economie (LCEN) en Verordening (EU) 2016/679 (AVG)
 > vermelden wij hieronder de verplichte gegevens ter identificatie van de
 > uitgever en de hostingprovider van de website `https://iaaisafe.com` en van de
-> applicatie iaai safe Famille (webapplicatie: `https://app.iaaisafe.com`
-> [te bevestigen], iOS- en Android-applicaties).
+> applicatie iaai safe Famille (webapplicatie: `https://iaaisafe.com/app`,
+> iOS- en Android-applicaties).
 
 ---
 
 ## 1. Uitgever van de website en de applicatie
 
-**Statutaire naam:** Snouki.fr SAS
+**Statutaire naam:** SNOUKI (SAS), handelend onder de naam Snouki.fr
 **Rechtsvorm:** Vereenvoudigde naamloze vennootschap (Société par actions simplifiée)
 **Maatschappelijk kapitaal:** 19 350 €
 **Statutaire zetel:** 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France
 **Handels- en vennootschapsregister (RCS):** Nanterre 882 650 062 (SIREN 882 650 062)
 **SIRET:** 882 650 062 00012
-**APE-/NAF-code:** [aan te vullen]
+**APE-/NAF-code:** 62.01Z (ontwikkelen en programmeren van computerprogramma's)
 **Intracommunautair btw-nummer:** FR63 882650062
 
 **Verantwoordelijke uitgever:** Gérard Hegesippe
@@ -113,7 +113,7 @@ worden bestraft.
 ### 6.1 Merken
 
 „**iaai safe**” en de bijbehorende logo's zijn merken van Snouki.fr SAS
-(depot [te bevestigen]). Elk ongeoorloofd gebruik van deze merken, met name als
+(depot in behandeling). Elk ongeoorloofd gebruik van deze merken, met name als
 metagegevens, domeinnamen, URL's of identificatoren, is verboden.
 
 ### 6.2 Links naar iaai safe
@@ -230,7 +230,8 @@ Snouki.fr SAS verbindt zich ertoe de website en de applicatie toegankelijk te
 maken voor personen met een handicap, overeenkomstig het Franse **Algemeen
 referentiekader voor de verbetering van de toegankelijkheid (RGAA 4.1)**.
 
-Toegankelijkheidsverklaring en actieplan: [aan te vullen].
+De Applicatie is nog niet onderworpen aan een conformiteitsaudit. Er is een audit gepland; de toegankelijkheidsverklaring
+en het actieplan worden na afloop ervan gepubliceerd.
 
 Om een toegankelijkheidsprobleem te melden: `accessibilite@iaaisafe.com`.
 

@@ -22,7 +22,7 @@ Definitions:
 
 | Term | Definition |
 |---|---|
-| **Application** | The iaai safe Famille service, accessible from the website `https://iaaisafe.com`, the web application `https://app.iaaisafe.com` [to be confirmed] and the iOS and Android mobile applications. A single application with two modes: parent mode and child mode. |
+| **Application** | The iaai safe Famille service, accessible from the website `https://iaaisafe.com`, the web application `https://iaaisafe.com/app` and the iOS and Android mobile applications. A single application with two modes: parent mode and child mode. |
 | **Parent** or **User** | An adult natural person holding parental authority who has created an iaai safe Famille account. |
 | **Child** | A minor aged 10 to 16 over whom the Parent exercises parental authority and who uses the Application from a Paired Phone. The Child does not have an account. |
 | **Account** | The Parent's secure personal area (the "parent area"). |
@@ -162,11 +162,13 @@ under the Account, unless it is paired again. Session history is never kept beyo
 the session: it is deleted from the phone at the end of each session (when the
 Application is closed or the session time runs out).
 
-### 5.5 Number of phones
+### 5.5 Number of children and devices
 
-The basic subscription includes one parent phone and one child phone. Each
-additional phone (another child or a second parent) is a paid option, under the
-conditions set out in the Terms of Sale.
+The basic subscription includes one parent and one child; the Child may use the
+Application on up to three devices (phone, tablet, computer). Each additional child
+or parent is a paid option, under the conditions set out in the Terms of Sale. The
+limits (session length, quiet hours, number of messages per day) apply to the
+Child, across all their devices.
 
 ---
 
@@ -214,8 +216,7 @@ Application's memory on the Child's phone; it is deleted at the end of the sessi
 ### 7.1 Availability
 
 iaai safe endeavours to provide continuous access to the Application, under an
-obligation of means (best-efforts obligation). Availability target: [to be
-confirmed]. Scheduled maintenance is announced in advance whenever possible.
+obligation of means (best-efforts obligation). Scheduled maintenance is announced in advance whenever possible.
 
 ### 7.2 Technical compatibility
 
@@ -234,8 +235,8 @@ Application; helplines remain directly reachable by telephone.
 
 ## Article 8 — Subscriptions and pricing
 
-The basic subscription includes one parent phone and one child phone; each
-additional phone is a paid option. Prices, subscription term, and the terms of
+The basic subscription includes one parent and one child (up to three devices for
+the Child); each additional child or parent is a paid option. Prices, subscription term, and the terms of
 payment, renewal and termination, as well as the right of withdrawal, are governed
 by the separate **Terms of Sale**. Prices are displayed before any subscription.
 
@@ -437,8 +438,8 @@ iaai safe may suspend access to an Account:
 
 ### 16.2 Deletion of the account by the Parent
 
-The Parent may delete their account at any time from the parent area [exact path in
-the Application — to be confirmed]. Deletion results in the removal of all Phones
+The Parent may delete their account at any time from the parent area ("My account" section,
+"Delete my account" button, confirmed by re-typing their e-mail address). Deletion results in the removal of all Phones
 Paired with the Account. The data is erased within **30 days**, except invoices
 (Article 16.4).
 
@@ -486,7 +487,8 @@ pairing (Article 5).
 
 ### 17.4 Notifications
 
-Alerts may be sent to the Parent as notifications on their device [to be confirmed].
+Alerts may be sent to the Parent as notifications on their device and, if they have
+so requested, by SMS.
 The Parent can manage notifications in their device settings; if they disable them,
 they may not receive an alert in time.
 Alerts may also be sent by SMS, via Prelude (prelude.so), if the Parent

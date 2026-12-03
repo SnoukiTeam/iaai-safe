@@ -40,7 +40,7 @@ trackers**) of door diensten van derden (**trackers van derden**).
 De hier beschreven trackers worden beheerd door de vennootschap
 **Snouki.fr SAS**, 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France, RCS Nanterre 882 650 062 (hierna „**iaai safe**"),
 uitgever van de website `https://iaaisafe.com`, de webapplicatie
-`https://app.iaaisafe.com` [te bevestigen] en de mobiele applicaties
+`https://iaaisafe.com/app` en de mobiele applicaties
 iaai safe Famille, gepubliceerd onder het ontwikkelaarsaccount Snouki.
 
 Contact: `dpo@iaaisafe.com`
@@ -93,10 +93,7 @@ Een deel van de gebruikers van de applicatie zijn **kinderen van 10 tot 16
 jaar**: geen enkel gegeven wordt gebruikt voor reclame, commerciële profilering
 of doorverkoop.
 
-**Meldingen:** [te bevestigen: indien de voor de ouders bestemde waarschuwingen
-via pushmeldingen op iOS of Android worden verstuurd, wordt het meldingstoken
-van Apple of Google hier vóór de ingebruikname beschreven, met het doel, de duur
-en de wijze waarop het kan worden uitgeschakeld.]
+**Meldingen:** wanneer de ouder meldingen inschakelt, levert zijn browser of telefoon een abonnementsadres dat is uitgegeven door de meldingsdienst van het apparaat (Apple, Google of Mozilla). iaai safe bewaart dit uitsluitend om waarschuwingen naar de ouder te sturen, tot het account wordt verwijderd of tot de meldingsdienst het als verlopen aanmerkt; het wordt voor geen enkel ander doel gebruikt. De ouder kan meldingen op elk moment uitschakelen in de instellingen van zijn browser of telefoon.
 
 ### 3.3 Presentatiewebsite iaaisafe.com — bezoekersmeting zonder cookies
 

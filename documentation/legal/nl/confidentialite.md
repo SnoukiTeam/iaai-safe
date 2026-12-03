@@ -107,14 +107,16 @@ voor geen enkel ander doel gebruikt.
 - Abonnement en opties betaald via het web: verwerkt door Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd). Snouki.fr SAS
   bewaart het volledige kaartnummer niet; alleen technische identificatiegegevens van Stripe worden bewaard.
 - Abonnement en opties gekocht in de iOS- of Android-applicaties: de betaling wordt door Apple of Google afgehandeld
-  volgens hun eigen regels; wij ontvangen alleen de informatie die nodig is om het abonnement te activeren [precieze
-  lijst — à confirmer].
+  volgens hun eigen regels; wij ontvangen alleen de informatie die nodig is om het abonnement te activeren
+  (transactie-ID, gekocht product, aankoop- en vervaldatum, verlengingsstatus); wij ontvangen noch uw bankgegevens,
+  noch uw identiteit bij Apple of Google.
 - Overzicht van facturen en abonnementen.
 
 ### 3.8 Technische gegevens
 
 - Technische serverlogs (IP-adres, datum en tijd van verzoeken) die nodig zijn voor de beveiliging en de goede werking
-  van de dienst, **6 maanden** bewaard [exacte inhoud — à compléter].
+  van de dienst, ten hoogste **6 maanden** bewaard: IP-adres, datum en tijd, opgevraagd adres en antwoordcode,
+  nooit de inhoud van een bericht.
 - Op de presentatiewebsite `iaaisafe.com`: bezoekstatistieken via **Matomo, gehost door Snouki, zonder cookies**, met
   geanonimiseerde IP-adressen en met inachtneming van de browserinstelling „Do Not Track”.
 
@@ -122,8 +124,7 @@ voor geen enkel ander doel gebruikt.
 
 - Geen advertentie- of bezoekersmetingscookies in de applicatie;
 - geen advertentie-ID's (IDFA, Android-advertentie-ID);
-- geen locatiegegevens, geen toegang tot de contacten, camera of microfoon van het kind [à confirmer bij elke
-  wijziging van de applicatie].
+- geen locatiegegevens, geen toegang tot de contacten, camera of microfoon van het kind.
 
 Details over de opslag in de browser staan in het **Cookiebeleid**.
 
@@ -173,11 +174,11 @@ gesprekken niet**, behalve de veroorzakende zin bij ernstig gevaar (artikel 3.5)
 
 | Verwerker | Rol | Verwerkte gegevens | Locatie | Waarborgen |
 |---|---|---|---|---|
-| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hosting van de servers | Alle gegevens van de dienst | Frankrijk (Parijs), EU | [à compléter] |
+| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hosting van de servers | Alle gegevens van de dienst | Frankrijk (Parijs), EU | Verwerkersovereenkomst (art. 28 AVG) van Scaleway; ISO/IEC 27001-gecertificeerde datacenters |
 | Anthropic, PBC (AI-model Claude) | De antwoorden van de AI genereren | Bericht van het kind, zonder naam of e-mail van het kind of de ouder; Anthropic ontvangt de identiteit van het kind niet | Verenigde Staten | Verwerkersovereenkomst (DPA) van Anthropic met de modelcontractbepalingen van de Europese Commissie (art. 46 AVG); volgens de commerciële voorwaarden van Anthropic voor de API worden de verzonden gegevens niet gebruikt om zijn modellen te trainen |
 | Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd) | Betaling van de webabonnementen | Betalingsgegevens | Ierland (EU); Stripe kan gegevens doorgeven aan de Verenigde Staten | Modelcontractbepalingen van de Europese Commissie |
-| Prelude (prelude.so) | Verzending van sms'en aan de ouder (bijvoorbeeld verificatiecodes of meldingen), als de ouder een telefoonnummer opgeeft | Telefoonnummer van de ouder en inhoud van de sms, nooit de inhoud van een gesprek van het kind | [à confirmer] | [à confirmer] |
-| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Verzending van de service-e-mails (wachtwoordherstel enz.) vanaf `contact@iaaisafe.com` | E-mailadres, inhoud van het bericht | Frankrijk, EU | [à confirmer] |
+| Prelude (prelude.so) | Verzending van sms'en aan de ouder (bijvoorbeeld verificatiecodes of meldingen), als de ouder een telefoonnummer opgeeft | Telefoonnummer van de ouder en neutraal meldingsbericht (noch het onderwerp, noch de zin van het kind) | Frankrijk, EU | Verwerkersovereenkomst (art. 28 AVG) |
+| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Verzending van de service-e-mails (wachtwoordherstel enz.) vanaf `contact@iaaisafe.com` | E-mailadres, inhoud van het bericht | Frankrijk, EU | Bijlage „Verwerking van persoonsgegevens” bij de voorwaarden van OVHcloud (art. 28 AVG) |
 
 ### 5.4 Diensten van derden die voor eigen rekening handelen
 
@@ -186,7 +187,8 @@ gesprekken niet**, behalve de veroorzakende zin bij ernstig gevaar (artikel 3.5)
 - **Apple en Google (App Store, Google Play)**: distributie van de applicatie en, in voorkomend geval, in-app-aankopen,
   volgens hun eigen regels en beleid.
 
-[Precieze kwalificatie van elk (zelfstandig verwerkingsverantwoordelijke of verwerker) — à confirmer.]
+Deze bedrijven treden op als **zelfstandige verwerkingsverantwoordelijken** voor de gegevens die zij in dit kader
+verwerken: zij zijn niet onze verwerkers.
 
 ### 5.5 Geen verkoop van gegevens
 
@@ -213,7 +215,8 @@ doorgeven aan de Verenigde Staten. Deze doorgifte wordt gewaarborgd door de mode
 Commissie.
 
 Doorgiften in verband met het inloggen via Google of LinkedIn en met de appwinkels vallen onder de eigen waarborgen
-van die bedrijven [à confirmer].
+van die bedrijven: het EU-VS-kader voor gegevensbescherming (Data Privacy Framework) voor Google en LinkedIn,
+de modelcontractbepalingen van de Europese Commissie voor Apple.
 
 ---
 
@@ -250,7 +253,10 @@ Na afloop van deze termijnen worden de gegevens verwijderd of geanonimiseerd.
 - minimalisatie: geen naam of e-mail van het kind, geen bewaring van gesprekken;
 - beperkte toegangsrechten (minimale rechten) en geheimhoudingsplicht;
 - register van verwerkingsactiviteiten (art. 30 AVG);
-- [overige technische en organisatorische maatregelen — à compléter].
+- meldingen: zin van het kind versleuteld op onze servers, alleen leesbaar in de ouderomgeving;
+- servers: firewall, beheerderstoegang uitsluitend met een sleutel, automatische beveiligingsupdates;
+- versleutelde nachtelijke back-up van de database, 7 dagen bewaard;
+- wachtwoorden gehasht met het argon2-algoritme.
 
 **Bij een inbreuk in verband met persoonsgegevens** die waarschijnlijk een risico inhoudt voor uw rechten en
 vrijheden, melden wij dit binnen 72 uur aan de CNIL en informeren wij u, wanneer de wet dat vereist, zonder onnodige
@@ -316,7 +322,7 @@ de jongere zijn of haar rechten zelf uitoefenen, met name vragen om wissing van 
 - **Recht op beperking van de verwerking** (art. 18): verzoeken om een verwerking tijdelijk stop te zetten.
 - **Recht van bezwaar** (art. 21): bezwaar maken tegen een verwerking op grond van gerechtvaardigd belang.
 - **Recht op overdraagbaarheid** (art. 20): de verstrekte gegevens ontvangen in een gestructureerde, machineleesbare
-  vorm [exportmethode — à compléter].
+  vorm: knop „Mijn gegevens downloaden” in de rubriek „Mijn account” (JSON-bestand).
 - **Intrekking van toestemming**: op elk moment, zonder dat dit afbreuk doet aan de rechtmatigheid van de eerdere
   verwerking. Trekt de ouder de toestemming voor waarschuwingen in, dan stoppen deze; de verwijzing van het kind naar
   de hulpnummers blijft actief.

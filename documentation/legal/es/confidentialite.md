@@ -106,13 +106,16 @@ otro fin.
 - Suscripción y opciones pagadas en la web: tratadas por Stripe (Stripe Payments Europe, Ltd., Dublín, Irlanda — certificado PCI-DSS de nivel 1). Snouki.fr SAS no
   conserva el número completo de la tarjeta bancaria; solo se conservan identificadores técnicos de Stripe.
 - Suscripción y opciones compradas en las aplicaciones iOS o Android: el pago lo tramitan Apple o Google según sus
-  propias normas; solo recibimos la información necesaria para activar la suscripción [lista precisa — à confirmer].
+  propias normas; solo recibimos la información necesaria para activar la suscripción
+  (identificador de la transacción, producto comprado, fechas de compra y de vencimiento, estado de la renovación); no
+  recibimos ni sus datos bancarios ni su identidad en Apple o Google.
 - Historial de facturas y suscripciones.
 
 ### 3.8 Datos técnicos
 
 - Registros técnicos del servidor (dirección IP, fecha y hora de las solicitudes) necesarios para la seguridad y el
-  correcto funcionamiento del servicio, conservados **6 meses** [contenido exacto — à compléter].
+  correcto funcionamiento del servicio, conservados **6 meses** como máximo: dirección IP, fecha y hora, dirección solicitada y código
+  de respuesta, nunca el contenido de un mensaje.
 - En el sitio de presentación `iaaisafe.com`: estadísticas de visitas mediante **Matomo alojado por Snouki, sin
   cookies**, con direcciones IP anonimizadas y respeto de la opción «Do Not Track» del navegador.
 
@@ -120,8 +123,7 @@ otro fin.
 
 - Ninguna cookie publicitaria ni de medición de audiencia en la aplicación;
 - ningún identificador publicitario (IDFA, identificador publicitario de Android);
-- ninguna geolocalización, ningún acceso a los contactos, la cámara o el micrófono del niño [à confirmer en cada
-  evolución de la aplicación].
+- ninguna geolocalización, ningún acceso a los contactos, la cámara o el micrófono del niño.
 
 El detalle del almacenamiento en el navegador figura en la **Política de cookies**.
 
@@ -171,11 +173,11 @@ salvo la frase desencadenante en caso de peligro grave (artículo 3.5).
 
 | Encargado | Función | Datos tratados | Ubicación | Garantías |
 |---|---|---|---|---|
-| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Alojamiento de los servidores | Todos los datos del servicio | Francia (París), UE | [à compléter] |
+| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Alojamiento de los servidores | Todos los datos del servicio | Francia (París), UE | Acuerdo de tratamiento de datos (art. 28 RGPD) de Scaleway; centros de datos certificados ISO/IEC 27001 |
 | Anthropic, PBC (modelo de IA Claude) | Producir las respuestas de la IA | Mensaje del niño, sin nombre ni correo electrónico del niño o del progenitor; Anthropic no recibe la identidad del niño | Estados Unidos | Acuerdo de tratamiento de datos (DPA) de Anthropic que incorpora las cláusulas contractuales tipo de la Comisión Europea (art. 46 RGPD); según las condiciones comerciales de Anthropic aplicables a la API, los datos enviados no se utilizan para entrenar sus modelos |
 | Stripe (Stripe Payments Europe, Ltd., Dublín, Irlanda — certificado PCI-DSS de nivel 1) | Pago de las suscripciones web | Datos de pago | Irlanda (UE); Stripe puede transferir datos a Estados Unidos | Cláusulas contractuales tipo de la Comisión Europea |
-| Prelude (prelude.so) | Envío de SMS al progenitor (por ejemplo, códigos de verificación o alertas), si el progenitor facilita un número de teléfono | Número de teléfono del progenitor y contenido del SMS, nunca el contenido de una conversación del niño | [à confirmer] | [à confirmer] |
-| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Envío de los correos de servicio (restablecimiento de contraseña, etc.) desde `contact@iaaisafe.com` | Dirección de correo electrónico, contenido del mensaje | Francia, UE | [à confirmer] |
+| Prelude (prelude.so) | Envío de SMS al progenitor (por ejemplo, códigos de verificación o alertas), si el progenitor facilita un número de teléfono | Número de teléfono del progenitor y mensaje de alerta neutro (ni el tema ni la frase del niño) | Francia, UE | Contrato de encargo del tratamiento (art. 28 RGPD) |
+| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Envío de los correos de servicio (restablecimiento de contraseña, etc.) desde `contact@iaaisafe.com` | Dirección de correo electrónico, contenido del mensaje | Francia, UE | Anexo «Tratamiento de datos personales» de las condiciones de OVHcloud (art. 28 RGPD) |
 
 ### 5.4 Servicios de terceros que actúan por cuenta propia
 
@@ -184,7 +186,8 @@ salvo la frase desencadenante en caso de peligro grave (artículo 3.5).
 - **Apple y Google (App Store, Google Play)**: distribución de la aplicación y, en su caso, compras integradas, según
   sus propias normas y políticas.
 
-[Calificación exacta de cada uno (responsable independiente o encargado) — à confirmer.]
+Estas empresas actúan como **responsables del tratamiento independientes** respecto de los datos que tratan en este
+marco: no son encargados del tratamiento nuestros.
 
 ### 5.5 Ninguna venta de datos
 
@@ -210,7 +213,8 @@ El proveedor de pago **Stripe** (Stripe Payments Europe, Ltd.) está establecido
 a Estados Unidos. Esta transferencia está amparada por las cláusulas contractuales tipo de la Comisión Europea.
 
 Las transferencias relacionadas con el inicio de sesión con Google o LinkedIn y con las tiendas de aplicaciones se
-rigen por las garantías propias de dichas empresas [à confirmer].
+rigen por las garantías propias de dichas empresas: el Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework)
+para Google y LinkedIn, y las cláusulas contractuales tipo de la Comisión Europea para Apple.
 
 ---
 
@@ -247,7 +251,11 @@ Transcurridos estos plazos, los datos se suprimen o se anonimizan.
 - minimización: sin nombre ni correo electrónico del niño, sin conservación de las conversaciones;
 - autorizaciones limitadas (mínimo privilegio) y obligación de confidencialidad;
 - registro de las actividades de tratamiento (art. 30 RGPD);
-- [otras medidas técnicas y organizativas — à compléter].
+- alertas: frase del niño cifrada en nuestros servidores, legible solo en el espacio de padres;
+- servidores: cortafuegos, acceso de administración únicamente mediante clave, actualizaciones de seguridad
+  automáticas;
+- copia de seguridad cifrada de la base de datos cada noche, conservada 7 días;
+- contraseñas con hash mediante el algoritmo argon2.
 
 **En caso de violación de la seguridad de los datos** que pueda suponer un riesgo para sus derechos y libertades,
 lo notificamos a la CNIL en un plazo de 72 horas y, cuando la ley lo exija, se lo comunicamos sin dilación indebida
@@ -314,7 +322,7 @@ los datos que le conciernen.
 - **Derecho a la limitación del tratamiento** (art. 18): solicitar la suspensión temporal de un tratamiento.
 - **Derecho de oposición** (art. 21): oponerse a un tratamiento basado en el interés legítimo.
 - **Derecho a la portabilidad** (art. 20): recibir los datos facilitados en un formato estructurado y de lectura
-  mecánica [modalidad de exportación — à compléter].
+  mecánica: botón «Descargar mis datos» de la sección «Mi cuenta» (archivo JSON).
 - **Retirada del consentimiento**: en cualquier momento, sin que ello afecte a la licitud del tratamiento anterior.
   Si el progenitor retira su consentimiento a las alertas, estas se detienen; la orientación del niño hacia los números
   de ayuda se mantiene.

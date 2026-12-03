@@ -108,13 +108,15 @@ autre fin.
   conserve pas le numéro complet de la carte bancaire ; seuls des identifiants techniques Stripe sont conservés.
 - Abonnement et options achetés dans les applications iOS ou Android : le paiement est traité par Apple ou Google selon
   leurs propres règles ; nous recevons seulement les informations nécessaires pour activer l'abonnement
-  [liste précise — à confirmer].
+  (identifiant de transaction, produit acheté, dates d'achat et d'expiration, statut du renouvellement) ; nous ne
+  recevons ni vos coordonnées bancaires ni votre identité chez Apple ou Google.
 - Historique des factures et des abonnements.
 
 ### 3.8 Données techniques
 
 - Journaux techniques du serveur (adresse IP, date et heure des requêtes) nécessaires à la sécurité et au bon
-  fonctionnement du service, conservés **6 mois** [contenu exact — à compléter].
+  fonctionnement du service, conservés **6 mois** au plus : adresse IP, date et heure, adresse demandée et code de réponse, jamais le contenu
+  d'un message.
 - Sur le site de présentation `iaaisafe.com` : statistiques de visite par **Matomo hébergé par Snouki, sans cookie**,
   avec adresses IP anonymisées et respect du réglage « Do Not Track » du navigateur.
 
@@ -122,8 +124,7 @@ autre fin.
 
 - Aucun cookie publicitaire ni de mesure d'audience dans l'application ;
 - aucun identifiant publicitaire (IDFA, identifiant publicitaire Android) ;
-- aucune géolocalisation, aucun accès aux contacts, à la caméra ou au micro de l'enfant [à confirmer à chaque
-  évolution de l'application].
+- aucune géolocalisation, aucun accès aux contacts, à la caméra ou au micro de l'enfant.
 
 Le détail du stockage dans le navigateur figure dans la **Politique cookies**.
 
@@ -173,11 +174,11 @@ conversations**, sauf la phrase déclenchante en cas de danger grave (article 3.
 
 | Sous-traitant | Rôle | Données traitées | Localisation | Garanties |
 |---|---|---|---|---|
-| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hébergement des serveurs | Ensemble des données du service | France (Paris), UE | [à compléter] |
+| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hébergement des serveurs | Ensemble des données du service | France (Paris), UE | Contrat de traitement des données (art. 28 RGPD) de Scaleway ; centres de données certifiés ISO/IEC 27001 |
 | Anthropic, PBC (modèle d'IA Claude) | Produire les réponses de l'IA | Message de l'enfant, sans nom ni e-mail de l'enfant ou du parent ; Anthropic ne reçoit pas l'identité de l'enfant | États-Unis | Accord de traitement des données (DPA) d'Anthropic intégrant les clauses contractuelles types de la Commission européenne (art. 46 RGPD) ; selon les conditions commerciales d'Anthropic applicables à l'API, les données envoyées ne servent pas à entraîner ses modèles |
 | Stripe (Stripe Payments Europe, Ltd., Dublin, Irlande — certifié PCI-DSS niveau 1) | Paiement des abonnements web | Données de paiement | Irlande (UE) ; Stripe peut transférer des données aux États-Unis | Clauses contractuelles types de la Commission européenne |
-| Prelude (prelude.so) | Envoi de SMS au parent (par exemple codes de vérification ou alertes), si le parent fournit un numéro de téléphone | Numéro de téléphone du parent et contenu du SMS, jamais le contenu d'une conversation de l'enfant | [à confirmer] | [à confirmer] |
-| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Envoi des e-mails de service (réinitialisation de mot de passe, etc.) depuis `contact@iaaisafe.com` | Adresse e-mail, contenu du message | France, UE | [à confirmer] |
+| Prelude (prelude.so) | Envoi de SMS au parent (par exemple codes de vérification ou alertes), si le parent fournit un numéro de téléphone | Numéro de téléphone du parent et message d'alerte neutre (ni sujet, ni phrase de l'enfant) | France, UE | Contrat de sous-traitance (art. 28 RGPD) |
+| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Envoi des e-mails de service (réinitialisation de mot de passe, etc.) depuis `contact@iaaisafe.com` | Adresse e-mail, contenu du message | France, UE | Annexe « Traitement de données à caractère personnel » des conditions d'OVHcloud (art. 28 RGPD) |
 
 ### 5.4 Services tiers agissant pour leur propre compte
 
@@ -186,7 +187,8 @@ conversations**, sauf la phrase déclenchante en cas de danger grave (article 3.
 - **Apple et Google (App Store, Google Play)** : distribution de l'application et, le cas échéant, achats intégrés,
   selon leurs propres règles et politiques.
 
-[Qualification exacte de chacun (responsable indépendant ou sous-traitant) — à confirmer.]
+Ces sociétés agissent en **responsables de traitement indépendants** pour les données qu'elles traitent dans ce cadre :
+elles ne sont pas nos sous-traitants.
 
 ### 5.5 Aucune vente de données
 
@@ -212,7 +214,8 @@ envoyées **ne servent pas à entraîner ses modèles**.
 données aux États-Unis. Ce transfert est encadré par les clauses contractuelles types de la Commission européenne.
 
 Les transferts liés à la connexion Google ou LinkedIn et aux boutiques d'applications relèvent des garanties propres
-à ces sociétés [à confirmer].
+à ces sociétés : cadre de protection des données UE–États-Unis (Data Privacy Framework) pour Google et LinkedIn,
+clauses contractuelles types de la Commission européenne pour Apple.
 
 ---
 
@@ -249,7 +252,10 @@ Au-delà de ces durées, les données sont supprimées ou anonymisées.
 - minimisation : pas de nom ni d'e-mail de l'enfant, pas de conservation des conversations ;
 - habilitations limitées (moindre privilège) et obligation de confidentialité ;
 - registre des activités de traitement (art. 30 RGPD) ;
-- [autres mesures techniques et organisationnelles — à compléter].
+- alertes : phrase de l'enfant chiffrée sur nos serveurs, lisible seulement dans l'espace parent ;
+- serveurs : pare-feu, accès d'administration par clé uniquement, mises à jour de sécurité automatiques ;
+- sauvegarde chiffrée de la base chaque nuit, gardée 7 jours ;
+- mots de passe hachés avec l'algorithme argon2.
 
 **En cas de violation de données** susceptible de créer un risque pour vos droits et libertés, nous notifions la CNIL
 dans les 72 heures et, lorsque la loi l'exige, nous vous informons dans les meilleurs délais (art. 33 et 34 RGPD).
@@ -312,7 +318,7 @@ l'adolescent peut exercer lui-même ses droits, notamment demander l'effacement 
 - **Droit à la limitation** (art. 18) : demander le gel temporaire d'un traitement.
 - **Droit d'opposition** (art. 21) : s'opposer à un traitement fondé sur l'intérêt légitime.
 - **Droit à la portabilité** (art. 20) : recevoir les données fournies dans un format structuré et lisible par
-  machine [modalité d'export — à compléter].
+  machine : bouton « Télécharger mes données » de la rubrique « Mon compte » (fichier JSON).
 - **Retrait du consentement** : à tout moment, sans effet sur la licéité du traitement antérieur. Si le parent
   retire son consentement aux alertes, celles-ci s'arrêtent ; l'orientation de l'enfant vers les numéros d'aide
   reste active.

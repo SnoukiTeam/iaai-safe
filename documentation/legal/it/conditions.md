@@ -23,7 +23,7 @@ Definizioni:
 
 | Termine | Definizione |
 |---|---|
-| **Applicazione** | Servizio iaai safe Famille, accessibile dal sito `https://iaaisafe.com`, dall'applicazione web `https://app.iaaisafe.com` [da confermare] e dalle applicazioni mobili iOS e Android. Un'unica applicazione, due modalità: la modalità genitore e la modalità figlio. |
+| **Applicazione** | Servizio iaai safe Famille, accessibile dal sito `https://iaaisafe.com`, dall'applicazione web `https://iaaisafe.com/app` e dalle applicazioni mobili iOS e Android. Un'unica applicazione, due modalità: la modalità genitore e la modalità figlio. |
 | **Genitore** o **Utente** | Persona fisica maggiorenne, titolare della responsabilità genitoriale, che ha creato un account iaai safe Famille. |
 | **Figlio** | Minore di età compresa tra 10 e 16 anni sul quale il Genitore esercita la responsabilità genitoriale e che utilizza l'Applicazione da un Telefono abbinato. Il Figlio non dispone di un account. |
 | **Account** | Spazio personale protetto del Genitore («spazio genitore»). |
@@ -168,11 +168,14 @@ della sessione non è mai conservata oltre la sessione: viene cancellata dal tel
 alla fine di ogni sessione (alla chiusura dell'Applicazione o allo scadere del tempo
 di sessione).
 
-### 5.5 Numero di telefoni
+### 5.5 Numero di figli e di dispositivi
 
-L'abbonamento di base comprende un telefono genitore e un telefono figlio. Ogni
-telefono aggiuntivo (altro figlio o secondo genitore) è un'opzione a pagamento, alle
-condizioni delle Condizioni Generali di Vendita.
+L'abbonamento di base comprende un genitore e un figlio; il Figlio può utilizzare
+l'Applicazione su tre dispositivi al massimo (telefono, tablet, computer). Ogni
+figlio o genitore aggiunto è un'opzione a pagamento, alle condizioni delle
+Condizioni Generali di Vendita. I limiti (durata della sessione, ore di calma,
+numero di messaggi al giorno) si applicano al Figlio, sommando tutti i suoi
+dispositivi.
 
 ---
 
@@ -219,7 +222,7 @@ dell'Applicazione sul telefono del Figlio; viene cancellata alla fine della sess
 ### 7.1 Disponibilità
 
 iaai safe si adopera per garantire un accesso continuo all'Applicazione, nell'ambito
-di un'obbligazione di mezzi. Obiettivo di disponibilità: [da confermare]. La
+di un'obbligazione di mezzi. La
 manutenzione programmata è annunciata in anticipo quando possibile.
 
 ### 7.2 Compatibilità tecnica
@@ -240,8 +243,8 @@ direttamente per telefono.
 
 ## Articolo 8 — Abbonamenti e tariffe
 
-L'abbonamento di base comprende un telefono genitore e un telefono figlio; ogni
-telefono aggiuntivo è un'opzione a pagamento. I prezzi, la durata dell'abbonamento,
+L'abbonamento di base comprende un genitore e un figlio (fino a tre dispositivi per
+il Figlio); ogni figlio o genitore aggiunto è un'opzione a pagamento. I prezzi, la durata dell'abbonamento,
 le modalità di pagamento, rinnovo e recesso, nonché il diritto di ripensamento, sono
 disciplinati dalle distinte **Condizioni Generali di Vendita**. I prezzi sono
 visualizzati prima di qualsiasi sottoscrizione.
@@ -452,7 +455,8 @@ iaai safe può sospendere l'accesso a un Account:
 ### 16.2 Eliminazione dell'account da parte del Genitore
 
 Il Genitore può eliminare il proprio account in qualsiasi momento dal proprio spazio
-[percorso esatto nell'Applicazione — da confermare]. L'eliminazione comporta la
+(sezione «Il mio account», pulsante «Elimina il mio account», con conferma digitando di
+nuovo il proprio indirizzo e-mail). L'eliminazione comporta la
 rimozione di tutti i Telefoni abbinati all'Account. I dati sono cancellati entro
 **30 giorni**, ad eccezione delle fatture (articolo 16.4).
 
@@ -502,7 +506,7 @@ l'abbinamento (articolo 5).
 ### 17.4 Notifiche
 
 Gli avvisi possono essere inviati al Genitore tramite notifica sul suo dispositivo
-[da confermare]. Il Genitore può gestire le notifiche dalle impostazioni del proprio
+e, se lo ha richiesto, tramite SMS. Il Genitore può gestire le notifiche dalle impostazioni del proprio
 dispositivo; se le disattiva, potrebbe non ricevere un avviso in tempo.
 Gli avvisi possono anche essere inviati tramite SMS, attraverso Prelude (prelude.so), se il
 Genitore ha fornito un numero di telefono.

@@ -40,8 +40,8 @@ parti**).
 
 I traccianti qui descritti sono gestiti dalla società **Snouki.fr SAS**,
 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France, RCS Nanterre 882 650 062 (di seguito «**iaai safe**»), editore del sito
-`https://iaaisafe.com`, dell'applicazione web `https://app.iaaisafe.com`
-[da confermare] e delle applicazioni mobili iaai safe Famille, pubblicate con
+`https://iaaisafe.com`, dell'applicazione web `https://iaaisafe.com/app`
+e delle applicazioni mobili iaai safe Famille, pubblicate con
 l'account sviluppatore Snouki.
 
 Contatto: `dpo@iaaisafe.com`
@@ -93,10 +93,7 @@ Una parte degli utenti dell'applicazione sono **minori di età compresa tra 10 e
 16 anni**: nessun dato è utilizzato a fini pubblicitari, di profilazione
 commerciale o di rivendita.
 
-**Notifiche:** [da confermare: se gli avvisi destinati ai genitori sono inviati
-tramite notifica push su iOS o Android, il token di notifica di Apple o di
-Google sarà descritto qui prima della messa in servizio, con la sua finalità, la
-sua durata e le modalità per disattivarlo.]
+**Notifiche:** quando il genitore attiva le notifiche, il suo browser o il suo telefono fornisce un indirizzo di iscrizione emesso dal servizio di notifica del dispositivo (Apple, Google o Mozilla). iaai safe lo conserva unicamente per inviare gli avvisi al genitore, fino alla cancellazione dell'account o finché il servizio di notifica non lo dichiara scaduto; non è utilizzato per nessun altro scopo. Il genitore può disattivare le notifiche in qualsiasi momento nelle impostazioni del browser o del telefono.
 
 ### 3.3 Sito di presentazione iaaisafe.com — misurazione dell'audience senza cookie
 

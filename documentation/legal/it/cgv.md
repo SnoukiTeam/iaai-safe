@@ -73,10 +73,11 @@ autorità pubbliche.
 
 | Formula | Contenuto | Durata | Prezzo IVA inclusa |
 |---------|-----------|--------|--------------------|
-| **Abbonamento base iaai safe Famille** | 1 telefono genitore + 1 telefono bambino | [à confirmer : mensile o annuale] | [tarif en vigueur — à fixer] |
-| **Opzione «telefono aggiuntivo»** | 1 telefono aggiunto (altro figlio o secondo genitore), per telefono | Stessa durata dell'abbonamento base | [tarif en vigueur — à fixer] |
+| **Abbonamento base iaai safe Famille** | 1 genitore + 1 figlio, fino a 3 dispositivi per il figlio (telefono, tablet, computer) | 1 mese, rinnovato tacitamente | 9,99 € al mese |
+| **Opzione «figlio o genitore aggiuntivo»** | 1 figlio in più (fino a 3 dispositivi) o un secondo genitore | Stessa durata dell'abbonamento base | 2,99 € al mese |
+| **Opzione «messaggi aggiuntivi»** | 200 messaggi al giorno invece di 120, per un figlio (tutti i suoi dispositivi) | Stessa durata dell'abbonamento base | 2,99 € al mese |
 
-Le opzioni possono essere sottoscritte solo in aggiunta a un abbonamento base in corso.
+Ogni figlio può inviare **120 messaggi al giorno** all'assistente, sommando tutti i suoi dispositivi (200 con l'opzione «messaggi aggiuntivi»); il contatore riparte da zero ogni giorno. Le opzioni possono essere sottoscritte solo in aggiunta a un abbonamento base in corso.
 
 I prezzi esatti e aggiornati sono indicati prima della sottoscrizione (sul sito `https://iaaisafe.com`, nell'area
 genitore dell'applicazione web oppure nella schermata di acquisto dell'App Store o di Google Play) e confermati nel
@@ -84,13 +85,14 @@ riepilogo dell'ordine. Possono variare alle condizioni dell'articolo 9.
 
 ### 4.2 Periodo di prova
 
-Se viene offerto un periodo di prova [à confirmer], le sue condizioni (durata, contenuto, passaggio all'abbonamento a
-pagamento alla scadenza) sono indicate chiaramente prima della sottoscrizione e confermate via e-mail.
+Alla prima sottoscrizione di una famiglia è offerto un periodo di prova gratuito di **14 giorni**. Dà accesso
+all'abbonamento base completo. Il Cliente viene avvisato via e-mail prima della fine della prova; in assenza di disdetta
+da parte sua prima di tale data, l'abbonamento mensile a pagamento inizia alla scadenza della prova. Un solo periodo di
+prova per famiglia.
 
 ### 4.3 Codici promozionali
 
-Se vengono offerti codici sconto [à confirmer], le relative condizioni di utilizzo (durata, cumulabilità, formula
-ammessa) sono precisate per ciascun codice. I codici non sono rimborsabili né convertibili in denaro.
+Al momento non è offerto alcun codice sconto.
 
 ---
 
@@ -99,12 +101,12 @@ ammessa) sono precisate per ciascun codice. I codici non sono rimborsabili né c
 ### 5.1 Due canali di sottoscrizione
 
 L'abbonamento base e le opzioni possono essere sottoscritti:
-- **sul web**, dall'area genitore (applicazione web `https://app.iaaisafe.com` [à confirmer]): il pagamento è gestito
+- **sul web**, dall'area genitore (applicazione web `https://iaaisafe.com/app`): il pagamento è gestito
   da Stripe (Stripe Payments Europe, Ltd., Dublino, Irlanda — certificato PCI-DSS livello 1);
 - **nelle applicazioni iOS e Android**, tramite **acquisto in-app**: il pagamento è in tal caso gestito da Apple (App
   Store) o da Google (Google Play), secondo le loro condizioni.
 
-Gli acquisti si effettuano dalla modalità genitore. [à confirmer : nessun acquisto è proposto dalla modalità bambino.]
+Gli acquisti si effettuano dalla modalità genitore. Nessun acquisto è proposto dalla modalità bambino.
 
 ### 5.2 Acquisti in-app Apple / Google
 
@@ -175,8 +177,7 @@ successivi.
 
 ### 7.2 Durata e rinnovo
 
-- **Abbonamento mensile** [à confirmer]: durata di 1 mese, rinnovato tacitamente ogni mese;
-- **Abbonamento annuale** [à confirmer]: durata di 12 mesi, rinnovato tacitamente per 12 mesi salvo disdetta.
+- **Abbonamento mensile**: durata di 1 mese, rinnovato tacitamente ogni mese salvo disdetta.
 
 **Informazione sul rinnovo (art. L.215-1 del Codice del consumo francese)**: per gli abbonamenti sottoscritti sul web,
 il Cliente è informato via e-mail, non prima di tre mesi e non oltre un mese prima della fine del periodo in corso,
@@ -200,8 +201,7 @@ Per un abbonamento sottoscritto sul web, il Cliente può esercitare il proprio d
 - oppure mediante qualsiasi altra dichiarazione esplicita della sua decisione di recedere.
 
 Per un acquisto in-app, il Cliente rivolge la richiesta di rimborso ad Apple o a Google secondo le loro procedure; può
-inoltre informare iaai safe del proprio recesso all'indirizzo `support@iaaisafe.com`. [à confirmer avec un juriste :
-coordinamento tra diritto di recesso e procedure di rimborso dei negozi di applicazioni.]
+inoltre informare iaai safe del proprio recesso all'indirizzo `support@iaaisafe.com`, che lo aiuterà nella procedura. Apple o Google incassano il pagamento di un acquisto in-app: il rimborso è effettuato da loro.
 
 ### 8.3 Rimborso
 
@@ -248,8 +248,8 @@ Cliente.
 - **Acquisto in-app**: il Cliente dà disdetta dalle impostazioni degli abbonamenti del proprio account Apple o Google.
   La disdetta ha effetto alla fine del periodo in corso.
 
-Un'opzione «telefono aggiuntivo» può essere disdetta separatamente; la disdetta dell'abbonamento base comporta quella
-di tutte le opzioni.
+Un'opzione («figlio o genitore aggiuntivo», «messaggi aggiuntivi») può essere disdetta separatamente; la disdetta
+dell'abbonamento base comporta quella di tutte le opzioni.
 
 ### 10.2 Disdetta nel corso di un periodo
 
@@ -285,7 +285,7 @@ bambino o del servizio, l'accesso può essere sospeso immediatamente in via caut
 iaai safe si impegna a:
 - fornire il servizio conformemente alla sua descrizione (articolo 3) e al contratto;
 - assicurare la manutenzione correttiva e gli aggiornamenti necessari a mantenere la conformità del servizio
-  (artt. L.224-25-1 e seguenti del Codice del consumo francese) [à confirmer avec un juriste];
+  (artt. da L.224-25-24 a L.224-25-26 del Codice del consumo francese);
 - offrire assistenza via e-mail (`support@iaaisafe.com`);
 - ospitare i dati presso Scaleway SAS in Francia (Parigi), nell'Unione europea.
 

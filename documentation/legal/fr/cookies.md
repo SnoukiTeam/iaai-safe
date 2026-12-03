@@ -38,8 +38,8 @@ internes**) ou par des services tiers (**traceurs tiers**).
 
 Les traceurs décrits ici sont gérés par la société **Snouki.fr SAS**,
 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France, RCS Nanterre 882 650 062 (ci-après « **iaai safe** »), éditeur du site
-`https://iaaisafe.com`, de l'application web `https://app.iaaisafe.com`
-[à confirmer] et des applications mobiles iaai safe Famille, publiées sous le
+`https://iaaisafe.com`, de l'application web `https://iaaisafe.com/app`
+et des applications mobiles iaai safe Famille, publiées sous le
 compte développeur Snouki.
 
 Contact : `dpo@iaaisafe.com`
@@ -89,10 +89,13 @@ Les utilisateurs de l'application sont en partie des **enfants de 10 à 16 ans**
 aucune donnée n'est utilisée à des fins de publicité, de profilage commercial ou
 de revente.
 
-**Notifications :** [à confirmer : si les alertes destinées aux parents sont
-envoyées par notification push sur iOS ou Android, le jeton de notification
-d'Apple ou de Google sera décrit ici avant la mise en service, avec sa finalité,
-sa durée et la manière de le désactiver.]
+**Notifications :** lorsque le parent active les notifications, son navigateur
+ou son téléphone fournit une adresse d'abonnement émise par le service de
+notification de l'appareil (Apple, Google ou Mozilla). iaai safe la conserve
+uniquement pour envoyer les alertes au parent, jusqu'à la suppression du compte
+ou jusqu'à ce que le service de notification la déclare expirée ; elle n'est
+utilisée à aucune autre fin. Le parent peut désactiver les notifications à tout
+moment dans les réglages de son navigateur ou de son téléphone.
 
 ### 3.3 Site de présentation iaaisafe.com — mesure d'audience sans cookie
 

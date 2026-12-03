@@ -105,14 +105,16 @@ the child**: informing the parent and directing the child to appropriate help. I
 - Subscription and options paid on the web: processed by Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland — PCI-DSS Level 1 certified). Snouki.fr SAS does
   not store the full bank card number; only Stripe technical identifiers are kept.
 - Subscription and options purchased in the iOS or Android applications: payment is processed by Apple or Google
-  under their own rules; we only receive the information needed to activate the subscription [precise list — à
-  confirmer].
+  under their own rules; we only receive the information needed to activate the subscription
+  (transaction identifier, product purchased, purchase and expiry dates, renewal status); we receive neither your bank
+  details nor your Apple or Google identity.
 - History of invoices and subscriptions.
 
 ### 3.8 Technical data
 
 - Server technical logs (IP address, date and time of requests) needed for the security and proper functioning of
-  the service, kept for **6 months** [exact content — à compléter].
+  the service, kept for **6 months** at most: IP address, date and time, requested address and response code, never the
+  content of a message.
 - On the presentation website `iaaisafe.com`: visit statistics by **Matomo hosted by Snouki, without cookies**, with
   anonymised IP addresses and respect of the browser's "Do Not Track" setting.
 
@@ -120,8 +122,7 @@ the child**: informing the parent and directing the child to appropriate help. I
 
 - No advertising or audience measurement cookies in the application;
 - no advertising identifiers (IDFA, Android advertising ID);
-- no geolocation, no access to the child's contacts, camera or microphone [à confirmer with each change to the
-  application].
+- no geolocation, no access to the child's contacts, camera or microphone.
 
 Details of storage in the browser are set out in the **Cookie Policy**.
 
@@ -170,11 +171,11 @@ except for the triggering sentence in the event of serious danger (Article 3.5).
 
 | Processor | Role | Data processed | Location | Safeguards |
 |---|---|---|---|---|
-| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Server hosting | All service data | France (Paris), EU | [à compléter] |
+| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Server hosting | All service data | France (Paris), EU | Scaleway data processing agreement (Art. 28 GDPR); ISO/IEC 27001-certified data centres |
 | Anthropic, PBC (Claude AI model) | Produce the AI's replies | Child's message, without the name or e-mail of the child or the parent; Anthropic does not receive the child's identity | United States | Anthropic's data processing addendum (DPA) incorporating the European Commission's standard contractual clauses (Art. 46 GDPR); under Anthropic's commercial terms applicable to the API, the data sent is not used to train its models |
 | Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland — PCI-DSS Level 1 certified) | Payment of web subscriptions | Payment data | Ireland (EU); Stripe may transfer data to the United States | Standard contractual clauses of the European Commission |
-| Prelude (prelude.so) | Sending SMS messages to the parent (for example verification codes or alerts), if the parent provides a phone number | Parent's phone number and SMS content, never the content of a child's conversation | [à confirmer] | [à confirmer] |
-| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Sending service e-mails (password reset, etc.) from `contact@iaaisafe.com` | E-mail address, message content | France, EU | [à confirmer] |
+| Prelude (prelude.so) | Sending SMS messages to the parent (for example verification codes or alerts), if the parent provides a phone number | Parent's phone number and a neutral alert message (neither the topic nor the child's sentence) | France, EU | Data processing agreement (Art. 28 GDPR) |
+| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Sending service e-mails (password reset, etc.) from `contact@iaaisafe.com` | E-mail address, message content | France, EU | "Personal data processing" annex to the OVHcloud terms (Art. 28 GDPR) |
 
 ### 5.4 Third-party services acting on their own behalf
 
@@ -183,7 +184,8 @@ except for the triggering sentence in the event of serious danger (Article 3.5).
 - **Apple and Google (App Store, Google Play)**: distribution of the application and, where applicable, in-app
   purchases, under their own rules and policies.
 
-[Exact characterisation of each (independent controller or processor) — à confirmer.]
+These companies act as **independent controllers** for the data they process in this context: they are not our
+processors.
 
 ### 5.5 No sale of data
 
@@ -208,8 +210,9 @@ train its models**.
 **Stripe** (Stripe Payments Europe, Ltd.), which processes web payments, is established in Ireland (EU); it may transfer data to
 the United States. This transfer is governed by the standard contractual clauses of the European Commission.
 
-Transfers related to Google or LinkedIn sign-in and to the app stores are subject to those companies' own safeguards
-[à confirmer].
+Transfers related to Google or LinkedIn sign-in and to the app stores are subject to those companies' own safeguards:
+the EU–US Data Privacy Framework for Google and LinkedIn, and the European Commission's standard contractual clauses
+for Apple.
 
 ---
 
@@ -246,7 +249,10 @@ After these periods, data is deleted or anonymised.
 - minimisation: no name or e-mail of the child, no retention of conversations;
 - limited access rights (least privilege) and confidentiality obligations;
 - record of processing activities (Art. 30 GDPR);
-- [other technical and organisational measures — à compléter].
+- alerts: the child's sentence is encrypted on our servers and readable only in the parent area;
+- servers: firewall, administrative access by key only, automatic security updates;
+- encrypted nightly backup of the database, kept for 7 days;
+- passwords hashed with the argon2 algorithm.
 
 **In the event of a personal data breach** likely to result in a risk to your rights and freedoms, we notify the CNIL
 within 72 hours and, where required by law, we inform you without undue delay (Art. 33 and 34 GDPR).
@@ -308,8 +314,8 @@ may exercise their rights themselves, in particular ask for the erasure of data 
   The parent may also remove a paired phone at any time.
 - **Right to restriction** (Art. 18): request that processing be temporarily suspended.
 - **Right to object** (Art. 21): object to processing based on legitimate interest.
-- **Right to data portability** (Art. 20): receive the data provided in a structured, machine-readable format [export
-  method — à compléter].
+- **Right to data portability** (Art. 20): receive the data provided in a structured, machine-readable format: "Download my
+  data" button in the "My account" section (JSON file).
 - **Withdrawal of consent**: at any time, without affecting the lawfulness of prior processing. If the parent
   withdraws their consent to alerts, alerts stop; the app still directs the child to helplines.
 - **Post-mortem instructions** (Art. 85 loi Informatique et Libertés): specify what should happen to your data after

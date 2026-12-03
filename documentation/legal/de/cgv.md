@@ -72,10 +72,11 @@ abgestimmt.
 
 | Tarif | Inhalt | Laufzeit | Preis inkl. MwSt. |
 |-------|--------|----------|-------------------|
-| **Basisabonnement iaai safe Famille** | 1 Elterntelefon + 1 Kindertelefon | [à confirmer : monatlich oder jährlich] | [tarif en vigueur — à fixer] |
-| **Option „zusätzliches Telefon“** | 1 hinzugefügtes Telefon (weiteres Kind oder zweiter Elternteil), je Telefon | Gleiche Laufzeit wie das Basisabonnement | [tarif en vigueur — à fixer] |
+| **Basisabonnement iaai safe Famille** | 1 Elternteil + 1 Kind, bis zu 3 Geräte für das Kind (Telefon, Tablet, Computer) | 1 Monat, stillschweigende Verlängerung | 9,99 € pro Monat |
+| **Option „zusätzliches Kind oder zusätzlicher Elternteil“** | 1 weiteres Kind (bis zu 3 Geräte) oder ein zweiter Elternteil | Gleiche Laufzeit wie das Basisabonnement | 2,99 € pro Monat |
+| **Option „zusätzliche Nachrichten“** | 200 statt 120 Nachrichten pro Tag, für ein Kind (alle seine Geräte) | Gleiche Laufzeit wie das Basisabonnement | 2,99 € pro Monat |
 
-Optionen können nur zusätzlich zu einem laufenden Basisabonnement abgeschlossen werden.
+Jedes Kind kann dem Assistenten **120 Nachrichten pro Tag** senden, über alle seine Geräte zusammen (200 mit der Option „zusätzliche Nachrichten“); der Zähler wird täglich zurückgesetzt. Optionen können nur zusätzlich zu einem laufenden Basisabonnement abgeschlossen werden.
 
 Die genauen und aktuellen Preise werden vor dem Abschluss angezeigt (auf der Website `https://iaaisafe.com`, im
 Elternbereich der Webanwendung oder auf der Kaufseite des App Store bzw. von Google Play) und in der
@@ -83,13 +84,14 @@ Bestellübersicht bestätigt. Sie können sich gemäß Artikel 9 ändern.
 
 ### 4.2 Testzeitraum
 
-Wird ein Testzeitraum angeboten [à confirmer], werden seine Bedingungen (Dauer, Inhalt, Übergang in das
-kostenpflichtige Abonnement an seinem Ende) vor dem Abschluss klar angegeben und per E-Mail bestätigt.
+Beim ersten Abschluss einer Familie wird ein kostenloser Testzeitraum von **14 Tagen** angeboten. Er gewährt Zugang
+zum vollständigen Basisabonnement. Der Kunde wird vor dem Ende des Testzeitraums per E-Mail benachrichtigt; kündigt er
+nicht vor diesem Datum, beginnt mit dessen Ablauf das kostenpflichtige Monatsabonnement. Nur ein Testzeitraum pro
+Familie.
 
 ### 4.3 Gutscheincodes
 
-Werden Rabattcodes angeboten [à confirmer], werden ihre Nutzungsbedingungen (Dauer, Kombinierbarkeit, berechtigter
-Tarif) für jeden Code angegeben. Codes sind weder erstattungsfähig noch in Geld umtauschbar.
+Derzeit wird kein Rabattcode angeboten.
 
 ---
 
@@ -98,12 +100,12 @@ Tarif) für jeden Code angegeben. Codes sind weder erstattungsfähig noch in Gel
 ### 5.1 Zwei Wege zum Abschluss
 
 Das Basisabonnement und die Optionen können abgeschlossen werden:
-- **im Web**, über den Elternbereich (Webanwendung `https://app.iaaisafe.com` [à confirmer]): Die Zahlung wird von
+- **im Web**, über den Elternbereich (Webanwendung `https://iaaisafe.com/app`): Die Zahlung wird von
   Stripe (Stripe Payments Europe, Ltd., Dublin, Irland — PCI-DSS Level 1 zertifiziert) abgewickelt;
 - **in den iOS- und Android-Anwendungen** per **In-App-Kauf**: Die Zahlung wird dann von Apple (App Store) oder
   Google (Google Play) nach deren eigenen Bedingungen abgewickelt.
 
-Käufe erfolgen im Elternmodus. [à confirmer : im Kindmodus wird kein Kauf angeboten.]
+Käufe erfolgen im Elternmodus. Im Kindmodus wird kein Kauf angeboten.
 
 ### 5.2 In-App-Käufe bei Apple / Google
 
@@ -175,9 +177,7 @@ automatisch freigeschaltet.
 
 ### 7.2 Laufzeit und Verlängerung
 
-- **Monatsabonnement** [à confirmer]: Laufzeit 1 Monat, stillschweigende Verlängerung jeden Monat;
-- **Jahresabonnement** [à confirmer]: Laufzeit 12 Monate, stillschweigende Verlängerung um 12 Monate, sofern nicht
-  gekündigt.
+- **Monatsabonnement**: Laufzeit 1 Monat, stillschweigende Verlängerung jeden Monat, sofern nicht gekündigt.
 
 **Information über die Verlängerung (Art. L.215-1 Code de la consommation)**: Bei im Web abgeschlossenen Abonnements
 wird der Kunde frühestens drei Monate und spätestens einen Monat vor Ende des laufenden Zeitraums per E-Mail über
@@ -201,8 +201,7 @@ Bei einem im Web abgeschlossenen Abonnement kann der Kunde sein Recht ausüben:
 - oder durch jede andere eindeutige Erklärung seines Entschlusses zum Widerruf.
 
 Bei einem In-App-Kauf richtet der Kunde seinen Erstattungsantrag nach deren Verfahren an Apple oder Google; er kann
-iaai safe zusätzlich unter `support@iaaisafe.com` über seinen Widerruf informieren. [à confirmer avec un juriste :
-Verhältnis zwischen Widerrufsrecht und Erstattungsverfahren der App-Stores.]
+iaai safe zusätzlich unter `support@iaaisafe.com` über seinen Widerruf informieren, das ihn dann bei seinem Vorgehen unterstützt. Bei einem In-App-Kauf zieht Apple oder Google die Zahlung ein: Die Erstattung erfolgt durch sie.
 
 ### 8.3 Erstattung
 
@@ -248,8 +247,8 @@ zusätzlich die Regeln von Apple oder Google, insbesondere zur Zustimmung des Ku
 - **In-App-Kauf**: Der Kunde kündigt in den Abonnementeinstellungen seines Apple- oder Google-Kontos. Die Kündigung
   wird zum Ende des laufenden Zeitraums wirksam.
 
-Eine Option „zusätzliches Telefon“ kann einzeln gekündigt werden; die Kündigung des Basisabonnements umfasst alle
-Optionen.
+Eine Option („zusätzliches Kind oder zusätzlicher Elternteil“, „zusätzliche Nachrichten“) kann einzeln gekündigt
+werden; die Kündigung des Basisabonnements umfasst alle Optionen.
 
 ### 10.2 Kündigung während eines Zeitraums
 
@@ -284,7 +283,7 @@ der Leistung kann der Zugang vorsorglich sofort gesperrt werden.
 iaai safe verpflichtet sich:
 - die Leistung entsprechend ihrer Beschreibung (Artikel 3) und dem Vertrag zu erbringen;
 - die zur Erhaltung der Vertragsmäßigkeit der Leistung erforderliche Fehlerbehebung und Aktualisierungen
-  bereitzustellen (Art. L.224-25-1 ff. Code de la consommation) [à confirmer avec un juriste];
+  bereitzustellen (Art. L.224-25-24 bis L.224-25-26 Code de la consommation);
 - Support per E-Mail anzubieten (`support@iaaisafe.com`);
 - die Daten bei der Scaleway SAS in Frankreich (Paris), in der Europäischen Union, zu hosten.
 

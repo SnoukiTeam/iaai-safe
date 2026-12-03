@@ -7,20 +7,20 @@
 > Digital Economy (LCEN) and Regulation (EU) 2016/679 (GDPR), we set out below
 > the mandatory information identifying the publisher and the hosting provider
 > of the website `https://iaaisafe.com` and of the iaai safe Famille application
-> (web application: `https://app.iaaisafe.com` [to be confirmed], iOS and
+> (web application: `https://iaaisafe.com/app`, iOS and
 > Android applications).
 
 ---
 
 ## 1. Publisher of the website and the application
 
-**Company name:** Snouki.fr SAS
+**Company name:** SNOUKI (SAS), trading as Snouki.fr
 **Legal form:** Simplified joint-stock company (Société par actions simplifiée)
 **Share capital:** 19 350 €
 **Registered office:** 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France
 **Trade and Companies Register (RCS):** Nanterre 882 650 062 (SIREN 882 650 062)
 **SIRET:** 882 650 062 00012
-**APE / NAF code:** [to be completed]
+**APE / NAF code:** 62.01Z (computer programming)
 **Intra-Community VAT number:** FR63 882650062
 
 **Publication director:** Gérard Hegesippe
@@ -111,7 +111,7 @@ civil and criminal penalties.
 ### 6.1 Trademarks
 
 "**iaai safe**" and its associated logos are trademarks of Snouki.fr SAS
-(registration [to be confirmed]). Any unauthorised use of these trademarks, in
+(filing pending). Any unauthorised use of these trademarks, in
 particular as metadata, domain names, URLs or identifiers, is prohibited.
 
 ### 6.2 Links to iaai safe
@@ -224,7 +224,8 @@ Snouki.fr SAS undertakes to make the website and the application accessible to
 people with disabilities, in accordance with the French **General Accessibility
 Improvement Framework (RGAA 4.1)**.
 
-Accessibility statement and action plan: [to be completed].
+The Application has not yet undergone a conformity audit. An audit is planned; the accessibility statement and action
+plan will be published once it is completed.
 
 To report an accessibility barrier: `accessibilite@iaaisafe.com`.
 

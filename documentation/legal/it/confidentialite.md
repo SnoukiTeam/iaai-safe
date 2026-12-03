@@ -107,13 +107,16 @@ per nessun'altra finalità.
 - Abbonamento e opzioni pagati sul web: trattati da Stripe (Stripe Payments Europe, Ltd., Dublino, Irlanda — certificato PCI-DSS livello 1). Snouki.fr SAS non
   conserva il numero completo della carta di pagamento; sono conservati solo identificativi tecnici di Stripe.
 - Abbonamento e opzioni acquistati nelle applicazioni iOS o Android: il pagamento è gestito da Apple o Google secondo
-  le loro regole; riceviamo solo le informazioni necessarie ad attivare l'abbonamento [elenco preciso — à confirmer].
+  le loro regole; riceviamo solo le informazioni necessarie ad attivare l'abbonamento
+  (identificativo della transazione, prodotto acquistato, date di acquisto e di scadenza, stato del rinnovo); non
+  riceviamo né i suoi dati bancari né la sua identità presso Apple o Google.
 - Cronologia delle fatture e degli abbonamenti.
 
 ### 3.8 Dati tecnici
 
 - Registri tecnici del server (indirizzo IP, data e ora delle richieste) necessari alla sicurezza e al corretto
-  funzionamento del servizio, conservati **6 mesi** [contenuto esatto — à compléter].
+  funzionamento del servizio, conservati al massimo **6 mesi**: indirizzo IP, data e ora, indirizzo richiesto e codice di
+  risposta, mai il contenuto di un messaggio.
 - Sul sito di presentazione `iaaisafe.com`: statistiche di visita tramite **Matomo ospitato da Snouki, senza cookie**,
   con indirizzi IP anonimizzati e rispetto dell'impostazione «Do Not Track» del browser.
 
@@ -121,8 +124,7 @@ per nessun'altra finalità.
 
 - Nessun cookie pubblicitario o di misurazione dell'audience nell'applicazione;
 - nessun identificativo pubblicitario (IDFA, ID pubblicità Android);
-- nessuna geolocalizzazione, nessun accesso a contatti, fotocamera o microfono del bambino [à confirmer a ogni
-  evoluzione dell'applicazione].
+- nessuna geolocalizzazione, nessun accesso a contatti, fotocamera o microfono del bambino.
 
 Il dettaglio della memorizzazione nel browser è riportato nella **Cookie policy**.
 
@@ -172,11 +174,11 @@ la frase che ha fatto scattare l'avviso in caso di pericolo grave (articolo 3.5)
 
 | Responsabile | Ruolo | Dati trattati | Ubicazione | Garanzie |
 |---|---|---|---|---|
-| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hosting dei server | Tutti i dati del servizio | Francia (Parigi), UE | [à compléter] |
+| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hosting dei server | Tutti i dati del servizio | Francia (Parigi), UE | Accordo sul trattamento dei dati (art. 28 GDPR) di Scaleway; data center certificati ISO/IEC 27001 |
 | Anthropic, PBC (modello di IA Claude) | Produrre le risposte dell'IA | Messaggio del bambino, senza nome né e-mail del bambino o del genitore; Anthropic non riceve l'identità del bambino | Stati Uniti | Accordo sul trattamento dei dati (DPA) di Anthropic che integra le clausole contrattuali tipo della Commissione europea (art. 46 GDPR); secondo le condizioni commerciali di Anthropic applicabili all'API, i dati inviati non sono utilizzati per addestrare i suoi modelli |
 | Stripe (Stripe Payments Europe, Ltd., Dublino, Irlanda — certificato PCI-DSS livello 1) | Pagamento degli abbonamenti web | Dati di pagamento | Irlanda (UE); Stripe può trasferire dati negli Stati Uniti | Clausole contrattuali tipo della Commissione europea |
-| Prelude (prelude.so) | Invio di SMS al genitore (ad esempio codici di verifica o avvisi), se il genitore fornisce un numero di telefono | Numero di telefono del genitore e contenuto dell'SMS, mai il contenuto di una conversazione del bambino | [à confirmer] | [à confirmer] |
-| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Invio delle e-mail di servizio (reimpostazione della password, ecc.) da `contact@iaaisafe.com` | Indirizzo e-mail, contenuto del messaggio | Francia, UE | [à confirmer] |
+| Prelude (prelude.so) | Invio di SMS al genitore (ad esempio codici di verifica o avvisi), se il genitore fornisce un numero di telefono | Numero di telefono del genitore e messaggio di avviso neutro (né l'argomento né la frase del bambino) | Francia, UE | Contratto di trattamento dei dati (art. 28 GDPR) |
+| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Invio delle e-mail di servizio (reimpostazione della password, ecc.) da `contact@iaaisafe.com` | Indirizzo e-mail, contenuto del messaggio | Francia, UE | Allegato «Trattamento dei dati personali» delle condizioni di OVHcloud (art. 28 GDPR) |
 
 ### 5.4 Servizi di terzi che agiscono per proprio conto
 
@@ -185,7 +187,8 @@ la frase che ha fatto scattare l'avviso in caso di pericolo grave (articolo 3.5)
 - **Apple e Google (App Store, Google Play)**: distribuzione dell'applicazione e, se del caso, acquisti in-app,
   secondo le loro regole e politiche.
 
-[Qualificazione esatta di ciascuno (titolare autonomo o responsabile) — à confirmer.]
+Queste società agiscono in qualità di **titolari autonomi del trattamento** per i dati che trattano in tale ambito:
+non sono nostri responsabili del trattamento.
 
 ### 5.5 Nessuna vendita di dati
 
@@ -211,7 +214,8 @@ Il fornitore di pagamento **Stripe** (Stripe Payments Europe, Ltd.) ha sede in I
 Stati Uniti. Tale trasferimento è disciplinato dalle clausole contrattuali tipo della Commissione europea.
 
 I trasferimenti legati all'accesso con Google o LinkedIn e agli store di applicazioni sono soggetti alle garanzie
-proprie di tali società [à confirmer].
+proprie di tali società: quadro UE-USA per la protezione dei dati (Data Privacy Framework) per Google e LinkedIn,
+clausole contrattuali tipo della Commissione europea per Apple.
 
 ---
 
@@ -248,7 +252,10 @@ Trascorsi tali periodi, i dati vengono cancellati o anonimizzati.
 - minimizzazione: nessun nome né e-mail del bambino, nessuna conservazione delle conversazioni;
 - autorizzazioni limitate (privilegio minimo) e obbligo di riservatezza;
 - registro delle attività di trattamento (art. 30 GDPR);
-- [altre misure tecniche e organizzative — à compléter].
+- avvisi: frase del bambino cifrata sui nostri server, leggibile solo nell'area genitore;
+- server: firewall, accesso di amministrazione solo tramite chiave, aggiornamenti di sicurezza automatici;
+- backup cifrato del database ogni notte, conservato 7 giorni;
+- password sottoposte a hash con l'algoritmo argon2.
 
 **In caso di violazione dei dati personali** suscettibile di presentare un rischio per i Suoi diritti e le Sue
 libertà, la notifichiamo alla CNIL entro 72 ore e, quando la legge lo richiede, La informiamo senza ingiustificato
@@ -316,7 +323,7 @@ riguardano.
 - **Diritto di limitazione** (art. 18): chiedere la sospensione temporanea di un trattamento.
 - **Diritto di opposizione** (art. 21): opporsi a un trattamento basato sul legittimo interesse.
 - **Diritto alla portabilità** (art. 20): ricevere i dati forniti in un formato strutturato e leggibile da
-  dispositivo automatico [modalità di esportazione — à compléter].
+  dispositivo automatico: pulsante «Scarica i miei dati» della sezione «Il mio account» (file JSON).
 - **Revoca del consenso**: in qualsiasi momento, senza pregiudicare la liceità del trattamento precedente. Se il
   genitore revoca il consenso agli avvisi, questi si interrompono; l'orientamento del bambino verso i numeri di aiuto
   resta attivo.

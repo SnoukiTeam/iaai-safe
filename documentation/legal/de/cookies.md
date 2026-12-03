@@ -39,7 +39,7 @@ Drittanbietern (**Tracker von Drittanbietern**) gesetzt werden.
 Die hier beschriebenen Tracker werden von der Gesellschaft **Snouki.fr SAS**,
 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France, RCS Nanterre 882 650 062 (nachfolgend „**iaai safe**") verwaltet,
 Herausgeberin der Website `https://iaaisafe.com`, der Webanwendung
-`https://app.iaaisafe.com` [zu bestätigen] und der mobilen Anwendungen
+`https://iaaisafe.com/app` und der mobilen Anwendungen
 iaai safe Famille, die unter dem Entwicklerkonto Snouki veröffentlicht werden.
 
 Kontakt: `dpo@iaaisafe.com`
@@ -92,10 +92,7 @@ Ein Teil der Nutzer der Anwendung sind **Kinder im Alter von 10 bis 16 Jahren**:
 Es werden keine Daten für Werbung, kommerzielle Profilbildung oder Weiterverkauf
 verwendet.
 
-**Benachrichtigungen:** [zu bestätigen: Falls die für die Eltern bestimmten
-Warnungen als Push-Benachrichtigung unter iOS oder Android versandt werden, wird
-das Benachrichtigungstoken von Apple oder Google hier vor der Inbetriebnahme
-beschrieben, mit Zweck, Dauer und Möglichkeit der Deaktivierung.]
+**Benachrichtigungen:** Wenn der Elternteil die Benachrichtigungen aktiviert, stellt sein Browser oder Telefon eine Abonnementadresse bereit, die vom Benachrichtigungsdienst des Geräts (Apple, Google oder Mozilla) ausgegeben wird. iaai safe speichert sie ausschließlich, um dem Elternteil Warnungen zu senden, bis zur Löschung des Kontos oder bis der Benachrichtigungsdienst sie als abgelaufen meldet; sie wird zu keinem anderen Zweck verwendet. Der Elternteil kann die Benachrichtigungen jederzeit in den Einstellungen seines Browsers oder Telefons deaktivieren.
 
 ### 3.3 Präsentationswebsite iaaisafe.com — Reichweitenmessung ohne Cookies
 

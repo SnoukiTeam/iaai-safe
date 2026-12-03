@@ -22,7 +22,7 @@ Définitions :
 
 | Terme | Définition |
 |---|---|
-| **Application** | Service iaai safe Famille, accessible depuis le site `https://iaaisafe.com`, l'application web `https://app.iaaisafe.com` [à confirmer] et les applications mobiles iOS et Android. Une seule application, deux modes : le mode parent et le mode enfant. |
+| **Application** | Service iaai safe Famille, accessible depuis le site `https://iaaisafe.com`, l'application web `https://iaaisafe.com/app` et les applications mobiles iOS et Android. Une seule application, deux modes : le mode parent et le mode enfant. |
 | **Parent** ou **Utilisateur** | Personne physique majeure, titulaire de l'autorité parentale, qui a créé un compte iaai safe Famille. |
 | **Enfant** | Mineur âgé de 10 à 16 ans sur lequel le Parent exerce l'autorité parentale et qui utilise l'Application depuis un Téléphone jumelé. L'Enfant ne dispose pas de compte. |
 | **Compte** | Espace personnel sécurisé du Parent (« espace parent »). |
@@ -162,11 +162,13 @@ l'utiliser au titre du Compte, sauf nouveau jumelage. L'historique de séance n'
 jamais gardé au-delà de la séance : il est effacé du téléphone à la fin de chaque
 séance (fermeture de l'Application ou fin du temps de séance).
 
-### 5.5 Nombre de téléphones
+### 5.5 Nombre d'enfants et d'appareils
 
-L'abonnement de base comprend un téléphone parent et un téléphone enfant. Chaque
-téléphone ajouté (autre enfant ou second parent) est une option payante, dans les
-conditions des CGV.
+L'abonnement de base comprend un parent et un enfant ; l'enfant peut utiliser
+l'Application sur trois appareils au plus (téléphone, tablette, ordinateur). Chaque
+enfant ou parent ajouté est une option payante, dans les conditions des CGV. Les
+limites (durée de séance, heures calmes, nombre de messages par jour) s'appliquent à
+l'enfant, tous appareils confondus.
 
 ---
 
@@ -213,7 +215,7 @@ la séance (fermeture de l'Application ou fin du temps de séance).
 ### 7.1 Disponibilité
 
 iaai safe s'efforce d'assurer l'accès à l'Application de manière continue, dans le
-cadre d'une obligation de moyens. Objectif de disponibilité : [à confirmer]. La
+cadre d'une obligation de moyens. La
 maintenance planifiée est annoncée à l'avance lorsque cela est possible.
 
 ### 7.2 Compatibilité technique
@@ -234,8 +236,8 @@ par téléphone.
 
 ## Article 8 — Abonnements et tarification
 
-L'abonnement de base comprend un téléphone parent et un téléphone enfant ; chaque
-téléphone ajouté est une option payante. Les prix, la durée de l'abonnement, les
+L'abonnement de base comprend un parent et un enfant (jusqu'à trois appareils pour
+l'enfant) ; chaque enfant ou parent ajouté est une option payante. Les prix, la durée de l'abonnement, les
 modalités de paiement, de renouvellement, de résiliation et le droit de
 rétractation sont régis par les **Conditions Générales de Vente (CGV)** distinctes.
 Les prix sont affichés avant toute souscription.
@@ -444,7 +446,8 @@ iaai safe peut suspendre l'accès d'un Compte :
 ### 16.2 Suppression du compte par le Parent
 
 Le Parent peut supprimer son compte à tout moment depuis son espace parent
-[chemin exact dans l'Application — à confirmer]. La suppression entraîne le retrait
+(rubrique « Mon compte », bouton « Supprimer mon compte », confirmé en retapant son
+adresse e-mail). La suppression entraîne le retrait
 de tous les Téléphones jumelés au Compte. Les données sont effacées sous
 **30 jours**, à l'exception des factures (article 16.4).
 
@@ -494,8 +497,8 @@ jumelage (article 5).
 
 ### 17.4 Notifications
 
-Les alertes peuvent être adressées au Parent par notification sur son appareil
-[à confirmer]. Le Parent peut gérer les notifications depuis les paramètres de son
+Les alertes peuvent être adressées au Parent par notification sur son appareil et,
+s'il l'a demandé, par SMS. Le Parent peut gérer les notifications depuis les paramètres de son
 appareil ; s'il les désactive, il risque de ne pas recevoir une alerte à temps.
 Les alertes peuvent également être envoyées par SMS, via Prelude (prelude.so), si le Parent
 a fourni un numéro de téléphone.

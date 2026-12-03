@@ -74,10 +74,11 @@ avec les pouvoirs publics.
 
 | Formule | Contenu | Durée | Prix TTC |
 |---------|---------|-------|----------|
-| **Abonnement de base iaai safe Famille** | 1 téléphone parent + 1 téléphone enfant | [à confirmer : mensuel ou annuel] | [tarif en vigueur — à fixer] |
-| **Option « téléphone supplémentaire »** | 1 téléphone ajouté (autre enfant ou second parent), par téléphone | Même durée que l'abonnement de base | [tarif en vigueur — à fixer] |
+| **Abonnement de base iaai safe Famille** | 1 parent + 1 enfant, jusqu'à 3 appareils pour l'enfant (téléphone, tablette, ordinateur) | 1 mois, renouvelé tacitement | 9,99 € par mois |
+| **Option « enfant ou parent supplémentaire »** | 1 enfant de plus (jusqu'à 3 appareils) ou un second parent | Même durée que l'abonnement de base | 2,99 € par mois |
+| **Option « messages supplémentaires »** | 200 messages par jour au lieu de 120, pour un enfant (tous ses appareils) | Même durée que l'abonnement de base | 2,99 € par mois |
 
-Les options ne peuvent être souscrites qu'en complément d'un abonnement de base en cours.
+Chaque enfant peut envoyer **120 messages par jour** à l'assistant, tous appareils confondus (200 avec l'option « messages supplémentaires ») ; le compteur repart à zéro chaque jour. Les options ne peuvent être souscrites qu'en complément d'un abonnement de base en cours.
 
 Les tarifs exacts et à jour sont affichés avant la souscription (sur le site `https://iaaisafe.com`, dans l'espace
 parent de l'application web, ou dans la fiche d'achat de l'App Store ou de Google Play) et confirmés dans le
@@ -85,13 +86,13 @@ récapitulatif de commande. Ils peuvent évoluer dans les conditions de l'articl
 
 ### 4.2 Période d'essai
 
-Si une période d'essai est proposée [à confirmer], ses conditions (durée, contenu, passage à l'abonnement payant à
-son issue) sont indiquées clairement avant la souscription et confirmées par email.
+Une période d'essai gratuite de **14 jours** est proposée à la première souscription d'une famille. Elle donne accès
+à l'abonnement de base complet. Le Client est prévenu par email avant la fin de l'essai ; sans résiliation de sa part
+avant cette date, l'abonnement mensuel payant commence à son issue. Une seule période d'essai par famille.
 
 ### 4.3 Codes promo
 
-Si des codes de réduction sont proposés [à confirmer], leurs conditions d'utilisation (durée, cumul, formule
-éligible) sont précisées pour chaque code. Les codes ne sont ni remboursables ni convertibles en espèces.
+Aucun code de réduction n'est proposé à ce jour.
 
 ---
 
@@ -100,12 +101,12 @@ Si des codes de réduction sont proposés [à confirmer], leurs conditions d'uti
 ### 5.1 Deux canaux de souscription
 
 L'abonnement de base et les options peuvent être souscrits :
-- **sur le web**, depuis l'espace parent (application web `https://app.iaaisafe.com` [à confirmer]) : le paiement est
+- **sur le web**, depuis l'espace parent (application web `https://iaaisafe.com/app`) : le paiement est
   traité par Stripe (Stripe Payments Europe, Ltd., Dublin, Irlande — certifié PCI-DSS niveau 1) ;
 - **dans les applications iOS et Android**, par **achat intégré** : le paiement est alors traité par Apple (App Store)
   ou par Google (Google Play), selon leurs propres conditions.
 
-Les achats se font depuis le mode parent. [à confirmer : aucun achat n'est proposé depuis le mode enfant.]
+Les achats se font depuis le mode parent. Aucun achat n'est proposé depuis le mode enfant.
 
 ### 5.2 Achats intégrés Apple / Google
 
@@ -177,8 +178,7 @@ minutes qui suivent.
 
 ### 7.2 Durée et renouvellement
 
-- **Abonnement mensuel** [à confirmer] : durée de 1 mois, renouvelé tacitement chaque mois ;
-- **Abonnement annuel** [à confirmer] : durée de 12 mois, renouvelé tacitement pour 12 mois sauf résiliation.
+- **Abonnement mensuel** : durée de 1 mois, renouvelé tacitement chaque mois sauf résiliation.
 
 **Information sur la reconduction (art. L.215-1 Code de la consommation)** : pour les abonnements souscrits sur le
 web, le Client est informé par email, au plus tôt trois mois et au plus tard un mois avant la fin de la période en
@@ -202,8 +202,8 @@ Pour un abonnement souscrit sur le web, le Client peut exercer son droit :
 - ou par toute autre déclaration dénuée d'ambiguïté exprimant sa volonté de se rétracter.
 
 Pour un achat intégré, le Client adresse sa demande de remboursement à Apple ou à Google selon leurs procédures ; il
-peut également informer iaai safe de sa rétractation à `support@iaaisafe.com`. [à confirmer avec un juriste :
-articulation du droit de rétractation et des procédures de remboursement des magasins d'applications.]
+peut également informer iaai safe de sa rétractation à `support@iaaisafe.com`, qui l'aide alors dans sa démarche.
+Apple ou Google encaisse le paiement d'un achat intégré : le remboursement est effectué par eux.
 
 ### 8.3 Remboursement
 
@@ -249,7 +249,7 @@ prix suit en outre les règles d'Apple ou de Google, notamment quant au consente
 - **Achat intégré** : le Client résilie depuis les réglages d'abonnement de son compte Apple ou Google. La
   résiliation prend effet à la fin de la période en cours.
 
-Une option « téléphone supplémentaire » peut être résiliée seule ; la résiliation de l'abonnement de base emporte
+Une option (« enfant ou parent supplémentaire », « messages supplémentaires ») peut être résiliée seule ; la résiliation de l'abonnement de base emporte
 celle de toutes les options.
 
 ### 10.2 Résiliation en cours de période
@@ -286,7 +286,7 @@ ou du service, l'accès peut être suspendu immédiatement à titre conservatoir
 iaai safe s'engage à :
 - fournir le service conformément à sa description (article 3) et au contrat ;
 - assurer la maintenance corrective et les mises à jour nécessaires au maintien de la conformité du service
-  (art. L.224-25-1 et suivants Code de la consommation) [à confirmer avec un juriste] ;
+  (art. L.224-25-24 à L.224-25-26 Code de la consommation) ;
 - proposer un support par email (`support@iaaisafe.com`) ;
 - héberger les données chez Scaleway SAS en France (Paris), dans l'Union européenne.
 

@@ -8,19 +8,19 @@
 > riportiamo di seguito le informazioni obbligatorie che consentono di
 > identificare l'editore e il fornitore di hosting del sito
 > `https://iaaisafe.com` e dell'applicazione iaai safe Famille (applicazione
-> web: `https://app.iaaisafe.com` [da confermare], applicazioni iOS e Android).
+> web: `https://iaaisafe.com/app`, applicazioni iOS e Android).
 
 ---
 
 ## 1. Editore del sito e dell'applicazione
 
-**Denominazione sociale:** Snouki.fr SAS
+**Denominazione sociale:** SNOUKI (SAS), con il nome commerciale Snouki.fr
 **Forma giuridica:** Società per azioni semplificata (Société par actions simplifiée)
 **Capitale sociale:** 19 350 €
 **Sede legale:** 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France
 **Registro delle imprese (RCS):** Nanterre 882 650 062 (SIREN 882 650 062)
 **SIRET:** 882 650 062 00012
-**Codice APE / NAF:** [da completare]
+**Codice APE / NAF:** 62.01Z (produzione di software)
 **Partita IVA intracomunitaria:** FR63 882650062
 
 **Direttore della pubblicazione:** Gérard Hegesippe
@@ -114,7 +114,7 @@ sanzioni civili e penali.
 ### 6.1 Marchi
 
 «**iaai safe**» e i relativi loghi sono marchi di Snouki.fr SAS (deposito
-[da confermare]). È vietato qualsiasi uso non autorizzato di tali marchi, in
+in corso). È vietato qualsiasi uso non autorizzato di tali marchi, in
 particolare come metadati, nomi di dominio, URL o identificativi.
 
 ### 6.2 Link verso iaai safe
@@ -233,7 +233,8 @@ Snouki.fr SAS si impegna a rendere il sito e l'applicazione accessibili alle
 persone con disabilità, in conformità al **Referenziale generale per il
 miglioramento dell'accessibilità (RGAA 4.1)** francese.
 
-Dichiarazione e piano d'azione per l'accessibilità: [da completare].
+L'Applicazione non è ancora stata sottoposta a una verifica di conformità. È prevista una verifica; la dichiarazione e
+il piano d'azione per l'accessibilità saranno pubblicati al suo termine.
 
 Per segnalare un ostacolo all'accessibilità: `accessibilite@iaaisafe.com`.
 

@@ -72,10 +72,11 @@ sheets validated by professionals. The protection rules are being validated with
 
 | Plan | Content | Term | Price incl. VAT |
 |------|---------|------|-----------------|
-| **iaai safe Famille basic subscription** | 1 parent phone + 1 child phone | [à confirmer : monthly or annual] | [tarif en vigueur — à fixer] |
-| **"Additional phone" option** | 1 added phone (another child or a second parent), per phone | Same term as the basic subscription | [tarif en vigueur — à fixer] |
+| **iaai safe Famille basic subscription** | 1 parent + 1 child, up to 3 devices for the child (phone, tablet, computer) | 1 month, tacitly renewed | €9.99 per month |
+| **"Additional child or parent" option** | 1 more child (up to 3 devices) or a second parent | Same term as the basic subscription | €2.99 per month |
+| **"Extra messages" option** | 200 messages a day instead of 120, for one child (all their devices) | Same term as the basic subscription | €2.99 per month |
 
-Options can only be taken out in addition to an active basic subscription.
+Each child can send **120 messages a day** to the assistant, across all their devices (200 with the "extra messages" option); the counter resets every day. Options can only be taken out in addition to an active basic subscription.
 
 The exact, up-to-date prices are displayed before subscribing (on the website `https://iaaisafe.com`, in the parent
 area of the web application, or on the App Store or Google Play purchase screen) and confirmed in the order summary.
@@ -83,13 +84,13 @@ They may change under the conditions of Article 9.
 
 ### 4.2 Trial period
 
-If a trial period is offered [à confirmer], its conditions (length, content, switch to the paid subscription at its
-end) are clearly stated before subscribing and confirmed by email.
+A free trial period of **14 days** is offered when a family subscribes for the first time. It gives access to the
+full basic subscription. The Customer is notified by email before the trial ends; unless the Customer cancels before
+that date, the paid monthly subscription starts when the trial ends. Only one trial period per family.
 
 ### 4.3 Promotional codes
 
-If discount codes are offered [à confirmer], their conditions of use (length, combination, eligible plan) are
-specified for each code. Codes are neither refundable nor exchangeable for cash.
+No discount code is offered at this time.
 
 ---
 
@@ -98,12 +99,12 @@ specified for each code. Codes are neither refundable nor exchangeable for cash.
 ### 5.1 Two subscription channels
 
 The basic subscription and the options can be taken out:
-- **on the web**, from the parent area (web application `https://app.iaaisafe.com` [à confirmer]): payment is
+- **on the web**, from the parent area (web application `https://iaaisafe.com/app`): payment is
   processed by Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland — PCI-DSS Level 1 certified);
 - **in the iOS and Android applications**, by **in-app purchase**: payment is then processed by Apple (App Store) or by
   Google (Google Play), under their own terms.
 
-Purchases are made from parent mode. [à confirmer : no purchase is offered in child mode.]
+Purchases are made from parent mode. No purchase is offered in child mode.
 
 ### 5.2 Apple / Google in-app purchases
 
@@ -174,8 +175,7 @@ minutes.
 
 ### 7.2 Term and renewal
 
-- **Monthly subscription** [à confirmer]: term of 1 month, tacitly renewed each month;
-- **Annual subscription** [à confirmer]: term of 12 months, tacitly renewed for 12 months unless cancelled.
+- **Monthly subscription**: term of 1 month, tacitly renewed each month unless cancelled.
 
 **Information on renewal (Article L.215-1 of the French Consumer Code)**: for subscriptions taken out on the web, the
 Customer is informed by email, no earlier than three months and no later than one month before the end of the current
@@ -199,8 +199,7 @@ For a subscription taken out on the web, the Customer may exercise this right:
 - or by any other unambiguous statement of the decision to withdraw.
 
 For an in-app purchase, the Customer sends the refund request to Apple or Google under their procedures; the Customer
-may also inform iaai safe of the withdrawal at `support@iaaisafe.com`. [à confirmer avec un juriste : how the right of
-withdrawal fits with the app stores' refund procedures.]
+may also inform iaai safe of the withdrawal at `support@iaaisafe.com`, which will then help with the process. Apple or Google collects the payment for an in-app purchase: the refund is made by them.
 
 ### 8.3 Refund
 
@@ -246,7 +245,8 @@ to Apple's or Google's rules, in particular regarding the Customer's consent.
 - **In-app purchase**: the Customer cancels from the subscription settings of their Apple or Google account.
   Cancellation takes effect at the end of the current period.
 
-An "additional phone" option may be cancelled on its own; cancelling the basic subscription cancels all options.
+An option ("additional child or parent", "extra messages") may be cancelled on its own; cancelling the basic
+subscription cancels all options.
 
 ### 10.2 Cancellation during a period
 
@@ -280,8 +280,8 @@ child's safety or to the service, access may be suspended immediately as a preca
 
 iaai safe undertakes to:
 - provide the service in accordance with its description (Article 3) and the contract;
-- carry out corrective maintenance and the updates needed to keep the service in conformity (Articles L.224-25-1 et
-  seq. of the French Consumer Code) [à confirmer avec un juriste];
+- carry out corrective maintenance and the updates needed to keep the service in conformity (Articles L.224-25-24 to
+  L.224-25-26 of the French Consumer Code);
 - provide support by email (`support@iaaisafe.com`);
 - host data with Scaleway SAS in France (Paris), in the European Union.
 

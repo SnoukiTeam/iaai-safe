@@ -109,14 +109,15 @@ zu keinem anderen Zweck verwendet.
   speichert die vollständige Kartennummer nicht; es werden nur technische Kennungen von Stripe gespeichert.
 - In den iOS- oder Android-Anwendungen gekauftes Abonnement und Optionen: Die Zahlung wird von Apple bzw. Google nach
   deren eigenen Regeln abgewickelt; wir erhalten nur die zur Aktivierung des Abonnements erforderlichen Informationen
-  [genaue Liste — à confirmer].
+  (Transaktionskennung, gekauftes Produkt, Kauf- und Ablaufdatum, Verlängerungsstatus); wir erhalten weder Ihre
+  Bankdaten noch Ihre Identität bei Apple oder Google.
 - Verlauf der Rechnungen und Abonnements.
 
 ### 3.8 Technische Daten
 
 - Technische Serverprotokolle (IP-Adresse, Datum und Uhrzeit der Anfragen), die für die Sicherheit und den
-  ordnungsgemäßen Betrieb des Dienstes erforderlich sind; sie werden **6 Monate** gespeichert [genauer Inhalt — à
-  compléter].
+  ordnungsgemäßen Betrieb des Dienstes erforderlich sind; sie werden höchstens **6 Monate** gespeichert:
+  IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse und Antwortcode, niemals der Inhalt einer Nachricht.
 - Auf der Präsentationswebsite `iaaisafe.com`: Besuchsstatistiken mit **Matomo, von Snouki gehostet, ohne Cookies**,
   mit anonymisierten IP-Adressen und unter Beachtung der Browsereinstellung „Do Not Track“.
 
@@ -124,8 +125,7 @@ zu keinem anderen Zweck verwendet.
 
 - Keine Werbe- oder Reichweitenmessungs-Cookies in der Anwendung;
 - keine Werbe-IDs (IDFA, Android-Werbe-ID);
-- keine Standortdaten, kein Zugriff auf Kontakte, Kamera oder Mikrofon des Kindes [bei jeder Weiterentwicklung der
-  Anwendung — à confirmer].
+- keine Standortdaten, kein Zugriff auf Kontakte, Kamera oder Mikrofon des Kindes.
 
 Einzelheiten zur Speicherung im Browser finden Sie in der **Cookie-Richtlinie**.
 
@@ -176,11 +176,11 @@ die Unterhaltungen nicht**, außer dem auslösenden Satz bei ernster Gefahr (Art
 
 | Auftragsverarbeiter | Aufgabe | Verarbeitete Daten | Standort | Garantien |
 |---|---|---|---|---|
-| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hosting der Server | Sämtliche Daten des Dienstes | Frankreich (Paris), EU | [à compléter] |
+| Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hosting der Server | Sämtliche Daten des Dienstes | Frankreich (Paris), EU | Auftragsverarbeitungsvertrag (Art. 28 DSGVO) von Scaleway; nach ISO/IEC 27001 zertifizierte Rechenzentren |
 | Anthropic, PBC (KI-Modell Claude) | Erzeugung der KI-Antworten | Nachricht des Kindes, ohne Namen oder E-Mail des Kindes oder des Elternteils; Anthropic erhält nicht die Identität des Kindes | Vereinigte Staaten | Auftragsverarbeitungsvertrag (DPA) von Anthropic mit den Standardvertragsklauseln der Europäischen Kommission (Art. 46 DSGVO); gemäß den für die API geltenden Geschäftsbedingungen von Anthropic werden die übermittelten Daten nicht zum Training seiner Modelle verwendet |
 | Stripe (Stripe Payments Europe, Ltd., Dublin, Irland — PCI-DSS Level 1 zertifiziert) | Zahlung der Web-Abonnements | Zahlungsdaten | Irland (EU); Stripe kann Daten in die Vereinigten Staaten übermitteln | Standardvertragsklauseln der Europäischen Kommission |
-| Prelude (prelude.so) | Versand von SMS an den Elternteil (zum Beispiel Bestätigungscodes oder Warnhinweise), sofern der Elternteil eine Telefonnummer angibt | Telefonnummer des Elternteils und Inhalt der SMS, niemals der Inhalt einer Unterhaltung des Kindes | [à confirmer] | [à confirmer] |
-| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Versand der Service-E-Mails (Zurücksetzen des Passworts usw.) von `contact@iaaisafe.com` | E-Mail-Adresse, Inhalt der Nachricht | Frankreich, EU | [à confirmer] |
+| Prelude (prelude.so) | Versand von SMS an den Elternteil (zum Beispiel Bestätigungscodes oder Warnhinweise), sofern der Elternteil eine Telefonnummer angibt | Telefonnummer des Elternteils und neutrale Warnmeldung (weder Thema noch Satz des Kindes) | Frankreich, EU | Auftragsverarbeitungsvertrag (Art. 28 DSGVO) |
+| OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Versand der Service-E-Mails (Zurücksetzen des Passworts usw.) von `contact@iaaisafe.com` | E-Mail-Adresse, Inhalt der Nachricht | Frankreich, EU | Anhang „Verarbeitung personenbezogener Daten“ der Bedingungen von OVHcloud (Art. 28 DSGVO) |
 
 ### 5.4 Drittdienste, die in eigener Verantwortung handeln
 
@@ -189,7 +189,8 @@ die Unterhaltungen nicht**, außer dem auslösenden Satz bei ernster Gefahr (Art
 - **Apple und Google (App Store, Google Play)**: Vertrieb der Anwendung und gegebenenfalls In-App-Käufe nach deren
   eigenen Regeln und Richtlinien.
 
-[Genaue Einordnung jedes Anbieters (eigenständig Verantwortlicher oder Auftragsverarbeiter) — à confirmer.]
+Diese Unternehmen handeln für die Daten, die sie in diesem Rahmen verarbeiten, als **eigenständig Verantwortliche**:
+Sie sind nicht unsere Auftragsverarbeiter.
 
 ### 5.5 Kein Verkauf von Daten
 
@@ -217,7 +218,8 @@ Vereinigten Staaten übermitteln. Diese Übermittlung ist durch die Standardvert
 abgesichert.
 
 Übermittlungen im Zusammenhang mit der Anmeldung über Google oder LinkedIn und mit den App-Stores unterliegen den
-Garantien dieser Unternehmen [à confirmer].
+Garantien dieser Unternehmen: Datenschutzrahmen EU–USA (Data Privacy Framework) für Google und LinkedIn,
+Standardvertragsklauseln der Europäischen Kommission für Apple.
 
 ---
 
@@ -254,7 +256,10 @@ Nach Ablauf dieser Fristen werden die Daten gelöscht oder anonymisiert.
 - Datenminimierung: kein Name und keine E-Mail des Kindes, keine Speicherung der Unterhaltungen;
 - beschränkte Zugriffsrechte (Prinzip der minimalen Rechte) und Verschwiegenheitspflicht;
 - Verzeichnis von Verarbeitungstätigkeiten (Art. 30 DSGVO);
-- [weitere technische und organisatorische Maßnahmen — à compléter].
+- Warnungen: Satz des Kindes auf unseren Servern verschlüsselt, nur im Elternbereich lesbar;
+- Server: Firewall, Administrationszugang ausschließlich per Schlüssel, automatische Sicherheitsupdates;
+- verschlüsselte nächtliche Sicherung der Datenbank, 7 Tage aufbewahrt;
+- Passwörter mit dem Algorithmus argon2 gehasht.
 
 **Im Falle einer Verletzung des Schutzes personenbezogener Daten**, die voraussichtlich ein Risiko für Ihre Rechte und
 Freiheiten zur Folge hat, melden wir dies der CNIL binnen 72 Stunden und benachrichtigen Sie, soweit gesetzlich
@@ -321,7 +326,8 @@ Jugendliche seine Rechte selbst ausüben, insbesondere die Löschung der ihn bet
 - **Recht auf Einschränkung der Verarbeitung** (Art. 18): eine vorübergehende Sperrung verlangen.
 - **Widerspruchsrecht** (Art. 21): einer auf berechtigtem Interesse beruhenden Verarbeitung widersprechen.
 - **Recht auf Datenübertragbarkeit** (Art. 20): die bereitgestellten Daten in einem strukturierten,
-  maschinenlesbaren Format erhalten [Exportverfahren — à compléter].
+  maschinenlesbaren Format erhalten: Schaltfläche „Meine Daten herunterladen“ in der Rubrik „Mein Konto“
+  (JSON-Datei).
 - **Widerruf der Einwilligung**: jederzeit, ohne dass die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung berührt
   wird. Widerruft der Elternteil seine Einwilligung in die Warnhinweise, werden diese eingestellt; der Verweis des
   Kindes auf die Hilfsnummern bleibt bestehen.

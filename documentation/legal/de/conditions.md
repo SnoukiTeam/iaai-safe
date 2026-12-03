@@ -23,7 +23,7 @@ Begriffsbestimmungen:
 
 | Begriff | Bedeutung |
 |---|---|
-| **Anwendung** | Der Dienst iaai safe Famille, erreichbar über die Website `https://iaaisafe.com`, die Webanwendung `https://app.iaaisafe.com` [zu bestätigen] sowie die mobilen Anwendungen für iOS und Android. Eine einzige Anwendung mit zwei Modi: Elternmodus und Kindmodus. |
+| **Anwendung** | Der Dienst iaai safe Famille, erreichbar über die Website `https://iaaisafe.com`, die Webanwendung `https://iaaisafe.com/app` sowie die mobilen Anwendungen für iOS und Android. Eine einzige Anwendung mit zwei Modi: Elternmodus und Kindmodus. |
 | **Elternteil** oder **Nutzer** | Volljährige natürliche Person, Inhaber der elterlichen Sorge, die ein Konto bei iaai safe Famille eingerichtet hat. |
 | **Kind** | Minderjährige Person im Alter von 10 bis 16 Jahren, für die der Elternteil die elterliche Sorge ausübt und die die Anwendung über ein Gekoppeltes Telefon nutzt. Das Kind hat kein Konto. |
 | **Konto** | Gesicherter persönlicher Bereich des Elternteils („Elternbereich“). |
@@ -168,11 +168,13 @@ wird nie über die Sitzung hinaus aufbewahrt: Er wird am Ende jeder Sitzung vom
 Telefon gelöscht (beim Schließen der Anwendung oder wenn die Sitzungszeit abgelaufen
 ist).
 
-### 5.5 Anzahl der Telefone
+### 5.5 Anzahl der Kinder und Geräte
 
-Das Basisabonnement umfasst ein Elterntelefon und ein Kindertelefon. Jedes
-zusätzliche Telefon (weiteres Kind oder zweiter Elternteil) ist eine kostenpflichtige
-Option nach Maßgabe der AGB.
+Das Basisabonnement umfasst einen Elternteil und ein Kind; das Kind kann die
+Anwendung auf höchstens drei Geräten nutzen (Telefon, Tablet, Computer). Jedes
+zusätzliche Kind und jeder zusätzliche Elternteil ist eine kostenpflichtige Option
+nach Maßgabe der AGB. Die Grenzen (Sitzungsdauer, Ruhezeiten, Anzahl der
+Nachrichten pro Tag) gelten für das Kind, über alle seine Geräte zusammen.
 
 ---
 
@@ -222,7 +224,7 @@ ist).
 ### 7.1 Verfügbarkeit
 
 iaai safe bemüht sich im Rahmen einer Bemühenspflicht, einen ununterbrochenen
-Zugang zur Anwendung zu gewährleisten. Verfügbarkeitsziel: [zu bestätigen].
+Zugang zur Anwendung zu gewährleisten.
 Geplante Wartungsarbeiten werden nach Möglichkeit im Voraus angekündigt.
 
 ### 7.2 Technische Voraussetzungen
@@ -243,8 +245,9 @@ direkt erreichbar.
 
 ## Artikel 8 — Abonnements und Preise
 
-Das Basisabonnement umfasst ein Elterntelefon und ein Kindertelefon; jedes
-zusätzliche Telefon ist eine kostenpflichtige Option. Preise, Laufzeit, Zahlungs-,
+Das Basisabonnement umfasst einen Elternteil und ein Kind (bis zu drei Geräte für
+das Kind); jedes zusätzliche Kind und jeder zusätzliche Elternteil ist eine
+kostenpflichtige Option. Preise, Laufzeit, Zahlungs-,
 Verlängerungs- und Kündigungsbedingungen sowie das Widerrufsrecht sind in den
 gesonderten **Allgemeinen Geschäftsbedingungen (AGB)** geregelt. Die Preise werden
 vor jedem Abschluss angezeigt.
@@ -455,8 +458,9 @@ iaai safe kann den Zugang zu einem Konto sperren:
 
 ### 16.2 Löschung des Kontos durch den Elternteil
 
-Der Elternteil kann sein Konto jederzeit im Elternbereich löschen [genauer Pfad in
-der Anwendung — zu bestätigen]. Die Löschung führt zum Entfernen aller mit dem Konto
+Der Elternteil kann sein Konto jederzeit im Elternbereich löschen
+(Rubrik „Mein Konto“, Schaltfläche „Mein Konto löschen“, bestätigt durch erneute
+Eingabe seiner E-Mail-Adresse). Die Löschung führt zum Entfernen aller mit dem Konto
 Gekoppelten Telefone. Die Daten werden innerhalb von **30 Tagen** gelöscht, mit
 Ausnahme der Rechnungen (Artikel 16.4).
 
@@ -505,8 +509,8 @@ Kindmodus, ohne Konto.
 
 ### 17.4 Benachrichtigungen
 
-Warnungen können dem Elternteil als Benachrichtigung auf seinem Gerät zugestellt
-werden [zu bestätigen]. Der Elternteil kann Benachrichtigungen in den Einstellungen
+Warnungen können dem Elternteil als Benachrichtigung auf seinem Gerät und,
+sofern er dies gewünscht hat, per SMS zugestellt werden. Der Elternteil kann Benachrichtigungen in den Einstellungen
 seines Geräts verwalten; deaktiviert er sie, erhält er eine Warnung möglicherweise
 nicht rechtzeitig. Warnungen können auch per SMS über Prelude (prelude.so)
 zugestellt werden, sofern der Elternteil eine Telefonnummer angegeben hat.

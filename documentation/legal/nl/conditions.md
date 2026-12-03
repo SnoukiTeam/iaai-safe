@@ -22,7 +22,7 @@ Definities:
 
 | Begrip | Definitie |
 |---|---|
-| **Applicatie** | De dienst iaai safe Famille, toegankelijk via de website `https://iaaisafe.com`, de webapplicatie `https://app.iaaisafe.com` [te bevestigen] en de mobiele applicaties voor iOS en Android. Eén applicatie met twee modi: de oudermodus en de kindmodus. |
+| **Applicatie** | De dienst iaai safe Famille, toegankelijk via de website `https://iaaisafe.com`, de webapplicatie `https://iaaisafe.com/app` en de mobiele applicaties voor iOS en Android. Eén applicatie met twee modi: de oudermodus en de kindmodus. |
 | **Ouder** of **Gebruiker** | Meerderjarige natuurlijke persoon die het ouderlijk gezag uitoefent en een account bij iaai safe Famille heeft aangemaakt. |
 | **Kind** | Minderjarige van 10 tot 16 jaar over wie de Ouder het ouderlijk gezag uitoefent en die de Applicatie gebruikt vanaf een Gekoppelde telefoon. Het Kind heeft geen account. |
 | **Account** | Beveiligde persoonlijke omgeving van de Ouder („ouderomgeving”). |
@@ -168,11 +168,13 @@ gekoppeld. De sessiegeschiedenis wordt nooit langer dan de sessie bewaard: zij w
 aan het einde van elke sessie van de telefoon gewist (bij het sluiten van de
 Applicatie of wanneer de sessietijd verstreken is).
 
-### 5.5 Aantal telefoons
+### 5.5 Aantal kinderen en apparaten
 
-Het basisabonnement omvat één oudertelefoon en één kindtelefoon. Elke extra telefoon
-(een ander kind of een tweede ouder) is een betaalde optie, onder de voorwaarden van
-de Algemene Verkoopvoorwaarden.
+Het basisabonnement omvat één ouder en één kind; het Kind kan de Applicatie op ten
+hoogste drie apparaten gebruiken (telefoon, tablet, computer). Elk extra kind of
+elke extra ouder is een betaalde optie, onder de voorwaarden van de Algemene
+Verkoopvoorwaarden. De limieten (sessieduur, rusturen, aantal berichten per dag)
+gelden voor het Kind, over al zijn apparaten samen.
 
 ---
 
@@ -220,7 +222,7 @@ sessie (bij het sluiten van de Applicatie of wanneer de sessietijd verstreken is
 ### 7.1 Beschikbaarheid
 
 iaai safe streeft ernaar de Applicatie ononderbroken toegankelijk te houden, in het
-kader van een inspanningsverbintenis. Beschikbaarheidsdoel: [te bevestigen].
+kader van een inspanningsverbintenis.
 Gepland onderhoud wordt waar mogelijk vooraf aangekondigd.
 
 ### 7.2 Technische compatibiliteit
@@ -240,8 +242,8 @@ Applicatie gebruiken; de hulpnummers blijven rechtstreeks telefonisch bereikbaar
 
 ## Artikel 8 — Abonnementen en tarieven
 
-Het basisabonnement omvat één oudertelefoon en één kindtelefoon; elke extra telefoon
-is een betaalde optie. De prijzen, de duur van het abonnement, de voorwaarden voor
+Het basisabonnement omvat één ouder en één kind (tot drie apparaten voor het Kind);
+elk extra kind of elke extra ouder is een betaalde optie. De prijzen, de duur van het abonnement, de voorwaarden voor
 betaling, verlenging en opzegging, alsook het herroepingsrecht, worden geregeld in de
 afzonderlijke **Algemene Verkoopvoorwaarden**. De prijzen worden vóór elke
 inschrijving getoond.
@@ -446,8 +448,9 @@ iaai safe kan de toegang tot een Account opschorten:
 
 ### 16.2 Verwijdering van het account door de Ouder
 
-De Ouder kan zijn account op elk moment verwijderen in de ouderomgeving [exacte
-locatie in de Applicatie — te bevestigen]. De verwijdering leidt tot het ontkoppelen
+De Ouder kan zijn account op elk moment verwijderen in de ouderomgeving
+(rubriek „Mijn account”, knop „Mijn account verwijderen”, te bevestigen door zijn
+e-mailadres opnieuw in te typen). De verwijdering leidt tot het ontkoppelen
 van alle aan het Account Gekoppelde telefoons. De gegevens worden binnen
 **30 dagen** gewist, met uitzondering van de facturen (artikel 16.4).
 
@@ -497,8 +500,8 @@ zonder account.
 
 ### 17.4 Pushberichten
 
-Meldingen kunnen aan de Ouder worden gestuurd als pushbericht op zijn toestel [te
-bevestigen]. De Ouder kan pushberichten beheren in de instellingen van zijn toestel;
+Meldingen kunnen aan de Ouder worden gestuurd als pushbericht op zijn toestel en,
+als hij daarom heeft gevraagd, per sms. De Ouder kan pushberichten beheren in de instellingen van zijn toestel;
 als hij ze uitschakelt, ontvangt hij een melding mogelijk niet op tijd.
 Meldingen kunnen ook per sms worden verstuurd, via Prelude (prelude.so),
 als de Ouder een telefoonnummer heeft opgegeven.

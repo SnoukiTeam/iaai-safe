@@ -72,10 +72,11 @@ gevalideerd.
 
 | Formule | Inhoud | Looptijd | Prijs incl. btw |
 |---------|--------|----------|-----------------|
-| **Basisabonnement iaai safe Famille** | 1 oudertelefoon + 1 kindtelefoon | [à confirmer : maandelijks of jaarlijks] | [tarif en vigueur — à fixer] |
-| **Optie „extra telefoon”** | 1 toegevoegde telefoon (ander kind of tweede ouder), per telefoon | Zelfde looptijd als het basisabonnement | [tarif en vigueur — à fixer] |
+| **Basisabonnement iaai safe Famille** | 1 ouder + 1 kind, tot 3 apparaten voor het kind (telefoon, tablet, computer) | 1 maand, stilzwijgend verlengd | € 9,99 per maand |
+| **Optie „extra kind of ouder”** | 1 kind meer (tot 3 apparaten) of een tweede ouder | Zelfde looptijd als het basisabonnement | € 2,99 per maand |
+| **Optie „extra berichten”** | 200 berichten per dag in plaats van 120, voor één kind (al zijn apparaten) | Zelfde looptijd als het basisabonnement | € 2,99 per maand |
 
-Opties kunnen alleen worden afgesloten als aanvulling op een lopend basisabonnement.
+Elk kind kan **120 berichten per dag** naar de assistent sturen, over al zijn apparaten samen (200 met de optie „extra berichten”); de teller wordt elke dag op nul gezet. Opties kunnen alleen worden afgesloten als aanvulling op een lopend basisabonnement.
 
 De exacte en actuele prijzen worden vóór het afsluiten getoond (op de website `https://iaaisafe.com`, in de
 ouderomgeving van de webapplicatie of op het aankoopscherm van de App Store of Google Play) en bevestigd in het
@@ -83,13 +84,14 @@ besteloverzicht. Zij kunnen wijzigen onder de voorwaarden van artikel 9.
 
 ### 4.2 Proefperiode
 
-Als er een proefperiode wordt aangeboden [à confirmer], worden de voorwaarden ervan (duur, inhoud, overgang naar het
-betaalde abonnement aan het einde) vóór het afsluiten duidelijk vermeld en per e-mail bevestigd.
+Bij het eerste abonnement van een gezin wordt een gratis proefperiode van **14 dagen** aangeboden. Deze geeft toegang
+tot het volledige basisabonnement. De Klant wordt vóór het einde van de proefperiode per e-mail verwittigd; zegt hij
+niet vóór die datum op, dan gaat het betaalde maandabonnement in aan het einde van de proefperiode. Eén proefperiode
+per gezin.
 
 ### 4.3 Promotiecodes
 
-Als er kortingscodes worden aangeboden [à confirmer], worden de gebruiksvoorwaarden ervan (duur, cumulatie, in
-aanmerking komende formule) per code vermeld. Codes zijn niet terugbetaalbaar en niet inwisselbaar voor geld.
+Er wordt momenteel geen kortingscode aangeboden.
 
 ---
 
@@ -98,12 +100,12 @@ aanmerking komende formule) per code vermeld. Codes zijn niet terugbetaalbaar en
 ### 5.1 Twee kanalen om af te sluiten
 
 Het basisabonnement en de opties kunnen worden afgesloten:
-- **via het web**, vanuit de ouderomgeving (webapplicatie `https://app.iaaisafe.com` [à confirmer]): de betaling wordt
+- **via het web**, vanuit de ouderomgeving (webapplicatie `https://iaaisafe.com/app`): de betaling wordt
   verwerkt door Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd);
 - **in de iOS- en Android-applicaties**, via een **in-app-aankoop**: de betaling wordt dan verwerkt door Apple (App
   Store) of Google (Google Play), volgens hun eigen voorwaarden.
 
-Aankopen gebeuren vanuit de ouderstand. [à confirmer : in de kindstand wordt geen enkele aankoop aangeboden.]
+Aankopen gebeuren vanuit de ouderstand. In de kindstand wordt geen enkele aankoop aangeboden.
 
 ### 5.2 In-app-aankopen bij Apple / Google
 
@@ -176,8 +178,7 @@ automatisch geopend.
 
 ### 7.2 Looptijd en verlenging
 
-- **Maandabonnement** [à confirmer]: looptijd van 1 maand, stilzwijgend elke maand verlengd;
-- **Jaarabonnement** [à confirmer]: looptijd van 12 maanden, stilzwijgend verlengd met 12 maanden tenzij opgezegd.
+- **Maandabonnement**: looptijd van 1 maand, stilzwijgend elke maand verlengd tenzij opgezegd.
 
 **Informatie over de verlenging (art. L.215-1 Code de la consommation)**: bij abonnementen die via het web zijn
 afgesloten, wordt de Klant ten vroegste drie maanden en ten laatste één maand vóór het einde van de lopende periode
@@ -201,8 +202,7 @@ Bij een via het web afgesloten abonnement kan de Klant zijn recht uitoefenen:
 - of door elke andere ondubbelzinnige verklaring waaruit zijn beslissing tot herroeping blijkt.
 
 Bij een in-app-aankoop richt de Klant zijn verzoek om terugbetaling aan Apple of Google volgens hun procedures; hij
-kan iaai safe daarnaast van zijn herroeping op de hoogte brengen via `support@iaaisafe.com`. [à confirmer avec un
-juriste : verhouding tussen het herroepingsrecht en de terugbetalingsprocedures van de appwinkels.]
+kan iaai safe daarnaast van zijn herroeping op de hoogte brengen via `support@iaaisafe.com`, dat hem dan bij de procedure helpt. Apple of Google int de betaling van een in-app-aankoop: de terugbetaling gebeurt door hen.
 
 ### 8.3 Terugbetaling
 
@@ -249,8 +249,8 @@ prijswijzigingen bovendien de regels van Apple of Google, met name wat de toeste
 - **In-app-aankoop**: de Klant zegt op via de abonnementsinstellingen van zijn Apple- of Google-account. De opzegging
   gaat in aan het einde van de lopende periode.
 
-Een optie „extra telefoon” kan afzonderlijk worden opgezegd; opzegging van het basisabonnement houdt de opzegging van
-alle opties in.
+Een optie („extra kind of ouder”, „extra berichten”) kan afzonderlijk worden opgezegd; opzegging van het
+basisabonnement houdt de opzegging van alle opties in.
 
 ### 10.2 Opzegging tijdens een periode
 
@@ -285,7 +285,7 @@ een kind of van de dienst kan de toegang bij wijze van voorzorg onmiddellijk wor
 iaai safe verbindt zich ertoe:
 - de dienst te leveren overeenkomstig de beschrijving ervan (artikel 3) en de overeenkomst;
 - te zorgen voor correctief onderhoud en de updates die nodig zijn om de conformiteit van de dienst te behouden (art.
-  L.224-25-1 e.v. Code de la consommation) [à confirmer avec un juriste];
+  L.224-25-24 tot en met L.224-25-26 Code de la consommation);
 - support per e-mail te bieden (`support@iaaisafe.com`);
 - de gegevens te hosten bij Scaleway SAS in Frankrijk (Parijs), in de Europese Unie.
 

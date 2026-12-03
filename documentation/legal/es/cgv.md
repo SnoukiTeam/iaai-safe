@@ -74,10 +74,11 @@ poderes públicos.
 
 | Modalidad | Contenido | Duración | Precio IVA incluido |
 |-----------|-----------|----------|---------------------|
-| **Suscripción básica iaai safe Famille** | 1 teléfono de padre/madre + 1 teléfono de niño | [à confirmer : mensual o anual] | [tarif en vigueur — à fixer] |
-| **Opción «teléfono adicional»** | 1 teléfono añadido (otro niño o un segundo padre/madre), por teléfono | Misma duración que la suscripción básica | [tarif en vigueur — à fixer] |
+| **Suscripción básica iaai safe Famille** | 1 padre/madre + 1 hijo, hasta 3 dispositivos para el hijo (teléfono, tableta, ordenador) | 1 mes, renovada tácitamente | 9,99 € al mes |
+| **Opción «hijo o padre/madre adicional»** | 1 hijo más (hasta 3 dispositivos) o un segundo padre/madre | Misma duración que la suscripción básica | 2,99 € al mes |
+| **Opción «mensajes adicionales»** | 200 mensajes al día en lugar de 120, para un hijo (todos sus dispositivos) | Misma duración que la suscripción básica | 2,99 € al mes |
 
-Las opciones solo pueden contratarse como complemento de una suscripción básica en curso.
+Cada hijo puede enviar **120 mensajes al día** al asistente, sumando todos sus dispositivos (200 con la opción «mensajes adicionales»); el contador vuelve a cero cada día. Las opciones solo pueden contratarse como complemento de una suscripción básica en curso.
 
 Los precios exactos y actualizados se muestran antes de la suscripción (en el sitio web `https://iaaisafe.com`, en el
 espacio de padres de la aplicación web o en la pantalla de compra del App Store o de Google Play) y se confirman en el
@@ -85,13 +86,14 @@ resumen del pedido. Pueden evolucionar en las condiciones del artículo 9.
 
 ### 4.2 Periodo de prueba
 
-Si se ofrece un periodo de prueba [à confirmer], sus condiciones (duración, contenido, paso a la suscripción de pago
-al finalizar) se indican claramente antes de la suscripción y se confirman por correo electrónico.
+Se ofrece un periodo de prueba gratuito de **14 días** en la primera suscripción de una familia. Da acceso a la
+suscripción básica completa. El Cliente recibe un aviso por correo electrónico antes de que finalice la prueba; si no
+cancela antes de esa fecha, la suscripción mensual de pago comienza al término de la prueba. Un solo periodo de prueba
+por familia.
 
 ### 4.3 Códigos promocionales
 
-Si se ofrecen códigos de descuento [à confirmer], sus condiciones de uso (duración, acumulación, modalidad elegible)
-se precisan para cada código. Los códigos no son reembolsables ni canjeables por dinero.
+Por el momento no se ofrece ningún código de descuento.
 
 ---
 
@@ -100,12 +102,12 @@ se precisan para cada código. Los códigos no son reembolsables ni canjeables p
 ### 5.1 Dos canales de suscripción
 
 La suscripción básica y las opciones pueden contratarse:
-- **en la web**, desde el espacio de padres (aplicación web `https://app.iaaisafe.com` [à confirmer]): el pago lo
+- **en la web**, desde el espacio de padres (aplicación web `https://iaaisafe.com/app`): el pago lo
   procesa Stripe (Stripe Payments Europe, Ltd., Dublín, Irlanda — certificado PCI-DSS de nivel 1);
 - **en las aplicaciones iOS y Android**, mediante **compra integrada**: el pago lo procesa entonces Apple (App Store)
   o Google (Google Play), según sus propias condiciones.
 
-Las compras se realizan desde el modo padres. [à confirmer : no se ofrece ninguna compra desde el modo niño.]
+Las compras se realizan desde el modo padres. No se ofrece ninguna compra desde el modo niño.
 
 ### 5.2 Compras integradas de Apple / Google
 
@@ -176,8 +178,7 @@ siguientes.
 
 ### 7.2 Duración y renovación
 
-- **Suscripción mensual** [à confirmer]: duración de 1 mes, renovada tácitamente cada mes;
-- **Suscripción anual** [à confirmer]: duración de 12 meses, renovada tácitamente por 12 meses salvo cancelación.
+- **Suscripción mensual**: duración de 1 mes, renovada tácitamente cada mes salvo cancelación.
 
 **Información sobre la renovación (art. L.215-1 del Código de Consumo francés)**: para las suscripciones contratadas
 en la web, se informa al Cliente por correo electrónico, como pronto tres meses y como tarde un mes antes del final
@@ -201,8 +202,7 @@ Para una suscripción contratada en la web, el Cliente puede ejercer su derecho:
 - o mediante cualquier otra declaración inequívoca en la que manifieste su decisión de desistir.
 
 Para una compra integrada, el Cliente dirige su solicitud de reembolso a Apple o Google según sus procedimientos;
-también puede informar a iaai safe de su desistimiento en `support@iaaisafe.com`. [à confirmer avec un juriste :
-articulación del derecho de desistimiento con los procedimientos de reembolso de las tiendas de aplicaciones.]
+también puede informar a iaai safe de su desistimiento en `support@iaaisafe.com`, que le ayudará en el trámite. Apple o Google cobran el pago de una compra integrada: el reembolso lo efectúan ellos.
 
 ### 8.3 Reembolso
 
@@ -249,8 +249,8 @@ consentimiento del Cliente.
 - **Compra integrada**: el Cliente cancela desde los ajustes de suscripción de su cuenta de Apple o Google. La
   cancelación surte efecto al final del periodo en curso.
 
-Una opción «teléfono adicional» puede cancelarse por separado; la cancelación de la suscripción básica conlleva la de
-todas las opciones.
+Una opción («hijo o padre/madre adicional», «mensajes adicionales») puede cancelarse por separado; la cancelación
+de la suscripción básica conlleva la de todas las opciones.
 
 ### 10.2 Cancelación durante un periodo
 
@@ -285,7 +285,7 @@ seguridad de un niño o del servicio, el acceso puede suspenderse de inmediato c
 iaai safe se compromete a:
 - prestar el servicio conforme a su descripción (artículo 3) y al contrato;
 - asegurar el mantenimiento correctivo y las actualizaciones necesarias para mantener la conformidad del servicio
-  (arts. L.224-25-1 y siguientes del Código de Consumo francés) [à confirmer avec un juriste];
+  (arts. L.224-25-24 a L.224-25-26 del Código de Consumo francés);
 - ofrecer soporte por correo electrónico (`support@iaaisafe.com`);
 - alojar los datos en Scaleway SAS, en Francia (París), en la Unión Europea.
 

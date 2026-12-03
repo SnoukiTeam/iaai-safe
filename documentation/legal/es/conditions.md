@@ -22,7 +22,7 @@ Definiciones:
 
 | Término | Definición |
 |---|---|
-| **Aplicación** | Servicio iaai safe Famille, accesible desde el sitio `https://iaaisafe.com`, la aplicación web `https://app.iaaisafe.com` [por confirmar] y las aplicaciones móviles iOS y Android. Una sola aplicación, dos modos: el modo progenitor y el modo niño. |
+| **Aplicación** | Servicio iaai safe Famille, accesible desde el sitio `https://iaaisafe.com`, la aplicación web `https://iaaisafe.com/app` y las aplicaciones móviles iOS y Android. Una sola aplicación, dos modos: el modo progenitor y el modo niño. |
 | **Progenitor** o **Usuario** | Persona física mayor de edad, titular de la patria potestad (responsabilidad parental), que ha creado una cuenta iaai safe Famille. |
 | **Niño** | Menor de 10 a 16 años sobre el que el Progenitor ejerce la patria potestad y que utiliza la Aplicación desde un Teléfono vinculado. El Niño no dispone de cuenta. |
 | **Cuenta** | Espacio personal seguro del Progenitor («espacio del progenitor»). |
@@ -165,11 +165,13 @@ puede utilizarlo en el marco de la Cuenta, salvo nueva vinculación. El historia
 sesión nunca se conserva más allá de la sesión: se borra del teléfono al final de
 cada sesión (al cerrar la Aplicación o al terminar el tiempo de sesión).
 
-### 5.5 Número de teléfonos
+### 5.5 Número de niños y de dispositivos
 
-La suscripción básica incluye un teléfono de progenitor y un teléfono de niño. Cada
-teléfono adicional (otro niño o un segundo progenitor) es una opción de pago, en las
-condiciones de las Condiciones Generales de Venta.
+La suscripción básica incluye un progenitor y un niño; el Niño puede utilizar la
+Aplicación en tres dispositivos como máximo (teléfono, tableta, ordenador). Cada
+niño o progenitor añadido es una opción de pago, en las condiciones de las
+Condiciones Generales de Venta. Los límites (duración de la sesión, horas de calma,
+número de mensajes al día) se aplican al Niño, sumando todos sus dispositivos.
 
 ---
 
@@ -216,7 +218,7 @@ la Aplicación o al terminar el tiempo de sesión).
 ### 7.1 Disponibilidad
 
 iaai safe procura garantizar el acceso continuo a la Aplicación, en el marco de una
-obligación de medios. Objetivo de disponibilidad: [por confirmar]. El mantenimiento
+obligación de medios. El mantenimiento
 programado se anuncia con antelación siempre que sea posible.
 
 ### 7.2 Compatibilidad técnica
@@ -237,8 +239,8 @@ accesibles directamente por teléfono.
 
 ## Artículo 8 — Suscripciones y tarifas
 
-La suscripción básica incluye un teléfono de progenitor y un teléfono de niño; cada
-teléfono adicional es una opción de pago. Los precios, la duración de la suscripción,
+La suscripción básica incluye un progenitor y un niño (hasta tres dispositivos para
+el Niño); cada niño o progenitor añadido es una opción de pago. Los precios, la duración de la suscripción,
 las modalidades de pago, renovación y resolución, así como el derecho de
 desistimiento, se rigen por las **Condiciones Generales de Venta** independientes.
 Los precios se muestran antes de cualquier suscripción.
@@ -447,8 +449,9 @@ iaai safe puede suspender el acceso a una Cuenta:
 
 ### 16.2 Eliminación de la cuenta por el Progenitor
 
-El Progenitor puede eliminar su cuenta en cualquier momento desde su espacio [ruta
-exacta en la Aplicación — por confirmar]. La eliminación conlleva la retirada de
+El Progenitor puede eliminar su cuenta en cualquier momento desde su espacio
+(sección «Mi cuenta», botón «Eliminar mi cuenta», con confirmación volviendo a escribir
+su dirección de correo electrónico). La eliminación conlleva la retirada de
 todos los Teléfonos vinculados a la Cuenta. Los datos se borran en un plazo de
 **30 días**, salvo las facturas (artículo 16.4).
 
@@ -500,7 +503,7 @@ vinculación (artículo 5).
 ### 17.4 Notificaciones
 
 Las alertas pueden enviarse al Progenitor mediante notificaciones en su dispositivo
-[por confirmar]. El Progenitor puede gestionar las notificaciones desde los ajustes
+y, si así lo ha solicitado, por SMS. El Progenitor puede gestionar las notificaciones desde los ajustes
 de su dispositivo; si las desactiva, podría no recibir una alerta a tiempo.
 Las alertas también pueden enviarse por SMS, a través de Prelude (prelude.so), si el
 Progenitor ha facilitado un número de teléfono.

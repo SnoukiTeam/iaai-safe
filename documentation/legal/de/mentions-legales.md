@@ -7,20 +7,20 @@
 > Vertrauen in die digitale Wirtschaft (LCEN) und der Verordnung (EU) 2016/679
 > (DSGVO) machen wir nachstehend die Pflichtangaben zur Identifizierung des
 > Herausgebers und des Hosting-Anbieters der Website `https://iaaisafe.com` und
-> der Anwendung iaai safe Famille (Webanwendung: `https://app.iaaisafe.com`
-> [zu bestätigen], iOS- und Android-Anwendungen).
+> der Anwendung iaai safe Famille (Webanwendung: `https://iaaisafe.com/app`,
+> iOS- und Android-Anwendungen).
 
 ---
 
 ## 1. Herausgeber der Website und der Anwendung
 
-**Firma:** Snouki.fr SAS
+**Firma:** SNOUKI (SAS), unter dem Namen Snouki.fr
 **Rechtsform:** Vereinfachte Aktiengesellschaft (Société par actions simplifiée)
 **Gesellschaftskapital:** 19 350 €
 **Sitz:** 110, avenue Jean-Baptiste Clément, 92100 Boulogne-Billancourt, France
 **Handels- und Gesellschaftsregister (RCS):** Nanterre 882 650 062 (SIREN 882 650 062)
 **SIRET:** 882 650 062 00012
-**APE-/NAF-Code:** [zu ergänzen]
+**APE-/NAF-Code:** 62.01Z (Programmierungstätigkeiten)
 **Innergemeinschaftliche USt-IdNr.:** FR63 882650062
 
 **Verantwortlich für die Veröffentlichung:** Gérard Hegesippe
@@ -115,7 +115,7 @@ dar, die zivil- und strafrechtlich verfolgt werden kann.
 ### 6.1 Marken
 
 „**iaai safe**“ und die zugehörigen Logos sind Marken der Snouki.fr SAS
-(Eintragung [zu bestätigen]). Jede unbefugte Nutzung dieser Marken,
+(Eintragung beantragt). Jede unbefugte Nutzung dieser Marken,
 insbesondere als Metadaten, Domainnamen, URL oder Kennungen, ist untersagt.
 
 ### 6.2 Links auf iaai safe
@@ -233,7 +233,8 @@ Die Snouki.fr SAS verpflichtet sich, die Website und die Anwendung für
 Menschen mit Behinderungen zugänglich zu machen, gemäß dem französischen
 **Allgemeinen Referenzrahmen zur Verbesserung der Barrierefreiheit (RGAA 4.1)**.
 
-Erklärung zur Barrierefreiheit und Maßnahmenplan: [zu ergänzen].
+Die Anwendung wurde noch keiner Konformitätsprüfung unterzogen. Eine Prüfung ist geplant; die Erklärung zur
+Barrierefreiheit und der Maßnahmenplan werden nach ihrem Abschluss veröffentlicht.
 
 Zur Meldung einer Barriere: `accessibilite@iaaisafe.com`.
 
