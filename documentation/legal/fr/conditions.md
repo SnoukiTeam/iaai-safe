@@ -1,7 +1,5 @@
 # Conditions Générales d'Utilisation — iaai safe Famille
 
-> **Projet — version 1.0 du 02/12/2026, à faire valider par un avocat avant la mise en service publique.**
-
 **Version :** 1.0
 **En vigueur :** à la date de mise en service
 

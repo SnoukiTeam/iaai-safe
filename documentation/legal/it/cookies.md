@@ -1,7 +1,5 @@
 # Politica Cookie — iaai safe Famille
 
-> **Bozza — versione 1.0 del 02/12/2026, da far convalidare da un avvocato prima della messa in servizio pubblica.**
-
 **Versione:** 1.0
 **In vigore:** dalla data di messa in servizio
 

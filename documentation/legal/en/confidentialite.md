@@ -1,7 +1,5 @@
 # Privacy Policy — iaai safe Famille
 
-> **Draft — version 1.0 of 02/12/2026, to be reviewed by a lawyer before public launch.**
-
 **Version:** 1.0
 **Effective:** from the launch date of the service
 
@@ -364,7 +362,7 @@ See also: **Terms of Use**, **Terms of Sale**, **Cookie Policy**, **Legal Notice
 
 | Version | Date | Changes |
 |---|---|---|
-| v1.0 | 02/12/2026 | Initial version (draft) |
+| v1.0 | 02/12/2026 | Initial version |
 
 ---
 

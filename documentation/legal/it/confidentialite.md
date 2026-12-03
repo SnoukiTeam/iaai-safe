@@ -1,7 +1,5 @@
 # Informativa sulla privacy — iaai safe Famille
 
-> **Bozza — versione 1.0 del 02/12/2026, da far convalidare da un avvocato prima della messa in servizio pubblica.**
-
 **Versione:** 1.0
 **In vigore:** dalla data di messa in servizio
 
@@ -372,7 +370,7 @@ Vedere anche: **Condizioni d'uso**, **Condizioni generali di vendita**, **Cookie
 
 | Versione | Data | Modifiche |
 |---|---|---|
-| v1.0 | 02/12/2026 | Versione iniziale (bozza) |
+| v1.0 | 02/12/2026 | Versione iniziale |
 
 ---
 

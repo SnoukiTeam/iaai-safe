@@ -1,7 +1,5 @@
 # Política de privacidad — iaai safe Famille
 
-> **Borrador — versión 1.0 del 02/12/2026, que debe validar un abogado antes de la puesta en servicio pública.**
-
 **Versión:** 1.0
 **En vigor:** a partir de la fecha de puesta en servicio
 
@@ -370,7 +368,7 @@ Véase también: **Condiciones de uso**, **Condiciones generales de venta**, **P
 
 | Versión | Fecha | Modificaciones |
 |---|---|---|
-| v1.0 | 02/12/2026 | Versión inicial (borrador) |
+| v1.0 | 02/12/2026 | Versión inicial |
 
 ---
 

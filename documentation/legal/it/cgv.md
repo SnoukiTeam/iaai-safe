@@ -1,7 +1,5 @@
 # Condizioni Generali di Vendita — iaai safe Famille
 
-> **Bozza — versione 1.0 del 02/12/2026, da sottoporre alla verifica di un avvocato prima della messa in servizio pubblica.**
-
 **Versione:** 1.0
 **In vigore:** dalla data di messa in servizio
 
@@ -403,7 +401,7 @@ discordanza, fa fede la versione francese.
 
 | Versione | Data | Modifiche principali |
 |----------|------|----------------------|
-| v1.0 | 02/12/2026 | Versione iniziale (bozza) |
+| v1.0 | 02/12/2026 | Versione iniziale |
 
 ---
 

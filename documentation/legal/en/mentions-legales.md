@@ -1,7 +1,5 @@
 # Legal Notice — iaai safe
 
-> **Draft — version 1.0 of 02/12/2026, to be reviewed by a lawyer before public launch.**
-
 **Version:** 1.0
 **In force:** from the date of launch
 

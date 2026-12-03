@@ -1,7 +1,5 @@
 # Allgemeine Nutzungsbedingungen — iaai safe Famille
 
-> **Entwurf — Version 1.0 vom 02.12.2026, vor der öffentlichen Inbetriebnahme von einem Rechtsanwalt zu prüfen.**
-
 **Version:** 1.0
 **In Kraft:** ab dem Datum der Inbetriebnahme
 

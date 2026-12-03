@@ -1,7 +1,5 @@
 # Cookiebeleid — iaai safe Famille
 
-> **Ontwerp — versie 1.0 van 02-12-2026, door een advocaat te laten valideren vóór de openbare ingebruikname.**
-
 **Versie:** 1.0
 **Van kracht:** vanaf de datum van ingebruikname
 

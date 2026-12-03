@@ -1,7 +1,5 @@
 # General Terms of Sale — iaai safe Famille
 
-> **Draft — version 1.0 of 02/12/2026, to be reviewed by a lawyer before the public launch.**
-
 **Version:** 1.0
 **In force:** from the date of launch
 
@@ -397,7 +395,7 @@ event of any discrepancy, the French version prevails.
 
 | Version | Date | Main changes |
 |---------|------|--------------|
-| v1.0 | 02/12/2026 | Initial version (draft) |
+| v1.0 | 02/12/2026 | Initial version |
 
 ---
 

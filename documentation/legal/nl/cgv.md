@@ -1,7 +1,5 @@
 # Algemene Verkoopvoorwaarden — iaai safe Famille
 
-> **Ontwerp — versie 1.0 van 02-12-2026, door een advocaat te laten toetsen vóór de openbare ingebruikname.**
-
 **Versie:** 1.0
 **Van kracht:** vanaf de datum van ingebruikname
 
@@ -404,7 +402,7 @@ is de Franse versie doorslaggevend.
 
 | Versie | Datum | Belangrijkste wijzigingen |
 |--------|-------|---------------------------|
-| v1.0 | 02-12-2026 | Eerste versie (ontwerp) |
+| v1.0 | 02-12-2026 | Eerste versie |
 
 ---
 

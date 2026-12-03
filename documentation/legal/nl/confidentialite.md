@@ -1,7 +1,5 @@
 # Privacybeleid — iaai safe Famille
 
-> **Ontwerp — versie 1.0 van 02-12-2026, ter goedkeuring door een advocaat vóór de openbare ingebruikname.**
-
 **Versie:** 1.0
 **Van kracht:** vanaf de datum van ingebruikname
 
@@ -373,7 +371,7 @@ Zie ook: **Gebruiksvoorwaarden**, **Algemene verkoopvoorwaarden**, **Cookiebelei
 
 | Versie | Datum | Wijzigingen |
 |---|---|---|
-| v1.0 | 02-12-2026 | Eerste versie (ontwerp) |
+| v1.0 | 02-12-2026 | Eerste versie |
 
 ---
 

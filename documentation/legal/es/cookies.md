@@ -1,7 +1,5 @@
 # Política de Cookies — iaai safe Famille
 
-> **Proyecto — versión 1.0 del 02/12/2026, pendiente de validación por un abogado antes de la puesta en servicio pública.**
-
 **Versión:** 1.0
 **Vigente:** a partir de la fecha de puesta en servicio
 

@@ -1,7 +1,5 @@
 # Datenschutzerklärung — iaai safe Famille
 
-> **Entwurf — Version 1.0 vom 02.12.2026, vor der öffentlichen Inbetriebnahme von einem Rechtsanwalt zu prüfen.**
-
 **Version:** 1.0
 **Gültig:** ab dem Datum der Inbetriebnahme
 
@@ -377,7 +375,7 @@ Siehe auch: **Nutzungsbedingungen**, **Allgemeine Verkaufsbedingungen**, **Cooki
 
 | Version | Datum | Änderungen |
 |---|---|---|
-| v1.0 | 02.12.2026 | Erstfassung (Entwurf) |
+| v1.0 | 02.12.2026 | Erstfassung |
 
 ---
 

@@ -1,7 +1,5 @@
 # Wettelijke vermeldingen — iaai safe
 
-> **Ontwerp — versie 1.0 van 02-12-2026, ter goedkeuring voor te leggen aan een advocaat vóór de openbare ingebruikname.**
-
 **Versie:** 1.0
 **Van kracht:** vanaf de datum van ingebruikname
 
