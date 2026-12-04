@@ -60,7 +60,7 @@ not used for advertising, audience measurement or profiling.
 | Chosen language | Local storage (`localStorage`) | Display the application in the chosen language (fr, en, de, es, it, nl) | Until you change the language or clear the browser or application data |
 | Child's device token | Local storage (`localStorage`), child's phone | Recognise the child's paired phone; the server only keeps a fingerprint (hash) of it, never the token itself | As long as the phone remains paired with the family account, or until the application data is cleared |
 | Pairing in progress | Local storage (`localStorage`), child's phone | Continue the pairing while the parent approves the code (8 characters, valid for 10 minutes) | For the duration of the pairing; it serves no further purpose once pairing is complete or the code has expired |
-| Google / LinkedIn sign-in check token | Session storage (`sessionStorage`) | Verify that the return from Google or LinkedIn matches the sign-in requested by the parent (protection against request forgery) | For the duration of the sign-in; deleted at the latest when the tab is closed |
+| Google / Apple / LinkedIn sign-in check token | Session storage (`sessionStorage`) | Verify that the return from Google, Apple or LinkedIn matches the sign-in requested by the parent (protection against request forgery) | For the duration of the sign-in; deleted at the latest when the tab is closed |
 
 **Session history:** the history of a child's session stays in the
 application's memory on the child's phone, and it is deleted at the end of the
@@ -102,16 +102,16 @@ configured **without any cookies**:
 **Legal basis:** consent exemption provided by the CNIL for audience
 measurement strictly limited to these purposes; no banner is displayed.
 
-### 3.4 Signing in with Google or LinkedIn
+### 3.4 Signing in with Google, Apple or LinkedIn
 
-The parent may create their account or sign in with Google or LinkedIn. By
+The parent may create their account or sign in with Google, Apple or LinkedIn. By
 clicking this button, the parent is **redirected to that provider's website**,
 which applies **its own cookies and its own privacy policy**, under its sole
 responsibility. iaai safe does not place any cookies from these providers on
 its own pages. On return, iaai safe only receives the parent's identifier with
 that provider, their e-mail address and their first name.
 
-For more information, please refer to the cookie and privacy policies of Google
+For more information, please refer to the cookie and privacy policies of Google, Apple
 and LinkedIn.
 
 ---
@@ -157,7 +157,7 @@ The items described in Article 3.1 remain on your device and on the servers
 hosted by Scaleway SAS in France (Paris). The website's
 audience measurement (Article 3.3) is hosted by Snouki.fr SAS.
 
-When you use Google or LinkedIn sign-in, your exchanges with these providers
+When you use Google, Apple or LinkedIn sign-in, your exchanges with these providers
 are governed by their own policies, which may involve transfers outside the
 European Union.
 

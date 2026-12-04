@@ -6,7 +6,7 @@
 > De conformidad con el Reglamento General de Protección de Datos (UE) 2016/679 («RGPD») y con la Ley francesa de
 > Informática y Libertades n.º 78-17, de 6 de enero de 1978, en su versión modificada (loi Informatique et Libertés),
 > la presente Política describe cómo se recogen, utilizan, comparten, conservan y protegen los datos personales en la
-> aplicación iaai safe Famille y en el sitio web de presentación `https://iaaisafe.com`.
+> aplicación iaai safe Famille (en App Store y Google Play: «iaaisafe») y en el sitio web de presentación `https://iaaisafe.com`.
 >
 > iaai safe Famille permite a niños y niñas de 10 a 16 años utilizar una inteligencia artificial (IA) conversacional
 > en un entorno protegido. Como estos datos se refieren a menores, aplicamos una regla sencilla: **recoger lo mínimo
@@ -32,7 +32,7 @@ TSA 80715, 75334 París Cedex 07, Francia — `www.cnil.fr`.
 
 - Una única aplicación con dos modos: el **modo padre/madre** y el **modo niño**.
 - El **padre o la madre** (titular de la patria potestad) crea una cuenta con una dirección de correo electrónico y
-  una contraseña, o mediante el inicio de sesión con Google o LinkedIn.
+  una contraseña, o mediante el inicio de sesión con Google, Apple o LinkedIn.
 - El **teléfono del niño** se vincula a la cuenta del progenitor mediante un **código de emparejamiento**
   (8 caracteres, válido durante 10 minutos) que el progenitor aprueba.
 - Desde su espacio, el progenitor configura la duración de las sesiones y las horas de calma.
@@ -52,7 +52,7 @@ TSA 80715, 75334 París Cedex 07, Francia — `www.cnil.fr`.
 - contraseña, **conservada únicamente en forma de hash** (nunca en claro);
 - fecha de aceptación de las Condiciones de uso y de la presente Política;
 - número de teléfono (opcional, para los SMS);
-- en caso de inicio de sesión con Google o LinkedIn: el identificador de la cuenta en dicho proveedor, así como la
+- en caso de inicio de sesión con Google, Apple o LinkedIn: el identificador de la cuenta en dicho proveedor, así como la
   dirección de correo electrónico y el nombre de pila que nos transmite.
 
 ### 3.2 Familia y ajustes
@@ -133,7 +133,7 @@ El detalle del almacenamiento en el navegador figura en la **Política de cookie
 
 | Tratamiento | Finalidad | Datos | Base jurídica | Plazo de conservación |
 |---|---|---|---|---|
-| Cuenta del progenitor | Crear y gestionar la cuenta, permitir el inicio de sesión | Correo electrónico, nombre de pila, idioma, contraseña en hash, identificador Google/LinkedIn en su caso | Ejecución del contrato (art. 6.1.b) | Duración del contrato; cuenta inactiva: suprimida tras 3 años sin inicio de sesión, previo envío de un correo de aviso 30 días antes; tras la supresión de la cuenta por el progenitor: datos borrados en un plazo de 30 días (salvo facturas) |
+| Cuenta del progenitor | Crear y gestionar la cuenta, permitir el inicio de sesión | Correo electrónico, nombre de pila, idioma, contraseña en hash, identificador Google/Apple/LinkedIn en su caso | Ejecución del contrato (art. 6.1.b) | Duración del contrato; cuenta inactiva: suprimida tras 3 años sin inicio de sesión, previo envío de un correo de aviso 30 días antes; tras la supresión de la cuenta por el progenitor: datos borrados en un plazo de 30 días (salvo facturas) |
 | Prueba de aceptación de las condiciones y de los consentimientos | Acreditar la aceptación de las Condiciones y de la Política, y los consentimientos prestados | Fecha, versión aceptada, consentimiento del progenitor, conformidad del adolescente de 15 años o más | Obligación legal e interés legítimo (art. 6.1.c y f) | 5 años tras el fin de la cuenta |
 | Emparejamiento y ajustes | Vincular el teléfono del niño, aplicar la duración de las sesiones y las horas de calma | Código de emparejamiento, nombre del teléfono, plataforma, fechas de uso, huella del token de dispositivo, ajustes, zona horaria | Ejecución del contrato celebrado con el progenitor (art. 6.1.b) | Código de emparejamiento: 10 minutos; teléfono y ajustes: hasta la retirada del teléfono o la supresión de la cuenta |
 | Respuestas de la IA al niño | Producir una respuesta adaptada a la edad y a las reglas de tono | Mensaje del niño (sin nombre ni correo electrónico) | Ejecución del contrato celebrado con el progenitor (art. 6.1.b) | No conservado por iaai safe; cola cifrada borrada como máximo 24 h después; historial de sesión en el teléfono del niño: borrado al final de la sesión |
@@ -181,7 +181,7 @@ salvo la frase desencadenante en caso de peligro grave (artículo 3.5).
 
 ### 5.4 Servicios de terceros que actúan por cuenta propia
 
-- **Google y LinkedIn**: si el progenitor elige iniciar sesión con uno de estos proveedores, es redirigido a él;
+- **Google, Apple y LinkedIn**: si el progenitor elige iniciar sesión con uno de estos proveedores, es redirigido a él;
   dicho proveedor aplica sus propias cookies y su propia política de privacidad.
 - **Apple y Google (App Store, Google Play)**: distribución de la aplicación y, en su caso, compras integradas, según
   sus propias normas y políticas.
@@ -212,7 +212,7 @@ de Anthropic aplicables a la API, los datos enviados **no se utilizan para entre
 El proveedor de pago **Stripe** (Stripe Payments Europe, Ltd.) está establecido en Irlanda (UE); puede transferir datos
 a Estados Unidos. Esta transferencia está amparada por las cláusulas contractuales tipo de la Comisión Europea.
 
-Las transferencias relacionadas con el inicio de sesión con Google o LinkedIn y con las tiendas de aplicaciones se
+Las transferencias relacionadas con el inicio de sesión con Google, Apple o LinkedIn y con las tiendas de aplicaciones se
 rigen por las garantías propias de dichas empresas: el Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework)
 para Google y LinkedIn, y las cláusulas contractuales tipo de la Comisión Europea para Apple.
 

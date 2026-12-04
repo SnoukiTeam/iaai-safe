@@ -5,7 +5,7 @@
 
 > Conformément au Règlement général sur la protection des données (UE) 2016/679 — dit « RGPD » — et à la loi
 > Informatique et Libertés n° 78-17 du 6 janvier 1978 modifiée, la présente Politique décrit comment les données
-> personnelles sont collectées, utilisées, partagées, conservées et protégées dans l'application iaai safe Famille
+> personnelles sont collectées, utilisées, partagées, conservées et protégées dans l'application iaai safe Famille (nom sur l'App Store et Google Play : « iaaisafe »)
 > et sur le site de présentation `https://iaaisafe.com`.
 >
 > iaai safe Famille permet à des enfants de 10 à 16 ans d'utiliser une intelligence artificielle (IA)
@@ -32,7 +32,7 @@ TSA 80715, 75334 Paris Cedex 07 — `www.cnil.fr`.
 
 - Une seule application, deux modes : le **mode parent** et le **mode enfant**.
 - Le **parent** (titulaire de l'autorité parentale) crée un compte avec une adresse e-mail et un mot de passe, ou
-  par une connexion Google ou LinkedIn.
+  par une connexion Google, Apple ou LinkedIn.
 - Le **téléphone de l'enfant** est relié au compte du parent par un **code de jumelage** (8 caractères, valable
   10 minutes), que le parent approuve.
 - Le parent règle depuis son espace la durée des séances et les heures calmes.
@@ -53,7 +53,7 @@ TSA 80715, 75334 Paris Cedex 07 — `www.cnil.fr`.
 - mot de passe, **conservé uniquement sous forme hachée** (jamais en clair) ;
 - date d'acceptation des Conditions d'utilisation et de la présente Politique ;
 - numéro de téléphone (facultatif, pour les SMS) ;
-- en cas de connexion par Google ou LinkedIn : l'identifiant du compte chez ce fournisseur, ainsi que l'adresse e-mail
+- en cas de connexion par Google, Apple ou LinkedIn : l'identifiant du compte chez ce fournisseur, ainsi que l'adresse e-mail
   et le prénom qu'il nous transmet.
 
 ### 3.2 Famille et réglages
@@ -134,7 +134,7 @@ Le détail du stockage dans le navigateur figure dans la **Politique cookies**.
 
 | Traitement | Finalité | Données | Base légale | Durée de conservation |
 |---|---|---|---|---|
-| Compte parent | Créer et gérer le compte, permettre la connexion | E-mail, prénom, langue, mot de passe haché, identifiant Google/LinkedIn le cas échéant | Exécution du contrat (art. 6.1.b) | Durée du contrat ; compte inactif : supprimé après 3 ans sans connexion, après un e-mail d'avertissement envoyé 30 jours avant ; après suppression du compte par le parent : données effacées sous 30 jours (sauf factures) |
+| Compte parent | Créer et gérer le compte, permettre la connexion | E-mail, prénom, langue, mot de passe haché, identifiant Google/Apple/LinkedIn le cas échéant | Exécution du contrat (art. 6.1.b) | Durée du contrat ; compte inactif : supprimé après 3 ans sans connexion, après un e-mail d'avertissement envoyé 30 jours avant ; après suppression du compte par le parent : données effacées sous 30 jours (sauf factures) |
 | Preuve d'acceptation des conditions et des consentements | Prouver l'acceptation des Conditions et de la Politique, et les consentements donnés | Date, version acceptée, consentement du parent, accord de l'adolescent de 15 ans et plus | Obligation légale et intérêt légitime (art. 6.1.c et f) | 5 ans après la fin du compte |
 | Jumelage et réglages | Relier le téléphone de l'enfant, appliquer la durée des séances et les heures calmes | Code de jumelage, nom du téléphone, plateforme, dates d'usage, empreinte du jeton d'appareil, réglages, fuseau horaire | Exécution du contrat conclu avec le parent (art. 6.1.b) | Code de jumelage : 10 minutes ; téléphone et réglages : jusqu'au retrait du téléphone ou à la suppression du compte |
 | Réponses de l'IA à l'enfant | Produire une réponse adaptée à l'âge et aux règles de ton | Message de l'enfant (sans nom ni e-mail) | Exécution du contrat conclu avec le parent (art. 6.1.b) | Non conservé par iaai safe ; file d'attente chiffrée effacée au plus tard 24 h après ; historique de séance sur le téléphone de l'enfant : effacé à la fin de la séance |
@@ -182,7 +182,7 @@ conversations**, sauf la phrase déclenchante en cas de danger grave (article 3.
 
 ### 5.4 Services tiers agissant pour leur propre compte
 
-- **Google et LinkedIn** : si le parent choisit de se connecter par l'un de ces fournisseurs, il est envoyé chez lui ;
+- **Google, Apple et LinkedIn** : si le parent choisit de se connecter par l'un de ces fournisseurs, il est envoyé chez lui ;
   ce fournisseur applique ses propres cookies et sa propre politique de confidentialité.
 - **Apple et Google (App Store, Google Play)** : distribution de l'application et, le cas échéant, achats intégrés,
   selon leurs propres règles et politiques.
@@ -213,7 +213,7 @@ envoyées **ne servent pas à entraîner ses modèles**.
 **Stripe** (Stripe Payments Europe, Ltd.), qui traite les paiements sur le web, est établi en Irlande (UE) ; il peut transférer des
 données aux États-Unis. Ce transfert est encadré par les clauses contractuelles types de la Commission européenne.
 
-Les transferts liés à la connexion Google ou LinkedIn et aux boutiques d'applications relèvent des garanties propres
+Les transferts liés à la connexion Google, Apple ou LinkedIn et aux boutiques d'applications relèvent des garanties propres
 à ces sociétés : cadre de protection des données UE–États-Unis (Data Privacy Framework) pour Google et LinkedIn,
 clauses contractuelles types de la Commission européenne pour Apple.
 

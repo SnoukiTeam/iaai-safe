@@ -103,7 +103,7 @@ Rechtspersonen kunnen geen account bij iaai safe Famille openen.
 
 Om een account aan te maken, verstrekt de Ouder:
 - een geldig e-mailadres, zijn voornaam, zijn taal en een wachtwoord; **of**
-- een aanmelding via Google of LinkedIn: deze aanbieder bezorgt iaai safe dan de
+- een aanmelding via Google, Apple of LinkedIn: deze aanbieder bezorgt iaai safe dan de
   identificatiecode van de Ouder bij die aanbieder, zijn e-mailadres en zijn
   voornaam.
 
@@ -334,7 +334,7 @@ Samengevat:
 - **Gegevens van minderjarigen**: minimale gegevensverwerking, geen reclame, geen
   commerciële profilering, geen doorverkoop.
 - **Ouderaccount**: e-mailadres, voornaam, taal, gehasht wachtwoord, datum van
-  aanvaarding van de voorwaarden; bij aanmelding via Google of LinkedIn de
+  aanvaarding van de voorwaarden; bij aanmelding via Google, Apple of LinkedIn de
   identificatiecode bij die aanbieder en het door hem verstrekte e-mailadres en de
   voornaam.
 - **Gezin**: gekoppelde telefoons (door de Ouder gegeven naam, platform,
@@ -515,7 +515,7 @@ aankondigingstermijn worden beëindigd.
 
 ### 17.6 Diensten van derden
 
-Aanmelden via Google of LinkedIn en bepaalde pagina's (betaling, beheer van het
+Aanmelden via Google, Apple of LinkedIn en bepaalde pagina's (betaling, beheer van het
 abonnement) openen een dienst van een derde, die zijn eigen voorwaarden en
 privacybeleid toepast.
 

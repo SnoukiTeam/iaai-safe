@@ -106,7 +106,7 @@ Juristische Personen können kein Konto bei iaai safe Famille einrichten.
 Zur Einrichtung eines Kontos gibt der Elternteil an:
 - eine gültige E-Mail-Adresse, seinen Vornamen, seine Sprache und ein Passwort;
   **oder**
-- eine Anmeldung über Google oder LinkedIn: Dieser Anbieter übermittelt iaai safe
+- eine Anmeldung über Google, Apple oder LinkedIn: Dieser Anbieter übermittelt iaai safe
   dann die Kennung des Elternteils bei ihm, seine E-Mail-Adresse und seinen Vornamen.
 
 Die Daten müssen **zutreffend und aktuell** sein. Änderungen sind so bald wie möglich
@@ -341,7 +341,7 @@ Zusammenfassung:
 - **Daten Minderjähriger**: Datenminimierung, keine Werbung, kein kommerzielles
   Profiling, kein Weiterverkauf.
 - **Elternkonto**: E-Mail-Adresse, Vorname, Sprache, gehashtes Passwort, Datum der
-  Annahme der Bedingungen; bei Anmeldung über Google oder LinkedIn die Kennung bei
+  Annahme der Bedingungen; bei Anmeldung über Google, Apple oder LinkedIn die Kennung bei
   diesem Anbieter sowie die von ihm übermittelte E-Mail-Adresse und der Vorname.
 - **Familie**: gekoppelte Telefone (vom Elternteil vergebener Name, Plattform,
   Nutzungsdaten) und Einstellungen (Sitzungsdauer, Ruhezeiten, Zeitzone).
@@ -524,7 +524,7 @@ Versionen kann nach angemessener Vorankündigung enden.
 
 ### 17.6 Dienste Dritter
 
-Die Anmeldung über Google oder LinkedIn und bestimmte Seiten (Zahlung, Verwaltung
+Die Anmeldung über Google, Apple oder LinkedIn und bestimmte Seiten (Zahlung, Verwaltung
 des Abonnements) öffnen einen Dienst Dritter, der seine eigenen Bedingungen und
 Datenschutzbestimmungen anwendet.
 

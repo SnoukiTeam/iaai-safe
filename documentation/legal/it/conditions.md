@@ -105,7 +105,7 @@ Le persone giuridiche non possono aprire un account iaai safe Famille.
 Per creare un account, il Genitore fornisce:
 - un indirizzo e-mail valido, il proprio nome, la propria lingua e una password;
   **oppure**
-- un accesso tramite Google o LinkedIn: tale fornitore trasmette quindi a iaai safe
+- un accesso tramite Google, Apple o LinkedIn: tale fornitore trasmette quindi a iaai safe
   l'identificativo del Genitore presso di sé, il suo indirizzo e-mail e il suo nome.
 
 I dati devono essere **esatti e aggiornati**. Qualsiasi modifica deve essere
@@ -336,7 +336,7 @@ In sintesi:
 - **Dati dei minori**: minimizzazione, nessuna pubblicità, nessuna profilazione
   commerciale, nessuna rivendita.
 - **Account genitore**: indirizzo e-mail, nome, lingua, password sottoposta a hash,
-  data di accettazione delle condizioni; in caso di accesso tramite Google o
+  data di accettazione delle condizioni; in caso di accesso tramite Google, Apple o
   LinkedIn, identificativo presso tale fornitore, indirizzo e-mail e nome da esso
   trasmessi.
 - **Famiglia**: telefoni abbinati (nome assegnato dal Genitore, piattaforma, date di
@@ -520,7 +520,7 @@ cessare dopo un preavviso ragionevole.
 
 ### 17.6 Servizi di terzi
 
-L'accesso tramite Google o LinkedIn e alcune pagine (pagamento, gestione
+L'accesso tramite Google, Apple o LinkedIn e alcune pagine (pagamento, gestione
 dell'abbonamento) aprono un servizio di terzi, che applica le proprie condizioni e la
 propria informativa sulla privacy.
 

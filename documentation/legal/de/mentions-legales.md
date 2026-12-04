@@ -132,7 +132,7 @@ Hyperlinks auf die Website sind unter folgenden Voraussetzungen gestattet:
 
 Die Website und die Anwendung können Links zu Websites Dritter enthalten
 (Hilfenummern und Hilfsdienste, institutionelle Informationsangebote,
-Anmeldedienste von Google oder LinkedIn). Die Snouki.fr SAS übernimmt keine
+Anmeldedienste von Google, Apple oder LinkedIn). Die Snouki.fr SAS übernimmt keine
 Verantwortung für die Inhalte, Nutzungsbedingungen oder Datenschutzpraktiken
 dieser Websites.
 

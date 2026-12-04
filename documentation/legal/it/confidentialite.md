@@ -5,7 +5,7 @@
 
 > Ai sensi del Regolamento generale sulla protezione dei dati (UE) 2016/679 («GDPR») e della legge francese
 > Informatique et Libertés n. 78-17 del 6 gennaio 1978 e successive modifiche, la presente Informativa descrive come i
-> dati personali vengono raccolti, utilizzati, condivisi, conservati e protetti nell'applicazione iaai safe Famille e
+> dati personali vengono raccolti, utilizzati, condivisi, conservati e protetti nell'applicazione iaai safe Famille (su App Store e Google Play: «iaaisafe») e
 > sul sito di presentazione `https://iaaisafe.com`.
 >
 > iaai safe Famille consente ai bambini e ai ragazzi dai 10 ai 16 anni di utilizzare un'intelligenza artificiale (IA)
@@ -32,7 +32,7 @@ TSA 80715, 75334 Parigi Cedex 07, Francia — `www.cnil.fr`.
 
 - Un'unica applicazione con due modalità: la **modalità genitore** e la **modalità bambino**.
 - Il **genitore** (titolare della responsabilità genitoriale) crea un account con un indirizzo e-mail e una password,
-  oppure accedendo con Google o LinkedIn.
+  oppure accedendo con Google, Apple o LinkedIn.
 - Il **telefono del bambino** viene collegato all'account del genitore tramite un **codice di abbinamento**
   (8 caratteri, valido 10 minuti) che il genitore approva.
 - Dal proprio spazio il genitore imposta la durata delle sessioni e le ore di quiete.
@@ -53,7 +53,7 @@ TSA 80715, 75334 Parigi Cedex 07, Francia — `www.cnil.fr`.
 - password, **conservata esclusivamente in forma di hash** (mai in chiaro);
 - data di accettazione delle Condizioni d'uso e della presente Informativa;
 - numero di telefono (facoltativo, per gli SMS);
-- in caso di accesso con Google o LinkedIn: l'identificativo dell'account presso tale fornitore, nonché l'indirizzo
+- in caso di accesso con Google, Apple o LinkedIn: l'identificativo dell'account presso tale fornitore, nonché l'indirizzo
   e-mail e il nome che ci trasmette.
 
 ### 3.2 Famiglia e impostazioni
@@ -134,7 +134,7 @@ Il dettaglio della memorizzazione nel browser è riportato nella **Cookie policy
 
 | Trattamento | Finalità | Dati | Base giuridica | Durata di conservazione |
 |---|---|---|---|---|
-| Account del genitore | Creare e gestire l'account, consentire l'accesso | E-mail, nome, lingua, password in hash, identificativo Google/LinkedIn se del caso | Esecuzione del contratto (art. 6, par. 1, lett. b) | Durata del contratto; account inattivo: cancellato dopo 3 anni senza accesso, previo invio di un'e-mail di avvertimento 30 giorni prima; dopo la cancellazione dell'account da parte del genitore: dati cancellati entro 30 giorni (tranne le fatture) |
+| Account del genitore | Creare e gestire l'account, consentire l'accesso | E-mail, nome, lingua, password in hash, identificativo Google/Apple/LinkedIn se del caso | Esecuzione del contratto (art. 6, par. 1, lett. b) | Durata del contratto; account inattivo: cancellato dopo 3 anni senza accesso, previo invio di un'e-mail di avvertimento 30 giorni prima; dopo la cancellazione dell'account da parte del genitore: dati cancellati entro 30 giorni (tranne le fatture) |
 | Prova di accettazione delle condizioni e dei consensi | Dimostrare l'accettazione delle Condizioni e dell'Informativa e i consensi prestati | Data, versione accettata, consenso del genitore, assenso dell'adolescente di 15 anni o più | Obbligo legale e legittimo interesse (art. 6, par. 1, lett. c e f) | 5 anni dopo la fine dell'account |
 | Abbinamento e impostazioni | Collegare il telefono del bambino, applicare durata delle sessioni e ore di quiete | Codice di abbinamento, nome del telefono, piattaforma, date di utilizzo, impronta del token del dispositivo, impostazioni, fuso orario | Esecuzione del contratto concluso con il genitore (art. 6, par. 1, lett. b) | Codice di abbinamento: 10 minuti; telefono e impostazioni: fino alla rimozione del telefono o alla cancellazione dell'account |
 | Risposte dell'IA al bambino | Produrre una risposta adatta all'età e alle regole di tono | Messaggio del bambino (senza nome né e-mail) | Esecuzione del contratto concluso con il genitore (art. 6, par. 1, lett. b) | Non conservato da iaai safe; coda cifrata cancellata al più tardi 24 h dopo; cronologia della sessione sul telefono del bambino: cancellata alla fine della sessione |
@@ -182,7 +182,7 @@ la frase che ha fatto scattare l'avviso in caso di pericolo grave (articolo 3.5)
 
 ### 5.4 Servizi di terzi che agiscono per proprio conto
 
-- **Google e LinkedIn**: se il genitore sceglie di accedere tramite uno di questi fornitori, viene reindirizzato
+- **Google, Apple e LinkedIn**: se il genitore sceglie di accedere tramite uno di questi fornitori, viene reindirizzato
   presso di esso; tale fornitore applica i propri cookie e la propria informativa sulla privacy.
 - **Apple e Google (App Store, Google Play)**: distribuzione dell'applicazione e, se del caso, acquisti in-app,
   secondo le loro regole e politiche.
@@ -213,7 +213,7 @@ all'API, i dati inviati **non sono utilizzati per addestrare i suoi modelli**.
 Il fornitore di pagamento **Stripe** (Stripe Payments Europe, Ltd.) ha sede in Irlanda (UE); può trasferire dati negli
 Stati Uniti. Tale trasferimento è disciplinato dalle clausole contrattuali tipo della Commissione europea.
 
-I trasferimenti legati all'accesso con Google o LinkedIn e agli store di applicazioni sono soggetti alle garanzie
+I trasferimenti legati all'accesso con Google, Apple o LinkedIn e agli store di applicazioni sono soggetti alle garanzie
 proprie di tali società: quadro UE-USA per la protezione dei dati (Data Privacy Framework) per Google e LinkedIn,
 clausole contrattuali tipo della Commissione europea per Apple.
 

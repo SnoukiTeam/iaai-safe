@@ -34,7 +34,7 @@ bash outils/signer-mac.sh
 gh release upload v0.2.0 dist/mac/iaai-safe-mac.dmg dist/mac/iaai-safe-mac.dmg.sha256 -R SnoukiTeam/iaai-safe
 ```
 
-Puis relancer VirusTotal sur le `.dmg` et mettre à jour le lien (voir `documentation/WORLD-MODEL.md`).
+Puis relancer VirusTotal sur le `.dmg` et mettre à jour le lien et le score dans `site/index.html`, `README.md` et `site/llms.txt`.
 
 ## Ce que fait l'app
 

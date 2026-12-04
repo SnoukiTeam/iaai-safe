@@ -62,7 +62,7 @@ de perfiles.
 | Idioma elegido | Almacenamiento local (`localStorage`) | Mostrar la aplicación en el idioma elegido (fr, en, de, es, it, nl) | Hasta que usted cambie de idioma o borre los datos del navegador o de la aplicación |
 | Token de dispositivo del menor | Almacenamiento local (`localStorage`), teléfono del menor | Reconocer el teléfono vinculado del menor; el servidor solo conserva una huella (hash), nunca el propio token | Mientras el teléfono siga vinculado a la cuenta familiar, o hasta que se borren los datos de la aplicación |
 | Vinculación en curso | Almacenamiento local (`localStorage`), teléfono del menor | Continuar la vinculación mientras el progenitor aprueba el código (8 caracteres, válido durante 10 minutos) | Durante la vinculación; deja de tener utilidad una vez finalizada la vinculación o caducado el código |
-| Token de control del inicio de sesión con Google / LinkedIn | Almacenamiento de sesión (`sessionStorage`) | Verificar que el regreso desde Google o LinkedIn corresponde al inicio de sesión solicitado por el progenitor (protección contra la falsificación de solicitudes) | Durante el inicio de sesión; se borra, a más tardar, al cerrar la pestaña |
+| Token de control del inicio de sesión con Google / Apple / LinkedIn | Almacenamiento de sesión (`sessionStorage`) | Verificar que el regreso desde Google, Apple o LinkedIn corresponde al inicio de sesión solicitado por el progenitor (protección contra la falsificación de solicitudes) | Durante el inicio de sesión; se borra, a más tardar, al cerrar la pestaña |
 
 **Historial de la sesión:** el historial de una sesión del menor permanece en la
 memoria de la aplicación, en el teléfono del menor, y se borra al final de la
@@ -107,9 +107,9 @@ configurado **sin ninguna cookie**:
 medición de audiencia estrictamente limitada a estas finalidades; no se muestra
 ningún banner.
 
-### 3.4 Inicio de sesión con Google o LinkedIn
+### 3.4 Inicio de sesión con Google, Apple o LinkedIn
 
-El progenitor puede crear su cuenta o iniciar sesión con Google o LinkedIn. Al
+El progenitor puede crear su cuenta o iniciar sesión con Google, Apple o LinkedIn. Al
 hacer clic en este botón, es **redirigido al sitio de dicho proveedor**, que
 aplica **sus propias cookies y su propia política** de privacidad, bajo su
 exclusiva responsabilidad. iaai safe no deposita ninguna cookie de estos
@@ -118,7 +118,7 @@ identificador del progenitor en dicho proveedor, su dirección de correo
 electrónico y su nombre de pila.
 
 Para más información, consulte las políticas de cookies y de privacidad de
-Google y de LinkedIn.
+Google, de Apple y de LinkedIn.
 
 ---
 
@@ -165,7 +165,7 @@ Los elementos descritos en el artículo 3.1 permanecen en su dispositivo y en lo
 servidores alojados en Scaleway SAS, en Francia (París).
 La medición de audiencia del sitio (artículo 3.3) está alojada por Snouki.fr SAS.
 
-Cuando utiliza el inicio de sesión con Google o LinkedIn, sus intercambios con
+Cuando utiliza el inicio de sesión con Google, Apple o LinkedIn, sus intercambios con
 estos proveedores se rigen por sus propias políticas, que pueden prever
 transferencias fuera de la Unión Europea.
 

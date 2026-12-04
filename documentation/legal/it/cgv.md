@@ -46,7 +46,7 @@ L'applicazione è pubblicata sull'App Store di Apple e su Google Play con l'acco
 
 iaai safe Famille consente ai ragazzi dai 10 ai 16 anni di utilizzare un'intelligenza artificiale conversazionale in
 un ambiente protetto. Un'unica applicazione funziona in due modalità:
-- **modalità genitore**: il genitore crea un account (e-mail e password, oppure accesso con Google o LinkedIn), imposta
+- **modalità genitore**: il genitore crea un account (e-mail e password, oppure accesso con Google, Apple o LinkedIn), imposta
   la durata delle sessioni e le ore di quiete e riceve avvisi e consigli (raccomandazioni);
 - **modalità bambino**: il telefono del bambino è collegato all'account del genitore tramite un **codice di
   abbinamento** (8 caratteri, valido 10 minuti) che il genitore approva.

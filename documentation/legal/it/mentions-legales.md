@@ -130,7 +130,7 @@ I collegamenti ipertestuali al sito sono autorizzati a condizione di:
 ## 7. Link esterni e contenuti di terzi
 
 Il sito e l'applicazione possono contenere link a siti di terzi (numeri e
-servizi di aiuto, risorse istituzionali, fornitori di accesso Google o
+servizi di aiuto, risorse istituzionali, fornitori di accesso Google, Apple o
 LinkedIn). Snouki.fr SAS non può essere ritenuta responsabile del contenuto,
 delle condizioni d'uso o delle pratiche in materia di riservatezza di tali
 siti.

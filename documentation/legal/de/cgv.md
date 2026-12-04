@@ -46,7 +46,7 @@ Die Anwendung wird im App Store von Apple und bei Google Play über das Entwickl
 
 iaai safe Famille ermöglicht Kindern von 10 bis 16 Jahren, eine dialogbasierte künstliche Intelligenz in einem
 geschützten Rahmen zu nutzen. Eine einzige Anwendung funktioniert in zwei Modi:
-- **Elternmodus**: Der Elternteil legt ein Konto an (E-Mail und Passwort oder Anmeldung über Google oder LinkedIn),
+- **Elternmodus**: Der Elternteil legt ein Konto an (E-Mail und Passwort oder Anmeldung über Google, Apple oder LinkedIn),
   stellt die Dauer der Sitzungen und die Ruhezeiten ein und erhält Hinweise und Ratschläge (Empfehlungen);
 - **Kindmodus**: Das Telefon des Kindes wird mit einem **Kopplungscode** (8 Zeichen, 10 Minuten gültig), den der
   Elternteil bestätigt, mit dem Elternkonto verbunden.

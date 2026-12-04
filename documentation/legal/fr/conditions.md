@@ -101,7 +101,7 @@ Les personnes morales ne peuvent pas ouvrir de compte iaai safe Famille.
 
 Pour créer un compte, le Parent fournit :
 - une adresse e-mail valide, son prénom, sa langue et un mot de passe ; **ou**
-- une connexion par Google ou LinkedIn : ce fournisseur transmet alors à iaai safe
+- une connexion par Google, Apple ou LinkedIn : ce fournisseur transmet alors à iaai safe
   l'identifiant du Parent chez lui, son e-mail et son prénom.
 
 Les données doivent être **exactes et à jour**. Tout changement doit être indiqué
@@ -330,7 +330,7 @@ En résumé :
 - **Données de mineurs** : minimisation, aucune publicité, aucun profilage
   commercial, aucune revente.
 - **Compte parent** : e-mail, prénom, langue, mot de passe haché, date
-  d'acceptation des conditions ; en cas de connexion Google ou LinkedIn, identifiant
+  d'acceptation des conditions ; en cas de connexion Google, Apple ou LinkedIn, identifiant
   chez ce fournisseur, e-mail et prénom transmis par lui.
 - **Famille** : téléphones jumelés (nom donné par le Parent, plateforme, dates
   d'usage) et réglages (durée de séance, heures calmes, fuseau horaire).
@@ -512,7 +512,7 @@ versions anciennes peut cesser après un préavis raisonnable.
 
 ### 17.6 Services tiers
 
-La connexion par Google ou LinkedIn et certaines pages (paiement, gestion de
+La connexion par Google, Apple ou LinkedIn et certaines pages (paiement, gestion de
 l'abonnement) ouvrent un service tiers, qui applique ses propres conditions et sa
 propre politique de confidentialité.
 

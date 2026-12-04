@@ -129,7 +129,7 @@ Hyperlinks naar de website zijn toegestaan, mits zij:
 ## 7. Uitgaande links en inhoud van derden
 
 De website en de applicatie kunnen links bevatten naar websites van derden
-(hulplijnen en hulpdiensten, institutionele bronnen, aanmeldproviders Google
+(hulplijnen en hulpdiensten, institutionele bronnen, aanmeldproviders Google, Apple
 of LinkedIn). Snouki.fr SAS kan niet aansprakelijk worden gesteld voor de
 inhoud, de gebruiksvoorwaarden of het privacybeleid van deze websites.
 

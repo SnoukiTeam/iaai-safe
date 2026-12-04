@@ -104,7 +104,7 @@ Las personas jurídicas no pueden abrir una cuenta iaai safe Famille.
 Para crear una cuenta, el Progenitor facilita:
 - una dirección de correo electrónico válida, su nombre de pila, su idioma y una
   contraseña; **o bien**
-- un inicio de sesión mediante Google o LinkedIn: dicho proveedor transmite entonces
+- un inicio de sesión mediante Google, Apple o LinkedIn: dicho proveedor transmite entonces
   a iaai safe el identificador del Progenitor en su servicio, su correo electrónico y
   su nombre de pila.
 
@@ -333,7 +333,7 @@ En resumen:
   comerciales, sin reventa.
 - **Cuenta del progenitor**: correo electrónico, nombre de pila, idioma, contraseña
   cifrada mediante hash, fecha de aceptación de las condiciones; en caso de inicio de
-  sesión mediante Google o LinkedIn, identificador en dicho proveedor, correo
+  sesión mediante Google, Apple o LinkedIn, identificador en dicho proveedor, correo
   electrónico y nombre de pila transmitidos por él.
 - **Familia**: teléfonos vinculados (nombre asignado por el Progenitor, plataforma,
   fechas de uso) y ajustes (duración de la sesión, horas de calma, zona horaria).
@@ -517,7 +517,7 @@ cesar tras un preaviso razonable.
 
 ### 17.6 Servicios de terceros
 
-El inicio de sesión mediante Google o LinkedIn y determinadas páginas (pago, gestión
+El inicio de sesión mediante Google, Apple o LinkedIn y determinadas páginas (pago, gestión
 de la suscripción) abren un servicio de terceros, que aplica sus propias condiciones y
 su propia política de privacidad.
 

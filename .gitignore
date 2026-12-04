@@ -13,3 +13,7 @@ communication/
 
 # App Mac fabriquée localement (signée), publiée dans les versions GitHub
 dist/mac/
+
+# Savoir-faire interne (world model, plan, wiki) : uniquement sur le NAS, jamais dans ce dépôt public
+WORLD-MODEL.md
+**/world-model/

@@ -5,7 +5,7 @@
 
 > Overeenkomstig de Algemene Verordening Gegevensbescherming (EU) 2016/679 („AVG”) en de gewijzigde Franse wet
 > Informatique et Libertés nr. 78-17 van 6 januari 1978 beschrijft dit beleid hoe persoonsgegevens worden verzameld,
-> gebruikt, gedeeld, bewaard en beschermd in de applicatie iaai safe Famille en op de presentatiewebsite
+> gebruikt, gedeeld, bewaard en beschermd in de applicatie iaai safe Famille (in de App Store en Google Play: ‘iaaisafe’) en op de presentatiewebsite
 > `https://iaaisafe.com`.
 >
 > Met iaai safe Famille kunnen kinderen van 10 tot 16 jaar een conversationele kunstmatige intelligentie (AI)
@@ -32,7 +32,7 @@ TSA 80715, 75334 Parijs Cedex 07, Frankrijk — `www.cnil.fr`.
 
 - Eén applicatie met twee modi: de **oudermodus** en de **kindmodus**.
 - De **ouder** (drager van het ouderlijk gezag) maakt een account aan met een e-mailadres en een wachtwoord, of door
-  in te loggen met Google of LinkedIn.
+  in te loggen met Google, Apple of LinkedIn.
 - De **telefoon van het kind** wordt aan het account van de ouder gekoppeld met een **koppelcode** (8 tekens, 10
   minuten geldig) die de ouder goedkeurt.
 - Vanuit zijn of haar omgeving stelt de ouder de duur van de sessies en de rusturen in.
@@ -53,7 +53,7 @@ TSA 80715, 75334 Parijs Cedex 07, Frankrijk — `www.cnil.fr`.
 - wachtwoord, **uitsluitend gehasht opgeslagen** (nooit leesbaar);
 - datum van aanvaarding van de Gebruiksvoorwaarden en van dit beleid;
 - telefoonnummer (facultatief, voor sms'en);
-- bij inloggen met Google of LinkedIn: de account-ID bij die aanbieder, en het e-mailadres en de voornaam die deze
+- bij inloggen met Google, Apple of LinkedIn: de account-ID bij die aanbieder, en het e-mailadres en de voornaam die deze
   aan ons doorgeeft.
 
 ### 3.2 Gezin en instellingen
@@ -134,7 +134,7 @@ Details over de opslag in de browser staan in het **Cookiebeleid**.
 
 | Verwerking | Doel | Gegevens | Rechtsgrond | Bewaartermijn |
 |---|---|---|---|---|
-| Account van de ouder | Account aanmaken en beheren, inloggen mogelijk maken | E-mail, voornaam, taal, gehasht wachtwoord, eventueel Google-/LinkedIn-ID | Uitvoering van de overeenkomst (art. 6, lid 1, b) | Looptijd van de overeenkomst; inactief account: verwijderd na 3 jaar zonder inloggen, na een waarschuwingsmail 30 dagen vooraf; na verwijdering van het account door de ouder: gegevens binnen 30 dagen gewist (behalve facturen) |
+| Account van de ouder | Account aanmaken en beheren, inloggen mogelijk maken | E-mail, voornaam, taal, gehasht wachtwoord, eventueel Google-/Apple-/LinkedIn-ID | Uitvoering van de overeenkomst (art. 6, lid 1, b) | Looptijd van de overeenkomst; inactief account: verwijderd na 3 jaar zonder inloggen, na een waarschuwingsmail 30 dagen vooraf; na verwijdering van het account door de ouder: gegevens binnen 30 dagen gewist (behalve facturen) |
 | Bewijs van aanvaarding van de voorwaarden en van de toestemmingen | Aanvaarding van de Voorwaarden en het beleid en de gegeven toestemmingen aantonen | Datum, aanvaarde versie, toestemming van de ouder, instemming van de jongere van 15 jaar of ouder | Wettelijke verplichting en gerechtvaardigd belang (art. 6, lid 1, c en f) | 5 jaar na het einde van het account |
 | Koppeling en instellingen | De telefoon van het kind koppelen, sessieduur en rusturen toepassen | Koppelcode, naam van de telefoon, platform, gebruiksdata, vingerafdruk van het apparaattoken, instellingen, tijdzone | Uitvoering van de met de ouder gesloten overeenkomst (art. 6, lid 1, b) | Koppelcode: 10 minuten; telefoon en instellingen: tot de telefoon wordt verwijderd of het account wordt verwijderd |
 | Antwoorden van de AI aan het kind | Een antwoord geven dat past bij de leeftijd en de toonregels | Bericht van het kind (zonder naam of e-mail) | Uitvoering van de met de ouder gesloten overeenkomst (art. 6, lid 1, b) | Niet bewaard door iaai safe; versleutelde wachtrij uiterlijk 24 uur daarna gewist; sessiegeschiedenis op de telefoon van het kind: gewist aan het einde van de sessie |
@@ -182,7 +182,7 @@ gesprekken niet**, behalve de veroorzakende zin bij ernstig gevaar (artikel 3.5)
 
 ### 5.4 Diensten van derden die voor eigen rekening handelen
 
-- **Google en LinkedIn**: kiest de ouder ervoor via een van deze aanbieders in te loggen, dan wordt hij of zij naar
+- **Google, Apple en LinkedIn**: kiest de ouder ervoor via een van deze aanbieders in te loggen, dan wordt hij of zij naar
   die aanbieder doorgestuurd; die aanbieder past zijn eigen cookies en zijn eigen privacybeleid toe.
 - **Apple en Google (App Store, Google Play)**: distributie van de applicatie en, in voorkomend geval, in-app-aankopen,
   volgens hun eigen regels en beleid.
@@ -214,7 +214,7 @@ De betaaldienstverlener **Stripe** (Stripe Payments Europe, Ltd.) is gevestigd i
 doorgeven aan de Verenigde Staten. Deze doorgifte wordt gewaarborgd door de modelcontractbepalingen van de Europese
 Commissie.
 
-Doorgiften in verband met het inloggen via Google of LinkedIn en met de appwinkels vallen onder de eigen waarborgen
+Doorgiften in verband met het inloggen via Google, Apple of LinkedIn en met de appwinkels vallen onder de eigen waarborgen
 van die bedrijven: het EU-VS-kader voor gegevensbescherming (Data Privacy Framework) voor Google en LinkedIn,
 de modelcontractbepalingen van de Europese Commissie voor Apple.
 

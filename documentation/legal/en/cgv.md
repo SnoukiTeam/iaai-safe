@@ -46,7 +46,7 @@ The application is published on Apple's App Store and on Google Play under the S
 
 iaai safe Famille allows children aged 10 to 16 to use a conversational artificial intelligence in a protected
 setting. A single application works in two modes:
-- **parent mode**: the parent creates an account (email and password, or sign-in with Google or LinkedIn), sets the
+- **parent mode**: the parent creates an account (email and password, or sign-in with Google, Apple or LinkedIn), sets the
   length of sessions and quiet hours, and receives alerts and advice (recommendations);
 - **child mode**: the child's phone is linked to the parent's account with a **pairing code** (8 characters, valid for
   10 minutes) which the parent approves.

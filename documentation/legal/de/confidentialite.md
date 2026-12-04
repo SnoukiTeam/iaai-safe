@@ -5,7 +5,7 @@
 
 > Gemäß der Datenschutz-Grundverordnung (EU) 2016/679 („DSGVO“) und dem geänderten französischen Datenschutzgesetz
 > Nr. 78-17 vom 6. Januar 1978 (loi Informatique et Libertés) beschreibt diese Erklärung, wie personenbezogene Daten in
-> der Anwendung iaai safe Famille und auf der Präsentationswebsite `https://iaaisafe.com` erhoben, verwendet,
+> der Anwendung iaai safe Famille (im App Store und bei Google Play: „iaaisafe“) und auf der Präsentationswebsite `https://iaaisafe.com` erhoben, verwendet,
 > weitergegeben, gespeichert und geschützt werden.
 >
 > iaai safe Famille ermöglicht Kindern von 10 bis 16 Jahren, eine dialogfähige künstliche Intelligenz (KI) in einem
@@ -32,7 +32,7 @@ TSA 80715, 75334 Paris Cedex 07, Frankreich — `www.cnil.fr`.
 
 - Eine einzige Anwendung mit zwei Modi: dem **Elternmodus** und dem **Kindermodus**.
 - Der **Elternteil** (Inhaber der elterlichen Sorge) erstellt ein Konto mit E-Mail-Adresse und Passwort oder über
-  eine Anmeldung mit Google oder LinkedIn.
+  eine Anmeldung mit Google, Apple oder LinkedIn.
 - Das **Telefon des Kindes** wird über einen **Kopplungscode** (8 Zeichen, 10 Minuten gültig), den der Elternteil
   bestätigt, mit dem Elternkonto verbunden.
 - In seinem Bereich legt der Elternteil die Dauer der Sitzungen und die Ruhezeiten fest.
@@ -53,7 +53,7 @@ TSA 80715, 75334 Paris Cedex 07, Frankreich — `www.cnil.fr`.
 - Passwort, **ausschließlich in gehashter Form gespeichert** (niemals im Klartext);
 - Datum der Annahme der Nutzungsbedingungen und dieser Erklärung;
 - Telefonnummer (freiwillig, für SMS);
-- bei Anmeldung mit Google oder LinkedIn: die Kontokennung bei diesem Anbieter sowie die von ihm übermittelte
+- bei Anmeldung mit Google, Apple oder LinkedIn: die Kontokennung bei diesem Anbieter sowie die von ihm übermittelte
   E-Mail-Adresse und der Vorname.
 
 ### 3.2 Familie und Einstellungen
@@ -135,7 +135,7 @@ Einzelheiten zur Speicherung im Browser finden Sie in der **Cookie-Richtlinie**.
 
 | Verarbeitung | Zweck | Daten | Rechtsgrundlage | Speicherdauer |
 |---|---|---|---|---|
-| Elternkonto | Konto erstellen und verwalten, Anmeldung ermöglichen | E-Mail, Vorname, Sprache, gehashtes Passwort, ggf. Google-/LinkedIn-Kennung | Vertragserfüllung (Art. 6 Abs. 1 lit. b) | Vertragsdauer; inaktives Konto: Löschung nach 3 Jahren ohne Anmeldung, nach einer Warn-E-Mail 30 Tage vorher; nach Löschung des Kontos durch den Elternteil: Löschung der Daten innerhalb von 30 Tagen (außer Rechnungen) |
+| Elternkonto | Konto erstellen und verwalten, Anmeldung ermöglichen | E-Mail, Vorname, Sprache, gehashtes Passwort, ggf. Google-/Apple-/LinkedIn-Kennung | Vertragserfüllung (Art. 6 Abs. 1 lit. b) | Vertragsdauer; inaktives Konto: Löschung nach 3 Jahren ohne Anmeldung, nach einer Warn-E-Mail 30 Tage vorher; nach Löschung des Kontos durch den Elternteil: Löschung der Daten innerhalb von 30 Tagen (außer Rechnungen) |
 | Nachweis der Annahme der Bedingungen und der Einwilligungen | Annahme der Bedingungen und der Erklärung sowie die erteilten Einwilligungen nachweisen | Datum, angenommene Version, Einwilligung des Elternteils, Zustimmung von Jugendlichen ab 15 Jahren | Rechtliche Verpflichtung und berechtigtes Interesse (Art. 6 Abs. 1 lit. c und f) | 5 Jahre nach Ende des Kontos |
 | Kopplung und Einstellungen | Telefon des Kindes verbinden, Sitzungsdauer und Ruhezeiten anwenden | Kopplungscode, Telefonname, Plattform, Nutzungsdaten, Fingerabdruck des Geräte-Tokens, Einstellungen, Zeitzone | Erfüllung des mit dem Elternteil geschlossenen Vertrags (Art. 6 Abs. 1 lit. b) | Kopplungscode: 10 Minuten; Telefon und Einstellungen: bis zur Entfernung des Telefons oder zur Löschung des Kontos |
 | Antworten der KI an das Kind | Eine alters- und tonregelgerechte Antwort erzeugen | Nachricht des Kindes (ohne Namen oder E-Mail) | Erfüllung des mit dem Elternteil geschlossenen Vertrags (Art. 6 Abs. 1 lit. b) | Von iaai safe nicht gespeichert; verschlüsselte Warteschlange spätestens 24 Std. danach gelöscht; Sitzungsverlauf auf dem Telefon des Kindes: am Ende der Sitzung gelöscht |
@@ -184,7 +184,7 @@ die Unterhaltungen nicht**, außer dem auslösenden Satz bei ernster Gefahr (Art
 
 ### 5.4 Drittdienste, die in eigener Verantwortung handeln
 
-- **Google und LinkedIn**: Entscheidet sich der Elternteil für die Anmeldung über einen dieser Anbieter, wird er zu
+- **Google, Apple und LinkedIn**: Entscheidet sich der Elternteil für die Anmeldung über einen dieser Anbieter, wird er zu
   diesem weitergeleitet; der Anbieter setzt eigene Cookies ein und wendet seine eigene Datenschutzerklärung an.
 - **Apple und Google (App Store, Google Play)**: Vertrieb der Anwendung und gegebenenfalls In-App-Käufe nach deren
   eigenen Regeln und Richtlinien.
@@ -217,7 +217,7 @@ Der Zahlungsdienstleister **Stripe** (Stripe Payments Europe, Ltd.) hat seinen S
 Vereinigten Staaten übermitteln. Diese Übermittlung ist durch die Standardvertragsklauseln der Europäischen Kommission
 abgesichert.
 
-Übermittlungen im Zusammenhang mit der Anmeldung über Google oder LinkedIn und mit den App-Stores unterliegen den
+Übermittlungen im Zusammenhang mit der Anmeldung über Google, Apple oder LinkedIn und mit den App-Stores unterliegen den
 Garantien dieser Unternehmen: Datenschutzrahmen EU–USA (Data Privacy Framework) für Google und LinkedIn,
 Standardvertragsklauseln der Europäischen Kommission für Apple.
 

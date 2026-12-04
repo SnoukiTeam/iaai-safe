@@ -131,7 +131,7 @@ Les liens hypertextes vers le site sont autorisés sous réserve de :
 
 Le site et l'application peuvent contenir des liens vers des sites tiers
 (numéros et services d'aide, ressources institutionnelles, fournisseurs de
-connexion Google ou LinkedIn). Snouki.fr SAS ne saurait être tenue responsable
+connexion Google, Apple ou LinkedIn). Snouki.fr SAS ne saurait être tenue responsable
 du contenu, des conditions d'utilisation ou des pratiques de confidentialité de
 ces sites tiers.
 

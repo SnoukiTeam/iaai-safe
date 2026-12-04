@@ -46,7 +46,7 @@ De applicatie wordt in de App Store van Apple en op Google Play gepubliceerd ond
 
 Met iaai safe Famille kunnen kinderen van 10 tot 16 jaar een conversationele kunstmatige intelligentie gebruiken in
 een beschermde omgeving. Eén enkele applicatie werkt in twee standen:
-- **ouderstand**: de ouder maakt een account aan (e-mailadres en wachtwoord, of aanmelden via Google of LinkedIn),
+- **ouderstand**: de ouder maakt een account aan (e-mailadres en wachtwoord, of aanmelden via Google, Apple of LinkedIn),
   stelt de duur van de sessies en de rusturen in, en ontvangt waarschuwingen en adviezen (aanbevelingen);
 - **kindstand**: de telefoon van het kind wordt aan het account van de ouder gekoppeld met een **koppelcode**
   (8 tekens, 10 minuten geldig) die de ouder goedkeurt.

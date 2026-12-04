@@ -1,6 +1,6 @@
 # Architecture technique
 
-*Version de travail du 30 novembre 2026. Projet iaai safe. Carte des dépendances : [documentation/WORLD-MODEL.md](documentation/WORLD-MODEL.md).*
+*Version de travail du 30 novembre 2026. Projet iaai safe.*
 
 > **État.** Phase 0 : référentiel du cœur et pack UE, moteur, banc d'essai, page web (mode A), contrôles. Phase 1 : collecteur du poste (`collecteurs/collecte_poste.py`, liste fermée `referentiel/chemins-poste.json`), mode F en Python et dans la page (`moteur/detecteurs.js`, motifs partagés `referentiel/detecteurs.json`, parité testée), rapport en ligne de commande (`moteur/rapport.js`), skill et prompts universels générés (`outils/construire-skill.js`). Refonte « revue d'abord » : 12 contrôles automatiques (`referentiel/coeur/controles.json`) calculés par le moteur à partir de l'inventaire et de l'analyse de l'export, sans question ; le collecteur classe chaque serveur d'outils (données privées, contenu extérieur, sortie) et vérifie l'épinglage des versions ; parcours court = revue puis 5 questions clés (`cle: true`).
 > Écarts avec la cible ci-dessous : le référentiel est écrit directement en JSON (sans dépendance) plutôt qu'en YAML ; la validation est un script maison plutôt que des schémas JSON ; les fichiers sont en `.js` (CommonJS) plutôt qu'en `.mjs`. Pas encore construits : packs hors UE, serveur MCP, signature, évaluation multi-IA automatisée.

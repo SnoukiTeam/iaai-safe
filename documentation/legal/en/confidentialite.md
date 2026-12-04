@@ -5,7 +5,7 @@
 
 > In accordance with the General Data Protection Regulation (EU) 2016/679 ("GDPR") and the French Data Protection Act
 > No. 78-17 of 6 January 1978, as amended (loi Informatique et Libertés), this Policy describes how personal data is
-> collected, used, shared, retained and protected in the iaai safe Famille application and on the presentation website
+> collected, used, shared, retained and protected in the iaai safe Famille application (named “iaaisafe” on the App Store and Google Play) and on the presentation website
 > `https://iaaisafe.com`.
 >
 > iaai safe Famille allows children aged 10 to 16 to use a conversational artificial intelligence (AI) in a protected
@@ -32,7 +32,7 @@ TSA 80715, 75334 Paris Cedex 07, France — `www.cnil.fr`.
 
 - A single application with two modes: **parent mode** and **child mode**.
 - The **parent** (holder of parental authority) creates an account with an e-mail address and a password, or by
-  signing in with Google or LinkedIn.
+  signing in with Google, Apple or LinkedIn.
 - The **child's phone** is linked to the parent's account by a **pairing code** (8 characters, valid for 10 minutes),
   which the parent approves.
 - From their space, the parent sets the length of sessions and quiet hours.
@@ -52,7 +52,7 @@ TSA 80715, 75334 Paris Cedex 07, France — `www.cnil.fr`.
 - password, **stored only in hashed form** (never in plain text);
 - date of acceptance of the Terms of Use and of this Policy;
 - phone number (optional, for SMS messages);
-- when signing in with Google or LinkedIn: the account identifier with that provider, as well as the e-mail address
+- when signing in with Google, Apple or LinkedIn: the account identifier with that provider, as well as the e-mail address
   and first name it sends us.
 
 ### 3.2 Family and settings
@@ -132,7 +132,7 @@ Details of storage in the browser are set out in the **Cookie Policy**.
 
 | Processing | Purpose | Data | Legal basis | Retention period |
 |---|---|---|---|---|
-| Parent account | Create and manage the account, enable sign-in | E-mail, first name, language, hashed password, Google/LinkedIn identifier where applicable | Performance of the contract (Art. 6(1)(b)) | Term of the contract; inactive account: deleted after 3 years without sign-in, following a warning e-mail sent 30 days beforehand; after deletion of the account by the parent: data erased within 30 days (except invoices) |
+| Parent account | Create and manage the account, enable sign-in | E-mail, first name, language, hashed password, Google/Apple/LinkedIn identifier where applicable | Performance of the contract (Art. 6(1)(b)) | Term of the contract; inactive account: deleted after 3 years without sign-in, following a warning e-mail sent 30 days beforehand; after deletion of the account by the parent: data erased within 30 days (except invoices) |
 | Proof of acceptance of the terms and of consents | Prove acceptance of the Terms and the Policy, and the consents given | Date, accepted version, parent's consent, agreement of a teenager aged 15 or over | Legal obligation and legitimate interest (Art. 6(1)(c) and (f)) | 5 years after the account ends |
 | Pairing and settings | Link the child's phone, apply session length and quiet hours | Pairing code, phone name, platform, dates of use, device token fingerprint, settings, time zone | Performance of the contract concluded with the parent (Art. 6(1)(b)) | Pairing code: 10 minutes; phone and settings: until the phone is removed or the account is deleted |
 | AI replies to the child | Produce a reply suited to the child's age and to the tone rules | Child's message (without name or e-mail) | Performance of the contract concluded with the parent (Art. 6(1)(b)) | Not retained by iaai safe; encrypted queue deleted no later than 24 h afterwards; session history on the child's phone: deleted at the end of the session |
@@ -179,7 +179,7 @@ except for the triggering sentence in the event of serious danger (Article 3.5).
 
 ### 5.4 Third-party services acting on their own behalf
 
-- **Google and LinkedIn**: if the parent chooses to sign in with one of these providers, they are redirected to it;
+- **Google, Apple and LinkedIn**: if the parent chooses to sign in with one of these providers, they are redirected to it;
   that provider applies its own cookies and its own privacy policy.
 - **Apple and Google (App Store, Google Play)**: distribution of the application and, where applicable, in-app
   purchases, under their own rules and policies.
@@ -210,7 +210,7 @@ train its models**.
 **Stripe** (Stripe Payments Europe, Ltd.), which processes web payments, is established in Ireland (EU); it may transfer data to
 the United States. This transfer is governed by the standard contractual clauses of the European Commission.
 
-Transfers related to Google or LinkedIn sign-in and to the app stores are subject to those companies' own safeguards:
+Transfers related to Google, Apple or LinkedIn sign-in and to the app stores are subject to those companies' own safeguards:
 the EU–US Data Privacy Framework for Google and LinkedIn, and the European Commission's standard contractual clauses
 for Apple.
 

@@ -132,7 +132,7 @@ Se autorizan los enlaces hipertexto al sitio web siempre que:
 
 El sitio web y la aplicación pueden contener enlaces a sitios de terceros
 (números y servicios de ayuda, recursos institucionales, proveedores de
-inicio de sesión Google o LinkedIn). Snouki.fr SAS no se hace responsable del
+inicio de sesión Google, Apple o LinkedIn). Snouki.fr SAS no se hace responsable del
 contenido, de las condiciones de uso ni de las prácticas de privacidad de
 dichos sitios.
 

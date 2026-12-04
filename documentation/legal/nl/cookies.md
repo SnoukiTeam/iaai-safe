@@ -62,7 +62,7 @@ niet gebruikt voor reclame, bezoekersmeting of profilering.
 | Gekozen taal | Lokale opslag (`localStorage`) | De applicatie weergeven in de gekozen taal (fr, en, de, es, it, nl) | Totdat u de taal wijzigt of de gegevens van de browser of de applicatie wist |
 | Apparaattoken van het kind | Lokale opslag (`localStorage`), telefoon van het kind | De gekoppelde telefoon van het kind herkennen; de server bewaart daarvan alleen een vingerafdruk (hash), nooit het token zelf | Zolang de telefoon gekoppeld blijft aan het gezinsaccount, of totdat de gegevens van de applicatie worden gewist |
 | Lopende koppeling | Lokale opslag (`localStorage`), telefoon van het kind | De koppeling voortzetten terwijl de ouder de code goedkeurt (8 tekens, 10 minuten geldig) | Gedurende de koppeling; heeft geen nut meer zodra de koppeling is voltooid of de code is verlopen |
-| Controletoken voor inloggen via Google / LinkedIn | Sessieopslag (`sessionStorage`) | Controleren dat de terugkeer van Google of LinkedIn overeenkomt met de door de ouder aangevraagde inlog (bescherming tegen vervalsing van verzoeken) | Gedurende het inloggen; uiterlijk gewist bij het sluiten van het tabblad |
+| Controletoken voor inloggen via Google / Apple / LinkedIn | Sessieopslag (`sessionStorage`) | Controleren dat de terugkeer van Google, Apple of LinkedIn overeenkomt met de door de ouder aangevraagde inlog (bescherming tegen vervalsing van verzoeken) | Gedurende het inloggen; uiterlijk gewist bij het sluiten van het tabblad |
 
 **Geschiedenis van de sessie:** de geschiedenis van een sessie van het kind
 blijft in het geheugen van de applicatie, op de telefoon van het kind, en wordt
@@ -109,9 +109,9 @@ Snouki.fr SAS**, ingesteld **zonder enige cookie**:
 bezoekersmeting die strikt tot deze doeleinden is beperkt; er wordt geen banner
 getoond.
 
-### 3.4 Inloggen via Google of LinkedIn
+### 3.4 Inloggen via Google, Apple of LinkedIn
 
-De ouder kan zijn of haar account aanmaken of inloggen via Google of LinkedIn.
+De ouder kan zijn of haar account aanmaken of inloggen via Google, Apple of LinkedIn.
 Door op deze knop te klikken, wordt de ouder **doorgestuurd naar de website van
 die aanbieder**, die **eigen cookies en een eigen privacybeleid** toepast, onder
 zijn uitsluitende verantwoordelijkheid. iaai safe plaatst op zijn eigen pagina's
@@ -119,7 +119,7 @@ geen cookies van deze aanbieders. Bij terugkeer ontvangt iaai safe uitsluitend
 de identificatiecode van de ouder bij die aanbieder, zijn of haar e-mailadres en
 voornaam.
 
-Raadpleeg voor meer informatie het cookie- en privacybeleid van Google en van
+Raadpleeg voor meer informatie het cookie- en privacybeleid van Google, van Apple en van
 LinkedIn.
 
 ---
@@ -168,7 +168,7 @@ die bij Scaleway SAS in Frankrijk (Parijs) worden gehost.
 De bezoekersmeting van de website (artikel 3.3) wordt gehost door
 Snouki.fr SAS.
 
-Wanneer u inlogt via Google of LinkedIn, vallen uw uitwisselingen met deze
+Wanneer u inlogt via Google, Apple of LinkedIn, vallen uw uitwisselingen met deze
 aanbieders onder hun eigen beleid, dat doorgifte buiten de Europese Unie kan
 inhouden.
 

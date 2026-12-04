@@ -102,7 +102,7 @@ Legal entities may not open an iaai safe Famille account.
 
 To create an account, the Parent provides:
 - a valid e-mail address, their first name, their language and a password; **or**
-- sign-in with Google or LinkedIn: that provider then sends iaai safe the Parent's
+- sign-in with Google, Apple or LinkedIn: that provider then sends iaai safe the Parent's
   identifier with that provider, their e-mail address and their first name.
 
 Data must be **accurate and up to date**. Any change must be made as soon as
@@ -324,7 +324,7 @@ In summary:
 - **Minors' data**: data minimisation, no advertising, no commercial profiling, no
   resale.
 - **Parent account**: e-mail address, first name, language, hashed password, date of
-  acceptance of the terms; in the case of sign-in with Google or LinkedIn, the
+  acceptance of the terms; in the case of sign-in with Google, Apple or LinkedIn, the
   identifier with that provider and the e-mail address and first name it sends.
 - **Family**: paired phones (name given by the Parent, platform, dates of use) and
   settings (session length, quiet hours, time zone).
@@ -502,7 +502,7 @@ version; support for older versions may end after reasonable notice.
 
 ### 17.6 Third-party services
 
-Sign-in with Google or LinkedIn and certain pages (payment, subscription management)
+Sign-in with Google, Apple or LinkedIn and certain pages (payment, subscription management)
 open a third-party service, which applies its own terms and privacy policy.
 
 ### 17.7 Law applicable specifically to the stores

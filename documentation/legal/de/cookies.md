@@ -61,7 +61,7 @@ dienen weder der Werbung noch der Reichweitenmessung noch der Profilbildung.
 | Gewählte Sprache | Lokaler Speicher (`localStorage`) | Anzeige der Anwendung in der gewählten Sprache (fr, en, de, es, it, nl) | Bis Sie die Sprache ändern oder die Browser- bzw. Anwendungsdaten löschen |
 | Gerätetoken des Kindes | Lokaler Speicher (`localStorage`), Telefon des Kindes | Erkennen des gekoppelten Telefons des Kindes; der Server speichert nur einen Fingerabdruck (Hashwert), niemals das Token selbst | Solange das Telefon mit dem Familienkonto gekoppelt bleibt oder bis zur Löschung der Anwendungsdaten |
 | Laufende Kopplung | Lokaler Speicher (`localStorage`), Telefon des Kindes | Fortsetzen der Kopplung, während der Elternteil den Code bestätigt (8 Zeichen, 10 Minuten gültig) | Für die Dauer der Kopplung; nach Abschluss der Kopplung oder Ablauf des Codes ohne Funktion |
-| Prüftoken für die Anmeldung über Google / LinkedIn | Sitzungsspeicher (`sessionStorage`) | Prüfen, ob die Rückkehr von Google oder LinkedIn der vom Elternteil angeforderten Anmeldung entspricht (Schutz vor Anfragefälschung) | Für die Dauer der Anmeldung; spätestens beim Schließen des Tabs gelöscht |
+| Prüftoken für die Anmeldung über Google / Apple / LinkedIn | Sitzungsspeicher (`sessionStorage`) | Prüfen, ob die Rückkehr von Google, Apple oder LinkedIn der vom Elternteil angeforderten Anmeldung entspricht (Schutz vor Anfragefälschung) | Für die Dauer der Anmeldung; spätestens beim Schließen des Tabs gelöscht |
 
 **Verlauf der Sitzung:** Der Verlauf einer Sitzung des Kindes verbleibt im
 Speicher der Anwendung auf dem Telefon des Kindes und wird am Ende der Sitzung
@@ -108,9 +108,9 @@ Snouki.fr SAS**, konfiguriert **ganz ohne Cookies**:
 Einwilligungspflicht für eine streng auf diese Zwecke beschränkte
 Reichweitenmessung; es wird kein Banner angezeigt.
 
-### 3.4 Anmeldung über Google oder LinkedIn
+### 3.4 Anmeldung über Google, Apple oder LinkedIn
 
-Der Elternteil kann sein Konto über Google oder LinkedIn erstellen oder sich
+Der Elternteil kann sein Konto über Google, Apple oder LinkedIn erstellen oder sich
 darüber anmelden. Mit einem Klick auf diese Schaltfläche wird er **auf die
 Website dieses Anbieters weitergeleitet**, der **eigene Cookies und eine eigene
 Datenschutzrichtlinie** in alleiniger Verantwortung anwendet. iaai safe setzt
@@ -119,7 +119,7 @@ iaai safe lediglich die Kennung des Elternteils bei diesem Anbieter, seine
 E-Mail-Adresse und seinen Vornamen.
 
 Weitere Informationen finden Sie in den Cookie- und Datenschutzrichtlinien von
-Google und LinkedIn.
+Google, Apple und LinkedIn.
 
 ---
 
@@ -166,7 +166,7 @@ Die in Artikel 3.1 beschriebenen Elemente verbleiben auf Ihrem Gerät und auf de
 bei der Scaleway SAS in Frankreich (Paris) gehosteten Servern.
 Die Reichweitenmessung der Website (Artikel 3.3) wird von Snouki.fr SAS gehostet.
 
-Wenn Sie die Anmeldung über Google oder LinkedIn nutzen, unterliegt Ihr
+Wenn Sie die Anmeldung über Google, Apple oder LinkedIn nutzen, unterliegt Ihr
 Austausch mit diesen Anbietern deren eigenen Richtlinien, die Übermittlungen
 außerhalb der Europäischen Union vorsehen können.
 

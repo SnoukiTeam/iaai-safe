@@ -61,7 +61,7 @@ servent ni à la publicité, ni à la mesure d'audience, ni au profilage.
 | Langue choisie | Stockage local (`localStorage`) | Afficher l'application dans la langue choisie (fr, en, de, es, it, nl) | Jusqu'à ce que vous changiez de langue ou effaciez les données du navigateur ou de l'application |
 | Jeton d'appareil de l'enfant | Stockage local (`localStorage`), téléphone de l'enfant | Reconnaître le téléphone jumelé de l'enfant ; le serveur n'en garde qu'une empreinte (hachage), jamais le jeton lui-même | Tant que le téléphone reste jumelé au compte familial, ou jusqu'à l'effacement des données de l'application |
 | État de jumelage en cours | Stockage local (`localStorage`), téléphone de l'enfant | Poursuivre le jumelage pendant que le parent approuve le code (8 caractères, valable 10 minutes) | Le temps du jumelage ; il n'a plus d'utilité une fois le jumelage terminé ou le code expiré |
-| Jeton de contrôle de connexion Google / LinkedIn | Stockage de session (`sessionStorage`) | Vérifier que le retour de Google ou LinkedIn correspond bien à la connexion demandée par le parent (protection contre la falsification de requête) | Le temps de la connexion ; effacé au plus tard à la fermeture de l'onglet |
+| Jeton de contrôle de connexion Google / Apple / LinkedIn | Stockage de session (`sessionStorage`) | Vérifier que le retour de Google, Apple ou LinkedIn correspond bien à la connexion demandée par le parent (protection contre la falsification de requête) | Le temps de la connexion ; effacé au plus tard à la fermeture de l'onglet |
 
 **Historique de la séance :** l'historique d'une séance de l'enfant reste dans
 la mémoire de l'application, sur le téléphone de l'enfant, et il est effacé à la
@@ -109,9 +109,9 @@ configuré **sans aucun cookie** :
 **Base légale :** exemption de consentement prévue par la CNIL pour la mesure
 d'audience strictement limitée à ces finalités ; aucun bandeau n'est affiché.
 
-### 3.4 Connexion avec Google ou LinkedIn
+### 3.4 Connexion avec Google, Apple ou LinkedIn
 
-Le parent peut créer son compte ou se connecter avec Google ou LinkedIn. En
+Le parent peut créer son compte ou se connecter avec Google, Apple ou LinkedIn. En
 cliquant sur ce bouton, il est **redirigé vers le site de ce fournisseur**, qui
 applique **ses propres cookies et sa propre politique** de confidentialité,
 sous sa seule responsabilité. iaai safe ne dépose aucun cookie de ces
@@ -119,7 +119,7 @@ fournisseurs sur ses propres pages. Au retour, iaai safe reçoit uniquement
 l'identifiant du parent chez ce fournisseur, son adresse e-mail et son prénom.
 
 Pour en savoir plus, reportez-vous aux politiques de cookies et de
-confidentialité de Google et de LinkedIn.
+confidentialité de Google, d'Apple et de LinkedIn.
 
 ---
 
@@ -166,7 +166,7 @@ Les éléments décrits à l'article 3.1 restent sur votre appareil et sur les
 serveurs hébergés chez Scaleway SAS en France (Paris). La
 mesure d'audience du site (article 3.3) est hébergée par Snouki.fr SAS.
 
-Lorsque vous utilisez la connexion Google ou LinkedIn, vos échanges avec ces
+Lorsque vous utilisez la connexion Google, Apple ou LinkedIn, vos échanges avec ces
 fournisseurs relèvent de leurs propres politiques, qui peuvent prévoir des
 transferts hors de l'Union européenne.
 

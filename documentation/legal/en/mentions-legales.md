@@ -126,7 +126,7 @@ Hyperlinks to the website are permitted provided that they:
 ## 7. Outbound links and third-party content
 
 The website and the application may contain links to third-party websites
-(helplines and support services, institutional resources, Google or LinkedIn
+(helplines and support services, institutional resources, Google, Apple or LinkedIn
 sign-in providers). Snouki.fr SAS cannot be held responsible for the content,
 terms of use or privacy practices of these third-party websites.
 

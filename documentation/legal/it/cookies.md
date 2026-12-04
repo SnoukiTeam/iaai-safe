@@ -63,7 +63,7 @@ utilizzati per pubblicità, misurazione dell'audience o profilazione.
 | Lingua scelta | Memoria locale (`localStorage`) | Visualizzare l'applicazione nella lingua scelta (fr, en, de, es, it, nl) | Fino a quando Lei non cambia lingua o cancella i dati del browser o dell'applicazione |
 | Token del dispositivo del minore | Memoria locale (`localStorage`), telefono del minore | Riconoscere il telefono abbinato del minore; il server ne conserva solo un'impronta (hash), mai il token stesso | Finché il telefono resta abbinato all'account familiare, o fino alla cancellazione dei dati dell'applicazione |
 | Abbinamento in corso | Memoria locale (`localStorage`), telefono del minore | Proseguire l'abbinamento mentre il genitore approva il codice (8 caratteri, valido 10 minuti) | Per la durata dell'abbinamento; non ha più utilità una volta concluso l'abbinamento o scaduto il codice |
-| Token di controllo dell'accesso con Google / LinkedIn | Memoria di sessione (`sessionStorage`) | Verificare che il ritorno da Google o LinkedIn corrisponda all'accesso richiesto dal genitore (protezione contro la falsificazione delle richieste) | Per la durata dell'accesso; cancellato al più tardi alla chiusura della scheda |
+| Token di controllo dell'accesso con Google / Apple / LinkedIn | Memoria di sessione (`sessionStorage`) | Verificare che il ritorno da Google, Apple o LinkedIn corrisponda all'accesso richiesto dal genitore (protezione contro la falsificazione delle richieste) | Per la durata dell'accesso; cancellato al più tardi alla chiusura della scheda |
 
 **Cronologia della sessione:** la cronologia di una sessione del minore resta
 nella memoria dell'applicazione, sul telefono del minore, e viene cancellata
@@ -108,9 +108,9 @@ configurato **senza alcun cookie**:
 misurazione dell'audience strettamente limitata a tali finalità; non viene
 visualizzato alcun banner.
 
-### 3.4 Accesso con Google o LinkedIn
+### 3.4 Accesso con Google, Apple o LinkedIn
 
-Il genitore può creare il proprio account o accedere con Google o LinkedIn.
+Il genitore può creare il proprio account o accedere con Google, Apple o LinkedIn.
 Cliccando su questo pulsante, viene **reindirizzato al sito di tale fornitore**,
 che applica **i propri cookie e la propria informativa** sulla privacy, sotto la
 sua esclusiva responsabilità. iaai safe non deposita alcun cookie di tali
@@ -119,7 +119,7 @@ l'identificativo del genitore presso tale fornitore, il suo indirizzo e-mail e
 il suo nome.
 
 Per saperne di più, si rimanda alle politiche sui cookie e sulla privacy di
-Google e di LinkedIn.
+Google, di Apple e di LinkedIn.
 
 ---
 
@@ -166,7 +166,7 @@ Gli elementi descritti all'articolo 3.1 restano sul Suo dispositivo e sui server
 ospitati presso Scaleway SAS in Francia (Parigi). La misurazione
 dell'audience del sito (articolo 3.3) è ospitata da Snouki.fr SAS.
 
-Quando utilizza l'accesso con Google o LinkedIn, i Suoi scambi con tali
+Quando utilizza l'accesso con Google, Apple o LinkedIn, i Suoi scambi con tali
 fornitori sono disciplinati dalle loro politiche, che possono prevedere
 trasferimenti al di fuori dell'Unione europea.
 
