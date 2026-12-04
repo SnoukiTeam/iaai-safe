@@ -16,7 +16,7 @@ const RACINE = path.join(__dirname, '..');
 const SOURCES = path.join(RACINE, 'documentation', 'legal');
 const SORTIE = path.join(RACINE, 'site', 'legal');
 const LANGUES = { fr: 'Français', en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', nl: 'Nederlands' };
-const PAGES = ['conditions', 'cgv', 'confidentialite', 'cookies', 'mentions-legales'];
+const PAGES = ['conditions', 'cgv', 'confidentialite', 'cookies', 'mentions-legales', 'suppression-compte'];
 const BAS = {
   fr: 'iaai safe Famille est édité par Snouki.fr SAS. La version française fait foi.',
   en: 'iaai safe Famille is published by Snouki.fr SAS. The French version prevails.',
