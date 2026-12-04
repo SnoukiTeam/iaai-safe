@@ -64,3 +64,21 @@ nav a:hover, nav a:focus-visible { color: var(--texte); text-decoration: underli
 .legal table { border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--surface); }
 .legal th, .legal td { border: 1px solid var(--bord); padding: 8px 10px; text-align: left; vertical-align: top; }
 .legal th { background: var(--encart); }
+/* Page Tarifs (site/tarifs/<langue>.html, générée par outils/page-tarifs.js) */
+.trois { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.encart-essai { background: var(--encart); border: 1px solid var(--bord); border-radius: 16px; padding: 24px 24px 12px; }
+.encart-essai h2 { margin-bottom: 8px; }
+.tarifs table { border-collapse: collapse; width: 100%; font-size: .97rem; background: var(--surface); }
+.tarifs th, .tarifs td { border: 1px solid var(--bord); padding: 10px 12px; text-align: left; vertical-align: top; }
+.tarifs th { background: var(--encart); }
+.tarifs .montant { white-space: nowrap; font-weight: 700; font-size: 1.1rem; }
+.tarifs .montant span { display: block; font-weight: 400; font-size: .85rem; color: var(--discret); white-space: normal; }
+@media (max-width: 560px) {
+  .tarifs table, .tarifs tbody, .tarifs tr, .tarifs td { display: block; width: 100%; }
+  .tarifs thead { display: none; }
+  .tarifs tr { border: 1px solid var(--bord); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+  .tarifs td { border: 0; padding: 6px 14px; }
+  .tarifs td:first-child { background: var(--encart); padding-top: 10px; padding-bottom: 10px; }
+  .tarifs .montant { padding-bottom: 12px; }
+  .tarifs .montant span { display: inline; margin-left: 4px; }
+}

@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://iaaisafe.com/</loc></url>
   <url><loc>https://iaaisafe.com/llms.txt</loc></url>
+  <url><loc>https://iaaisafe.com/tarifs/fr.html</loc></url>
+  <url><loc>https://iaaisafe.com/tarifs/en.html</loc></url>
+  <url><loc>https://iaaisafe.com/tarifs/de.html</loc></url>
+  <url><loc>https://iaaisafe.com/tarifs/es.html</loc></url>
+  <url><loc>https://iaaisafe.com/tarifs/it.html</loc></url>
+  <url><loc>https://iaaisafe.com/tarifs/nl.html</loc></url>
   <url><loc>https://iaaisafe.com/legal/fr/conditions.html</loc></url>
   <url><loc>https://iaaisafe.com/legal/fr/cgv.html</loc></url>
   <url><loc>https://iaaisafe.com/legal/fr/confidentialite.html</loc></url>
