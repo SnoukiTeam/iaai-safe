@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src https://api.iaaisafe.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Espace client — MCP iaai</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mcp.css">
+<!-- Pas de mesure d'audience sur cette page : elle porte le lien de connexion et la session du titulaire. -->
+<script src="mcp-espace.js" defer></script>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="haut">
+  <div class="cadre barre">
+    <a class="marque" href="./"><img src="logo.svg" alt="" width="40" height="40"><span>iaai&nbsp;safe</span></a>
+    <nav>
+      <select id="langue" aria-label="Langue">
+        <option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option>
+        <option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option>
+      </select>
+      <button class="bouton" type="button" id="sortir" hidden data-t="sortir"></button>
+    </nav>
+  </div>
+</header>
+<main class="cadre espace">
+  <h1 data-t="titre"></h1>
+  <p class="erreur" id="erreur" role="alert"></p>
+
+  <!-- 1. Demande du lien de connexion -->
+  <section id="v-lien" hidden>
+    <p class="chapeau" data-t="lien_intro"></p>
+    <form class="formulaire" id="f-lien" novalidate>
+      <label><span data-t="email"></span> <input type="email" id="email" autocomplete="email" required></label>
+      <button class="bouton principal" type="submit" data-t="lien_bouton"></button>
+    </form>
+    <p class="avis" id="lien-envoye" hidden></p>
+  </section>
+
+  <!-- 2. Appli d'authentification : enrôlement (première fois) ou code -->
+  <section id="v-code" hidden>
+    <div id="enrolement" hidden>
+      <p data-t="enrol_intro"></p>
+      <p><a class="bouton" id="otpauth" href="#" data-t="enrol_lien"></a></p>
+      <p><span data-t="enrol_secret"></span><br><code class="secret" id="secret"></code></p>
+    </div>
+    <form class="formulaire" id="f-code" novalidate>
+      <label><span data-t="code"></span> <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="20" required></label>
+      <button class="bouton principal" type="submit" data-t="code_bouton"></button>
+    </form>
+  </section>
+
+  <!-- 3. Codes de secours, montrés une seule fois -->
+  <section id="v-secours" hidden>
+    <p class="avis" data-t="secours_intro"></p>
+    <ul class="secours" id="secours"></ul>
+    <button class="bouton principal" type="button" id="secours-ok" data-t="secours_ok"></button>
+  </section>
+
+  <!-- 4. Espace -->
+  <section id="v-espace" hidden>
+    <p class="petit" id="qui"></p>
+    <div id="licences"></div>
+    <h2 data-t="hl_titre"></h2>
+    <p data-t="hl_intro"></p>
+    <form class="formulaire" id="f-hl" novalidate>
+      <label><span data-t="hl_defi"></span> <textarea id="defi" rows="4" spellcheck="false" required></textarea></label>
+      <button class="bouton principal" type="submit" data-t="hl_bouton"></button>
+    </form>
+    <div id="hl-resultat" hidden>
+      <p data-t="hl_resultat"></p>
+      <textarea id="hl-code" rows="4" readonly></textarea>
+      <button class="bouton" type="button" id="hl-copier" data-t="copier"></button>
+    </div>
+    <div id="commandes"></div>
+    <div id="factures"></div>
+    <h2 data-t="journal"></h2>
+    <table class="tableau" id="journal"></table>
+  </section>
+  <p class="petit"><span data-t="aide"></span> <a href="mailto:contact@iaaisafe.com">contact@iaaisafe.com</a></p>
+</main>
+</body>
+</html>
