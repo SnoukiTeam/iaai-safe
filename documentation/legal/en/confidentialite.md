@@ -1,6 +1,6 @@
 # Privacy Policy — iaai safe Famille
 
-**Version:** 1.0
+**Version:** 1.2
 **Effective:** from the launch date of the service
 
 > In accordance with the General Data Protection Regulation (EU) 2016/679 ("GDPR") and the French Data Protection Act
@@ -8,7 +8,7 @@
 > collected, used, shared, retained and protected in the iaai safe Famille application (named “iaaisafe” on the App Store and Google Play) and on the presentation website
 > `https://iaaisafe.com`.
 >
-> iaai safe Famille allows children aged 10 to 16 to use a conversational artificial intelligence (AI) in a protected
+> iaai safe Famille allows children aged 8 to 16 to use a conversational artificial intelligence (AI) in a protected
 > environment. Because this data concerns minors, we apply a simple rule: **collect as little as possible, keep
 > nothing that is not necessary, never show advertising.** A version of this Policy written for children appears in
 > Article 9.
@@ -102,13 +102,23 @@ the child**: informing the parent and directing the child to appropriate help. I
 
 ### 3.7 Payment data
 
-- Subscription and options paid on the web: processed by Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland — PCI-DSS Level 1 certified). Snouki.fr SAS does
-  not store the full bank card number; only Stripe technical identifiers are kept.
-- Subscription and options purchased in the iOS or Android applications: payment is processed by Apple or Google
-  under their own rules; we only receive the information needed to activate the subscription
-  (transaction identifier, product purchased, purchase and expiry dates, renewal status); we receive neither your bank
-  details nor your Apple or Google identity.
-- History of invoices and subscriptions.
+- Subscription and options paid on the web: processed by Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland — PCI-DSS Level 1 certified). The parent enters
+  their card details and billing address **directly on Stripe's payment page**: Snouki.fr SAS never receives the card
+  number. Stripe uses the billing address (in particular the country) to calculate the VAT of the country of residence
+  and show it on the invoice.
+- We only keep: the customer identifier and subscription identifier assigned by Stripe, the subscription status
+  (trial, active, cancelled, unpaid), the trial end and period end dates, the number of places and options, and the
+  list of payment notifications already processed (identifier and date). Invoices are held by Stripe and can be viewed
+  by the parent from the "Manage my subscription (card, invoices)" button.
+- Proof of acceptance of the Terms of Sale and of the request for the service to start immediately (date), collected
+  when ordering.
+- **Single trial**: when an account is deleted, we keep a **fingerprint** (hash) of the e-mail address and the date of
+  the trial, so that the same address cannot start a free trial again. This fingerprint cannot be used to recover the
+  address.
+- The iOS and Android applications do not sell anything for now. When in-app purchase is offered in them, payment
+  will be processed by Apple or Google under their own rules; we will only receive the information needed to activate
+  the subscription (transaction identifier, product purchased, purchase and expiry dates, renewal status), never your
+  bank details nor your Apple or Google identity.
 
 ### 3.8 Technical data
 
@@ -117,6 +127,10 @@ the child**: informing the parent and directing the child to appropriate help. I
   content of a message.
 - On the presentation website `iaaisafe.com`: visit statistics by **Matomo hosted by Snouki, without cookies**, with
   anonymised IP addresses and respect of the browser's "Do Not Track" setting.
+- **Account activity log**: date and type of each significant action on the account (sign-up, sign-in and its
+  method, pairing or removal of a device, settings changed, consent given or withdrawn, alert sent, export, deletion),
+  recorded as codes, **with no content, no free text and no IP address**, kept for **6 months**. It is used for account
+  security and support; the parent finds it in the export of their data.
 
 ### 3.9 What we never collect
 
@@ -137,9 +151,13 @@ Details of storage in the browser are set out in the **Cookie Policy**.
 | Pairing and settings | Link the child's phone, apply session length and quiet hours | Pairing code, phone name, platform, dates of use, device token fingerprint, settings, time zone | Performance of the contract concluded with the parent (Art. 6(1)(b)) | Pairing code: 10 minutes; phone and settings: until the phone is removed or the account is deleted |
 | AI replies to the child | Produce a reply suited to the child's age and to the tone rules | Child's message (without name or e-mail) | Performance of the contract concluded with the parent (Art. 6(1)(b)) | Not retained by iaai safe; encrypted queue deleted no later than 24 h afterwards; session history on the child's phone: deleted at the end of the session |
 | Alerts and advice to the parent | Protect the child: report a point of attention, direct to help | Type of signal, date, advice; in the event of serious danger, the triggering sentence | Explicit consent of the parent, collected at sign-up (Art. 6(1)(a) and 9(2)(a)); in the event of serious danger, protection of the child's vital interests (Art. 6(1)(d) and 9(2)(c)); DPIA carried out before launch (Art. 35) | 12 months |
-| Invoicing and payment | Collect the subscription and options, keep the accounts | Plan, options, invoices, payment reference | Performance of the contract and legal obligation (Art. 6(1)(b) and (c)) | Invoices and billing data: 10 years (Art. L.123-22 French Commercial Code) |
+| Invoicing and payment | Collect the subscription and options, calculate VAT, keep the accounts | Plan, places and options, subscription status and dates, Stripe customer and subscription identifiers, billing address (held by Stripe), invoices | Performance of the contract and legal obligation (Art. 6(1)(b) and (c)) | Subscription status: term of the contract; invoices and billing data: 10 years (Art. L.123-22 French Commercial Code) |
+| Proof of the order | Prove acceptance of the Terms of Sale and the request for the service to start immediately (right of withdrawal) | Date of acceptance | Legal obligation and legitimate interest (Art. 6(1)(c) and (f)) | 5 years after the account ends |
+| Single free trial | Prevent the same address from chaining free trials | Fingerprint (hash) of the e-mail address, date | Legitimate interest (Art. 6(1)(f)) | 5 years after the account is deleted |
+| End-of-trial reminders | Notify the parent 3 days before the free trial ends, then on the day it ends | E-mail address, first name, language, trial end date | Performance of the contract (Art. 6(1)(b)) | During the trial (date of sending kept with the subscription) |
 | Support | Answer the parent's questions | Exchanges with support | Performance of the contract (Art. 6(1)(b)) | 3 years after the last exchange |
 | Security of the service | Prevent abuse and intrusions, ensure operation | Technical logs | Legitimate interest (Art. 6(1)(f)) | 6 months |
+| Activity log and support | Secure accounts, answer the parent, control internal access | Date and code of the action (sign-up, sign-in, pairing, settings changed, alert sent…), with no content or IP address | Legitimate interest (Art. 6(1)(f)) | 6 months |
 | Statistics of the `iaaisafe.com` website | Measure traffic on the presentation website | Anonymised visit data (Matomo, without cookies) | Legitimate interest (Art. 6(1)(f)), within the consent exemption accepted by the CNIL | 13 months |
 | Responses to authorities | Respond to a lawful request | Only the data requested | Legal obligation (Art. 6(1)(c)) | Duration of the proceedings |
 
@@ -162,6 +180,13 @@ solely on automated processing within the meaning of Art. 22 GDPR.
 Authorised staff of Snouki.fr SAS (support, technical, security, accounting), on a "need to know" basis and bound by
 confidentiality. **No one at Snouki.fr SAS reads children's conversations, which are not retained.**
 
+Internal access to accounts goes through a **administration console**, reserved to a single account and
+protected by a password; every view and every action is logged. It shows the parent's address, first name and language, sign-up
+and sign-in dates, the number of children and paired devices, and the activity log; it shows **neither conversations,
+nor the sentence or nature of an alert, nor children's first names**, and cannot be used to act on the parent's behalf. Support can only deactivate or reactivate an account, grant a free
+subscription or extend the trial, and resend to the parent's address the link to choose a new password (without ever
+seeing that password); these actions appear in your data export.
+
 ### 5.2 Parents
 
 The parent sees the settings, the paired phones, the alerts and the advice. **They do not see the conversations**,
@@ -173,7 +198,7 @@ except for the triggering sentence in the event of serious danger (Article 3.5).
 |---|---|---|---|---|
 | Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Server hosting | All service data | France (Paris), EU | Scaleway data processing agreement (Art. 28 GDPR); ISO/IEC 27001-certified data centres |
 | Anthropic, PBC (Claude AI model) | Produce the AI's replies | Child's message, without the name or e-mail of the child or the parent; Anthropic does not receive the child's identity | United States | Anthropic's data processing addendum (DPA) incorporating the European Commission's standard contractual clauses (Art. 46 GDPR); under Anthropic's commercial terms applicable to the API, the data sent is not used to train its models |
-| Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland — PCI-DSS Level 1 certified) | Payment of web subscriptions | Payment data | Ireland (EU); Stripe may transfer data to the United States | Standard contractual clauses of the European Commission |
+| Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland — PCI-DSS Level 1 certified) | Payment of web subscriptions, VAT calculation, invoices, subscription management portal | Parent's e-mail address, card details, billing address, chosen subscription; no data about the child | Ireland (EU); Stripe may transfer data to the United States | Standard contractual clauses of the European Commission. For fraud prevention and its legal obligations, Stripe acts as an independent controller |
 | Prelude (prelude.so) | Sending SMS messages to the parent (for example verification codes or alerts), if the parent provides a phone number | Parent's phone number and a neutral alert message (neither the topic nor the child's sentence) | France, EU | Data processing agreement (Art. 28 GDPR) |
 | OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Sending service e-mails (password reset, etc.) from `contact@iaaisafe.com` | E-mail address, message content | France, EU | "Personal data processing" annex to the OVHcloud terms (Art. 28 GDPR) |
 
@@ -227,11 +252,16 @@ for Apple.
 | Paired phones, token fingerprint, settings | Until the parent removes the phone or the account is deleted |
 | Active parent account | Term of the contract |
 | Inactive parent account | Deleted after 3 years without sign-in, following a warning e-mail sent 30 days beforehand |
-| Data after deletion of the account by the parent | Erased within 30 days, except invoices |
+| Data after deletion of the account by the parent | Erased within 30 days, except invoices and proofs |
+| Subscription status (Stripe identifiers, dates, places and options) | Term of the contract; erased with the account |
+| Payment notifications already processed | Erased with the account |
+| Proof of acceptance of the Terms of Sale and of the request for immediate start | 5 years after the account ends |
+| Fingerprint of the e-mail address (single free trial) | 5 years after the account is deleted |
 | Alerts and advice | 12 months |
 | Proof of acceptance of the terms and of consents | 5 years after the account ends |
 | Invoices and billing data | 10 years (accounting obligation, Art. L.123-22 French Commercial Code) |
 | Server technical logs | 6 months |
+| Account activity log | 6 months (deleted with the account) |
 | Exchanges with support | 3 years after the last exchange |
 | Matomo statistics for the website | 13 months |
 | Parent's session token in the browser | 7 days |
@@ -267,7 +297,7 @@ within 72 hours and, where required by law, we inform you without undue delay (A
   GDPR).
 - In France, the age from which a minor may consent alone to the processing of their data for an online service is
   **15** (Art. 45 of the loi Informatique et Libertés). The parent creates the account for all their children:
-  - for a child aged **10 to 14**, the parent's consent is sufficient;
+  - for a child aged **8 to 14**, the parent's consent is sufficient;
   - **from the age of 15**, the teenager **also gives their own agreement**, on their phone, at the time of pairing,
     after an explanation in simple words. They may exercise their rights themselves (Article 10), in particular ask
     for the erasure of data concerning them, by writing to `dpo@iaaisafe.com`.
@@ -369,6 +399,8 @@ See also: **Terms of Use**, **Terms of Sale**, **Cookie Policy**, **Legal Notice
 | Version | Date | Changes |
 |---|---|---|
 | v1.0 | 02/12/2026 | Initial version |
+| v1.1 | 04/12/2026 | Account activity log and read-only administration console (articles 3.8, 4, 5.1 and 7) |
+| v1.2 | 04/12/2026 | Payment by Stripe on the web: data kept, billing address and VAT, proof of the order, single free trial and its reminders (articles 3.7, 4, 5.3 and 7); administration console: support actions (article 5.1) |
 
 ---
 

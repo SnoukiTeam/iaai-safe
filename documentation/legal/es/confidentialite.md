@@ -1,6 +1,6 @@
 # Política de privacidad — iaai safe Famille
 
-**Versión:** 1.0
+**Versión:** 1.2
 **En vigor:** a partir de la fecha de puesta en servicio
 
 > De conformidad con el Reglamento General de Protección de Datos (UE) 2016/679 («RGPD») y con la Ley francesa de
@@ -8,7 +8,7 @@
 > la presente Política describe cómo se recogen, utilizan, comparten, conservan y protegen los datos personales en la
 > aplicación iaai safe Famille (en App Store y Google Play: «iaaisafe») y en el sitio web de presentación `https://iaaisafe.com`.
 >
-> iaai safe Famille permite a niños y niñas de 10 a 16 años utilizar una inteligencia artificial (IA) conversacional
+> iaai safe Famille permite a niños y niñas de 8 a 16 años utilizar una inteligencia artificial (IA) conversacional
 > en un entorno protegido. Como estos datos se refieren a menores, aplicamos una regla sencilla: **recoger lo mínimo
 > posible, no conservar nada que no sea necesario y no mostrar nunca publicidad.** En el artículo 9 figura una
 > versión de esta Política escrita para los niños.
@@ -103,13 +103,23 @@ otro fin.
 
 ### 3.7 Datos de pago
 
-- Suscripción y opciones pagadas en la web: tratadas por Stripe (Stripe Payments Europe, Ltd., Dublín, Irlanda — certificado PCI-DSS de nivel 1). Snouki.fr SAS no
-  conserva el número completo de la tarjeta bancaria; solo se conservan identificadores técnicos de Stripe.
-- Suscripción y opciones compradas en las aplicaciones iOS o Android: el pago lo tramitan Apple o Google según sus
-  propias normas; solo recibimos la información necesaria para activar la suscripción
-  (identificador de la transacción, producto comprado, fechas de compra y de vencimiento, estado de la renovación); no
-  recibimos ni sus datos bancarios ni su identidad en Apple o Google.
-- Historial de facturas y suscripciones.
+- Suscripción y opciones pagadas en la web: tratadas por Stripe (Stripe Payments Europe, Ltd., Dublín, Irlanda — certificado PCI-DSS de nivel 1). El progenitor
+  introduce los datos de su tarjeta y su dirección de facturación **directamente en la página de pago de Stripe**:
+  Snouki.fr SAS nunca recibe el número de la tarjeta. Stripe utiliza la dirección de facturación (en particular el
+  país) para calcular el IVA del país de residencia e indicarlo en la factura.
+- Solo conservamos: el identificador de cliente y el identificador de suscripción asignados por Stripe, el estado de
+  la suscripción (prueba, activa, cancelada, impagada), las fechas de fin de la prueba y de fin del periodo, el número
+  de plazas y de opciones, y la lista de las notificaciones de pago ya tratadas (identificador y fecha). Las facturas
+  las conserva Stripe y el progenitor puede consultarlas desde el botón «Gestionar mi suscripción (tarjeta, facturas)».
+- Prueba de la aceptación de las CGV y de la solicitud de inicio inmediato del servicio (fecha), recogida al realizar
+  el pedido.
+- **Prueba gratuita única**: al suprimir una cuenta, conservamos una **huella** (hash) de la dirección de correo
+  electrónico y la fecha de la prueba, para que una misma dirección no pueda volver a empezar una prueba gratuita.
+  Esta huella no permite recuperar la dirección.
+- Las aplicaciones iOS y Android no venden nada por ahora. Cuando se ofrezca en ellas la compra integrada, el pago lo
+  tramitarán Apple o Google según sus propias normas; solo recibiremos la información necesaria para activar la
+  suscripción (identificador de la transacción, producto comprado, fechas de compra y de vencimiento, estado de la
+  renovación), nunca sus datos bancarios ni su identidad en Apple o Google.
 
 ### 3.8 Datos técnicos
 
@@ -118,6 +128,11 @@ otro fin.
   de respuesta, nunca el contenido de un mensaje.
 - En el sitio de presentación `iaaisafe.com`: estadísticas de visitas mediante **Matomo alojado por Snouki, sin
   cookies**, con direcciones IP anonimizadas y respeto de la opción «Do Not Track» del navegador.
+- **Registro de actividad de la cuenta**: fecha y tipo de cada acción importante en la cuenta (registro, inicio de
+  sesión y su modo, vinculación o retirada de un dispositivo, ajustes modificados, consentimiento dado o retirado,
+  alerta enviada, exportación, eliminación), en forma de códigos, **sin contenido, sin texto libre y sin dirección IP**,
+  conservado **6 meses**. Sirve para la seguridad de la cuenta y el soporte; el progenitor lo encuentra en la
+  exportación de sus datos.
 
 ### 3.9 Lo que nunca recogemos
 
@@ -138,9 +153,13 @@ El detalle del almacenamiento en el navegador figura en la **Política de cookie
 | Emparejamiento y ajustes | Vincular el teléfono del niño, aplicar la duración de las sesiones y las horas de calma | Código de emparejamiento, nombre del teléfono, plataforma, fechas de uso, huella del token de dispositivo, ajustes, zona horaria | Ejecución del contrato celebrado con el progenitor (art. 6.1.b) | Código de emparejamiento: 10 minutos; teléfono y ajustes: hasta la retirada del teléfono o la supresión de la cuenta |
 | Respuestas de la IA al niño | Producir una respuesta adaptada a la edad y a las reglas de tono | Mensaje del niño (sin nombre ni correo electrónico) | Ejecución del contrato celebrado con el progenitor (art. 6.1.b) | No conservado por iaai safe; cola cifrada borrada como máximo 24 h después; historial de sesión en el teléfono del niño: borrado al final de la sesión |
 | Alertas y consejos al progenitor | Proteger al niño: señalar un punto de atención, orientar hacia una ayuda | Tipo de señal, fecha, consejos; en caso de peligro grave, la frase desencadenante | Consentimiento explícito del progenitor, recabado en el registro (art. 6.1.a y 9.2.a); en caso de peligro grave, protección de los intereses vitales del niño (art. 6.1.d y 9.2.c); EIPD realizada antes de la puesta en servicio (art. 35) | 12 meses |
-| Facturación y pago | Cobrar la suscripción y las opciones, llevar la contabilidad | Plan, opciones, facturas, referencia de pago | Ejecución del contrato y obligación legal (art. 6.1.b y c) | Facturas y datos de facturación: 10 años (art. L.123-22 del Código de Comercio francés) |
+| Facturación y pago | Cobrar la suscripción y las opciones, calcular el IVA, llevar la contabilidad | Plan, plazas y opciones, estado y fechas de la suscripción, identificadores de cliente y de suscripción de Stripe, dirección de facturación (en Stripe), facturas | Ejecución del contrato y obligación legal (art. 6.1.b y c) | Estado de la suscripción: duración del contrato; facturas y datos de facturación: 10 años (art. L.123-22 del Código de Comercio francés) |
+| Prueba del pedido | Acreditar la aceptación de las CGV y la solicitud de inicio inmediato del servicio (derecho de desistimiento) | Fecha de la aceptación | Obligación legal e interés legítimo (art. 6.1.c y f) | 5 años tras el fin de la cuenta |
+| Prueba gratuita única | Evitar que una misma dirección encadene pruebas gratuitas | Huella (hash) de la dirección de correo electrónico, fecha | Interés legítimo (art. 6.1.f) | 5 años tras la supresión de la cuenta |
+| Avisos de fin de la prueba | Avisar al progenitor 3 días antes del final de la prueba gratuita y, después, el día en que termina | Correo electrónico, nombre de pila, idioma, fecha de fin de la prueba | Ejecución del contrato (art. 6.1.b) | Durante la prueba (fecha de envío conservada con la suscripción) |
 | Soporte | Responder a las preguntas del progenitor | Intercambios con el soporte | Ejecución del contrato (art. 6.1.b) | 3 años tras el último intercambio |
 | Seguridad del servicio | Prevenir abusos e intrusiones, garantizar el funcionamiento | Registros técnicos | Interés legítimo (art. 6.1.f) | 6 meses |
+| Registro de actividad y soporte | Proteger las cuentas, responder al progenitor, controlar los accesos internos | Fecha y código de la acción (registro, inicio de sesión, vinculación, ajustes modificados, alerta enviada…), sin contenido ni dirección IP | Interés legítimo (art. 6.1.f) | 6 meses |
 | Estadísticas del sitio `iaaisafe.com` | Medir la afluencia al sitio de presentación | Datos de visita anonimizados (Matomo, sin cookies) | Interés legítimo (art. 6.1.f), en el marco de la exención de consentimiento admitida por la CNIL | 13 meses |
 | Respuesta a las autoridades | Atender una solicitud legal | Únicamente los datos solicitados | Obligación legal (art. 6.1.c) | Duración del procedimiento |
 
@@ -164,6 +183,14 @@ Las personas autorizadas de Snouki.fr SAS (soporte, técnica, seguridad, contabi
 «necesidad de conocer» y sujetas a una obligación de confidencialidad. **Nadie en Snouki.fr SAS lee las
 conversaciones de los niños, que no se conservan.**
 
+El acceso interno a las cuentas se realiza mediante una **consola de administración**, reservada a una
+única cuenta y protegida por contraseña; cada consulta y cada acción quedan registradas. Muestra la dirección, el nombre y el
+idioma del progenitor, sus fechas de registro y de inicio de sesión, el número de hijos y de dispositivos vinculados y el
+registro de actividad; **no muestra las conversaciones, ni la frase o la naturaleza de una alerta, ni el nombre de los
+hijos**, y no permite actuar en lugar del progenitor. El soporte solo puede desactivar o reactivar una cuenta, regalar la
+suscripción o ampliar la prueba, y reenviar a la dirección del progenitor el enlace para elegir una nueva contraseña
+(sin ver nunca esa contraseña); estas acciones figuran en la exportación de sus datos.
+
 ### 5.2 Los padres
 
 El progenitor ve los ajustes, los teléfonos emparejados, las alertas y los consejos. **No ve las conversaciones**,
@@ -175,7 +202,7 @@ salvo la frase desencadenante en caso de peligro grave (artículo 3.5).
 |---|---|---|---|---|
 | Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Alojamiento de los servidores | Todos los datos del servicio | Francia (París), UE | Acuerdo de tratamiento de datos (art. 28 RGPD) de Scaleway; centros de datos certificados ISO/IEC 27001 |
 | Anthropic, PBC (modelo de IA Claude) | Producir las respuestas de la IA | Mensaje del niño, sin nombre ni correo electrónico del niño o del progenitor; Anthropic no recibe la identidad del niño | Estados Unidos | Acuerdo de tratamiento de datos (DPA) de Anthropic que incorpora las cláusulas contractuales tipo de la Comisión Europea (art. 46 RGPD); según las condiciones comerciales de Anthropic aplicables a la API, los datos enviados no se utilizan para entrenar sus modelos |
-| Stripe (Stripe Payments Europe, Ltd., Dublín, Irlanda — certificado PCI-DSS de nivel 1) | Pago de las suscripciones web | Datos de pago | Irlanda (UE); Stripe puede transferir datos a Estados Unidos | Cláusulas contractuales tipo de la Comisión Europea |
+| Stripe (Stripe Payments Europe, Ltd., Dublín, Irlanda — certificado PCI-DSS de nivel 1) | Pago de las suscripciones web, cálculo del IVA, facturas, portal de gestión de la suscripción | Correo electrónico del progenitor, datos de la tarjeta, dirección de facturación, suscripción elegida; ningún dato del niño | Irlanda (UE); Stripe puede transferir datos a Estados Unidos | Cláusulas contractuales tipo de la Comisión Europea. Para la prevención del fraude y sus obligaciones legales, Stripe actúa como responsable del tratamiento independiente |
 | Prelude (prelude.so) | Envío de SMS al progenitor (por ejemplo, códigos de verificación o alertas), si el progenitor facilita un número de teléfono | Número de teléfono del progenitor y mensaje de alerta neutro (ni el tema ni la frase del niño) | Francia, UE | Contrato de encargo del tratamiento (art. 28 RGPD) |
 | OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Envío de los correos de servicio (restablecimiento de contraseña, etc.) desde `contact@iaaisafe.com` | Dirección de correo electrónico, contenido del mensaje | Francia, UE | Anexo «Tratamiento de datos personales» de las condiciones de OVHcloud (art. 28 RGPD) |
 
@@ -229,11 +256,16 @@ para Google y LinkedIn, y las cláusulas contractuales tipo de la Comisión Euro
 | Teléfonos emparejados, huella del token, ajustes | Hasta que el progenitor retire el teléfono o se suprima la cuenta |
 | Cuenta del progenitor activa | Duración del contrato |
 | Cuenta del progenitor inactiva | Suprimida tras 3 años sin inicio de sesión, previo envío de un correo de aviso 30 días antes |
-| Datos tras la supresión de la cuenta por el progenitor | Borrados en un plazo de 30 días, salvo facturas |
+| Datos tras la supresión de la cuenta por el progenitor | Borrados en un plazo de 30 días, salvo facturas y pruebas |
+| Estado de la suscripción (identificadores de Stripe, fechas, plazas y opciones) | Duración del contrato; borrado con la cuenta |
+| Notificaciones de pago ya tratadas | Borradas con la cuenta |
+| Prueba de la aceptación de las CGV y de la solicitud de inicio inmediato | 5 años tras el fin de la cuenta |
+| Huella de la dirección de correo electrónico (prueba gratuita única) | 5 años tras la supresión de la cuenta |
 | Alertas y consejos | 12 meses |
 | Prueba de aceptación de las condiciones y de los consentimientos | 5 años tras el fin de la cuenta |
 | Facturas y datos de facturación | 10 años (obligación contable, art. L.123-22 del Código de Comercio francés) |
 | Registros técnicos del servidor | 6 meses |
+| Registro de actividad de la cuenta | 6 meses (eliminado con la cuenta) |
 | Intercambios con el soporte | 3 años tras el último intercambio |
 | Estadísticas Matomo del sitio | 13 meses |
 | Token de sesión del progenitor en el navegador | 7 días |
@@ -271,7 +303,7 @@ lo notificamos a la CNIL en un plazo de 72 horas y, cuando la ley lo exija, se l
 - En Francia, la edad a partir de la cual un menor puede consentir por sí solo el tratamiento de sus datos para un
   servicio en línea es de **15 años** (art. 45 de la loi Informatique et Libertés). El progenitor crea la cuenta para
   todos sus hijos:
-  - para un niño de **10 a 14 años**, basta con el consentimiento del progenitor;
+  - para un niño de **8 a 14 años**, basta con el consentimiento del progenitor;
   - **a partir de los 15 años**, el adolescente **también da su propia conformidad**, en su teléfono, en el momento del
     emparejamiento, tras una explicación con palabras sencillas. Puede ejercer él mismo sus derechos (artículo 10), en
     particular solicitar la supresión de los datos que le conciernen, escribiendo a `dpo@iaaisafe.com`.
@@ -377,6 +409,8 @@ Véase también: **Condiciones de uso**, **Condiciones generales de venta**, **P
 | Versión | Fecha | Modificaciones |
 |---|---|---|
 | v1.0 | 02/12/2026 | Versión inicial |
+| v1.1 | 04/12/2026 | Registro de actividad de la cuenta y consola de administración de solo lectura (artículos 3.8, 4, 5.1 y 7) |
+| v1.2 | 04/12/2026 | Pago con Stripe en la web: datos conservados, dirección de facturación e IVA, prueba del pedido, prueba gratuita única y sus avisos (artículos 3.7, 4, 5.3 y 7); consola de administración: acciones de soporte (artículo 5.1) |
 
 ---
 

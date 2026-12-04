@@ -4,7 +4,7 @@
 **Van kracht:** vanaf de datum van ingebruikname
 
 > **Lees dit vóór gebruik.** Deze Algemene Gebruiksvoorwaarden regelen de toegang
-> tot en het gebruik van de applicatie iaai safe Famille, waarmee kinderen van 10 tot
+> tot en het gebruik van de applicatie iaai safe Famille, waarmee kinderen van 8 tot
 > 16 jaar een conversationele kunstmatige intelligentie kunnen gebruiken in een
 > beschermde omgeving. Het account wordt aangemaakt door een ouder. Door een account
 > aan te maken, aanvaardt u deze Gebruiksvoorwaarden volledig en zonder voorbehoud.
@@ -24,7 +24,7 @@ Definities:
 |---|---|
 | **Applicatie** | De dienst iaai safe Famille, toegankelijk via de website `https://iaaisafe.com`, de webapplicatie `https://iaaisafe.com/app` en de mobiele applicaties voor iOS en Android. Eén applicatie met twee modi: de oudermodus en de kindmodus. |
 | **Ouder** of **Gebruiker** | Meerderjarige natuurlijke persoon die het ouderlijk gezag uitoefent en een account bij iaai safe Famille heeft aangemaakt. |
-| **Kind** | Minderjarige van 10 tot 16 jaar over wie de Ouder het ouderlijk gezag uitoefent en die de Applicatie gebruikt vanaf een Gekoppelde telefoon. Het Kind heeft geen account. |
+| **Kind** | Minderjarige van 8 tot 16 jaar over wie de Ouder het ouderlijk gezag uitoefent en die de Applicatie gebruikt vanaf een Gekoppelde telefoon. Het Kind heeft geen account. |
 | **Account** | Beveiligde persoonlijke omgeving van de Ouder („ouderomgeving”). |
 | **Gekoppelde telefoon** | Toestel van het Kind dat met het Account is verbonden via een door de Ouder goedgekeurde Koppelcode. |
 | **Koppelcode** | Code van 8 tekens, 10 minuten geldig, waarmee een telefoon aan het Account wordt gekoppeld. |
@@ -87,7 +87,7 @@ geeft hij, namens het Kind, de toestemming die nodig is voor de verwerking van d
 gegevens, onder de voorwaarden van het Privacybeleid, alsook zijn **uitdrukkelijke
 toestemming** voor het herkennen van signalen en voor de meldingen (artikel 6.2).
 
-De Ouder maakt het Account aan voor al zijn Kinderen. Voor een Kind van **10 tot en
+De Ouder maakt het Account aan voor al zijn Kinderen. Voor een Kind van **8 tot en
 met 14 jaar** volstaat de toestemming van de Ouder. **Vanaf 15 jaar** (artikel 45
 van de Franse wet nr. 78-17 van 6 januari 1978, de zogeheten wet „Informatique et
 Libertés”) geeft de jongere ook zelf zijn of haar instemming op de eigen telefoon,
@@ -95,7 +95,7 @@ bij het koppelen (artikel 5.1).
 
 **Het Kind heeft geen account.** Het gebruikt de Applicatie uitsluitend vanaf een
 telefoon die aan het Account van de Ouder is gekoppeld (artikel 5). De Applicatie is
-bestemd voor kinderen van 10 tot 16 jaar.
+bestemd voor kinderen van 8 tot 16 jaar.
 
 Rechtspersonen kunnen geen account bij iaai safe Famille openen.
 
@@ -257,7 +257,7 @@ inschrijving getoond.
 De Ouder verbindt zich ertoe de Applicatie te gebruiken, en erop toe te zien dat het
 Kind haar gebruikt:
 - overeenkomstig haar bestemming (beschermd gebruik van een conversationele AI door
-  een kind van 10 tot 16 jaar);
+  een kind van 8 tot 16 jaar);
 - met inachtneming van de geldende wet- en regelgeving;
 - met inachtneming van de rechten van derden (intellectuele eigendom, privacy).
 

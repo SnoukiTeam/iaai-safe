@@ -89,7 +89,7 @@ iaai safe plaatst noch leest, in de applicatie of op de website:
   („fingerprinting"); er is geen softwareontwikkelkit (SDK) voor reclame- of
   profileringsdoeleinden geïntegreerd.
 
-Een deel van de gebruikers van de applicatie zijn **kinderen van 10 tot 16
+Een deel van de gebruikers van de applicatie zijn **kinderen van 8 tot 16
 jaar**: geen enkel gegeven wordt gebruikt voor reclame, commerciële profilering
 of doorverkoop.
 

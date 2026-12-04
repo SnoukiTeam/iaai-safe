@@ -88,7 +88,7 @@ iaai safe no deposita ni lee, ni en la aplicación ni en el sitio web:
   huella digital del dispositivo («fingerprinting»); no se integra ningún kit de
   desarrollo (SDK) con fines publicitarios o de elaboración de perfiles.
 
-Una parte de los usuarios de la aplicación son **menores de 10 a 16 años**:
+Una parte de los usuarios de la aplicación son **menores de 8 a 16 años**:
 ningún dato se utiliza con fines publicitarios, de elaboración de perfiles
 comerciales o de reventa.
 

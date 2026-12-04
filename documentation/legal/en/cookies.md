@@ -84,7 +84,7 @@ Neither in the application nor on the website does iaai safe place or read:
   address, IMEI, serial number) or any device fingerprinting; no software
   development kit (SDK) for advertising or profiling purposes is integrated.
 
-Some users of the application are **children aged 10 to 16**: no data is used
+Some users of the application are **children aged 8 to 16**: no data is used
 for advertising, commercial profiling or resale.
 
 **Notifications:** when the parent turns on notifications, their browser or phone provides a subscription address issued by the device's notification service (Apple, Google or Mozilla). iaai safe keeps it only to send alerts to the parent, until the account is deleted or until the notification service reports it as expired; it is used for no other purpose. The parent can turn notifications off at any time in their browser or phone settings.

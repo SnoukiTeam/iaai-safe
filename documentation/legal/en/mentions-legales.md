@@ -73,7 +73,7 @@ exercise your GDPR rights.
 
 ## 5. Business activity
 
-iaai safe Famille is an application that allows children aged **10 to 16** to
+iaai safe Famille is an application that allows children aged **8 to 16** to
 use a conversational artificial intelligence in a protected environment. The
 parent creates an account, links the child's phone using a pairing code that
 the parent approves, and sets the session length and quiet hours from their

@@ -89,7 +89,7 @@ iaai safe non deposita né legge, né nell'applicazione né sul sito:
   impronta del dispositivo («fingerprinting»); non è integrato alcun kit di
   sviluppo (SDK) con finalità pubblicitarie o di profilazione.
 
-Una parte degli utenti dell'applicazione sono **minori di età compresa tra 10 e
+Una parte degli utenti dell'applicazione sono **minori di età compresa tra 8 e
 16 anni**: nessun dato è utilizzato a fini pubblicitari, di profilazione
 commerciale o di rivendita.
 

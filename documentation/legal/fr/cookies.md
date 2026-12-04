@@ -85,7 +85,7 @@ iaai safe ne dépose et ne lit, ni dans l'application ni sur le site :
   d'appareil (« fingerprinting ») ; aucun kit de développement (SDK) à finalité
   publicitaire ou de profilage n'est intégré.
 
-Les utilisateurs de l'application sont en partie des **enfants de 10 à 16 ans** :
+Les utilisateurs de l'application sont en partie des **enfants de 8 à 16 ans** :
 aucune donnée n'est utilisée à des fins de publicité, de profilage commercial ou
 de revente.
 

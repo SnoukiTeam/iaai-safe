@@ -1,6 +1,6 @@
 # Privacybeleid — iaai safe Famille
 
-**Versie:** 1.0
+**Versie:** 1.2
 **Van kracht:** vanaf de datum van ingebruikname
 
 > Overeenkomstig de Algemene Verordening Gegevensbescherming (EU) 2016/679 („AVG”) en de gewijzigde Franse wet
@@ -8,7 +8,7 @@
 > gebruikt, gedeeld, bewaard en beschermd in de applicatie iaai safe Famille (in de App Store en Google Play: ‘iaaisafe’) en op de presentatiewebsite
 > `https://iaaisafe.com`.
 >
-> Met iaai safe Famille kunnen kinderen van 10 tot 16 jaar een conversationele kunstmatige intelligentie (AI)
+> Met iaai safe Famille kunnen kinderen van 8 tot 16 jaar een conversationele kunstmatige intelligentie (AI)
 > gebruiken in een beschermde omgeving. Omdat deze gegevens minderjarigen betreffen, hanteren wij een eenvoudige
 > regel: **zo weinig mogelijk verzamelen, niets bewaren wat niet nodig is, nooit reclame.** Een versie van dit beleid
 > die voor kinderen is geschreven, staat in artikel 9.
@@ -104,13 +104,23 @@ voor geen enkel ander doel gebruikt.
 
 ### 3.7 Betalingsgegevens
 
-- Abonnement en opties betaald via het web: verwerkt door Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd). Snouki.fr SAS
-  bewaart het volledige kaartnummer niet; alleen technische identificatiegegevens van Stripe worden bewaard.
-- Abonnement en opties gekocht in de iOS- of Android-applicaties: de betaling wordt door Apple of Google afgehandeld
-  volgens hun eigen regels; wij ontvangen alleen de informatie die nodig is om het abonnement te activeren
-  (transactie-ID, gekocht product, aankoop- en vervaldatum, verlengingsstatus); wij ontvangen noch uw bankgegevens,
-  noch uw identiteit bij Apple of Google.
-- Overzicht van facturen en abonnementen.
+- Abonnement en opties betaald via het web: verwerkt door Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd). De ouder vult
+  zijn of haar kaartgegevens en factuuradres **rechtstreeks in op de betaalpagina van Stripe**: Snouki.fr SAS ontvangt
+  het kaartnummer nooit. Stripe gebruikt het factuuradres (met name het land) om de btw van het woonland te berekenen
+  en op de factuur te vermelden.
+- Wij bewaren alleen: de klant-ID en de abonnements-ID die Stripe toekent, de status van het abonnement
+  (proefperiode, actief, opgezegd, onbetaald), de einddatum van de proefperiode en van de periode, het aantal plaatsen
+  en opties, en de lijst van reeds verwerkte betalingsmeldingen (ID en datum). De facturen worden door Stripe
+  bijgehouden en kunnen door de ouder worden bekeken via de knop „Mijn abonnement beheren (kaart, facturen)”.
+- Bewijs van aanvaarding van de AVV en van het verzoek om de dienst meteen te laten beginnen (datum), verkregen bij de
+  bestelling.
+- **Eén enkele proefperiode**: bij de verwijdering van een account bewaren wij een **vingerafdruk** (hash) van het
+  e-mailadres en de datum van de proefperiode, zodat met hetzelfde adres geen nieuwe gratis proefperiode kan worden
+  gestart. Met deze vingerafdruk kan het adres niet worden achterhaald.
+- De iOS- en Android-applicaties verkopen voorlopig niets. Zodra de in-app-aankoop er wordt aangeboden, wordt de
+  betaling door Apple of Google afgehandeld volgens hun eigen regels; wij ontvangen dan alleen de informatie die nodig
+  is om het abonnement te activeren (transactie-ID, gekocht product, aankoop- en vervaldatum, verlengingsstatus),
+  nooit uw bankgegevens of uw identiteit bij Apple of Google.
 
 ### 3.8 Technische gegevens
 
@@ -119,6 +129,11 @@ voor geen enkel ander doel gebruikt.
   nooit de inhoud van een bericht.
 - Op de presentatiewebsite `iaaisafe.com`: bezoekstatistieken via **Matomo, gehost door Snouki, zonder cookies**, met
   geanonimiseerde IP-adressen en met inachtneming van de browserinstelling „Do Not Track”.
+- **Activiteitenlog van het account**: datum en soort van elke belangrijke actie op het account (registratie, inloggen
+  en de gebruikte methode, koppelen of verwijderen van een apparaat, gewijzigde instellingen, gegeven of ingetrokken
+  toestemming, verstuurde waarschuwing, export, verwijdering), in de vorm van codes, **zonder inhoud, zonder vrije tekst
+  en zonder IP-adres**, **6 maanden** bewaard. Het dient voor de beveiliging van het account en voor ondersteuning; de
+  ouder vindt het terug in de export van zijn of haar gegevens.
 
 ### 3.9 Wat wij nooit verzamelen
 
@@ -139,9 +154,13 @@ Details over de opslag in de browser staan in het **Cookiebeleid**.
 | Koppeling en instellingen | De telefoon van het kind koppelen, sessieduur en rusturen toepassen | Koppelcode, naam van de telefoon, platform, gebruiksdata, vingerafdruk van het apparaattoken, instellingen, tijdzone | Uitvoering van de met de ouder gesloten overeenkomst (art. 6, lid 1, b) | Koppelcode: 10 minuten; telefoon en instellingen: tot de telefoon wordt verwijderd of het account wordt verwijderd |
 | Antwoorden van de AI aan het kind | Een antwoord geven dat past bij de leeftijd en de toonregels | Bericht van het kind (zonder naam of e-mail) | Uitvoering van de met de ouder gesloten overeenkomst (art. 6, lid 1, b) | Niet bewaard door iaai safe; versleutelde wachtrij uiterlijk 24 uur daarna gewist; sessiegeschiedenis op de telefoon van het kind: gewist aan het einde van de sessie |
 | Waarschuwingen en adviezen aan de ouder | Het kind beschermen: een aandachtspunt melden, naar hulp verwijzen | Soort signaal, datum, adviezen; bij ernstig gevaar de veroorzakende zin | Uitdrukkelijke toestemming van de ouder, verkregen bij de inschrijving (art. 6, lid 1, a, en art. 9, lid 2, a); bij ernstig gevaar bescherming van de vitale belangen van het kind (art. 6, lid 1, d, en art. 9, lid 2, c); DPIA uitgevoerd vóór de ingebruikname (art. 35) | 12 maanden |
-| Facturering en betaling | Abonnement en opties innen, de boekhouding voeren | Formule, opties, facturen, betalingsreferentie | Uitvoering van de overeenkomst en wettelijke verplichting (art. 6, lid 1, b en c) | Facturen en factuurgegevens: 10 jaar (art. L.123-22 Frans Wetboek van Koophandel) |
+| Facturering en betaling | Abonnement en opties innen, de btw berekenen, de boekhouding voeren | Formule, plaatsen en opties, status en data van het abonnement, klant- en abonnements-ID bij Stripe, factuuradres (bij Stripe), facturen | Uitvoering van de overeenkomst en wettelijke verplichting (art. 6, lid 1, b en c) | Status van het abonnement: looptijd van de overeenkomst; facturen en factuurgegevens: 10 jaar (art. L.123-22 Frans Wetboek van Koophandel) |
+| Bewijs van de bestelling | De aanvaarding van de AVV en het verzoek om de dienst meteen te laten beginnen aantonen (herroepingsrecht) | Datum van de aanvaarding | Wettelijke verplichting en gerechtvaardigd belang (art. 6, lid 1, c en f) | 5 jaar na het einde van het account |
+| Eén enkele gratis proefperiode | Voorkomen dat hetzelfde adres de ene gratis proefperiode na de andere start | Vingerafdruk (hash) van het e-mailadres, datum | Gerechtvaardigd belang (art. 6, lid 1, f) | 5 jaar na de verwijdering van het account |
+| Herinneringen aan het einde van de proefperiode | De ouder 3 dagen vóór het einde van de gratis proefperiode verwittigen, en daarna op de dag waarop zij eindigt | E-mailadres, voornaam, taal, einddatum van de proefperiode | Uitvoering van de overeenkomst (art. 6, lid 1, b) | Tijdens de proefperiode (verzenddatum bewaard bij het abonnement) |
 | Ondersteuning | Vragen van de ouder beantwoorden | Contact met de ondersteuning | Uitvoering van de overeenkomst (art. 6, lid 1, b) | 3 jaar na het laatste contact |
 | Beveiliging van de dienst | Misbruik en inbraak voorkomen, de werking waarborgen | Technische logs | Gerechtvaardigd belang (art. 6, lid 1, f) | 6 maanden |
+| Activiteitenlog en ondersteuning | Accounts beveiligen, de ouder antwoorden, interne toegang controleren | Datum en code van de actie (registratie, inloggen, koppelen, gewijzigde instellingen, verstuurde waarschuwing…), zonder inhoud of IP-adres | Gerechtvaardigd belang (art. 6, lid 1, f) | 6 maanden |
 | Statistieken van de website `iaaisafe.com` | Het bezoek aan de presentatiewebsite meten | Geanonimiseerde bezoekgegevens (Matomo, zonder cookies) | Gerechtvaardigd belang (art. 6, lid 1, f), binnen de door de CNIL aanvaarde vrijstelling van toestemming | 13 maanden |
 | Antwoord aan autoriteiten | Ingaan op een wettelijk verzoek | Uitsluitend de gevraagde gegevens | Wettelijke verplichting (art. 6, lid 1, c) | Duur van de procedure |
 
@@ -165,6 +184,14 @@ Bevoegde medewerkers van Snouki.fr SAS (ondersteuning, techniek, beveiliging, bo
 need-to-know-beginsel en gebonden aan geheimhouding. **Niemand bij Snouki.fr SAS leest de gesprekken van kinderen;
 die worden niet bewaard.**
 
+Interne toegang tot de accounts verloopt via een **beheerconsole**, voorbehouden aan één enkel
+account en beveiligd met een wachtwoord; elke raadpleging en elke actie wordt vastgelegd. Ze toont het adres, de voornaam en de
+taal van de ouder, de registratie- en inlogdata, het aantal kinderen en gekoppelde apparaten en het activiteitenlog;
+ze toont **geen gesprekken, geen zin of aard van een waarschuwing en geen voornamen van kinderen**, en laat niet toe in
+de plaats van de ouder te handelen. De support kan alleen een account deactiveren of opnieuw activeren, het abonnement
+cadeau doen of de proefperiode verlengen, en naar het adres van de ouder de link sturen om een nieuw wachtwoord te
+kiezen (zonder dat wachtwoord ooit te zien); deze acties staan in de export van uw gegevens.
+
 ### 5.2 De ouders
 
 De ouder ziet de instellingen, de gekoppelde telefoons, de waarschuwingen en de adviezen. **De ouder ziet de
@@ -176,7 +203,7 @@ gesprekken niet**, behalve de veroorzakende zin bij ernstig gevaar (artikel 3.5)
 |---|---|---|---|---|
 | Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hosting van de servers | Alle gegevens van de dienst | Frankrijk (Parijs), EU | Verwerkersovereenkomst (art. 28 AVG) van Scaleway; ISO/IEC 27001-gecertificeerde datacenters |
 | Anthropic, PBC (AI-model Claude) | De antwoorden van de AI genereren | Bericht van het kind, zonder naam of e-mail van het kind of de ouder; Anthropic ontvangt de identiteit van het kind niet | Verenigde Staten | Verwerkersovereenkomst (DPA) van Anthropic met de modelcontractbepalingen van de Europese Commissie (art. 46 AVG); volgens de commerciële voorwaarden van Anthropic voor de API worden de verzonden gegevens niet gebruikt om zijn modellen te trainen |
-| Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd) | Betaling van de webabonnementen | Betalingsgegevens | Ierland (EU); Stripe kan gegevens doorgeven aan de Verenigde Staten | Modelcontractbepalingen van de Europese Commissie |
+| Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd) | Betaling van de webabonnementen, berekening van de btw, facturen, portaal voor het beheer van het abonnement | E-mailadres van de ouder, kaartgegevens, factuuradres, gekozen abonnement; geen gegevens van het kind | Ierland (EU); Stripe kan gegevens doorgeven aan de Verenigde Staten | Modelcontractbepalingen van de Europese Commissie. Voor fraudepreventie en zijn wettelijke verplichtingen treedt Stripe op als zelfstandige verwerkingsverantwoordelijke |
 | Prelude (prelude.so) | Verzending van sms'en aan de ouder (bijvoorbeeld verificatiecodes of meldingen), als de ouder een telefoonnummer opgeeft | Telefoonnummer van de ouder en neutraal meldingsbericht (noch het onderwerp, noch de zin van het kind) | Frankrijk, EU | Verwerkersovereenkomst (art. 28 AVG) |
 | OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Verzending van de service-e-mails (wachtwoordherstel enz.) vanaf `contact@iaaisafe.com` | E-mailadres, inhoud van het bericht | Frankrijk, EU | Bijlage „Verwerking van persoonsgegevens” bij de voorwaarden van OVHcloud (art. 28 AVG) |
 
@@ -231,11 +258,16 @@ de modelcontractbepalingen van de Europese Commissie voor Apple.
 | Gekoppelde telefoons, vingerafdruk van het token, instellingen | Tot de ouder de telefoon verwijdert of het account wordt verwijderd |
 | Actief account van de ouder | Looptijd van de overeenkomst |
 | Inactief account van de ouder | Verwijderd na 3 jaar zonder inloggen, na een waarschuwingsmail 30 dagen vooraf |
-| Gegevens na verwijdering van het account door de ouder | Binnen 30 dagen gewist, behalve facturen |
+| Gegevens na verwijdering van het account door de ouder | Binnen 30 dagen gewist, behalve facturen en bewijzen |
+| Status van het abonnement (Stripe-ID's, data, plaatsen en opties) | Looptijd van de overeenkomst; gewist met het account |
+| Reeds verwerkte betalingsmeldingen | Gewist met het account |
+| Bewijs van aanvaarding van de AVV en van het verzoek om meteen te beginnen | 5 jaar na het einde van het account |
+| Vingerafdruk van het e-mailadres (één enkele gratis proefperiode) | 5 jaar na de verwijdering van het account |
 | Waarschuwingen en adviezen | 12 maanden |
 | Bewijs van aanvaarding van de voorwaarden en van de toestemmingen | 5 jaar na het einde van het account |
 | Facturen en factuurgegevens | 10 jaar (boekhoudkundige verplichting, art. L.123-22 Frans Wetboek van Koophandel) |
 | Technische serverlogs | 6 maanden |
+| Activiteitenlog van het account | 6 maanden (verwijderd met het account) |
 | Contact met de ondersteuning | 3 jaar na het laatste contact |
 | Matomo-statistieken van de website | 13 maanden |
 | Sessietoken van de ouder in de browser | 7 dagen |
@@ -273,7 +305,7 @@ vertraging (art. 33 en 34 AVG).
 - In Frankrijk is de leeftijd vanaf welke een minderjarige zelfstandig toestemming kan geven voor de verwerking van
   zijn of haar gegevens voor een onlinedienst **15 jaar** (art. 45 loi Informatique et Libertés). De ouder maakt het
   account aan voor al zijn of haar kinderen:
-  - voor een kind van **10 tot en met 14 jaar** volstaat de toestemming van de ouder;
+  - voor een kind van **8 tot en met 14 jaar** volstaat de toestemming van de ouder;
   - **vanaf 15 jaar** geeft de jongere **ook zelf zijn of haar instemming**, op de eigen telefoon, bij het koppelen,
     na een uitleg in eenvoudige woorden. De jongere kan zijn of haar rechten zelf uitoefenen (artikel 10), met name
     vragen om wissing van de gegevens die hem of haar betreffen, door te schrijven naar `dpo@iaaisafe.com`.
@@ -378,6 +410,8 @@ Zie ook: **Gebruiksvoorwaarden**, **Algemene verkoopvoorwaarden**, **Cookiebelei
 | Versie | Datum | Wijzigingen |
 |---|---|---|
 | v1.0 | 02-12-2026 | Eerste versie |
+| v1.1 | 04-12-2026 | Activiteitenlog van het account en beheerconsole met alleen leestoegang (artikelen 3.8, 4, 5.1 en 7) |
+| v1.2 | 04-12-2026 | Betaling via Stripe op het web: bewaarde gegevens, factuuradres en btw, bewijs van de bestelling, één enkele gratis proefperiode en de herinneringen daarvoor (artikelen 3.7, 4, 5.3 en 7); beheerconsole: supportacties (artikel 5.1) |
 
 ---
 

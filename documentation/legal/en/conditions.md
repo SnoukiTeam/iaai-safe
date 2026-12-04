@@ -4,7 +4,7 @@
 **In force:** from the date of launch
 
 > **Please read before use.** These Terms of Use govern access to and use of the
-> iaai safe Famille application, which allows children aged 10 to 16 to use a
+> iaai safe Famille application, which allows children aged 8 to 16 to use a
 > conversational artificial intelligence within a protected framework. The account is
 > created by a parent. By creating an account, you accept these Terms of Use in their
 > entirety and without reservation.
@@ -24,7 +24,7 @@ Definitions:
 |---|---|
 | **Application** | The iaai safe Famille service, accessible from the website `https://iaaisafe.com`, the web application `https://iaaisafe.com/app` and the iOS and Android mobile applications. A single application with two modes: parent mode and child mode. |
 | **Parent** or **User** | An adult natural person holding parental authority who has created an iaai safe Famille account. |
-| **Child** | A minor aged 10 to 16 over whom the Parent exercises parental authority and who uses the Application from a Paired Phone. The Child does not have an account. |
+| **Child** | A minor aged 8 to 16 over whom the Parent exercises parental authority and who uses the Application from a Paired Phone. The Child does not have an account. |
 | **Account** | The Parent's secure personal area (the "parent area"). |
 | **Paired Phone** | The Child's device linked to the Account by a Pairing Code approved by the Parent. |
 | **Pairing Code** | An 8-character code, valid for 10 minutes, used to link a phone to the Account. |
@@ -86,7 +86,7 @@ gives, on behalf of the Child, the consent required for the processing of the
 Child's data, as described in the Privacy Policy, as well as their **explicit
 consent** to the detection of signals and to alerts (Article 6.2).
 
-The Parent creates the Account for all their Children. For a Child aged **10 to 14**,
+The Parent creates the Account for all their Children. For a Child aged **8 to 14**,
 the Parent's consent is sufficient. **From the age of 15** (Article 45 of French Law
 No. 78-17 of 6 January 1978, known as the "Informatique et Libertés" Act), the
 adolescent also gives their own agreement on their phone, at the time of pairing
@@ -94,7 +94,7 @@ adolescent also gives their own agreement on their phone, at the time of pairing
 
 **The Child does not have an account.** The Child uses the Application only from a
 Phone Paired with the Parent's Account (Article 5). The Application is intended for
-children aged 10 to 16.
+children aged 8 to 16.
 
 Legal entities may not open an iaai safe Famille account.
 
@@ -248,7 +248,7 @@ by the separate **Terms of Sale**. Prices are displayed before any subscription.
 
 The Parent undertakes to use the Application, and to ensure that the Child uses it:
 - in accordance with its purpose (protected use of a conversational AI by a child
-  aged 10 to 16);
+  aged 8 to 16);
 - in compliance with applicable laws and regulations;
 - with respect for the rights of third parties (intellectual property, privacy).
 

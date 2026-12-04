@@ -1,6 +1,6 @@
 # Algemene Verkoopvoorwaarden — iaai safe Famille
 
-**Versie:** 1.0
+**Versie:** 1.2
 **Van kracht:** vanaf de datum van ingebruikname
 
 > Deze Verkoopvoorwaarden regelen de verkoop op afstand van het abonnement iaai safe Famille en de betaalde opties
@@ -44,7 +44,7 @@ De applicatie wordt in de App Store van Apple en op Google Play gepubliceerd ond
 
 ### 3.1 Beschrijving
 
-Met iaai safe Famille kunnen kinderen van 10 tot 16 jaar een conversationele kunstmatige intelligentie gebruiken in
+Met iaai safe Famille kunnen kinderen van 8 tot 16 jaar een conversationele kunstmatige intelligentie gebruiken in
 een beschermde omgeving. Eén enkele applicatie werkt in twee standen:
 - **ouderstand**: de ouder maakt een account aan (e-mailadres en wachtwoord, of aanmelden via Google, Apple of LinkedIn),
   stelt de duur van de sessies en de rusturen in, en ontvangt waarschuwingen en adviezen (aanbevelingen);
@@ -78,16 +78,23 @@ gevalideerd.
 
 Elk kind kan **120 berichten per dag** naar de assistent sturen, over al zijn apparaten samen (200 met de optie „extra berichten”); de teller wordt elke dag op nul gezet. Opties kunnen alleen worden afgesloten als aanvulling op een lopend basisabonnement.
 
-De exacte en actuele prijzen worden vóór het afsluiten getoond (op de website `https://iaaisafe.com`, in de
-ouderomgeving van de webapplicatie of op het aankoopscherm van de App Store of Google Play) en bevestigd in het
-besteloverzicht. Zij kunnen wijzigen onder de voorwaarden van artikel 9.
+De exacte en actuele prijzen worden vóór het afsluiten getoond in de kaart „Uw abonnement” van de ouderomgeving van
+de webapplicatie, en daarna bevestigd in het overzicht op de betaalpagina. Zij kunnen wijzigen onder de voorwaarden
+van artikel 9.
 
 ### 4.2 Proefperiode
 
-Bij het eerste abonnement van een gezin wordt een gratis proefperiode van **14 dagen** aangeboden. Deze geeft toegang
-tot het volledige basisabonnement. De Klant wordt vóór het einde van de proefperiode per e-mail verwittigd; zegt hij
-niet vóór die datum op, dan gaat het betaalde maandabonnement in aan het einde van de proefperiode. Eén proefperiode
-per gezin.
+Een gratis proefperiode van **14 dagen** begint bij het aanmaken van het ouderaccount. Deze geeft toegang tot het
+volledige basisabonnement (1 ouder en 1 kind). **Voor de proefperiode wordt geen betaalmiddel gevraagd**, en de
+proefperiode **wordt nooit automatisch omgezet in een betaald abonnement**: aan het einde ervan stopt de toegang van
+het kind tot de assistent zolang de Klant geen abonnement heeft afgesloten. De Klant wordt 3 dagen vóór het einde van
+de proefperiode per e-mail verwittigd, en daarna op de dag waarop zij eindigt.
+
+De Klant kan tijdens de proefperiode een abonnement afsluiten: de proefperiode eindigt dan en de eerste termijn wordt
+betaald op de dag van het afsluiten.
+
+Per e-mailadres wordt slechts één proefperiode toegekend, ook nadat een account is verwijderd en opnieuw aangemaakt
+(zie het Privacybeleid).
 
 ### 4.3 Promotiecodes
 
@@ -97,17 +104,22 @@ Er wordt momenteel geen kortingscode aangeboden.
 
 ## Artikel 5 — Verkoopkanalen: website en mobiele applicaties
 
-### 5.1 Twee kanalen om af te sluiten
+### 5.1 Kanalen om af te sluiten
 
-Het basisabonnement en de opties kunnen worden afgesloten:
-- **via het web**, vanuit de ouderomgeving (webapplicatie `https://iaaisafe.com/app`): de betaling wordt
-  verwerkt door Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd);
-- **in de iOS- en Android-applicaties**, via een **in-app-aankoop**: de betaling wordt dan verwerkt door Apple (App
-  Store) of Google (Google Play), volgens hun eigen voorwaarden.
+Het basisabonnement en de opties worden afgesloten:
+- **via het web**, vanuit de ouderomgeving (webapplicatie `https://iaaisafe.com/app`): de betaling wordt verwerkt door
+  Stripe (Stripe Payments Europe, Ltd., Dublin, Ierland — PCI-DSS niveau 1-gecertificeerd);
+- **in de iPhone- en iPad-applicatie**, via een **in-app-aankoop**: de betaling wordt verwerkt door Apple (App Store),
+  volgens zijn eigen voorwaarden, en artikel 5.2 is van toepassing. In de applicatie zijn het basisabonnement, de
+  extra plaatsen en de opties „200 berichten per dag” afzonderlijke App Store-abonnementen.
+
+De Android-applicatie biedt geen aankopen aan: een via het web afgesloten abonnement kan er rechtstreeks worden
+gebruikt. Als de in-app-aankoop via Google Play er ooit wordt aangeboden, is artikel 5.2 van toepassing en wordt de
+Klant daarvan op de hoogte gebracht.
 
 Aankopen gebeuren vanuit de ouderstand. In de kindstand wordt geen enkele aankoop aangeboden.
 
-### 5.2 In-app-aankopen bij Apple / Google
+### 5.2 In-app-aankopen bij Apple (en Google, als die wordt aangeboden)
 
 Wanneer de Klant via een in-app-aankoop afsluit:
 - wordt de betaling aangerekend op het Apple- of Google-account van de Klant, met de daar geregistreerde
@@ -141,14 +153,18 @@ dienst moet rechtstreeks aan Snouki.fr SAS worden gericht (`support@iaaisafe.com
 
 Via het web sluit de Klant af door:
 1. Zijn ouderaccount aan te maken (of zich aan te melden);
-2. Het basisabonnement en, in voorkomend geval, een of meer opties te kiezen;
-3. Zijn factuurgegevens in te vullen;
-4. Kennis te nemen van deze AVV en de Gebruiksvoorwaarden en deze te aanvaarden;
-5. Het besteloverzicht (inhoud, looptijd, prijs incl. btw) te controleren en zo nodig te corrigeren;
-6. Te klikken op een knop met het opschrift „**Bestelling met betalingsverplichting**” of een vergelijkbare
-   ondubbelzinnige formulering (art. L.221-14 van het Franse Wetboek van consumentenrecht — Code de la consommation;
-   art. 1127-2 van het Franse Burgerlijk Wetboek — Code civil);
-7. De betaling uit te voeren.
+2. In de kaart „Uw abonnement” van de ouderomgeving het aantal extra kinderen of ouders en het aantal opties „extra
+   berichten” te kiezen; het maandtotaal incl. btw wordt meteen getoond;
+3. Een afzonderlijk vakje aan te vinken, **dat standaard niet is aangevinkt**, waarmee hij deze AVV aanvaardt en vraagt
+   dat de dienst begint zodra hij betaalt (artikel 8.4);
+4. Te klikken op de knop „**Bestelling met betalingsverplichting**” (art. L.221-14 van het Franse Wetboek van
+   consumentenrecht — Code de la consommation; art. 1127-2 van het Franse Burgerlijk Wetboek — Code civil);
+5. Op de beveiligde betaalpagina van Stripe zijn factuuradres (nodig om de btw te berekenen, artikel 9.1) en zijn
+   kaartgegevens in te vullen, het besteloverzicht (inhoud, looptijd, prijs incl. btw, btw) te controleren — hij kan
+   naar de ouderomgeving terugkeren om het te corrigeren — en daarna de betaling te bevestigen.
+
+De aanvaarding van de AVV en het verzoek om de dienst meteen te laten beginnen worden als bewijs bewaard, met hun
+datum.
 
 ### 6.2 Betaalmiddelen
 
@@ -164,8 +180,9 @@ bankgegevens op zijn servers op: alleen technische identificatiegegevens van Str
 
 Na de bestelling ontvangt de Klant per e-mail een bevestiging met de belangrijkste kenmerken van de dienst, de prijs,
 de looptijd, de opzeggingsvoorwaarden en deze AVV op een duurzame gegevensdrager (art. L.221-13 Code de la
-consommation). Voor betalingen die door iaai safe worden ontvangen, wordt een factuur in de ouderomgeving ter
-beschikking gesteld. Bij in-app-aankopen wordt het ontvangstbewijs door Apple of Google uitgegeven.
+consommation). Voor elke betaling wordt een factuur opgemaakt, die kan worden bekeken en gedownload via de knop
+„Mijn abonnement beheren (kaart, facturen)” van de ouderomgeving. Bij in-app-aankopen wordt het ontvangstbewijs door Apple of
+Google uitgegeven.
 
 ---
 
@@ -173,16 +190,15 @@ beschikking gesteld. Bij in-app-aankopen wordt het ontvangstbewijs door Apple of
 
 ### 7.1 Ingang
 
-Het abonnement gaat in bij de bevestiging van de betaling. De toegang tot de dienst wordt in de daaropvolgende minuten
-automatisch geopend.
+Het abonnement gaat in bij de bevestiging van de betaling door Stripe. De toegang tot de dienst wordt in de
+daaropvolgende minuten automatisch geopend. De volgende termijnen worden elke maand op dezelfde datum afgeschreven.
 
 ### 7.2 Looptijd en verlenging
 
 - **Maandabonnement**: looptijd van 1 maand, stilzwijgend elke maand verlengd tenzij opgezegd.
 
-**Informatie over de verlenging (art. L.215-1 Code de la consommation)**: bij abonnementen die via het web zijn
-afgesloten, wordt de Klant ten vroegste drie maanden en ten laatste één maand vóór het einde van de lopende periode
-per e-mail geïnformeerd over zijn mogelijkheid de overeenkomst niet te verlengen. Bij in-app-aankopen volgt de
+**Informatie over de verlenging (art. L.215-1 Code de la consommation)**: omdat het abonnement maandelijks is, kan de
+Klant op elk moment kosteloos beslissen het niet te verlengen, via de knop „Opzeggen” van de ouderomgeving; de datum van de volgende termijn wordt daar altijd getoond. Bij in-app-aankopen volgt de
 verlenging bovendien de regels en meldingen van Apple of Google.
 
 ---
@@ -197,6 +213,8 @@ deze te herroepen, zonder opgave van redenen en zonder boete.
 ### 8.2 Wijze van uitoefening
 
 Bij een via het web afgesloten abonnement kan de Klant zijn recht uitoefenen:
+- door te klikken op de knop „Opzeggen” op de kaart „Uw abonnement” van zijn ouderomgeving: tijdens de
+  herroepingstermijn meldt het scherm dit vóór de bevestiging en wordt de herroeping meteen geregistreerd;
 - door het modelformulier voor herroeping (Bijlage A) per e-mail te sturen naar `support@iaaisafe.com` of per post
   naar het adres van de statutaire zetel;
 - of door elke andere ondubbelzinnige verklaring waaruit zijn beslissing tot herroeping blijkt.
@@ -206,20 +224,22 @@ kan iaai safe daarnaast van zijn herroeping op de hoogte brengen via `support@ia
 
 ### 8.3 Terugbetaling
 
-Bij herroeping van een via het web afgesloten abonnement betaalt iaai safe de betaalde bedragen uiterlijk **14 dagen**
-nadat het van de beslissing van de Klant op de hoogte is gesteld terug (art. L.221-24 Code de la consommation), met
-hetzelfde betaalmiddel, onder voorbehoud van artikel 8.4.
+Bij herroeping van een via het web afgesloten abonnement wordt het abonnement onmiddellijk stopgezet en betaalt iaai
+safe **het volledige bedrag** terug dat voor dit abonnement is betaald (inclusief de toevoegingen van plaatsen of opties
+die tijdens de termijn in rekening zijn gebracht), uiterlijk **14 dagen** nadat het van de beslissing van de Klant op
+de hoogte is gesteld (art. L.221-24 Code de la consommation), met hetzelfde betaalmiddel. Gebeurt de herroeping via de
+knop „Opzeggen”, dan wordt de terugbetaling meteen in gang gezet; hoe snel het bedrag op de kaart staat, hangt af van
+de bank.
 
 ### 8.4 Uitvoering vóór het einde van de termijn (art. L.221-25 en L.221-28, 1° Code de la consommation)
 
 De Klant kan uitdrukkelijk verzoeken dat de dienst vóór het einde van de herroepingstermijn begint. Dit verzoek wordt
-bij het afsluiten via een afzonderlijk aankruisvakje gevraagd.
+bij het afsluiten gevraagd via een afzonderlijk aankruisvakje, dat standaard niet is aangevinkt (artikel 6.1) en
+zonder hetwelk de bestelling niet kan worden geplaatst. Het wordt op de betaalpagina in herinnering gebracht.
 
-Herroept de Klant in dat geval vervolgens binnen de termijn van 14 dagen, dan betaalt hij een bedrag dat evenredig is
-aan de dienst die is verleend tot het moment waarop hij zijn beslissing tot herroeping heeft meegedeeld (art.
-L.221-25). Het herroepingsrecht kan niet worden uitgeoefend voor een dienst die vóór het einde van de termijn volledig
-is uitgevoerd, wanneer de Klant daarvoor vooraf uitdrukkelijk toestemming heeft gegeven en heeft erkend dat hij zijn
-herroepingsrecht verliest (art. L.221-28, 1°).
+Herroept de Klant in dat geval vervolgens binnen de termijn van 14 dagen, dan **ziet iaai safe af** van het bedrag
+dat evenredig is aan de reeds verleende dienst en dat de wet het zou toestaan in te houden (art. L.221-25): de
+terugbetaling blijft volledig (artikel 8.3).
 
 ---
 
@@ -227,9 +247,12 @@ herroepingsrecht verliest (art. L.221-28, 1°).
 
 ### 9.1 Prijzen
 
-De prijzen worden vermeld in euro (€), inclusief alle belastingen (incl. btw). Het toepasselijke btw-tarief is het
-tarief dat geldt op de dag van betaling. In de mobiele applicaties is de getoonde prijs de prijs die in de App Store
-of op Google Play is vastgesteld voor het land van het account van de Klant.
+De prijzen worden vermeld in euro (€), inclusief alle belastingen (incl. btw). De prijs incl. btw is **in alle landen
+van de Europese Unie dezelfde**. De btw in die prijs is die van het land van de Europese Unie waar de Klant woont
+(regels voor de verkoop op afstand van elektronische diensten), tegen het tarief dat geldt op de dag van betaling; zij
+wordt door Stripe berekend op basis van het factuuradres en staat op de factuur. Bij een in-app-aankoop is de prijs
+die welke de App Store toont voor het land van het Apple-account van de Klant op het moment van de aankoop; hij kan
+licht afwijken van de webprijs (door Apple afgeronde prijzen, andere munt buiten de eurozone).
 
 ### 9.2 Prijswijzigingen
 
@@ -243,13 +266,22 @@ prijswijzigingen bovendien de regels van Apple of Google, met name wat de toeste
 
 ### 10.1 Opzegging door de Klant
 
-- **Via het web afgesloten abonnement**: de Klant kan op elk moment opzeggen vanuit zijn ouderomgeving, via een
-  rechtstreeks en eenvoudig toegankelijke opzegfunctie (art. L.215-1-1 Code de la consommation). De opzegging gaat in
-  aan het einde van de lopende, reeds betaalde periode, zonder verlenging.
+- **Via het web afgesloten abonnement**: de Klant kan op elk moment opzeggen vanuit zijn ouderomgeving (kaart
+  „Uw abonnement”, knop „Opzeggen”), via een rechtstreeks en eenvoudig toegankelijke opzegfunctie (art. L.215-1-1
+  Code de la consommation). Het gevolg van de opzegging wordt vóór de bevestiging getoond:
+  - tijdens de 14 dagen na het afsluiten: herroeping, met onmiddellijke stopzetting en volledige terugbetaling
+    (artikel 8);
+  - daarna: de opzegging gaat in aan het einde van de lopende, reeds betaalde maand, zonder kosten, zonder
+    minimale looptijd en zonder verlenging; tot dan blijft de toegang open. Zolang die datum niet is bereikt, kan de
+    Klant op zijn beslissing terugkomen (knop „Mijn abonnement hervatten”).
 - **In-app-aankoop**: de Klant zegt op via de abonnementsinstellingen van zijn Apple- of Google-account. De opzegging
   gaat in aan het einde van de lopende periode.
 
-Een optie („extra kind of ouder”, „extra berichten”) kan afzonderlijk worden opgezegd; opzegging van het
+Een optie („extra kind of ouder”, „extra berichten”) kan op elk moment afzonderlijk worden toegevoegd of
+weggehaald, via de knop „Plaatsen en opties wijzigen” van de ouderomgeving. De wijziging gaat meteen in: een
+toevoeging wordt meteen in rekening gebracht naar rato van de resterende dagen van de periode; een verwijdering geeft
+recht op een tegoed naar rato, dat van de volgende termijnen wordt afgetrokken. Wordt een plaats weggehaald, dan wordt
+de overtollige optie „extra berichten” weggehaald bij de kinderen die het laatst zijn toegevoegd. Opzegging van het
 basisabonnement houdt de opzegging van alle opties in.
 
 ### 10.2 Opzegging tijdens een periode
@@ -262,15 +294,20 @@ Opzegging tijdens een periode geeft geen recht op terugbetaling van de resterend
 ### 10.3 Verwijdering van het ouderaccount
 
 De verwijdering van het ouderaccount kan worden aangevraagd vanuit de applicatie of de website; zij wordt beschreven
-in het Privacybeleid. Bij een via het web afgesloten abonnement leidt zij tot opzegging van het abonnement. **Bij een
-via een in-app-aankoop afgesloten abonnement zegt de verwijdering van het account het abonnement bij Apple of Google
+in het Privacybeleid. Bij een via het web afgesloten abonnement leidt de verwijdering van het account van de laatste
+ouder van het gezin tot **onmiddellijke opzegging** van het abonnement, zonder terugbetaling van de lopende periode
+(artikel 10.2); kan de opzegging op dat moment niet bij Stripe worden geregistreerd, dan wordt het account niet
+verwijderd en wordt de Klant gevraagd het opnieuw te proberen. Blijft er een andere ouder in het gezin, dan loopt het
+abonnement door. Tijdens de herroepingstermijn gebruikt de Klant die terugbetaald wil worden eerst de knop
+„Opzeggen” (artikel 8) en verwijdert hij daarna zijn account. **Bij een via een in-app-aankoop afgesloten abonnement zegt de verwijdering van het account het abonnement bij Apple of Google
 niet op**: de Klant moet het zelf opzeggen via de instellingen van zijn Apple- of Google-account.
 
 ### 10.4 Wanbetaling
 
-Bij een via het web afgesloten abonnement doet iaai safe bij een mislukte betaling een nieuwe poging en informeert het
-de Klant per e-mail. Na **15 dagen** wanbetaling wordt de toegang tot de dienst opgeschort; na **30 dagen** wordt het
-abonnement van rechtswege beëindigd. Bij in-app-aankopen gelden de regels van Apple of Google.
+Bij een via het web afgesloten abonnement worden bij een mislukte betaling nieuwe afschrijvingspogingen gedaan en
+wordt de Klant per e-mail geïnformeerd; hij kan zijn kaart bijwerken via de knop „Mijn abonnement beheren (kaart, facturen)”.
+Na **15 dagen** wanbetaling wordt de toegang van het kind tot de assistent opgeschort tot de betaling is gedaan; na
+**30 dagen** wanbetaling wordt het abonnement van rechtswege beëindigd, zonder schadevergoeding. Bij in-app-aankopen gelden de regels van Apple of Google.
 
 ### 10.5 Ontbinding wegens tekortkoming
 
@@ -403,6 +440,8 @@ is de Franse versie doorslaggevend.
 | Versie | Datum | Belangrijkste wijzigingen |
 |--------|-------|---------------------------|
 | v1.0 | 02-12-2026 | Eerste versie |
+| v1.1 | 04-12-2026 | Proefperiode zonder kaart en zonder automatische omzetting, één keer per adres (4.2); voorlopig alleen afsluiten via het web (5); bestelprocedure en afzonderlijk vakje (6.1, 8.4); facturen in de ouderomgeving (6.4); btw van het woonland, zelfde prijs incl. btw in de EU (9.1); herroeping via de knop „Opzeggen” en volledige terugbetaling (8); opzegging zonder minimale looptijd, ingang aan het einde van de maand en hervatting mogelijk, opties, verwijdering van het account, wanbetaling: opschorting na 15 dagen en beëindiging na 30 dagen (10) |
+| v1.2 | 04-12-2026 | In-app-aankoop bij Apple in de iPhone- en iPad-applicatie (5.1, 5.2); App Store-prijs voor die aankopen (9.1); de Android-applicatie verkoopt niet (5.1) |
 
 ---
 

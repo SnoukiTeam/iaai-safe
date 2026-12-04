@@ -1,6 +1,6 @@
 # Politique de confidentialité — iaai safe Famille
 
-**Version :** 1.0
+**Version :** 1.2
 **En vigueur :** à la date de mise en service
 
 > Conformément au Règlement général sur la protection des données (UE) 2016/679 — dit « RGPD » — et à la loi
@@ -8,7 +8,7 @@
 > personnelles sont collectées, utilisées, partagées, conservées et protégées dans l'application iaai safe Famille (nom sur l'App Store et Google Play : « iaaisafe »)
 > et sur le site de présentation `https://iaaisafe.com`.
 >
-> iaai safe Famille permet à des enfants de 10 à 16 ans d'utiliser une intelligence artificielle (IA)
+> iaai safe Famille permet à des enfants de 8 à 16 ans d'utiliser une intelligence artificielle (IA)
 > conversationnelle dans un cadre protégé. Parce que ces données concernent des mineurs, nous appliquons une règle
 > simple : **collecter le moins possible, ne rien garder qui ne soit pas nécessaire, ne jamais faire de publicité.**
 > Une version de cette Politique écrite pour les enfants figure à l'article 9.
@@ -104,13 +104,22 @@ autre fin.
 
 ### 3.7 Données de paiement
 
-- Abonnement et options payés sur le web : traités par Stripe (Stripe Payments Europe, Ltd., Dublin, Irlande — certifié PCI-DSS niveau 1). Snouki.fr SAS ne
-  conserve pas le numéro complet de la carte bancaire ; seuls des identifiants techniques Stripe sont conservés.
-- Abonnement et options achetés dans les applications iOS ou Android : le paiement est traité par Apple ou Google selon
-  leurs propres règles ; nous recevons seulement les informations nécessaires pour activer l'abonnement
-  (identifiant de transaction, produit acheté, dates d'achat et d'expiration, statut du renouvellement) ; nous ne
-  recevons ni vos coordonnées bancaires ni votre identité chez Apple ou Google.
-- Historique des factures et des abonnements.
+- Abonnement et options payés sur le web : traités par Stripe (Stripe Payments Europe, Ltd., Dublin, Irlande — certifié PCI-DSS niveau 1). Le parent saisit
+  ses données de carte et son adresse de facturation **directement sur la page de paiement de Stripe** : Snouki.fr SAS
+  ne reçoit jamais le numéro de la carte. Stripe utilise l'adresse de facturation (notamment le pays) pour calculer la
+  TVA du pays de résidence et l'indiquer sur la facture.
+- Nous conservons seulement : l'identifiant client et l'identifiant d'abonnement attribués par Stripe, l'état de
+  l'abonnement (essai, actif, résilié, impayé), les dates de fin d'essai et de fin de période, le nombre de places et
+  d'options, et la liste des notifications de paiement déjà traitées (identifiant et date). Les factures sont tenues
+  par Stripe et consultables par le parent depuis le bouton « Gérer mon abonnement ».
+- Preuve d'acceptation des CGV et de la demande de début immédiat du service (date), recueillie lors de la commande.
+- **Essai unique** : lors de la suppression d'un compte, nous gardons une **empreinte** (hachage) de l'adresse e-mail
+  et la date de l'essai, pour qu'une même adresse ne puisse pas recommencer un essai gratuit. Cette empreinte ne
+  permet pas de retrouver l'adresse.
+- Les applications iOS et Android ne vendent rien pour l'instant. Lorsque l'achat intégré y sera proposé, le paiement
+  sera traité par Apple ou Google selon leurs propres règles ; nous recevrons seulement les informations nécessaires
+  pour activer l'abonnement (identifiant de transaction, produit acheté, dates d'achat et d'expiration, statut du
+  renouvellement), jamais vos coordonnées bancaires ni votre identité chez Apple ou Google.
 
 ### 3.8 Données techniques
 
@@ -119,6 +128,10 @@ autre fin.
   d'un message.
 - Sur le site de présentation `iaaisafe.com` : statistiques de visite par **Matomo hébergé par Snouki, sans cookie**,
   avec adresses IP anonymisées et respect du réglage « Do Not Track » du navigateur.
+- **Journal d'activité du compte** : date et nature de chaque action importante sur le compte (inscription, connexion
+  et son mode, jumelage ou retrait d'un appareil, réglages modifiés, consentement donné ou retiré, alerte envoyée,
+  export, suppression), sous forme de codes, **sans contenu, sans texte libre et sans adresse IP**, conservé **6 mois**.
+  Il sert à la sécurité du compte et au support ; le parent le retrouve dans l'export de ses données.
 
 ### 3.9 Ce que nous ne collectons jamais
 
@@ -139,9 +152,13 @@ Le détail du stockage dans le navigateur figure dans la **Politique cookies**.
 | Jumelage et réglages | Relier le téléphone de l'enfant, appliquer la durée des séances et les heures calmes | Code de jumelage, nom du téléphone, plateforme, dates d'usage, empreinte du jeton d'appareil, réglages, fuseau horaire | Exécution du contrat conclu avec le parent (art. 6.1.b) | Code de jumelage : 10 minutes ; téléphone et réglages : jusqu'au retrait du téléphone ou à la suppression du compte |
 | Réponses de l'IA à l'enfant | Produire une réponse adaptée à l'âge et aux règles de ton | Message de l'enfant (sans nom ni e-mail) | Exécution du contrat conclu avec le parent (art. 6.1.b) | Non conservé par iaai safe ; file d'attente chiffrée effacée au plus tard 24 h après ; historique de séance sur le téléphone de l'enfant : effacé à la fin de la séance |
 | Alertes et conseils au parent | Protéger l'enfant : signaler un point d'attention, orienter vers une aide | Type de signal, date, conseils ; en cas de danger grave, la phrase déclenchante | Consentement explicite du parent, recueilli à l'inscription (art. 6.1.a et 9.2.a) ; en cas de danger grave, sauvegarde des intérêts vitaux de l'enfant (art. 6.1.d et 9.2.c) ; AIPD menée avant la mise en service (art. 35) | 12 mois |
-| Facturation et paiement | Encaisser l'abonnement et les options, tenir la comptabilité | Formule, options, factures, référence de paiement | Exécution du contrat et obligation légale (art. 6.1.b et c) | Factures et données de facturation : 10 ans (art. L.123-22 Code de commerce) |
+| Facturation et paiement | Encaisser l'abonnement et les options, calculer la TVA, tenir la comptabilité | Formule, places et options, état et dates de l'abonnement, identifiants client et abonnement Stripe, adresse de facturation (chez Stripe), factures | Exécution du contrat et obligation légale (art. 6.1.b et c) | État de l'abonnement : durée du contrat ; factures et données de facturation : 10 ans (art. L.123-22 Code de commerce) |
+| Preuve de la commande | Prouver l'acceptation des CGV et la demande de début immédiat du service (droit de rétractation) | Date de l'acceptation | Obligation légale et intérêt légitime (art. 6.1.c et f) | 5 ans après la fin du compte |
+| Essai gratuit unique | Éviter qu'une même adresse enchaîne les essais gratuits | Empreinte (hachage) de l'adresse e-mail, date | Intérêt légitime (art. 6.1.f) | 5 ans après la suppression du compte |
+| Rappels de fin d'essai | Prévenir le parent 3 jours avant la fin de l'essai gratuit, puis le jour de sa fin | Adresse e-mail, prénom, langue, date de fin d'essai | Exécution du contrat (art. 6.1.b) | Pendant l'essai (date d'envoi gardée avec l'abonnement) |
 | Support | Répondre aux questions du parent | Échanges avec le support | Exécution du contrat (art. 6.1.b) | 3 ans après le dernier échange |
 | Sécurité du service | Prévenir les abus et les intrusions, assurer le fonctionnement | Journaux techniques | Intérêt légitime (art. 6.1.f) | 6 mois |
+| Journal d'activité et support | Sécuriser les comptes, répondre au parent, contrôler les accès internes | Date et code de l'action (inscription, connexion, jumelage, réglages modifiés, alerte envoyée…), sans contenu ni adresse IP | Intérêt légitime (art. 6.1.f) | 6 mois |
 | Statistiques du site `iaaisafe.com` | Mesurer la fréquentation du site de présentation | Données de visite anonymisées (Matomo, sans cookie) | Intérêt légitime (art. 6.1.f), dans le cadre de l'exemption de consentement admise par la CNIL | 13 mois |
 | Réponse aux autorités | Répondre à une demande légale | Données strictement demandées | Obligation légale (art. 6.1.c) | Durée de la procédure |
 
@@ -165,6 +182,14 @@ Les personnes habilitées de Snouki.fr SAS (support, technique, sécurité, comp
 d'en connaître » et sous obligation de confidentialité. **Personne chez Snouki.fr SAS ne lit les conversations des
 enfants, qui ne sont pas conservées.**
 
+L'accès interne aux comptes passe par une **console d'administration**, réservée à un compte unique
+et protégée par mot de passe ; chaque consultation et chaque action y sont journalisées. Elle montre l'adresse, le prénom et la
+langue du parent, ses dates d'inscription et de connexion, le nombre d'enfants et d'appareils jumelés et le journal
+d'activité ; elle ne montre **ni les conversations, ni la phrase ou la nature d'une alerte, ni le prénom des enfants**,
+et ne permet pas d'agir à la place du parent. Le support peut seulement désactiver ou réactiver un compte,
+offrir l'abonnement ou prolonger l'essai, et renvoyer à l'adresse du parent le lien pour choisir un nouveau mot de
+passe (sans jamais voir ce mot de passe) ; ces actions figurent dans l'export de vos données.
+
 ### 5.2 Les parents
 
 Le parent voit les réglages, les téléphones jumelés, les alertes et les conseils. **Il ne voit pas les
@@ -176,7 +201,7 @@ conversations**, sauf la phrase déclenchante en cas de danger grave (article 3.
 |---|---|---|---|---|
 | Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hébergement des serveurs | Ensemble des données du service | France (Paris), UE | Contrat de traitement des données (art. 28 RGPD) de Scaleway ; centres de données certifiés ISO/IEC 27001 |
 | Anthropic, PBC (modèle d'IA Claude) | Produire les réponses de l'IA | Message de l'enfant, sans nom ni e-mail de l'enfant ou du parent ; Anthropic ne reçoit pas l'identité de l'enfant | États-Unis | Accord de traitement des données (DPA) d'Anthropic intégrant les clauses contractuelles types de la Commission européenne (art. 46 RGPD) ; selon les conditions commerciales d'Anthropic applicables à l'API, les données envoyées ne servent pas à entraîner ses modèles |
-| Stripe (Stripe Payments Europe, Ltd., Dublin, Irlande — certifié PCI-DSS niveau 1) | Paiement des abonnements web | Données de paiement | Irlande (UE) ; Stripe peut transférer des données aux États-Unis | Clauses contractuelles types de la Commission européenne |
+| Stripe (Stripe Payments Europe, Ltd., Dublin, Irlande — certifié PCI-DSS niveau 1) | Paiement des abonnements web, calcul de la TVA, factures, portail de gestion de l'abonnement | Adresse e-mail du parent, données de carte, adresse de facturation, abonnement choisi ; aucune donnée de l'enfant | Irlande (UE) ; Stripe peut transférer des données aux États-Unis | Clauses contractuelles types de la Commission européenne. Pour la prévention de la fraude et ses obligations légales, Stripe agit en responsable de traitement indépendant |
 | Prelude (prelude.so) | Envoi de SMS au parent (par exemple codes de vérification ou alertes), si le parent fournit un numéro de téléphone | Numéro de téléphone du parent et message d'alerte neutre (ni sujet, ni phrase de l'enfant) | France, UE | Contrat de sous-traitance (art. 28 RGPD) |
 | OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Envoi des e-mails de service (réinitialisation de mot de passe, etc.) depuis `contact@iaaisafe.com` | Adresse e-mail, contenu du message | France, UE | Annexe « Traitement de données à caractère personnel » des conditions d'OVHcloud (art. 28 RGPD) |
 
@@ -230,11 +255,16 @@ clauses contractuelles types de la Commission européenne pour Apple.
 | Téléphones jumelés, empreinte du jeton, réglages | Jusqu'au retrait du téléphone par le parent ou à la suppression du compte |
 | Compte parent actif | Durée du contrat |
 | Compte parent inactif | Supprimé après 3 ans sans connexion, après un e-mail d'avertissement envoyé 30 jours avant |
-| Données après suppression du compte par le parent | Effacées sous 30 jours, sauf factures |
+| Données après suppression du compte par le parent | Effacées sous 30 jours, sauf factures et preuves |
+| État de l'abonnement (identifiants Stripe, dates, places et options) | Durée du contrat ; effacé avec le compte |
+| Notifications de paiement déjà traitées | Effacées avec le compte |
+| Preuve d'acceptation des CGV et de la demande de début immédiat | 5 ans après la fin du compte |
+| Empreinte de l'adresse e-mail (essai gratuit unique) | 5 ans après la suppression du compte |
 | Alertes et conseils | 12 mois |
 | Preuve d'acceptation des conditions et des consentements | 5 ans après la fin du compte |
 | Factures et données de facturation | 10 ans (obligation comptable, art. L.123-22 Code de commerce) |
 | Journaux techniques du serveur | 6 mois |
+| Journal d'activité du compte | 6 mois (effacé avec le compte) |
 | Échanges avec le support | 3 ans après le dernier échange |
 | Statistiques Matomo du site | 13 mois |
 | Jeton de session du parent dans le navigateur | 7 jours |
@@ -269,7 +299,7 @@ dans les 72 heures et, lorsque la loi l'exige, nous vous informons dans les meil
 - Le compte est créé par le **parent titulaire de l'autorité parentale**, qui consent pour l'enfant (art. 8 RGPD).
 - En France, l'âge à partir duquel un mineur peut consentir seul au traitement de ses données pour un service en ligne
   est de **15 ans** (art. 45 de la loi Informatique et Libertés). Le parent crée le compte pour tous ses enfants :
-  - pour un enfant de **10 à 14 ans**, le consentement du parent suffit ;
+  - pour un enfant de **8 à 14 ans**, le consentement du parent suffit ;
   - **à partir de 15 ans**, l'adolescent donne **aussi son propre accord**, sur son téléphone, au moment du jumelage,
     après une explication en mots simples. Il peut exercer lui-même ses droits (article 10), notamment demander
     l'effacement des données le concernant, en écrivant à `dpo@iaaisafe.com`.
@@ -373,6 +403,8 @@ légales** (`https://iaaisafe.com/legal/fr/<page>.html`).
 | Version | Date | Modifications |
 |---|---|---|
 | v1.0 | 02/12/2026 | Version initiale |
+| v1.1 | 04/12/2026 | Journal d'activité du compte et console d'administration en lecture seule (articles 3.8, 4, 5.1 et 7) |
+| v1.2 | 04/12/2026 | Paiement par Stripe sur le web : données conservées, adresse de facturation et TVA, preuve de la commande, essai gratuit unique et ses rappels (articles 3.7, 4, 5.3 et 7) ; console d'administration : actions de support (article 5.1) |
 
 ---
 

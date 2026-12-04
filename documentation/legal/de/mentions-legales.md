@@ -74,7 +74,7 @@ Ausübung Ihrer Rechte nach der DSGVO an den DSB wenden.
 
 ## 5. Tätigkeit und Geschäftsbereich
 
-iaai safe Famille ist eine Anwendung, die es Kindern von **10 bis 16 Jahren**
+iaai safe Famille ist eine Anwendung, die es Kindern von **8 bis 16 Jahren**
 ermöglicht, eine dialogorientierte künstliche Intelligenz in einem geschützten
 Rahmen zu nutzen. Der Elternteil legt ein Konto an, verbindet das Telefon des
 Kindes über einen Kopplungscode, den er bestätigt, und legt in seinem Bereich

@@ -88,7 +88,7 @@ iaai safe setzt oder liest weder in der Anwendung noch auf der Website:
   Software-Entwicklungskit (SDK) zu Werbe- oder Profilbildungszwecken
   eingebunden.
 
-Ein Teil der Nutzer der Anwendung sind **Kinder im Alter von 10 bis 16 Jahren**:
+Ein Teil der Nutzer der Anwendung sind **Kinder im Alter von 8 bis 16 Jahren**:
 Es werden keine Daten für Werbung, kommerzielle Profilbildung oder Weiterverkauf
 verwendet.
 

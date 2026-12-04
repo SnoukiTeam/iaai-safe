@@ -5,7 +5,7 @@
 
 > **Da leggere prima dell'utilizzo.** Le presenti Condizioni Generali di Utilizzo
 > disciplinano l'accesso e l'utilizzo dell'applicazione iaai safe Famille, che
-> consente ai ragazzi dai 10 ai 16 anni di utilizzare un'intelligenza artificiale
+> consente ai ragazzi dagli 8 ai 16 anni di utilizzare un'intelligenza artificiale
 > conversazionale in un ambiente protetto. L'account è creato da un genitore.
 > Creando un account, Lei accetta senza riserve la totalità delle presenti
 > Condizioni.
@@ -25,7 +25,7 @@ Definizioni:
 |---|---|
 | **Applicazione** | Servizio iaai safe Famille, accessibile dal sito `https://iaaisafe.com`, dall'applicazione web `https://iaaisafe.com/app` e dalle applicazioni mobili iOS e Android. Un'unica applicazione, due modalità: la modalità genitore e la modalità figlio. |
 | **Genitore** o **Utente** | Persona fisica maggiorenne, titolare della responsabilità genitoriale, che ha creato un account iaai safe Famille. |
-| **Figlio** | Minore di età compresa tra 10 e 16 anni sul quale il Genitore esercita la responsabilità genitoriale e che utilizza l'Applicazione da un Telefono abbinato. Il Figlio non dispone di un account. |
+| **Figlio** | Minore di età compresa tra 8 e 16 anni sul quale il Genitore esercita la responsabilità genitoriale e che utilizza l'Applicazione da un Telefono abbinato. Il Figlio non dispone di un account. |
 | **Account** | Spazio personale protetto del Genitore («spazio genitore»). |
 | **Telefono abbinato** | Dispositivo del Figlio collegato all'Account tramite un Codice di abbinamento approvato dal Genitore. |
 | **Codice di abbinamento** | Codice di 8 caratteri, valido 10 minuti, che consente di collegare un telefono all'Account. |
@@ -88,7 +88,7 @@ il Figlio, il consenso necessario al trattamento dei suoi dati, alle condizioni
 descritte nell'Informativa sulla privacy, nonché il proprio **consenso esplicito**
 al rilevamento dei segnali e agli avvisi (articolo 6.2).
 
-Il Genitore crea l'Account per tutti i suoi Figli. Per un Figlio **da 10 a 14 anni**
+Il Genitore crea l'Account per tutti i suoi Figli. Per un Figlio **da 8 a 14 anni**
 basta il consenso del Genitore. **A partire dai 15 anni** (articolo 45 della legge
 francese n. 78-17 del 6 gennaio 1978, detta «Informatique et Libertés»),
 l'adolescente dà anche il proprio assenso sul suo telefono, al momento
@@ -96,7 +96,7 @@ dell'abbinamento (articolo 5.1).
 
 **Il Figlio non ha un account.** Utilizza l'Applicazione esclusivamente da un
 Telefono abbinato all'Account del Genitore (articolo 5). L'Applicazione è destinata
-ai ragazzi dai 10 ai 16 anni.
+ai ragazzi dagli 8 ai 16 anni.
 
 Le persone giuridiche non possono aprire un account iaai safe Famille.
 
@@ -258,7 +258,7 @@ visualizzati prima di qualsiasi sottoscrizione.
 Il Genitore si impegna a utilizzare l'Applicazione, e a vigilare affinché il Figlio
 la utilizzi:
 - conformemente alla sua destinazione (utilizzo protetto di un'IA conversazionale da
-  parte di un ragazzo dai 10 ai 16 anni);
+  parte di un ragazzo dagli 8 ai 16 anni);
 - nel rispetto delle leggi e dei regolamenti vigenti;
 - nel rispetto dei diritti dei terzi (proprietà intellettuale, vita privata).
 

@@ -4,7 +4,7 @@
 **En vigueur :** à la date de mise en service
 
 > **À lire avant utilisation.** Ces CGU régissent l'accès et l'utilisation de
-> l'application iaai safe Famille, qui permet aux enfants de 10 à 16 ans d'utiliser une
+> l'application iaai safe Famille, qui permet aux enfants de 8 à 16 ans d'utiliser une
 > intelligence artificielle conversationnelle dans un cadre protégé. Le compte est
 > créé par un parent. En créant un compte, vous acceptez sans réserve l'intégralité
 > des présentes CGU.
@@ -24,7 +24,7 @@ Définitions :
 |---|---|
 | **Application** | Service iaai safe Famille, accessible depuis le site `https://iaaisafe.com`, l'application web `https://iaaisafe.com/app` et les applications mobiles iOS et Android. Une seule application, deux modes : le mode parent et le mode enfant. |
 | **Parent** ou **Utilisateur** | Personne physique majeure, titulaire de l'autorité parentale, qui a créé un compte iaai safe Famille. |
-| **Enfant** | Mineur âgé de 10 à 16 ans sur lequel le Parent exerce l'autorité parentale et qui utilise l'Application depuis un Téléphone jumelé. L'Enfant ne dispose pas de compte. |
+| **Enfant** | Mineur âgé de 8 à 16 ans sur lequel le Parent exerce l'autorité parentale et qui utilise l'Application depuis un Téléphone jumelé. L'Enfant ne dispose pas de compte. |
 | **Compte** | Espace personnel sécurisé du Parent (« espace parent »). |
 | **Téléphone jumelé** | Appareil de l'Enfant relié au Compte par un Code de jumelage approuvé par le Parent. |
 | **Code de jumelage** | Code de 8 caractères, valable 10 minutes, permettant de relier un téléphone au Compte. |
@@ -86,14 +86,14 @@ l'Enfant, le consentement nécessaire au traitement de ses données, dans les
 conditions décrites par la Politique de confidentialité, ainsi que son
 **consentement explicite** à la détection des signaux et aux alertes (article 6.2).
 
-Le Parent crée le Compte pour tous ses Enfants. Pour un Enfant de **10 à 14 ans**,
+Le Parent crée le Compte pour tous ses Enfants. Pour un Enfant de **8 à 14 ans**,
 le consentement du Parent suffit. **À partir de 15 ans** (article 45 de la loi
 n° 78-17 du 6 janvier 1978 dite « Informatique et Libertés »), l'adolescent donne
 aussi son propre accord sur son téléphone, au moment du jumelage (article 5.1).
 
 **L'Enfant n'a pas de compte.** Il utilise l'Application uniquement depuis un
 Téléphone jumelé au Compte du Parent (article 5). L'Application est destinée aux
-enfants de 10 à 16 ans.
+enfants de 8 à 16 ans.
 
 Les personnes morales ne peuvent pas ouvrir de compte iaai safe Famille.
 
@@ -251,7 +251,7 @@ Les prix sont affichés avant toute souscription.
 Le Parent s'engage à utiliser l'Application et à veiller à ce que l'Enfant
 l'utilise :
 - conformément à sa destination (usage protégé d'une IA conversationnelle par un
-  enfant de 10 à 16 ans) ;
+  enfant de 8 à 16 ans) ;
 - dans le respect des lois et règlements en vigueur ;
 - dans le respect des droits des tiers (propriété intellectuelle, vie privée).
 

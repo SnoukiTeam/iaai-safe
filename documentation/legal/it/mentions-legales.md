@@ -73,7 +73,7 @@ personali o per esercitare i Suoi diritti ai sensi del GDPR.
 
 ## 5. Attività e settore professionale
 
-iaai safe Famille è un'applicazione che consente ai ragazzi dai **10 ai 16
+iaai safe Famille è un'applicazione che consente ai ragazzi dagli **8 ai 16
 anni** di utilizzare un'intelligenza artificiale conversazionale in un contesto
 protetto. Il genitore crea un account, collega il telefono del figlio tramite
 un codice di abbinamento che approva e imposta dal proprio spazio la durata

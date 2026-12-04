@@ -5,7 +5,7 @@
 
 > **Léase antes de utilizar.** Las presentes Condiciones Generales de Uso rigen el
 > acceso y la utilización de la aplicación iaai safe Famille, que permite a los niños
-> de 10 a 16 años utilizar una inteligencia artificial conversacional en un entorno
+> de 8 a 16 años utilizar una inteligencia artificial conversacional en un entorno
 > protegido. La cuenta la crea un progenitor. Al crear una cuenta, usted acepta sin
 > reservas la totalidad de las presentes Condiciones.
 
@@ -24,7 +24,7 @@ Definiciones:
 |---|---|
 | **Aplicación** | Servicio iaai safe Famille, accesible desde el sitio `https://iaaisafe.com`, la aplicación web `https://iaaisafe.com/app` y las aplicaciones móviles iOS y Android. Una sola aplicación, dos modos: el modo progenitor y el modo niño. |
 | **Progenitor** o **Usuario** | Persona física mayor de edad, titular de la patria potestad (responsabilidad parental), que ha creado una cuenta iaai safe Famille. |
-| **Niño** | Menor de 10 a 16 años sobre el que el Progenitor ejerce la patria potestad y que utiliza la Aplicación desde un Teléfono vinculado. El Niño no dispone de cuenta. |
+| **Niño** | Menor de 8 a 16 años sobre el que el Progenitor ejerce la patria potestad y que utiliza la Aplicación desde un Teléfono vinculado. El Niño no dispone de cuenta. |
 | **Cuenta** | Espacio personal seguro del Progenitor («espacio del progenitor»). |
 | **Teléfono vinculado** | Dispositivo del Niño conectado a la Cuenta mediante un Código de vinculación aprobado por el Progenitor. |
 | **Código de vinculación** | Código de 8 caracteres, válido durante 10 minutos, que permite vincular un teléfono a la Cuenta. |
@@ -87,7 +87,7 @@ nombre del Niño, el consentimiento necesario para el tratamiento de sus datos, 
 condiciones descritas en la Política de privacidad, así como su **consentimiento
 explícito** a la detección de señales y a las alertas (artículo 6.2).
 
-El Progenitor crea la Cuenta para todos sus Niños. Para un Niño de **10 a 14 años**,
+El Progenitor crea la Cuenta para todos sus Niños. Para un Niño de **8 a 14 años**,
 basta con el consentimiento del Progenitor. **A partir de los 15 años** (artículo 45
 de la Ley francesa n.º 78-17, de 6 de enero de 1978, denominada «Informatique et
 Libertés»), el adolescente también da su propia conformidad en su teléfono, en el
@@ -95,7 +95,7 @@ momento de la vinculación (artículo 5.1).
 
 **El Niño no tiene cuenta.** Utiliza la Aplicación únicamente desde un Teléfono
 vinculado a la Cuenta del Progenitor (artículo 5). La Aplicación está destinada a
-niños de 10 a 16 años.
+niños de 8 a 16 años.
 
 Las personas jurídicas no pueden abrir una cuenta iaai safe Famille.
 
@@ -253,7 +253,7 @@ Los precios se muestran antes de cualquier suscripción.
 
 El Progenitor se compromete a utilizar la Aplicación, y a velar por que el Niño la
 utilice:
-- conforme a su finalidad (uso protegido de una IA conversacional por un niño de 10
+- conforme a su finalidad (uso protegido de una IA conversacional por un niño de 8
   a 16 años);
 - respetando las leyes y reglamentos vigentes;
 - respetando los derechos de terceros (propiedad intelectual, vida privada).

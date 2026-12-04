@@ -5,7 +5,7 @@
 
 > **Bitte vor der Nutzung lesen.** Diese Nutzungsbedingungen regeln den Zugang zur
 > Anwendung iaai safe Famille und deren Nutzung. Die Anwendung ermöglicht Kindern
-> von 10 bis 16 Jahren, eine dialogorientierte künstliche Intelligenz in einem
+> von 8 bis 16 Jahren, eine dialogorientierte künstliche Intelligenz in einem
 > geschützten Rahmen zu nutzen. Das Konto wird von einem Elternteil eingerichtet.
 > Mit der Einrichtung eines Kontos akzeptieren Sie diese Nutzungsbedingungen
 > vollständig und vorbehaltlos.
@@ -25,7 +25,7 @@ Begriffsbestimmungen:
 |---|---|
 | **Anwendung** | Der Dienst iaai safe Famille, erreichbar über die Website `https://iaaisafe.com`, die Webanwendung `https://iaaisafe.com/app` sowie die mobilen Anwendungen für iOS und Android. Eine einzige Anwendung mit zwei Modi: Elternmodus und Kindmodus. |
 | **Elternteil** oder **Nutzer** | Volljährige natürliche Person, Inhaber der elterlichen Sorge, die ein Konto bei iaai safe Famille eingerichtet hat. |
-| **Kind** | Minderjährige Person im Alter von 10 bis 16 Jahren, für die der Elternteil die elterliche Sorge ausübt und die die Anwendung über ein Gekoppeltes Telefon nutzt. Das Kind hat kein Konto. |
+| **Kind** | Minderjährige Person im Alter von 8 bis 16 Jahren, für die der Elternteil die elterliche Sorge ausübt und die die Anwendung über ein Gekoppeltes Telefon nutzt. Das Kind hat kein Konto. |
 | **Konto** | Gesicherter persönlicher Bereich des Elternteils („Elternbereich“). |
 | **Gekoppeltes Telefon** | Gerät des Kindes, das über einen vom Elternteil bestätigten Kopplungscode mit dem Konto verbunden ist. |
 | **Kopplungscode** | Code aus 8 Zeichen, 10 Minuten gültig, mit dem ein Telefon mit dem Konto verbunden wird. |
@@ -89,7 +89,7 @@ erforderliche Einwilligung nach Maßgabe der Datenschutzerklärung sowie seine
 **ausdrückliche Einwilligung** in die Erkennung von Signalen und die Warnungen
 (Artikel 6.2).
 
-Der Elternteil erstellt das Konto für alle seine Kinder. Für ein Kind von **10 bis
+Der Elternteil erstellt das Konto für alle seine Kinder. Für ein Kind von **8 bis
 14 Jahren** genügt die Einwilligung des Elternteils. **Ab 15 Jahren** (Artikel 45
 des französischen Gesetzes Nr. 78-17 vom 6. Januar 1978, „Informatique et
 Libertés“) gibt der Jugendliche zusätzlich seine eigene Zustimmung auf seinem
@@ -97,7 +97,7 @@ Telefon, bei der Kopplung (Artikel 5.1).
 
 **Das Kind hat kein Konto.** Es nutzt die Anwendung ausschließlich über ein mit dem
 Konto des Elternteils Gekoppeltes Telefon (Artikel 5). Die Anwendung richtet sich an
-Kinder von 10 bis 16 Jahren.
+Kinder von 8 bis 16 Jahren.
 
 Juristische Personen können kein Konto bei iaai safe Famille einrichten.
 
@@ -261,7 +261,7 @@ vor jedem Abschluss angezeigt.
 Der Elternteil verpflichtet sich, die Anwendung zu nutzen und dafür zu sorgen, dass
 das Kind sie nutzt:
 - gemäß ihrem Zweck (geschützte Nutzung einer dialogorientierten KI durch ein Kind
-  von 10 bis 16 Jahren);
+  von 8 bis 16 Jahren);
 - unter Einhaltung der geltenden Gesetze und Vorschriften;
 - unter Wahrung der Rechte Dritter (geistiges Eigentum, Privatsphäre).
 

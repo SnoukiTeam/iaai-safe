@@ -73,7 +73,7 @@ om uw rechten op grond van de AVG uit te oefenen.
 
 ## 5. Activiteit en sector
 
-iaai safe Famille is een applicatie waarmee kinderen van **10 tot 16 jaar**
+iaai safe Famille is een applicatie waarmee kinderen van **8 tot 16 jaar**
 een conversationele kunstmatige intelligentie in een beschermde omgeving
 kunnen gebruiken. De ouder maakt een account aan, koppelt de telefoon van het
 kind via een koppelcode die hij of zij goedkeurt, en stelt vanuit de eigen

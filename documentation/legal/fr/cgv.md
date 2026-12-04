@@ -1,6 +1,6 @@
 # Conditions Générales de Vente — iaai safe Famille
 
-**Version :** 1.0
+**Version :** 1.2
 **En vigueur :** à la date de mise en service
 
 > Les présentes CGV régissent la vente à distance de l'abonnement iaai safe Famille et de ses options payantes,
@@ -45,7 +45,7 @@ L'application est publiée dans l'App Store d'Apple et dans Google Play sous le 
 
 ### 3.1 Description
 
-iaai safe Famille permet aux enfants de 10 à 16 ans d'utiliser une intelligence artificielle conversationnelle dans un
+iaai safe Famille permet aux enfants de 8 à 16 ans d'utiliser une intelligence artificielle conversationnelle dans un
 cadre protégé. Une seule application fonctionne en deux modes :
 - le **mode parent** : le parent crée son compte (e-mail et mot de passe, ou connexion par Google, Apple ou LinkedIn), règle
   la durée des séances et les heures calmes, et reçoit des alertes et des conseils (préconisations) ;
@@ -80,15 +80,23 @@ avec les pouvoirs publics.
 
 Chaque enfant peut envoyer **120 messages par jour** à l'assistant, tous appareils confondus (200 avec l'option « messages supplémentaires ») ; le compteur repart à zéro chaque jour. Les options ne peuvent être souscrites qu'en complément d'un abonnement de base en cours.
 
-Les tarifs exacts et à jour sont affichés avant la souscription (sur le site `https://iaaisafe.com`, dans l'espace
-parent de l'application web, ou dans la fiche d'achat de l'App Store ou de Google Play) et confirmés dans le
-récapitulatif de commande. Ils peuvent évoluer dans les conditions de l'article 9.
+Les tarifs exacts et à jour sont affichés avant la souscription, dans la carte « Abonnement » de l'espace parent de
+l'application web, puis confirmés dans le récapitulatif de la page de paiement. Ils peuvent évoluer dans les
+conditions de l'article 9.
 
 ### 4.2 Période d'essai
 
-Une période d'essai gratuite de **14 jours** est proposée à la première souscription d'une famille. Elle donne accès
-à l'abonnement de base complet. Le Client est prévenu par email avant la fin de l'essai ; sans résiliation de sa part
-avant cette date, l'abonnement mensuel payant commence à son issue. Une seule période d'essai par famille.
+Une période d'essai gratuite de **14 jours** commence à la création du compte parent. Elle donne accès à
+l'abonnement de base complet (1 parent et 1 enfant). **Aucun moyen de paiement n'est demandé pour l'essai**, et
+l'essai **ne se transforme jamais automatiquement en abonnement payant** : à son issue, l'accès de l'enfant à
+l'assistant s'arrête tant que le Client n'a pas souscrit. Le Client est prévenu par email 3 jours avant la fin de
+l'essai, puis le jour de sa fin.
+
+Le Client peut souscrire pendant l'essai : l'essai prend alors fin et la première échéance est payée le jour de la
+souscription.
+
+Une seule période d'essai est accordée par adresse email, y compris après la suppression puis la recréation d'un
+compte (voir la Politique de confidentialité).
 
 ### 4.3 Codes promo
 
@@ -98,17 +106,21 @@ Aucun code de réduction n'est proposé à ce jour.
 
 ## Article 5 — Canaux de vente : site web et applications mobiles
 
-### 5.1 Deux canaux de souscription
+### 5.1 Canaux de souscription
 
-L'abonnement de base et les options peuvent être souscrits :
-- **sur le web**, depuis l'espace parent (application web `https://iaaisafe.com/app`) : le paiement est
-  traité par Stripe (Stripe Payments Europe, Ltd., Dublin, Irlande — certifié PCI-DSS niveau 1) ;
-- **dans les applications iOS et Android**, par **achat intégré** : le paiement est alors traité par Apple (App Store)
-  ou par Google (Google Play), selon leurs propres conditions.
+L'abonnement de base et les options se souscrivent :
+- **sur le web**, depuis l'espace parent (application web `https://iaaisafe.com/app`) : le paiement est traité par
+  Stripe (Stripe Payments Europe, Ltd., Dublin, Irlande — certifié PCI-DSS niveau 1) ;
+- **dans l'application iPhone et iPad**, par **achat intégré** : le paiement est traité par Apple (App Store), selon
+  ses propres conditions, et l'article 5.2 s'applique. Dans l'application, l'abonnement de base, les places en plus
+  et les options « 200 messages par jour » sont des abonnements App Store distincts.
+
+L'application Android ne propose pas d'achat : un abonnement souscrit sur le web y est utilisable directement. Si
+l'achat intégré par Google Play y est proposé un jour, l'article 5.2 s'appliquera et le Client en sera informé.
 
 Les achats se font depuis le mode parent. Aucun achat n'est proposé depuis le mode enfant.
 
-### 5.2 Achats intégrés Apple / Google
+### 5.2 Achats intégrés Apple (et Google, s'il est proposé)
 
 Lorsque le Client souscrit par achat intégré :
 - le paiement est débité sur le compte Apple ou Google du Client, selon les moyens de paiement qui y sont enregistrés ;
@@ -142,13 +154,17 @@ contenu, la qualité ou la fourniture du service doit être adressée directemen
 
 Sur le web, le Client souscrit en :
 1. Créant son compte parent (ou en se connectant) ;
-2. Sélectionnant l'abonnement de base et, le cas échéant, une ou plusieurs options ;
-3. Renseignant ses informations de facturation ;
-4. Prenant connaissance des présentes CGV et des Conditions Générales d'Utilisation et en les acceptant ;
-5. Vérifiant le récapitulatif de commande (contenu, durée, prix TTC) et en le corrigeant si besoin ;
-6. Cliquant sur un bouton portant la mention « **Commande avec obligation de paiement** » ou une formule analogue
-   dénuée d'ambiguïté (art. L.221-14 Code de la consommation ; art. 1127-2 Code civil) ;
-7. Procédant au paiement.
+2. Choisissant, dans la carte « Abonnement » de l'espace parent, le nombre d'enfants ou de parents supplémentaires et
+   d'options « messages supplémentaires » ; le total mensuel TTC s'affiche aussitôt ;
+3. Cochant une case distincte, **non cochée par défaut**, par laquelle il accepte les présentes CGV et demande que le
+   service commence dès le paiement (article 8.4) ;
+4. Cliquant sur le bouton « **Commander avec obligation de paiement** » (art. L.221-14 Code de la consommation ;
+   art. 1127-2 Code civil) ;
+5. Sur la page de paiement sécurisée de Stripe, renseignant son adresse de facturation (nécessaire au calcul de la
+   TVA, article 9.1) et ses données de carte, vérifiant le récapitulatif de commande (contenu, durée, prix TTC, TVA) —
+   il peut revenir à l'espace parent pour le corriger — puis confirmant le paiement.
+
+L'acceptation des CGV et la demande de début immédiat du service sont conservées comme preuve, avec leur date.
 
 ### 6.2 Moyens de paiement
 
@@ -164,8 +180,9 @@ bancaire complète sur ses serveurs : seuls des identifiants techniques Stripe s
 
 Après la commande, le Client reçoit par email une confirmation reprenant les caractéristiques essentielles du
 service, le prix, la durée, les conditions de résiliation et les présentes CGV sur un support durable
-(art. L.221-13 Code de la consommation). Une facture est mise à disposition dans l'espace parent pour les paiements
-encaissés par iaai safe. Pour les achats intégrés, le reçu est émis par Apple ou Google.
+(art. L.221-13 Code de la consommation). Chaque paiement donne lieu à une facture, consultable et téléchargeable
+depuis le bouton « Gérer mon abonnement » de l'espace parent. Pour les achats intégrés, le reçu est émis par Apple ou
+Google.
 
 ---
 
@@ -173,17 +190,17 @@ encaissés par iaai safe. Pour les achats intégrés, le reçu est émis par App
 
 ### 7.1 Prise d'effet
 
-L'abonnement prend effet à la confirmation du paiement. L'accès au service est ouvert automatiquement dans les
-minutes qui suivent.
+L'abonnement prend effet à la confirmation du paiement par Stripe. L'accès au service est ouvert automatiquement
+dans les minutes qui suivent. Les échéances suivantes sont prélevées chaque mois à la même date.
 
 ### 7.2 Durée et renouvellement
 
 - **Abonnement mensuel** : durée de 1 mois, renouvelé tacitement chaque mois sauf résiliation.
 
-**Information sur la reconduction (art. L.215-1 Code de la consommation)** : pour les abonnements souscrits sur le
-web, le Client est informé par email, au plus tôt trois mois et au plus tard un mois avant la fin de la période en
-cours, de sa faculté de ne pas reconduire le contrat. Pour les achats intégrés, le renouvellement suit en outre les
-règles et notifications d'Apple ou de Google.
+**Information sur la reconduction (art. L.215-1 Code de la consommation)** : l'abonnement étant mensuel, le Client
+peut décider à tout moment de ne pas le reconduire, sans frais, depuis le bouton « Résilier » de l'espace parent ;
+la date de la prochaine échéance y est affichée en permanence. Pour les achats intégrés, le renouvellement
+suit en outre les règles et notifications d'Apple ou de Google.
 
 ---
 
@@ -197,6 +214,8 @@ rétracter, sans avoir à donner de motif et sans pénalité.
 ### 8.2 Modalités
 
 Pour un abonnement souscrit sur le web, le Client peut exercer son droit :
+- en cliquant sur le bouton « Résilier » de la carte « Abonnement » de son espace parent : pendant le délai de
+  rétractation, l'écran l'indique avant confirmation et la rétractation est enregistrée aussitôt ;
 - en envoyant le formulaire-type de rétractation (Annexe A) par email à `support@iaaisafe.com` ou par courrier à
   l'adresse du siège ;
 - ou par toute autre déclaration dénuée d'ambiguïté exprimant sa volonté de se rétracter.
@@ -207,19 +226,21 @@ Apple ou Google encaisse le paiement d'un achat intégré : le remboursement est
 
 ### 8.3 Remboursement
 
-En cas de rétractation sur un abonnement souscrit sur le web, iaai safe rembourse les sommes versées au plus tard
-**14 jours** après avoir été informé de la décision du Client (art. L.221-24 Code de la consommation), par le même
-moyen de paiement, sous réserve de l'article 8.4.
+En cas de rétractation sur un abonnement souscrit sur le web, l'abonnement est arrêté immédiatement et iaai safe
+rembourse **l'intégralité** des sommes versées pour cet abonnement (y compris les ajouts de places ou d'options
+facturés pendant le délai), au plus tard **14 jours** après avoir été informé de la décision du Client
+(art. L.221-24 Code de la consommation), par le même moyen de paiement. Lorsque la rétractation est faite par le
+bouton « Résilier », le remboursement est lancé aussitôt ; le délai de crédit sur la carte dépend de la banque.
 
 ### 8.4 Exécution avant la fin du délai (art. L.221-25 et L.221-28 1° Code de la consommation)
 
 Le Client peut demander expressément que le service commence avant la fin du délai de rétractation. Cette demande est
-recueillie lors de la souscription par une case à cocher distincte.
+recueillie lors de la souscription par une case à cocher distincte, non cochée par défaut (article 6.1), sans
+laquelle la commande ne peut pas être passée. Elle est rappelée sur la page de paiement.
 
-Dans ce cas, s'il se rétracte ensuite dans le délai de 14 jours, le Client verse un montant proportionnel au service
-fourni jusqu'à la communication de sa décision de se rétracter (art. L.221-25). Le droit de rétractation ne peut être
-exercé pour un service pleinement exécuté avant la fin du délai, lorsque le Client a donné son accord préalable exprès
-et reconnu perdre son droit de rétractation (art. L.221-28 1°).
+Dans ce cas, s'il se rétracte ensuite dans le délai de 14 jours, iaai safe **renonce** au montant proportionnel au
+service déjà fourni que la loi lui permettrait de retenir (art. L.221-25) : le remboursement reste intégral
+(article 8.3).
 
 ---
 
@@ -227,9 +248,12 @@ et reconnu perdre son droit de rétractation (art. L.221-28 1°).
 
 ### 9.1 Prix
 
-Les prix sont indiqués en euros (€), toutes taxes comprises (TTC). La TVA applicable est celle en vigueur au jour du
-paiement. Dans les applications mobiles, le prix affiché est celui fixé dans l'App Store ou Google Play pour le pays
-du compte du Client.
+Les prix sont indiqués en euros (€), toutes taxes comprises (TTC). Le prix TTC est **le même dans tous les pays de
+l'Union européenne**. La TVA comprise dans ce prix est celle du pays de l'Union européenne où réside le Client
+(règles de la vente à distance de services électroniques), au taux en vigueur au jour du paiement ; elle est
+calculée par Stripe d'après l'adresse de facturation et figure sur la facture. Pour un achat intégré, le prix est celui
+affiché par l'App Store pour le pays du compte Apple du Client, au moment de l'achat ; il peut différer légèrement du
+prix web (prix arrondis par Apple, autre devise hors zone euro).
 
 ### 9.2 Évolution des tarifs
 
@@ -243,14 +267,23 @@ prix suit en outre les règles d'Apple ou de Google, notamment quant au consente
 
 ### 10.1 Résiliation par le Client
 
-- **Abonnement souscrit sur le web** : le Client peut résilier à tout moment depuis son espace parent, par une
-  fonctionnalité de résiliation accessible directement et facilement (art. L.215-1-1 Code de la consommation). La
-  résiliation prend effet à la fin de la période en cours déjà payée, sans renouvellement.
+- **Abonnement souscrit sur le web** : le Client peut résilier à tout moment depuis son espace parent (carte
+  « Abonnement », bouton « Résilier »), par une fonctionnalité de résiliation accessible directement et facilement
+  (art. L.215-1-1 Code de la consommation). L'effet de la résiliation est affiché avant confirmation :
+  - pendant les 14 jours qui suivent la souscription : rétractation, avec arrêt immédiat et remboursement intégral
+    (article 8) ;
+  - ensuite : la résiliation prend effet à la fin du mois en cours déjà payé, sans frais, sans engagement de durée et
+    sans renouvellement ; l'accès reste ouvert jusque-là. Tant que cette date n'est pas atteinte, le Client peut
+    revenir sur sa décision (bouton « Reprendre mon abonnement »).
 - **Achat intégré** : le Client résilie depuis les réglages d'abonnement de son compte Apple ou Google. La
   résiliation prend effet à la fin de la période en cours.
 
-Une option (« enfant ou parent supplémentaire », « messages supplémentaires ») peut être résiliée seule ; la résiliation de l'abonnement de base emporte
-celle de toutes les options.
+Une option (« enfant ou parent supplémentaire », « messages supplémentaires ») peut être ajoutée ou retirée seule,
+à tout moment, depuis le bouton « Modifier les places et options » de l'espace parent. Le changement prend effet
+immédiatement : un ajout est facturé tout de suite au prorata des jours restants de la période ; un retrait donne
+lieu à un crédit au prorata, déduit des échéances suivantes. Si une place est retirée, l'option « messages
+supplémentaires » en trop est retirée aux enfants ajoutés le plus récemment. La résiliation de l'abonnement de base
+emporte celle de toutes les options.
 
 ### 10.2 Résiliation en cours de période
 
@@ -262,16 +295,21 @@ La résiliation en cours de période ne donne lieu à aucun remboursement de la 
 ### 10.3 Suppression du compte parent
 
 La suppression du compte parent peut être demandée depuis l'application ou le site web ; elle est détaillée dans la
-Politique de confidentialité. Pour un abonnement souscrit sur le web, elle emporte résiliation de l'abonnement.
+Politique de confidentialité. Pour un abonnement souscrit sur le web, la suppression du compte du dernier parent de
+la famille emporte **résiliation immédiate** de l'abonnement, sans remboursement de la période en cours (article 10.2) ;
+si la résiliation ne peut pas être enregistrée auprès de Stripe à ce moment-là, le compte n'est pas supprimé et le
+Client est invité à réessayer. Lorsqu'un autre parent reste dans la famille, l'abonnement continue. Pendant le délai
+de rétractation, le Client qui souhaite être remboursé utilise d'abord le bouton « Résilier » (article 8), puis
+supprime son compte.
 **Pour un abonnement souscrit par achat intégré, la suppression du compte ne résilie pas l'abonnement auprès d'Apple
 ou de Google** : le Client doit le résilier lui-même depuis les réglages de son compte Apple ou Google.
 
 ### 10.4 Défaut de paiement
 
-Pour un abonnement souscrit sur le web, en cas d'échec de paiement, iaai safe tente une nouvelle présentation et
-informe le Client par email. Au-delà de **15 jours** d'impayé, l'accès au service est suspendu ; au-delà de
-**30 jours**, l'abonnement est résilié de plein droit. Pour les achats intégrés, les règles d'Apple ou de Google
-s'appliquent.
+Pour un abonnement souscrit sur le web, en cas d'échec de paiement, de nouvelles tentatives de prélèvement sont
+faites et le Client est informé par email ; il peut mettre à jour sa carte depuis le bouton « Gérer mon abonnement ».
+Au-delà de **15 jours** d'impayé, l'accès de l'enfant à l'assistant est suspendu jusqu'au paiement ; au-delà de
+**30 jours** d'impayé, l'abonnement est résilié de plein droit, sans indemnité. Pour les achats intégrés, les règles d'Apple ou de Google s'appliquent.
 
 ### 10.5 Résiliation pour manquement
 
@@ -402,6 +440,8 @@ cas de divergence, la version française fait foi.
 | Version | Date | Modifications principales |
 |---------|------|---------------------------|
 | v1.0 | 02/12/2026 | Version initiale |
+| v1.1 | 04/12/2026 | Essai sans carte et sans conversion automatique, une fois par adresse (4.2) ; souscription sur le web uniquement pour l'instant (5) ; parcours de commande et case distincte (6.1, 8.4) ; factures dans l'espace parent (6.4) ; TVA du pays de résidence, prix TTC identique dans l'UE (9.1) ; rétractation par le bouton « Résilier » et remboursement intégral (8) ; résiliation sans engagement, effet en fin de mois et reprise possible, options, suppression du compte, impayés : suspension à 15 jours et résiliation à 30 jours (10) |
+| v1.2 | 04/12/2026 | Achat intégré Apple dans l'application iPhone et iPad (5.1, 5.2) ; prix de l'App Store pour ces achats (9.1) ; l'application Android ne vend pas (5.1) |
 
 ---
 

@@ -1,6 +1,6 @@
 # Condiciones Generales de Venta — iaai safe Famille
 
-**Versión:** 1.0
+**Versión:** 1.2
 **En vigor:** a partir de la fecha de puesta en servicio
 
 > Las presentes Condiciones de Venta regulan la venta a distancia de la suscripción iaai safe Famille y de sus opciones
@@ -44,7 +44,7 @@ La aplicación se publica en el App Store de Apple y en Google Play con la cuent
 
 ### 3.1 Descripción
 
-iaai safe Famille permite a los niños y adolescentes de 10 a 16 años utilizar una inteligencia artificial
+iaai safe Famille permite a los niños y adolescentes de 8 a 16 años utilizar una inteligencia artificial
 conversacional en un entorno protegido. Una única aplicación funciona en dos modos:
 - **modo padres**: el padre o la madre crea una cuenta (correo electrónico y contraseña, o inicio de sesión con Google, Apple
   o LinkedIn), configura la duración de las sesiones y las horas de calma, y recibe alertas y consejos
@@ -80,16 +80,23 @@ poderes públicos.
 
 Cada hijo puede enviar **120 mensajes al día** al asistente, sumando todos sus dispositivos (200 con la opción «mensajes adicionales»); el contador vuelve a cero cada día. Las opciones solo pueden contratarse como complemento de una suscripción básica en curso.
 
-Los precios exactos y actualizados se muestran antes de la suscripción (en el sitio web `https://iaaisafe.com`, en el
-espacio de padres de la aplicación web o en la pantalla de compra del App Store o de Google Play) y se confirman en el
-resumen del pedido. Pueden evolucionar en las condiciones del artículo 9.
+Los precios exactos y actualizados se muestran antes de la suscripción, en la tarjeta «Suscripción» del espacio de
+padres de la aplicación web, y después se confirman en el resumen de la página de pago. Pueden evolucionar en las
+condiciones del artículo 9.
 
 ### 4.2 Periodo de prueba
 
-Se ofrece un periodo de prueba gratuito de **14 días** en la primera suscripción de una familia. Da acceso a la
-suscripción básica completa. El Cliente recibe un aviso por correo electrónico antes de que finalice la prueba; si no
-cancela antes de esa fecha, la suscripción mensual de pago comienza al término de la prueba. Un solo periodo de prueba
-por familia.
+Un periodo de prueba gratuito de **14 días** comienza al crear la cuenta de padres. Da acceso a la suscripción
+básica completa (1 padre o madre y 1 hijo). **No se pide ningún medio de pago para la prueba**, y la prueba **nunca se
+convierte automáticamente en una suscripción de pago**: al terminar, el acceso del hijo al asistente se detiene
+mientras el Cliente no se haya suscrito. El Cliente recibe un aviso por correo electrónico 3 días antes del final de
+la prueba y, después, el día en que termina.
+
+El Cliente puede suscribirse durante la prueba: en ese caso la prueba termina y el primer pago se realiza el día de la
+suscripción.
+
+Se concede un solo periodo de prueba por dirección de correo electrónico, también después de suprimir y volver a crear
+una cuenta (véase la Política de Privacidad).
 
 ### 4.3 Códigos promocionales
 
@@ -99,17 +106,22 @@ Por el momento no se ofrece ningún código de descuento.
 
 ## Artículo 5 — Canales de venta: sitio web y aplicaciones móviles
 
-### 5.1 Dos canales de suscripción
+### 5.1 Canales de suscripción
 
-La suscripción básica y las opciones pueden contratarse:
-- **en la web**, desde el espacio de padres (aplicación web `https://iaaisafe.com/app`): el pago lo
-  procesa Stripe (Stripe Payments Europe, Ltd., Dublín, Irlanda — certificado PCI-DSS de nivel 1);
-- **en las aplicaciones iOS y Android**, mediante **compra integrada**: el pago lo procesa entonces Apple (App Store)
-  o Google (Google Play), según sus propias condiciones.
+La suscripción básica y las opciones se contratan:
+- **en la web**, desde el espacio de padres (aplicación web `https://iaaisafe.com/app`): el pago lo procesa Stripe
+  (Stripe Payments Europe, Ltd., Dublín, Irlanda — certificado PCI-DSS de nivel 1);
+- **en la aplicación para iPhone y iPad**, mediante **compra integrada**: el pago lo procesa Apple (App Store), según
+  sus propias condiciones, y se aplica el artículo 5.2. En la aplicación, la suscripción básica, las plazas
+  adicionales y las opciones «200 mensajes al día» son suscripciones distintas del App Store.
+
+La aplicación Android no ofrece compras: una suscripción contratada en la web puede utilizarse en ella directamente.
+Si algún día se ofrece en ella la compra integrada a través de Google Play, se aplicará el artículo 5.2 y se informará
+de ello al Cliente.
 
 Las compras se realizan desde el modo padres. No se ofrece ninguna compra desde el modo niño.
 
-### 5.2 Compras integradas de Apple / Google
+### 5.2 Compras integradas de Apple (y de Google, si se ofrece)
 
 Cuando el Cliente contrata mediante compra integrada:
 - el pago se carga en la cuenta de Apple o Google del Cliente, con los medios de pago registrados en ella;
@@ -142,13 +154,17 @@ la prestación del servicio debe dirigirse directamente a Snouki.fr SAS (`suppor
 
 En la web, el Cliente contrata:
 1. Creando su cuenta de padres (o iniciando sesión);
-2. Seleccionando la suscripción básica y, en su caso, una o varias opciones;
-3. Introduciendo sus datos de facturación;
-4. Leyendo y aceptando las presentes CGV y las Condiciones Generales de Uso;
-5. Comprobando el resumen del pedido (contenido, duración, precio IVA incluido) y corrigiéndolo si es necesario;
-6. Haciendo clic en un botón con la mención «**Pedido con obligación de pago**» u otra fórmula análoga e inequívoca
-   (art. L.221-14 del Código de Consumo francés; art. 1127-2 del Código Civil francés);
-7. Realizando el pago.
+2. Eligiendo, en la tarjeta «Suscripción» del espacio de padres, el número de hijos o de padres adicionales y de
+   opciones «mensajes adicionales»; el total mensual IVA incluido se muestra al instante;
+3. Marcando una casilla independiente, **no marcada por defecto**, con la que acepta las presentes CGV y solicita que
+   el servicio comience desde el pago (artículo 8.4);
+4. Haciendo clic en el botón «**Pedido con obligación de pago**» (art. L.221-14 del Código de Consumo francés;
+   art. 1127-2 del Código Civil francés);
+5. En la página de pago segura de Stripe, introduciendo su dirección de facturación (necesaria para calcular el IVA,
+   artículo 9.1) y los datos de su tarjeta, comprobando el resumen del pedido (contenido, duración, precio IVA
+   incluido, IVA) —puede volver al espacio de padres para corregirlo— y confirmando el pago.
+
+La aceptación de las CGV y la solicitud de inicio inmediato del servicio se conservan como prueba, con su fecha.
 
 ### 6.2 Medios de pago
 
@@ -164,8 +180,9 @@ completo en sus servidores: solo se conservan identificadores técnicos de Strip
 
 Tras el pedido, el Cliente recibe por correo electrónico una confirmación que recoge las características esenciales
 del servicio, el precio, la duración, las condiciones de cancelación y las presentes CGV en un soporte duradero
-(art. L.221-13 del Código de Consumo francés). Se pone a disposición una factura en el espacio de padres para los
-pagos cobrados por iaai safe. En las compras integradas, el recibo lo emite Apple o Google.
+(art. L.221-13 del Código de Consumo francés). Cada pago da lugar a una factura, que puede consultarse y descargarse
+desde el botón «Gestionar mi suscripción (tarjeta, facturas)» del espacio de padres. En las compras integradas, el recibo lo
+emite Apple o Google.
 
 ---
 
@@ -173,17 +190,17 @@ pagos cobrados por iaai safe. En las compras integradas, el recibo lo emite Appl
 
 ### 7.1 Inicio
 
-La suscripción comienza con la confirmación del pago. El acceso al servicio se abre automáticamente en los minutos
-siguientes.
+La suscripción comienza con la confirmación del pago por Stripe. El acceso al servicio se abre automáticamente en los
+minutos siguientes. Los pagos siguientes se cobran cada mes en la misma fecha.
 
 ### 7.2 Duración y renovación
 
 - **Suscripción mensual**: duración de 1 mes, renovada tácitamente cada mes salvo cancelación.
 
-**Información sobre la renovación (art. L.215-1 del Código de Consumo francés)**: para las suscripciones contratadas
-en la web, se informa al Cliente por correo electrónico, como pronto tres meses y como tarde un mes antes del final
-del periodo en curso, de su facultad de no renovar el contrato. En las compras integradas, la renovación sigue además
-las reglas y notificaciones de Apple o Google.
+**Información sobre la renovación (art. L.215-1 del Código de Consumo francés)**: como la suscripción es mensual, el
+Cliente puede decidir en cualquier momento no renovarla, sin coste, desde el botón «Cancelar la suscripción» del
+espacio de padres; la fecha del próximo pago se muestra allí en todo momento. En las compras integradas, la
+renovación sigue además las reglas y notificaciones de Apple o Google.
 
 ---
 
@@ -197,6 +214,8 @@ desistir, sin necesidad de indicar el motivo y sin penalización.
 ### 8.2 Modalidades
 
 Para una suscripción contratada en la web, el Cliente puede ejercer su derecho:
+- haciendo clic en el botón «Cancelar la suscripción» de la tarjeta «Suscripción» de su espacio de padres: durante el
+  plazo de desistimiento, la pantalla lo indica antes de la confirmación y el desistimiento se registra de inmediato;
 - enviando el formulario de desistimiento (Anexo A) por correo electrónico a `support@iaaisafe.com` o por correo
   postal al domicilio social;
 - o mediante cualquier otra declaración inequívoca en la que manifieste su decisión de desistir.
@@ -206,19 +225,21 @@ también puede informar a iaai safe de su desistimiento en `support@iaaisafe.com
 
 ### 8.3 Reembolso
 
-En caso de desistimiento de una suscripción contratada en la web, iaai safe reembolsa las cantidades abonadas a más
-tardar **14 días** después de haber sido informado de la decisión del Cliente (art. L.221-24 del Código de Consumo
-francés), por el mismo medio de pago, sin perjuicio del artículo 8.4.
+En caso de desistimiento de una suscripción contratada en la web, la suscripción se detiene de inmediato e iaai safe
+reembolsa **la totalidad** de las cantidades abonadas por esa suscripción (incluidas las plazas u opciones añadidas
+facturadas durante el plazo), a más tardar **14 días** después de haber sido informado de la decisión del Cliente
+(art. L.221-24 del Código de Consumo francés), por el mismo medio de pago. Cuando el desistimiento se realiza con el
+botón «Cancelar la suscripción», el reembolso se inicia de inmediato; el plazo de abono en la tarjeta depende del banco.
 
 ### 8.4 Ejecución antes del final del plazo (arts. L.221-25 y L.221-28 1° del Código de Consumo francés)
 
 El Cliente puede solicitar expresamente que el servicio comience antes de que finalice el plazo de desistimiento.
-Esta solicitud se recoge en el momento de la suscripción mediante una casilla independiente.
+Esta solicitud se recoge en el momento de la suscripción mediante una casilla independiente, no marcada por defecto
+(artículo 6.1), sin la cual no se puede realizar el pedido. Se recuerda en la página de pago.
 
-En ese caso, si el Cliente desiste después dentro del plazo de 14 días, abona un importe proporcional al servicio
-prestado hasta la comunicación de su decisión de desistir (art. L.221-25). El derecho de desistimiento no puede
-ejercerse respecto de un servicio plenamente ejecutado antes del final del plazo, cuando el Cliente haya dado su
-consentimiento previo expreso y reconocido la pérdida de su derecho de desistimiento (art. L.221-28 1°).
+En ese caso, si el Cliente desiste después dentro del plazo de 14 días, iaai safe **renuncia** al importe
+proporcional al servicio ya prestado que la ley le permitiría retener (art. L.221-25): el reembolso sigue siendo
+íntegro (artículo 8.3).
 
 ---
 
@@ -226,9 +247,12 @@ consentimiento previo expreso y reconocido la pérdida de su derecho de desistim
 
 ### 9.1 Precios
 
-Los precios se indican en euros (€), con todos los impuestos incluidos (IVA incluido). El IVA aplicable es el vigente
-el día del pago. En las aplicaciones móviles, el precio mostrado es el fijado en el App Store o en Google Play para el
-país de la cuenta del Cliente.
+Los precios se indican en euros (€), con todos los impuestos incluidos (IVA incluido). El precio IVA incluido es **el
+mismo en todos los países de la Unión Europea**. El IVA incluido en ese precio es el del país de la Unión Europea en
+el que reside el Cliente (normas de la venta a distancia de servicios electrónicos), al tipo vigente el día del pago;
+lo calcula Stripe a partir de la dirección de facturación y figura en la factura. En una compra integrada, el precio
+es el que muestra el App Store para el país de la cuenta de Apple del Cliente en el momento de la compra; puede
+diferir ligeramente del precio en la web (precios redondeados por Apple, otra moneda fuera de la zona del euro).
 
 ### 9.2 Evolución de las tarifas
 
@@ -243,14 +267,24 @@ consentimiento del Cliente.
 
 ### 10.1 Cancelación por el Cliente
 
-- **Suscripción contratada en la web**: el Cliente puede cancelar en cualquier momento desde su espacio de padres,
-  mediante una función de cancelación accesible de forma directa y sencilla (art. L.215-1-1 del Código de Consumo
-  francés). La cancelación surte efecto al final del periodo en curso ya pagado, sin renovación.
+- **Suscripción contratada en la web**: el Cliente puede cancelar en cualquier momento desde su espacio de padres
+  (tarjeta «Suscripción», botón «Cancelar la suscripción»), mediante una función de cancelación accesible de forma
+  directa y sencilla (art. L.215-1-1 del Código de Consumo francés). El efecto de la cancelación se muestra antes de la
+  confirmación:
+  - durante los 14 días siguientes a la suscripción: desistimiento, con detención inmediata y reembolso íntegro
+    (artículo 8);
+  - después: la cancelación surte efecto al final del mes en curso ya pagado, sin coste, sin permanencia y sin
+    renovación; el acceso sigue abierto hasta entonces. Mientras no se alcance esa fecha, el Cliente puede volver
+    sobre su decisión (botón «Reanudar mi suscripción»).
 - **Compra integrada**: el Cliente cancela desde los ajustes de suscripción de su cuenta de Apple o Google. La
   cancelación surte efecto al final del periodo en curso.
 
-Una opción («hijo o padre/madre adicional», «mensajes adicionales») puede cancelarse por separado; la cancelación
-de la suscripción básica conlleva la de todas las opciones.
+Una opción («hijo o padre/madre adicional», «mensajes adicionales») puede añadirse o retirarse por separado, en
+cualquier momento, desde el botón «Cambiar plazas y opciones» del espacio de padres. El cambio surte efecto de
+inmediato: un añadido se factura en el acto, en proporción a los días que quedan del periodo; una retirada da lugar a
+un crédito proporcional, que se descuenta de los pagos siguientes. Si se retira una plaza, la opción «mensajes
+adicionales» sobrante se retira a los hijos añadidos más recientemente. La cancelación de la suscripción básica
+conlleva la de todas las opciones.
 
 ### 10.2 Cancelación durante un periodo
 
@@ -262,15 +296,21 @@ La cancelación durante un periodo no da lugar a ningún reembolso del periodo r
 ### 10.3 Supresión de la cuenta de padres
 
 La supresión de la cuenta de padres puede solicitarse desde la aplicación o el sitio web; se detalla en la Política
-de Privacidad. Para una suscripción contratada en la web, conlleva la cancelación de la suscripción. **Para una
+de Privacidad. Para una suscripción contratada en la web, la supresión de la cuenta del último padre o madre de la
+familia conlleva la **cancelación inmediata** de la suscripción, sin reembolso del periodo en curso (artículo 10.2); si
+la cancelación no puede registrarse en Stripe en ese momento, la cuenta no se suprime y se invita al Cliente a
+intentarlo de nuevo. Si otro padre o madre sigue en la familia, la suscripción continúa. Durante el plazo de
+desistimiento, el Cliente que desee ser reembolsado utiliza primero el botón «Cancelar la suscripción» (artículo 8) y
+después suprime su cuenta. **Para una
 suscripción contratada mediante compra integrada, la supresión de la cuenta no cancela la suscripción ante Apple o
 Google**: el Cliente debe cancelarla él mismo desde los ajustes de su cuenta de Apple o Google.
 
 ### 10.4 Impago
 
-Para una suscripción contratada en la web, si un pago falla, iaai safe vuelve a intentarlo e informa al Cliente por
-correo electrónico. Transcurridos **15 días** de impago, se suspende el acceso al servicio; transcurridos **30 días**,
-la suscripción se resuelve de pleno derecho. En las compras integradas se aplican las reglas de Apple o Google.
+Para una suscripción contratada en la web, si un pago falla, se realizan nuevos intentos de cobro y se informa al
+Cliente por correo electrónico; puede actualizar su tarjeta desde el botón «Gestionar mi suscripción (tarjeta, facturas)».
+Transcurridos **15 días** de impago, se suspende el acceso del hijo al asistente hasta que se realice el pago;
+transcurridos **30 días** de impago, la suscripción se resuelve de pleno derecho, sin indemnización. En las compras integradas se aplican las reglas de Apple o Google.
 
 ### 10.5 Resolución por incumplimiento
 
@@ -402,6 +442,8 @@ de discrepancia, prevalece la versión francesa.
 | Versión | Fecha | Cambios principales |
 |---------|-------|---------------------|
 | v1.0 | 02/12/2026 | Versión inicial |
+| v1.1 | 04/12/2026 | Prueba sin tarjeta y sin conversión automática, una vez por dirección (4.2); suscripción solo en la web por ahora (5); proceso de pedido y casilla independiente (6.1, 8.4); facturas en el espacio de padres (6.4); IVA del país de residencia, precio IVA incluido idéntico en la UE (9.1); desistimiento con el botón «Cancelar la suscripción» y reembolso íntegro (8); cancelación sin permanencia, efecto a final de mes y posibilidad de reanudar, opciones, supresión de la cuenta, impagos: suspensión a los 15 días y resolución a los 30 días (10) |
+| v1.2 | 04/12/2026 | Compra integrada de Apple en la aplicación para iPhone y iPad (5.1, 5.2); precio del App Store para estas compras (9.1); la aplicación Android no vende (5.1) |
 
 ---
 

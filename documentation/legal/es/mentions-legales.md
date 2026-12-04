@@ -73,7 +73,7 @@ datos personales o para ejercer sus derechos conforme al RGPD.
 
 ## 5. Actividad y sector profesional
 
-iaai safe Famille es una aplicación que permite a los niños de **10 a 16 años**
+iaai safe Famille es una aplicación que permite a los niños de **8 a 16 años**
 utilizar una inteligencia artificial conversacional en un entorno protegido.
 El padre o la madre crea una cuenta, vincula el teléfono del niño mediante un
 código de emparejamiento que aprueba y fija desde su espacio la duración de las

@@ -73,7 +73,7 @@ personnelles ou pour exercer vos droits RGPD.
 
 ## 5. Activité et secteur professionnel
 
-iaai safe Famille est une application permettant aux enfants de **10 à 16 ans**
+iaai safe Famille est une application permettant aux enfants de **8 à 16 ans**
 d'utiliser une intelligence artificielle conversationnelle dans un cadre
 protégé. Le parent crée un compte, relie le téléphone de l'enfant par un code de
 jumelage qu'il approuve et règle depuis son espace la durée des séances et les

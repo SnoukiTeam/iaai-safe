@@ -1,6 +1,6 @@
 # Condizioni Generali di Vendita — iaai safe Famille
 
-**Versione:** 1.0
+**Versione:** 1.2
 **In vigore:** dalla data di messa in servizio
 
 > Le presenti Condizioni di Vendita disciplinano la vendita a distanza dell'abbonamento iaai safe Famille e delle sue
@@ -44,7 +44,7 @@ L'applicazione è pubblicata sull'App Store di Apple e su Google Play con l'acco
 
 ### 3.1 Descrizione
 
-iaai safe Famille consente ai ragazzi dai 10 ai 16 anni di utilizzare un'intelligenza artificiale conversazionale in
+iaai safe Famille consente ai ragazzi dagli 8 ai 16 anni di utilizzare un'intelligenza artificiale conversazionale in
 un ambiente protetto. Un'unica applicazione funziona in due modalità:
 - **modalità genitore**: il genitore crea un account (e-mail e password, oppure accesso con Google, Apple o LinkedIn), imposta
   la durata delle sessioni e le ore di quiete e riceve avvisi e consigli (raccomandazioni);
@@ -79,16 +79,23 @@ autorità pubbliche.
 
 Ogni figlio può inviare **120 messaggi al giorno** all'assistente, sommando tutti i suoi dispositivi (200 con l'opzione «messaggi aggiuntivi»); il contatore riparte da zero ogni giorno. Le opzioni possono essere sottoscritte solo in aggiunta a un abbonamento base in corso.
 
-I prezzi esatti e aggiornati sono indicati prima della sottoscrizione (sul sito `https://iaaisafe.com`, nell'area
-genitore dell'applicazione web oppure nella schermata di acquisto dell'App Store o di Google Play) e confermati nel
-riepilogo dell'ordine. Possono variare alle condizioni dell'articolo 9.
+I prezzi esatti e aggiornati sono indicati prima della sottoscrizione, nella scheda «Abbonamento» dell'area genitore
+dell'applicazione web, e poi confermati nel riepilogo della pagina di pagamento. Possono variare alle condizioni
+dell'articolo 9.
 
 ### 4.2 Periodo di prova
 
-Alla prima sottoscrizione di una famiglia è offerto un periodo di prova gratuito di **14 giorni**. Dà accesso
-all'abbonamento base completo. Il Cliente viene avvisato via e-mail prima della fine della prova; in assenza di disdetta
-da parte sua prima di tale data, l'abbonamento mensile a pagamento inizia alla scadenza della prova. Un solo periodo di
-prova per famiglia.
+Un periodo di prova gratuito di **14 giorni** inizia con la creazione dell'account genitore. Dà accesso
+all'abbonamento base completo (1 genitore e 1 figlio). **Per la prova non è richiesto alcun mezzo di pagamento** e la
+prova **non si trasforma mai automaticamente in un abbonamento a pagamento**: alla sua scadenza, l'accesso del figlio
+all'assistente si interrompe finché il Cliente non ha sottoscritto. Il Cliente viene avvisato via e-mail 3 giorni prima
+della fine della prova, e poi il giorno in cui termina.
+
+Il Cliente può sottoscrivere durante la prova: in tal caso la prova termina e la prima rata è pagata il giorno della
+sottoscrizione.
+
+È concesso un solo periodo di prova per indirizzo e-mail, anche dopo la cancellazione e la nuova creazione di un account
+(si veda l'Informativa sulla privacy).
 
 ### 4.3 Codici promozionali
 
@@ -98,17 +105,22 @@ Al momento non è offerto alcun codice sconto.
 
 ## Articolo 5 — Canali di vendita: sito web e applicazioni mobili
 
-### 5.1 Due canali di sottoscrizione
+### 5.1 Canali di sottoscrizione
 
-L'abbonamento base e le opzioni possono essere sottoscritti:
-- **sul web**, dall'area genitore (applicazione web `https://iaaisafe.com/app`): il pagamento è gestito
-  da Stripe (Stripe Payments Europe, Ltd., Dublino, Irlanda — certificato PCI-DSS livello 1);
-- **nelle applicazioni iOS e Android**, tramite **acquisto in-app**: il pagamento è in tal caso gestito da Apple (App
-  Store) o da Google (Google Play), secondo le loro condizioni.
+L'abbonamento base e le opzioni si sottoscrivono:
+- **sul web**, dall'area genitore (applicazione web `https://iaaisafe.com/app`): il pagamento è gestito da Stripe
+  (Stripe Payments Europe, Ltd., Dublino, Irlanda — certificato PCI-DSS livello 1);
+- **nell'applicazione per iPhone e iPad**, tramite **acquisto in-app**: il pagamento è gestito da Apple (App Store),
+  secondo le sue condizioni, e si applica l'articolo 5.2. Nell'applicazione, l'abbonamento base, i posti aggiuntivi e
+  le opzioni «200 messaggi al giorno» sono abbonamenti App Store distinti.
+
+L'applicazione Android non offre acquisti: un abbonamento sottoscritto sul web vi è utilizzabile direttamente. Se un
+giorno vi sarà offerto l'acquisto in-app tramite Google Play, si applicherà l'articolo 5.2 e il Cliente ne sarà
+informato.
 
 Gli acquisti si effettuano dalla modalità genitore. Nessun acquisto è proposto dalla modalità bambino.
 
-### 5.2 Acquisti in-app Apple / Google
+### 5.2 Acquisti in-app Apple (e Google, se offerto)
 
 Quando il Cliente sottoscrive tramite acquisto in-app:
 - il pagamento è addebitato sull'account Apple o Google del Cliente, con i mezzi di pagamento ivi registrati;
@@ -141,13 +153,17 @@ alla fornitura del servizio deve essere indirizzato direttamente a Snouki.fr SAS
 
 Sul web, il Cliente sottoscrive:
 1. Creando il proprio account genitore (o accedendo);
-2. Selezionando l'abbonamento base e, se del caso, una o più opzioni;
-3. Inserendo i dati di fatturazione;
-4. Prendendo visione delle presenti CGV e delle Condizioni Generali di Utilizzo e accettandole;
-5. Verificando il riepilogo dell'ordine (contenuto, durata, prezzo IVA inclusa) e correggendolo se necessario;
-6. Cliccando su un pulsante recante la dicitura «**Ordine con obbligo di pagamento**» o una formula analoga e non
-   ambigua (art. L.221-14 del Codice del consumo francese; art. 1127-2 del Codice civile francese);
-7. Effettuando il pagamento.
+2. Scegliendo, nella scheda «Abbonamento» dell'area genitore, il numero di figli o genitori aggiuntivi e di opzioni
+   «messaggi aggiuntivi»; il totale mensile IVA inclusa viene mostrato subito;
+3. Spuntando un'apposita casella separata, **non spuntata per impostazione predefinita**, con cui accetta le presenti
+   CGV e chiede che il servizio inizi dal pagamento (articolo 8.4);
+4. Cliccando sul pulsante «**Ordine con obbligo di pagamento**» (art. L.221-14 del Codice del consumo francese;
+   art. 1127-2 del Codice civile francese);
+5. Sulla pagina di pagamento sicura di Stripe, inserendo il proprio indirizzo di fatturazione (necessario per il calcolo
+   dell'IVA, articolo 9.1) e i dati della carta, verificando il riepilogo dell'ordine (contenuto, durata, prezzo IVA
+   inclusa, IVA) — può tornare all'area genitore per correggerlo — e poi confermando il pagamento.
+
+L'accettazione delle CGV e la richiesta di inizio immediato del servizio sono conservate come prova, con la loro data.
 
 ### 6.2 Mezzi di pagamento
 
@@ -163,8 +179,8 @@ alcun dato bancario completo: sono conservati solo identificativi tecnici di Str
 
 Dopo l'ordine, il Cliente riceve via e-mail una conferma che riporta le caratteristiche essenziali del servizio, il
 prezzo, la durata, le condizioni di disdetta e le presenti CGV su un supporto durevole (art. L.221-13 del Codice del
-consumo francese). Per i pagamenti incassati da iaai safe è messa a disposizione una fattura nell'area genitore. Per
-gli acquisti in-app, la ricevuta è emessa da Apple o Google.
+consumo francese). Ogni pagamento dà luogo a una fattura, consultabile e scaricabile dal pulsante
+«Gestire il mio abbonamento (carta, fatture)» dell'area genitore. Per gli acquisti in-app, la ricevuta è emessa da Apple o Google.
 
 ---
 
@@ -172,17 +188,17 @@ gli acquisti in-app, la ricevuta è emessa da Apple o Google.
 
 ### 7.1 Decorrenza
 
-L'abbonamento decorre dalla conferma del pagamento. L'accesso al servizio viene attivato automaticamente nei minuti
-successivi.
+L'abbonamento decorre dalla conferma del pagamento da parte di Stripe. L'accesso al servizio viene attivato
+automaticamente nei minuti successivi. Le rate successive sono addebitate ogni mese alla stessa data.
 
 ### 7.2 Durata e rinnovo
 
 - **Abbonamento mensile**: durata di 1 mese, rinnovato tacitamente ogni mese salvo disdetta.
 
-**Informazione sul rinnovo (art. L.215-1 del Codice del consumo francese)**: per gli abbonamenti sottoscritti sul web,
-il Cliente è informato via e-mail, non prima di tre mesi e non oltre un mese prima della fine del periodo in corso,
-della facoltà di non rinnovare il contratto. Per gli acquisti in-app, il rinnovo segue inoltre le regole e le notifiche
-di Apple o Google.
+**Informazione sul rinnovo (art. L.215-1 del Codice del consumo francese)**: poiché l'abbonamento è mensile, il
+Cliente può decidere in qualsiasi momento di non rinnovarlo, senza costi, dal pulsante
+«Disdire» dell'area genitore; la data della prossima rata vi è sempre indicata. Per gli
+acquisti in-app, il rinnovo segue inoltre le regole e le notifiche di Apple o Google.
 
 ---
 
@@ -196,6 +212,8 @@ recedere, senza dover fornire alcuna motivazione e senza penali.
 ### 8.2 Modalità
 
 Per un abbonamento sottoscritto sul web, il Cliente può esercitare il proprio diritto:
+- cliccando sul pulsante «Disdire» della scheda «Abbonamento» della propria area genitore: durante il termine di
+  recesso, la schermata lo indica prima della conferma e il recesso è registrato immediatamente;
 - inviando il modulo di recesso tipo (Allegato A) via e-mail a `support@iaaisafe.com` o per posta all'indirizzo della
   sede legale;
 - oppure mediante qualsiasi altra dichiarazione esplicita della sua decisione di recedere.
@@ -205,19 +223,23 @@ inoltre informare iaai safe del proprio recesso all'indirizzo `support@iaaisafe.
 
 ### 8.3 Rimborso
 
-In caso di recesso da un abbonamento sottoscritto sul web, iaai safe rimborsa le somme versate entro **14 giorni** dal
-momento in cui è stata informata della decisione del Cliente (art. L.221-24 del Codice del consumo francese),
-utilizzando lo stesso mezzo di pagamento, fatto salvo l'articolo 8.4.
+In caso di recesso da un abbonamento sottoscritto sul web, l'abbonamento è interrotto immediatamente e iaai safe
+rimborsa **l'integralità** delle somme versate per tale abbonamento (comprese le aggiunte di posti o di opzioni
+fatturate durante il termine), entro **14 giorni** dal momento in cui è stata informata della decisione del Cliente
+(art. L.221-24 del Codice del consumo francese), utilizzando lo stesso mezzo di pagamento. Quando il recesso è
+effettuato tramite il pulsante «Disdire», il rimborso è avviato immediatamente; il tempo di accredito sulla carta
+dipende dalla banca.
 
 ### 8.4 Esecuzione prima della scadenza del termine (artt. L.221-25 e L.221-28 1° del Codice del consumo francese)
 
 Il Cliente può chiedere espressamente che il servizio inizi prima della scadenza del termine di recesso. Tale
-richiesta è raccolta al momento della sottoscrizione mediante un'apposita casella separata.
+richiesta è raccolta al momento della sottoscrizione mediante un'apposita casella separata, non spuntata per
+impostazione predefinita (articolo 6.1), senza la quale l'ordine non può essere effettuato. È ricordata sulla pagina di
+pagamento.
 
-In tal caso, se il Cliente recede successivamente entro il termine di 14 giorni, versa un importo proporzionale al
-servizio fornito fino alla comunicazione della sua decisione di recedere (art. L.221-25). Il diritto di recesso non può
-essere esercitato per un servizio interamente eseguito prima della scadenza del termine, qualora il Cliente abbia
-dato il proprio previo consenso espresso e riconosciuto di perdere il diritto di recesso (art. L.221-28 1°).
+In tal caso, se il Cliente recede successivamente entro il termine di 14 giorni, iaai safe **rinuncia** all'importo
+proporzionale al servizio già fornito che la legge le consentirebbe di trattenere (art. L.221-25): il rimborso resta
+integrale (articolo 8.3).
 
 ---
 
@@ -225,9 +247,12 @@ dato il proprio previo consenso espresso e riconosciuto di perdere il diritto di
 
 ### 9.1 Prezzi
 
-I prezzi sono indicati in euro (€), comprensivi di tutte le imposte (IVA inclusa). L'IVA applicabile è quella in
-vigore il giorno del pagamento. Nelle applicazioni mobili, il prezzo indicato è quello fissato nell'App Store o su
-Google Play per il Paese dell'account del Cliente.
+I prezzi sono indicati in euro (€), comprensivi di tutte le imposte (IVA inclusa). Il prezzo IVA inclusa è **lo stesso
+in tutti i Paesi dell'Unione europea**. L'IVA compresa in tale prezzo è quella del Paese dell'Unione europea in cui
+risiede il Cliente (norme sulla vendita a distanza di servizi elettronici), all'aliquota in vigore il giorno del
+pagamento; è calcolata da Stripe in base all'indirizzo di fatturazione e figura sulla fattura. Per un acquisto in-app,
+il prezzo è quello indicato dall'App Store per il Paese dell'account Apple del Cliente al momento dell'acquisto; può
+differire leggermente dal prezzo sul web (prezzi arrotondati da Apple, altra valuta fuori dall'area dell'euro).
 
 ### 9.2 Variazioni tariffarie
 
@@ -243,13 +268,21 @@ Cliente.
 ### 10.1 Disdetta da parte del Cliente
 
 - **Abbonamento sottoscritto sul web**: il Cliente può dare disdetta in qualsiasi momento dalla propria area
-  genitore, tramite una funzione di disdetta accessibile in modo diretto e agevole (art. L.215-1-1 del Codice del
-  consumo francese). La disdetta ha effetto alla fine del periodo in corso già pagato, senza rinnovo.
+  genitore (scheda «Abbonamento», pulsante «Disdire»), tramite una funzione di disdetta accessibile in modo diretto e
+  agevole (art. L.215-1-1 del Codice del consumo francese). L'effetto della disdetta è indicato prima della conferma:
+  - nei 14 giorni successivi alla sottoscrizione: recesso, con interruzione immediata e rimborso integrale
+    (articolo 8);
+  - in seguito: la disdetta ha effetto alla fine del mese in corso già pagato, senza costi, senza vincolo di durata e
+    senza rinnovo; fino ad allora l'accesso resta attivo. Finché tale data non è raggiunta, il Cliente può tornare
+    sulla propria decisione (pulsante «Riprendere il mio abbonamento»).
 - **Acquisto in-app**: il Cliente dà disdetta dalle impostazioni degli abbonamenti del proprio account Apple o Google.
   La disdetta ha effetto alla fine del periodo in corso.
 
-Un'opzione («figlio o genitore aggiuntivo», «messaggi aggiuntivi») può essere disdetta separatamente; la disdetta
-dell'abbonamento base comporta quella di tutte le opzioni.
+Un'opzione («figlio o genitore aggiuntivo», «messaggi aggiuntivi») può essere aggiunta o rimossa separatamente, in
+qualsiasi momento, dal pulsante «Modificare posti e opzioni» dell'area genitore. La modifica ha effetto immediato:
+un'aggiunta è fatturata subito in proporzione ai giorni restanti del periodo; una rimozione dà luogo a un credito
+proporzionale, detratto dalle rate successive. Se viene rimosso un posto, l'opzione «messaggi aggiuntivi» in eccesso è
+tolta ai figli aggiunti più di recente. La disdetta dell'abbonamento base comporta quella di tutte le opzioni.
 
 ### 10.2 Disdetta nel corso di un periodo
 
@@ -261,16 +294,22 @@ La disdetta nel corso di un periodo non dà luogo ad alcun rimborso del periodo 
 ### 10.3 Cancellazione dell'account genitore
 
 La cancellazione dell'account genitore può essere richiesta dall'applicazione o dal sito web; è descritta
-nell'Informativa sulla privacy. Per un abbonamento sottoscritto sul web, essa comporta la disdetta dell'abbonamento.
+nell'Informativa sulla privacy. Per un abbonamento sottoscritto sul web, la cancellazione dell'account dell'ultimo
+genitore della famiglia comporta la **disdetta immediata** dell'abbonamento, senza rimborso del periodo in corso
+(articolo 10.2); se in quel momento la disdetta non può essere registrata presso Stripe, l'account non viene cancellato
+e il Cliente è invitato a riprovare. Quando nella famiglia resta un altro genitore, l'abbonamento prosegue. Durante il
+termine di recesso, il Cliente che desidera essere rimborsato utilizza prima il pulsante «Disdire» (articolo 8), poi
+cancella il proprio account.
 **Per un abbonamento sottoscritto tramite acquisto in-app, la cancellazione dell'account non disdice l'abbonamento
 presso Apple o Google**: il Cliente deve disdirlo personalmente dalle impostazioni del proprio account Apple o Google.
 
 ### 10.4 Mancato pagamento
 
-Per un abbonamento sottoscritto sul web, in caso di pagamento non riuscito, iaai safe effettua un nuovo tentativo e ne
-informa il Cliente via e-mail. Trascorsi **15 giorni** di mancato pagamento, l'accesso al servizio è sospeso;
-trascorsi **30 giorni**, l'abbonamento è risolto di diritto. Per gli acquisti in-app si applicano le regole di Apple o
-Google.
+Per un abbonamento sottoscritto sul web, in caso di pagamento non riuscito, vengono effettuati nuovi tentativi di
+addebito e il Cliente ne è informato via e-mail; può aggiornare la propria carta dal pulsante
+«Gestire il mio abbonamento (carta, fatture)». Trascorsi **15 giorni** di mancato pagamento, l'accesso del figlio
+all'assistente è sospeso fino al pagamento; trascorsi **30 giorni** di mancato pagamento, l'abbonamento è risolto di
+diritto, senza indennizzo. Per gli acquisti in-app si applicano le regole di Apple o Google.
 
 ### 10.5 Risoluzione per inadempimento
 
@@ -402,6 +441,8 @@ discordanza, fa fede la versione francese.
 | Versione | Data | Modifiche principali |
 |----------|------|----------------------|
 | v1.0 | 02/12/2026 | Versione iniziale |
+| v1.1 | 04/12/2026 | Prova senza carta e senza conversione automatica, una volta per indirizzo (4.2); sottoscrizione per ora solo sul web (5); procedura d'ordine e casella separata (6.1, 8.4); fatture nell'area genitore (6.4); IVA del Paese di residenza, prezzo IVA inclusa identico nell'UE (9.1); recesso tramite il pulsante «Disdire» e rimborso integrale (8); disdetta senza vincoli, effetto a fine mese e ripresa possibile, opzioni, cancellazione dell'account, mancati pagamenti: sospensione a 15 giorni e risoluzione a 30 giorni (10) |
+| v1.2 | 04/12/2026 | Acquisto in-app Apple nell'applicazione per iPhone e iPad (5.1, 5.2); prezzo dell'App Store per tali acquisti (9.1); l'applicazione Android non vende (5.1) |
 
 ---
 

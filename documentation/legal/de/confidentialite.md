@@ -1,6 +1,6 @@
 # Datenschutzerklärung — iaai safe Famille
 
-**Version:** 1.0
+**Version:** 1.2
 **Gültig:** ab dem Datum der Inbetriebnahme
 
 > Gemäß der Datenschutz-Grundverordnung (EU) 2016/679 („DSGVO“) und dem geänderten französischen Datenschutzgesetz
@@ -8,7 +8,7 @@
 > der Anwendung iaai safe Famille (im App Store und bei Google Play: „iaaisafe“) und auf der Präsentationswebsite `https://iaaisafe.com` erhoben, verwendet,
 > weitergegeben, gespeichert und geschützt werden.
 >
-> iaai safe Famille ermöglicht Kindern von 10 bis 16 Jahren, eine dialogfähige künstliche Intelligenz (KI) in einem
+> iaai safe Famille ermöglicht Kindern von 8 bis 16 Jahren, eine dialogfähige künstliche Intelligenz (KI) in einem
 > geschützten Rahmen zu nutzen. Da diese Daten Minderjährige betreffen, wenden wir eine einfache Regel an: **so wenig
 > wie möglich erheben, nichts aufbewahren, was nicht notwendig ist, niemals Werbung.** Eine für Kinder geschriebene
 > Fassung dieser Erklärung finden Sie in Artikel 9.
@@ -105,13 +105,23 @@ zu keinem anderen Zweck verwendet.
 
 ### 3.7 Zahlungsdaten
 
-- Im Web bezahltes Abonnement und Optionen: Abwicklung durch Stripe (Stripe Payments Europe, Ltd., Dublin, Irland — PCI-DSS Level 1 zertifiziert). Snouki.fr SAS
-  speichert die vollständige Kartennummer nicht; es werden nur technische Kennungen von Stripe gespeichert.
-- In den iOS- oder Android-Anwendungen gekauftes Abonnement und Optionen: Die Zahlung wird von Apple bzw. Google nach
-  deren eigenen Regeln abgewickelt; wir erhalten nur die zur Aktivierung des Abonnements erforderlichen Informationen
-  (Transaktionskennung, gekauftes Produkt, Kauf- und Ablaufdatum, Verlängerungsstatus); wir erhalten weder Ihre
-  Bankdaten noch Ihre Identität bei Apple oder Google.
-- Verlauf der Rechnungen und Abonnements.
+- Im Web bezahltes Abonnement und Optionen: Abwicklung durch Stripe (Stripe Payments Europe, Ltd., Dublin, Irland — PCI-DSS Level 1 zertifiziert). Der Elternteil gibt
+  seine Kartendaten und seine Rechnungsadresse **direkt auf der Zahlungsseite von Stripe** ein: Snouki.fr SAS erhält
+  die Kartennummer nie. Stripe verwendet die Rechnungsadresse (insbesondere das Land), um die MwSt. des Wohnsitzlandes
+  zu berechnen und auf der Rechnung auszuweisen.
+- Wir speichern nur: die von Stripe vergebene Kunden- und Abonnementkennung, den Status des Abonnements (Test, aktiv,
+  gekündigt, unbezahlt), das Ende des Testzeitraums und des laufenden Zeitraums, die Anzahl der Plätze und Optionen
+  sowie die Liste der bereits verarbeiteten Zahlungsbenachrichtigungen (Kennung und Datum). Die Rechnungen werden von
+  Stripe geführt; der Elternteil kann sie über die Schaltfläche „Mein Abonnement verwalten (Karte, Rechnungen)“ einsehen.
+- Nachweis der Annahme der AVB und des Verlangens nach sofortigem Beginn der Leistung (Datum), bei der Bestellung
+  eingeholt.
+- **Einmaliger Testzeitraum**: Bei der Löschung eines Kontos behalten wir einen **Fingerabdruck** (Hash) der
+  E-Mail-Adresse und das Datum des Testzeitraums, damit dieselbe Adresse keinen neuen kostenlosen Testzeitraum beginnen
+  kann. Aus diesem Fingerabdruck lässt sich die Adresse nicht wiederherstellen.
+- Die iOS- und Android-Anwendungen verkaufen derzeit nichts. Sobald dort der In-App-Kauf angeboten wird, wird die
+  Zahlung von Apple bzw. Google nach deren eigenen Regeln abgewickelt; wir erhalten dann nur die zur Aktivierung des
+  Abonnements erforderlichen Informationen (Transaktionskennung, gekauftes Produkt, Kauf- und Ablaufdatum,
+  Verlängerungsstatus), niemals Ihre Bankdaten oder Ihre Identität bei Apple oder Google.
 
 ### 3.8 Technische Daten
 
@@ -120,6 +130,10 @@ zu keinem anderen Zweck verwendet.
   IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse und Antwortcode, niemals der Inhalt einer Nachricht.
 - Auf der Präsentationswebsite `iaaisafe.com`: Besuchsstatistiken mit **Matomo, von Snouki gehostet, ohne Cookies**,
   mit anonymisierten IP-Adressen und unter Beachtung der Browsereinstellung „Do Not Track“.
+- **Aktivitätsprotokoll des Kontos**: Datum und Art jeder wichtigen Aktion am Konto (Registrierung, Anmeldung und
+  deren Art, Kopplung oder Entfernung eines Geräts, geänderte Einstellungen, erteilte oder widerrufene Einwilligung,
+  gesendete Warnung, Export, Löschung) in Form von Codes, **ohne Inhalt, ohne Freitext und ohne IP-Adresse**,
+  gespeichert für **6 Monate**. Es dient der Kontosicherheit und dem Support; die Eltern finden es im Export ihrer Daten.
 
 ### 3.9 Was wir niemals erheben
 
@@ -140,9 +154,13 @@ Einzelheiten zur Speicherung im Browser finden Sie in der **Cookie-Richtlinie**.
 | Kopplung und Einstellungen | Telefon des Kindes verbinden, Sitzungsdauer und Ruhezeiten anwenden | Kopplungscode, Telefonname, Plattform, Nutzungsdaten, Fingerabdruck des Geräte-Tokens, Einstellungen, Zeitzone | Erfüllung des mit dem Elternteil geschlossenen Vertrags (Art. 6 Abs. 1 lit. b) | Kopplungscode: 10 Minuten; Telefon und Einstellungen: bis zur Entfernung des Telefons oder zur Löschung des Kontos |
 | Antworten der KI an das Kind | Eine alters- und tonregelgerechte Antwort erzeugen | Nachricht des Kindes (ohne Namen oder E-Mail) | Erfüllung des mit dem Elternteil geschlossenen Vertrags (Art. 6 Abs. 1 lit. b) | Von iaai safe nicht gespeichert; verschlüsselte Warteschlange spätestens 24 Std. danach gelöscht; Sitzungsverlauf auf dem Telefon des Kindes: am Ende der Sitzung gelöscht |
 | Warnhinweise und Ratschläge an den Elternteil | Das Kind schützen: auf einen Aufmerksamkeitspunkt hinweisen, an Hilfe verweisen | Art des Signals, Datum, Ratschläge; bei ernster Gefahr der auslösende Satz | Ausdrückliche Einwilligung des Elternteils, bei der Registrierung eingeholt (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a); bei ernster Gefahr Schutz der lebenswichtigen Interessen des Kindes (Art. 6 Abs. 1 lit. d und Art. 9 Abs. 2 lit. c); DSFA vor der Inbetriebnahme durchgeführt (Art. 35) | 12 Monate |
-| Rechnungsstellung und Zahlung | Abonnement und Optionen abrechnen, Buchhaltung führen | Tarif, Optionen, Rechnungen, Zahlungsreferenz | Vertragserfüllung und rechtliche Verpflichtung (Art. 6 Abs. 1 lit. b und c) | Rechnungen und Abrechnungsdaten: 10 Jahre (Art. L.123-22 frz. Handelsgesetzbuch) |
+| Rechnungsstellung und Zahlung | Abonnement und Optionen abrechnen, MwSt. berechnen, Buchhaltung führen | Tarif, Plätze und Optionen, Status und Daten des Abonnements, Stripe-Kunden- und -Abonnementkennung, Rechnungsadresse (bei Stripe), Rechnungen | Vertragserfüllung und rechtliche Verpflichtung (Art. 6 Abs. 1 lit. b und c) | Status des Abonnements: Vertragsdauer; Rechnungen und Abrechnungsdaten: 10 Jahre (Art. L.123-22 frz. Handelsgesetzbuch) |
+| Nachweis der Bestellung | Die Annahme der AVB und das Verlangen nach sofortigem Beginn der Leistung nachweisen (Widerrufsrecht) | Datum der Annahme | Rechtliche Verpflichtung und berechtigtes Interesse (Art. 6 Abs. 1 lit. c und f) | 5 Jahre nach Ende des Kontos |
+| Einmaliger kostenloser Testzeitraum | Verhindern, dass dieselbe Adresse kostenlose Testzeiträume aneinanderreiht | Fingerabdruck (Hash) der E-Mail-Adresse, Datum | Berechtigtes Interesse (Art. 6 Abs. 1 lit. f) | 5 Jahre nach Löschung des Kontos |
+| Erinnerungen zum Ende des Testzeitraums | Den Elternteil 3 Tage vor dem Ende des kostenlosen Testzeitraums und am Tag seines Endes benachrichtigen | E-Mail-Adresse, Vorname, Sprache, Enddatum des Testzeitraums | Vertragserfüllung (Art. 6 Abs. 1 lit. b) | Während des Testzeitraums (Versanddatum wird mit dem Abonnement gespeichert) |
 | Support | Fragen des Elternteils beantworten | Austausch mit dem Support | Vertragserfüllung (Art. 6 Abs. 1 lit. b) | 3 Jahre nach dem letzten Austausch |
 | Sicherheit des Dienstes | Missbrauch und Angriffe verhindern, Betrieb sicherstellen | Technische Protokolle | Berechtigtes Interesse (Art. 6 Abs. 1 lit. f) | 6 Monate |
+| Aktivitätsprotokoll und Support | Konten sichern, den Eltern antworten, interne Zugriffe kontrollieren | Datum und Code der Aktion (Registrierung, Anmeldung, Kopplung, geänderte Einstellungen, gesendete Warnung …), ohne Inhalt und ohne IP-Adresse | Berechtigtes Interesse (Art. 6 Abs. 1 lit. f) | 6 Monate |
 | Statistiken der Website `iaaisafe.com` | Besucherzahlen der Präsentationswebsite messen | Anonymisierte Besuchsdaten (Matomo, ohne Cookies) | Berechtigtes Interesse (Art. 6 Abs. 1 lit. f), im Rahmen der von der CNIL anerkannten Ausnahme von der Einwilligungspflicht | 13 Monate |
 | Auskünfte an Behörden | Einer rechtmäßigen Anfrage nachkommen | Ausschließlich die angeforderten Daten | Rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c) | Dauer des Verfahrens |
 
@@ -167,6 +185,14 @@ Befugte Mitarbeitende der Snouki.fr SAS (Support, Technik, Sicherheit, Buchhaltu
 bei Bedarf“ und unter Verschwiegenheitspflicht. **Niemand bei Snouki.fr SAS liest die Unterhaltungen der Kinder; sie
 werden nicht gespeichert.**
 
+Der interne Zugriff auf die Konten erfolgt über eine **Verwaltungskonsole**, die einem einzigen
+Konto vorbehalten und durch ein Passwort geschützt ist; jeder Aufruf und jede Aktion wird protokolliert. Sie zeigt Adresse,
+Vorname und Sprache der Eltern, Registrierungs- und Anmeldedaten, die Zahl der Kinder und gekoppelten Geräte sowie das
+Aktivitätsprotokoll; sie zeigt **weder Unterhaltungen noch Satz oder Art einer Warnung noch die Vornamen der Kinder**
+und erlaubt nicht, an Stelle der Eltern zu handeln. Der Support kann nur ein Konto deaktivieren oder reaktivieren,
+das Abo schenken oder die Testphase verlängern und an die Adresse der Eltern den Link zur Wahl eines neuen Passworts
+senden (ohne dieses Passwort je zu sehen); diese Aktionen erscheinen im Export Ihrer Daten.
+
 ### 5.2 Die Eltern
 
 Der Elternteil sieht die Einstellungen, die gekoppelten Telefone, die Warnhinweise und die Ratschläge. **Er sieht
@@ -178,7 +204,7 @@ die Unterhaltungen nicht**, außer dem auslösenden Satz bei ernster Gefahr (Art
 |---|---|---|---|---|
 | Scaleway SAS — 8, rue de la Ville l'Évêque, 75008 Paris, France | Hosting der Server | Sämtliche Daten des Dienstes | Frankreich (Paris), EU | Auftragsverarbeitungsvertrag (Art. 28 DSGVO) von Scaleway; nach ISO/IEC 27001 zertifizierte Rechenzentren |
 | Anthropic, PBC (KI-Modell Claude) | Erzeugung der KI-Antworten | Nachricht des Kindes, ohne Namen oder E-Mail des Kindes oder des Elternteils; Anthropic erhält nicht die Identität des Kindes | Vereinigte Staaten | Auftragsverarbeitungsvertrag (DPA) von Anthropic mit den Standardvertragsklauseln der Europäischen Kommission (Art. 46 DSGVO); gemäß den für die API geltenden Geschäftsbedingungen von Anthropic werden die übermittelten Daten nicht zum Training seiner Modelle verwendet |
-| Stripe (Stripe Payments Europe, Ltd., Dublin, Irland — PCI-DSS Level 1 zertifiziert) | Zahlung der Web-Abonnements | Zahlungsdaten | Irland (EU); Stripe kann Daten in die Vereinigten Staaten übermitteln | Standardvertragsklauseln der Europäischen Kommission |
+| Stripe (Stripe Payments Europe, Ltd., Dublin, Irland — PCI-DSS Level 1 zertifiziert) | Zahlung der Web-Abonnements, Berechnung der MwSt., Rechnungen, Portal zur Verwaltung des Abonnements | E-Mail-Adresse des Elternteils, Kartendaten, Rechnungsadresse, gewähltes Abonnement; keine Daten des Kindes | Irland (EU); Stripe kann Daten in die Vereinigten Staaten übermitteln | Standardvertragsklauseln der Europäischen Kommission. Für die Betrugsprävention und seine gesetzlichen Pflichten handelt Stripe als eigenständig Verantwortlicher |
 | Prelude (prelude.so) | Versand von SMS an den Elternteil (zum Beispiel Bestätigungscodes oder Warnhinweise), sofern der Elternteil eine Telefonnummer angibt | Telefonnummer des Elternteils und neutrale Warnmeldung (weder Thema noch Satz des Kindes) | Frankreich, EU | Auftragsverarbeitungsvertrag (Art. 28 DSGVO) |
 | OVH SAS (OVHcloud) — 2 rue Kellermann, 59100 Roubaix, France | Versand der Service-E-Mails (Zurücksetzen des Passworts usw.) von `contact@iaaisafe.com` | E-Mail-Adresse, Inhalt der Nachricht | Frankreich, EU | Anhang „Verarbeitung personenbezogener Daten“ der Bedingungen von OVHcloud (Art. 28 DSGVO) |
 
@@ -234,11 +260,16 @@ Standardvertragsklauseln der Europäischen Kommission für Apple.
 | Gekoppelte Telefone, Fingerabdruck des Tokens, Einstellungen | Bis zur Entfernung des Telefons durch den Elternteil oder zur Löschung des Kontos |
 | Aktives Elternkonto | Vertragsdauer |
 | Inaktives Elternkonto | Löschung nach 3 Jahren ohne Anmeldung, nach einer Warn-E-Mail 30 Tage vorher |
-| Daten nach Löschung des Kontos durch den Elternteil | Innerhalb von 30 Tagen gelöscht, außer Rechnungen |
+| Daten nach Löschung des Kontos durch den Elternteil | Innerhalb von 30 Tagen gelöscht, außer Rechnungen und Nachweisen |
+| Status des Abonnements (Stripe-Kennungen, Daten, Plätze und Optionen) | Vertragsdauer; mit dem Konto gelöscht |
+| Bereits verarbeitete Zahlungsbenachrichtigungen | Mit dem Konto gelöscht |
+| Nachweis der Annahme der AVB und des Verlangens nach sofortigem Beginn | 5 Jahre nach Ende des Kontos |
+| Fingerabdruck der E-Mail-Adresse (einmaliger kostenloser Testzeitraum) | 5 Jahre nach Löschung des Kontos |
 | Warnhinweise und Ratschläge | 12 Monate |
 | Nachweis der Annahme der Bedingungen und der Einwilligungen | 5 Jahre nach Ende des Kontos |
 | Rechnungen und Abrechnungsdaten | 10 Jahre (Buchführungspflicht, Art. L.123-22 frz. Handelsgesetzbuch) |
 | Technische Serverprotokolle | 6 Monate |
+| Aktivitätsprotokoll des Kontos | 6 Monate (mit dem Konto gelöscht) |
 | Austausch mit dem Support | 3 Jahre nach dem letzten Austausch |
 | Matomo-Statistiken der Website | 13 Monate |
 | Sitzungs-Token des Elternteils im Browser | 7 Tage |
@@ -276,7 +307,7 @@ vorgeschrieben, unverzüglich (Art. 33 und 34 DSGVO).
 - In Frankreich liegt das Alter, ab dem ein Minderjähriger allein in die Verarbeitung seiner Daten für einen
   Online-Dienst einwilligen kann, bei **15 Jahren** (Art. 45 loi Informatique et Libertés). Der Elternteil erstellt
   das Konto für alle seine Kinder:
-  - für ein Kind von **10 bis 14 Jahren** genügt die Einwilligung des Elternteils;
+  - für ein Kind von **8 bis 14 Jahren** genügt die Einwilligung des Elternteils;
   - **ab 15 Jahren** gibt der Jugendliche **zusätzlich seine eigene Zustimmung**, auf seinem Telefon, bei der Kopplung,
     nach einer Erklärung in einfachen Worten. Er kann seine Rechte selbst ausüben (Abschnitt 10), insbesondere die
     Löschung der ihn betreffenden Daten verlangen, per E-Mail an `dpo@iaaisafe.com`.
@@ -382,6 +413,8 @@ Siehe auch: **Nutzungsbedingungen**, **Allgemeine Verkaufsbedingungen**, **Cooki
 | Version | Datum | Änderungen |
 |---|---|---|
 | v1.0 | 02.12.2026 | Erstfassung |
+| v1.1 | 04.12.2026 | Aktivitätsprotokoll des Kontos und Verwaltungskonsole mit reinem Lesezugriff (Artikel 3.8, 4, 5.1 und 7) |
+| v1.2 | 04.12.2026 | Zahlung über Stripe im Web: gespeicherte Daten, Rechnungsadresse und MwSt., Nachweis der Bestellung, einmaliger kostenloser Testzeitraum und seine Erinnerungen (Artikel 3.7, 4, 5.3 und 7); Verwaltungskonsole: Support-Aktionen (Artikel 5.1) |
 
 ---
 
