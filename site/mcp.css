@@ -33,3 +33,4 @@
 .haut nav select { font: inherit; padding: 4px 8px; border: 1px solid var(--bord); border-radius: 8px; background: var(--surface); color: var(--texte); }
 .espace [hidden], .haut [hidden] { display: none !important; }
 .espace > section { padding-top: 8px; }
+.espace .qr svg { width: 220px; height: 220px; display: block; margin: 8px 0; }

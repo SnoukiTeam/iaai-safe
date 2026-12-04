@@ -12,7 +12,7 @@
       titre: 'Espace client du MCP iaai', sortir: 'Se déconnecter', email: 'Adresse électronique du titulaire',
       lien_intro: "Saisissez l'adresse utilisée pour votre commande : vous recevrez un lien de connexion valable 15 minutes.",
       lien_bouton: 'Recevoir un lien de connexion',
-      enrol_intro: "Première connexion : ajoutez iaai safe à votre application d'authentification (Google Authenticator, Microsoft Authenticator, 1Password…), puis saisissez le code à 6 chiffres qu'elle affiche.",
+      enrol_intro: "Première connexion : scannez ce QR code avec votre application d'authentification (Google Authenticator, Microsoft Authenticator, 1Password…), puis saisissez le code à 6 chiffres qu'elle affiche.", qr: "QR code d'enrôlement de l'application d'authentification",
       enrol_lien: "Ouvrir dans l'application (sur téléphone)", enrol_secret: 'Ou saisissez cette clé à la main :',
       code: "Code à 6 chiffres de l'application, ou code de secours", code_bouton: 'Valider',
       secours_intro: "Voici vos 10 codes de secours. Chacun sert une seule fois, si vous perdez votre téléphone. Notez-les maintenant : ils ne seront plus affichés.",
@@ -41,7 +41,7 @@
       titre: 'iaai MCP customer area', sortir: 'Sign out', email: 'Licence holder email address',
       lien_intro: 'Enter the address used for your order: you will receive a sign-in link valid for 15 minutes.',
       lien_bouton: 'Send me a sign-in link',
-      enrol_intro: 'First sign-in: add iaai safe to your authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…), then enter the 6-digit code it shows.',
+      enrol_intro: 'First sign-in: scan this QR code with your authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…), then enter the 6-digit code it shows.', qr: 'Authenticator app enrolment QR code',
       enrol_lien: 'Open in the app (on a phone)', enrol_secret: 'Or type this key manually:',
       code: 'App 6-digit code, or backup code', code_bouton: 'Confirm',
       secours_intro: 'Here are your 10 backup codes. Each works once, if you lose your phone. Write them down now: they will not be shown again.',
@@ -70,7 +70,7 @@
       titre: 'Kundenbereich des iaai MCP', sortir: 'Abmelden', email: 'E-Mail-Adresse des Lizenzinhabers',
       lien_intro: 'Geben Sie die bei der Bestellung verwendete Adresse ein: Sie erhalten einen Anmeldelink, der 15 Minuten gültig ist.',
       lien_bouton: 'Anmeldelink erhalten',
-      enrol_intro: 'Erste Anmeldung: Fügen Sie iaai safe Ihrer Authentifizierungs-App hinzu (Google Authenticator, Microsoft Authenticator, 1Password…) und geben Sie den angezeigten 6-stelligen Code ein.',
+      enrol_intro: 'Erste Anmeldung: Scannen Sie diesen QR-Code mit Ihrer Authentifizierungs-App (Google Authenticator, Microsoft Authenticator, 1Password…) und geben Sie den angezeigten 6-stelligen Code ein.', qr: 'QR-Code zur Einrichtung der Authentifizierungs-App',
       enrol_lien: 'In der App öffnen (auf dem Telefon)', enrol_secret: 'Oder geben Sie diesen Schlüssel von Hand ein:',
       code: '6-stelliger Code der App oder Notfallcode', code_bouton: 'Bestätigen',
       secours_intro: 'Hier sind Ihre 10 Notfallcodes. Jeder gilt einmal, falls Sie Ihr Telefon verlieren. Notieren Sie sie jetzt: Sie werden nicht mehr angezeigt.',
@@ -99,7 +99,7 @@
       titre: 'Espacio de cliente del MCP iaai', sortir: 'Cerrar sesión', email: 'Dirección de correo del titular',
       lien_intro: 'Introduzca la dirección utilizada en su pedido: recibirá un enlace de conexión válido durante 15 minutos.',
       lien_bouton: 'Recibir un enlace de conexión',
-      enrol_intro: 'Primera conexión: añada iaai safe a su aplicación de autenticación (Google Authenticator, Microsoft Authenticator, 1Password…) e introduzca el código de 6 cifras que muestra.',
+      enrol_intro: 'Primera conexión: escanee este código QR con su aplicación de autenticación (Google Authenticator, Microsoft Authenticator, 1Password…) e introduzca el código de 6 cifras que muestra.', qr: 'Código QR de registro de la aplicación de autenticación',
       enrol_lien: 'Abrir en la aplicación (en el teléfono)', enrol_secret: 'O introduzca esta clave a mano:',
       code: 'Código de 6 cifras de la aplicación o código de respaldo', code_bouton: 'Validar',
       secours_intro: 'Estos son sus 10 códigos de respaldo. Cada uno sirve una sola vez, si pierde su teléfono. Anótelos ahora: no se volverán a mostrar.',
@@ -128,7 +128,7 @@
       titre: "Spazio clienti dell'MCP iaai", sortir: 'Esci', email: 'Indirizzo e-mail del titolare',
       lien_intro: "Inserite l'indirizzo usato per l'ordine: riceverete un link di accesso valido 15 minuti.",
       lien_bouton: 'Ricevere un link di accesso',
-      enrol_intro: "Primo accesso: aggiungete iaai safe all'app di autenticazione (Google Authenticator, Microsoft Authenticator, 1Password…), poi inserite il codice a 6 cifre che mostra.",
+      enrol_intro: "Primo accesso: inquadrate questo codice QR con l'app di autenticazione (Google Authenticator, Microsoft Authenticator, 1Password…), poi inserite il codice a 6 cifre che mostra.", qr: "Codice QR di registrazione dell'app di autenticazione",
       enrol_lien: "Aprire nell'app (sul telefono)", enrol_secret: 'Oppure inserite questa chiave a mano:',
       code: "Codice a 6 cifre dell'app o codice di riserva", code_bouton: 'Confermare',
       secours_intro: 'Ecco i vostri 10 codici di riserva. Ognuno vale una sola volta, se perdete il telefono. Annotateli ora: non saranno più mostrati.',
@@ -157,7 +157,7 @@
       titre: 'Klantenomgeving van de iaai MCP', sortir: 'Afmelden', email: 'E-mailadres van de licentiehouder',
       lien_intro: 'Voer het adres in dat u bij uw bestelling gebruikte: u ontvangt een aanmeldlink die 15 minuten geldig is.',
       lien_bouton: 'Aanmeldlink ontvangen',
-      enrol_intro: 'Eerste aanmelding: voeg iaai safe toe aan uw authenticatie-app (Google Authenticator, Microsoft Authenticator, 1Password…) en voer de 6-cijferige code in die ze toont.',
+      enrol_intro: 'Eerste aanmelding: scan deze QR-code met uw authenticatie-app (Google Authenticator, Microsoft Authenticator, 1Password…) en voer de 6-cijferige code in die ze toont.', qr: 'QR-code om de authenticatie-app in te stellen',
       enrol_lien: 'Openen in de app (op de telefoon)', enrol_secret: 'Of typ deze sleutel met de hand:',
       code: '6-cijferige code van de app, of reservecode', code_bouton: 'Bevestigen',
       secours_intro: 'Dit zijn uw 10 reservecodes. Elke code werkt één keer, als u uw telefoon verliest. Noteer ze nu: ze worden niet meer getoond.',
@@ -241,6 +241,36 @@
     vue('v-lien');
   }
 
+  // QR code de l'adresse otpauth:// (bibliothèque qrcode-generator) dessiné en SVG, sans innerHTML. Fond blanc et
+  // marge de 4 modules, exigés par les lecteurs, même en thème sombre. Sans la bibliothèque : lien et clé seulement.
+  function dessinerQr(zone, texte) {
+    zone.textContent = '';
+    if (typeof window.qrcode !== 'function') return;
+    var qr = window.qrcode(0, 'M');
+    qr.addData(texte, 'Byte');
+    qr.make();
+    var n = qr.getModuleCount(), m = 4, ns = 'http://www.w3.org/2000/svg', d = '';
+    for (var r = 0; r < n; r += 1) {
+      for (var c = 0; c < n; c += 1) {
+        if (qr.isDark(r, c)) d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+      }
+    }
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + (n + 2 * m) + ' ' + (n + 2 * m));
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    var fond = document.createElementNS(ns, 'rect');
+    fond.setAttribute('width', '100%');
+    fond.setAttribute('height', '100%');
+    fond.setAttribute('fill', '#ffffff');
+    var points = document.createElementNS(ns, 'path');
+    points.setAttribute('d', d);
+    points.setAttribute('fill', '#000000');
+    svg.appendChild(fond);
+    svg.appendChild(points);
+    zone.appendChild(svg);
+    zone.setAttribute('aria-label', t('qr'));
+  }
+
   // ------------------------------------------------------------ connexion
   function demanderLien(ev) {
     ev.preventDefault();
@@ -256,6 +286,7 @@
       etape = d.jeton;
       $('enrolement').hidden = d.etape !== 'enrolement';
       if (d.etape === 'enrolement') {
+        dessinerQr($('qr'), d.uri);
         $('otpauth').href = d.uri;
         $('secret').textContent = d.secret.replace(/(.{4})/g, '$1 ').trim();
       }

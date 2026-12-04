@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mcp.css">
 <!-- Pas de mesure d'audience sur cette page : elle porte le lien de connexion et la session du titulaire. -->
+<!-- qrcode-generator 1.4.4 (Kazuhiko Arase, licence MIT), copié tel quel depuis npm : dessine le QR code d'enrôlement. -->
+<script src="vendor/qrcode-generator-1.4.4.js" defer></script>
 <script src="mcp-espace.js" defer></script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 </head>
@@ -44,6 +46,7 @@
   <section id="v-code" hidden>
     <div id="enrolement" hidden>
       <p data-t="enrol_intro"></p>
+      <div class="qr" id="qr" role="img"></div>
       <p><a class="bouton" id="otpauth" href="#" data-t="enrol_lien"></a></p>
       <p><span data-t="enrol_secret"></span><br><code class="secret" id="secret"></code></p>
     </div>
