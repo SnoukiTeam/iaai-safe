@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src https://api.iaaisafe.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Confirmer ma réservation — MCP iaai</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mcp.css">
+<!-- Pas de mesure d'audience sur cette page : son adresse contient le lien personnel de paiement. -->
+<script src="mcp-reservation.js" defer></script>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="haut">
+  <div class="cadre barre">
+    <a class="marque" href="./"><img src="logo.svg" alt="" width="40" height="40"><span>iaai&nbsp;safe</span></a>
+  </div>
+</header>
+<main>
+  <section class="cadre accroche">
+    <h1>Confirmer ma réservation</h1>
+    <p class="chapeau">Le MCP iaai est disponible. Confirmez votre réservation en la réglant : vous êtes dirigé vers la page de paiement sécurisée de Stripe, au prix qui vous a été réservé.</p>
+    <ul class="liste oui">
+      <li>Votre numéro de licence et le lien de téléchargement vous sont envoyés par courriel dès le paiement.</li>
+      <li>Si vous ne souhaitez plus commander, vous n'avez rien à faire : la réservation expirera sans frais.</li>
+    </ul>
+    <div class="boutons"><button class="bouton principal" type="button" id="payer">Payer ma réservation</button></div>
+    <p class="erreur" id="erreur" role="alert"></p>
+    <p class="petit">Une question ? Écrivez à <a href="mailto:contact@iaaisafe.com">contact@iaaisafe.com</a>.</p>
+  </section>
+</main>
+</body>
+</html>

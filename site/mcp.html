@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https://stats.taomillesimes.com; script-src 'self' https://stats.taomillesimes.com; connect-src https://api.iaaisafe.com https://stats.taomillesimes.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>MCP iaai — mettre l'IA en place dans un groupe</title>
+<meta name="description" content="Le MCP iaai guide pas à pas la mise en place de l'IA dans un groupe : audit des postes et des besoins, scénarios chiffrés, choix de l'IA, paramétrage généré. Vos données restent chez vous.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mcp.css">
+<script src="stats.js" defer></script>
+<script src="mcp.js" defer></script>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<header class="haut">
+  <div class="cadre barre">
+    <a class="marque" href="./"><img src="logo.svg" alt="" width="40" height="40"><span>iaai&nbsp;safe</span></a>
+    <nav><a href="#offres">Offres</a><a href="#choisir">Quelle offre ?</a><a href="#commander">Commander</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="cadre accroche">
+    <h1>MCP iaai : mettez l'IA en place dans votre groupe, pas à pas</h1>
+    <p class="chapeau">Un assistant installé sur l'ordinateur de la personne qui pilote le projet IA. Il mène de l'audit des postes jusqu'aux audits périodiques, chiffre chaque scénario et prépare les réglages de vos outils d'IA. <strong>Les données de votre groupe ne quittent pas votre ordinateur.</strong></p>
+    <p class="lancement" id="lancement">Offre de lancement : <strong>−50 % la première année</strong> pour les 10 premiers clients.</p>
+  </section>
+
+  <section class="cadre">
+    <h2>Ce qu'il fait</h2>
+    <div class="grille quatre">
+      <article><h3>Audite</h3><p>Les postes avec iaai safe, puis les besoins de chaque service : quels types de demandes d'IA ou de recherche, à quelle fréquence, sur quelles données.</p></article>
+      <article><h3>Chiffre</h3><p>Un profil d'IA par personne sur l'organigramme, la consommation de tokens et le coût par service, par projet et pour le groupe.</p></article>
+      <article><h3>Compare</h3><p>Des scénarios d'IA selon vos priorités par direction et par service, jusqu'au choix de l'IA de chaque personne, avec un tableau pour le comité.</p></article>
+      <article><h3>Prépare</h3><p>Les réglages de la passerelle, des droits d'accès et des assistants, vérifiés avant installation ; les documents RGPD, AI Act et CSE.</p></article>
+    </div>
+  </section>
+
+  <section class="cadre" id="offres">
+    <h2>Offres</h2>
+    <p class="petit">Prix hors taxes, par an. Le nombre de postes audités par iaai safe n'est jamais limité ; le nombre indiqué est celui des ordinateurs où le MCP est installé.</p>
+    <div class="grille offres">
+      <article id="offre-essentiel">
+        <h3>Essentiel</h3>
+        <p class="cible">Moins de 250 salariés, 1 entité</p>
+        <p class="prix"><s>2 900 €</s> <strong>1 450 €</strong></p>
+        <ul class="liste oui"><li>Parcours complet</li><li>Besoins et profils d'IA</li><li>Consommation et scénarios</li><li>Documents Word et Markdown</li><li>2 postes</li></ul>
+      </article>
+      <article id="offre-pro">
+        <h3>Pro</h3>
+        <p class="cible">250 à 5 000 salariés, jusqu'à 10 entités</p>
+        <p class="prix"><s>9 900 €</s> <strong>4 950 €</strong></p>
+        <ul class="liste oui"><li>Tout Essentiel</li><li>Paramétrage généré et vérifié</li><li>Projets et plan de charge</li><li>Graphes pour le comité</li><li>5 postes</li></ul>
+      </article>
+      <article id="offre-groupe">
+        <h3>Groupe</h3>
+        <p class="cible">Plus de 5 000 salariés ou plus de 10 entités</p>
+        <p class="prix"><s>24 900 €</s> <strong>12 450 €</strong></p>
+        <ul class="liste oui"><li>Tout Pro</li><li>Filiales cloisonnées</li><li>Entités illimitées</li><li>Support prioritaire</li><li>15 postes</li></ul>
+      </article>
+    </div>
+    <p class="petit">Prix barré : tarif normal, appliqué dès la deuxième année et après les 10 premiers clients. Accompagnement en option : 1 200 € HT par jour (atelier, mise en place, relecture des réglages).</p>
+  </section>
+
+  <section class="cadre" id="choisir">
+    <h2>Quelle offre pour vous ?</h2>
+    <div class="formulaire">
+      <label>Nombre de salariés <input type="number" id="c-effectif" min="1" value="500" inputmode="numeric"></label>
+      <label>Nombre d'entités (sociétés, filiales) <input type="number" id="c-entites" min="1" value="1" inputmode="numeric"></label>
+      <label class="case"><input type="checkbox" id="c-parametrage"> Nous voulons les réglages de nos outils d'IA prêts à installer</label>
+      <p class="conseil" id="conseil" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="cadre encart" id="commander">
+    <h2>Commander</h2>
+    <p id="ferme" class="avis" hidden>Les commandes ouvrent très bientôt. Écrivez-nous à <a href="mailto:contact@iaaisafe.com">contact@iaaisafe.com</a> pour être parmi les 10 premiers clients.</p>
+    <form id="commande" class="formulaire" novalidate>
+      <fieldset>
+        <legend>Offre</legend>
+        <label>Offre
+          <select id="f-offre"><option value="essentiel">Essentiel</option><option value="pro" selected>Pro</option><option value="groupe">Groupe</option></select>
+        </label>
+        <label>Jours d'accompagnement (facultatif) <input type="number" id="f-jours" min="0" max="50" value="0" inputmode="numeric"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Votre organisation</legend>
+        <label>Société <input id="f-societe" autocomplete="organization" required></label>
+        <label>Numéro de TVA intracommunautaire <input id="f-tva" placeholder="FR12345678901"></label>
+        <label>Pays <select id="f-pays" autocomplete="country">
+          <option value="FR" selected>France</option><option value="BE">Belgique</option><option value="LU">Luxembourg</option>
+          <option value="CH">Suisse</option><option value="CA">Canada</option><option value="DE">Allemagne</option>
+          <option value="ES">Espagne</option><option value="IT">Italie</option><option value="NL">Pays-Bas</option>
+          <option value="GB">Royaume-Uni</option><option value="US">États-Unis</option></select></label>
+        <label>Nombre de salariés <input type="number" id="f-effectif" min="1" value="500" inputmode="numeric"></label>
+        <label>Nombre d'entités <input type="number" id="f-entites" min="1" value="1" inputmode="numeric"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Contact</legend>
+        <label>Nom <input id="f-nom" autocomplete="name" required></label>
+        <label>Adresse électronique professionnelle <input type="email" id="f-email" autocomplete="email" required></label>
+        <label>Numéro de bon de commande (facultatif) <input id="f-bdc"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Paiement</legend>
+        <label class="case"><input type="radio" name="mode" value="carte" checked> <span id="f-carte">Réserver maintenant : rien n'est prélevé avant que le MCP soit téléchargeable, et votre prix est garanti</span></label>
+        <label class="case"><input type="radio" name="mode" value="devis"> Recevoir un devis (virement, bon de commande)</label>
+      </fieldset>
+      <label class="case"><input type="checkbox" id="f-conditions"> J'accepte les <a href="legal/fr/cgv-pro.html">conditions générales de vente</a> et le <a href="legal/fr/licence-mcp.html">contrat de licence</a> du MCP iaai.</label>
+      <p class="petit" id="f-suite">Le MCP iaai n'est pas encore publié : vous recevez une confirmation de réservation, puis, dès sa mise à disposition, un lien de paiement. Votre numéro de licence et le lien de téléchargement suivent le paiement. Vous pouvez annuler la réservation sans frais.</p>
+      <button class="bouton principal" type="submit" id="f-envoyer">Réserver</button>
+      <p class="erreur" id="f-erreur" role="alert"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="bas">
+  <div class="cadre">
+    <p>Le MCP iaai n'est ni un avis juridique ni une certification : il prépare des documents à faire valider par votre DPO ou votre juriste.</p>
+    <p>iaai safe — © SnoukiTeam · <a href="./">Accueil</a> · <a href="legal/fr/mentions-legales.html">Mentions légales</a></p>
+    <p>Ce site ne dépose aucun cookie. Il mesure son audience de façon anonyme avec Matomo, hébergé par Snouki. Les informations du formulaire servent uniquement à la commande et à la facturation.</p>
+  </div>
+</footer>
+</body>
+</html>
