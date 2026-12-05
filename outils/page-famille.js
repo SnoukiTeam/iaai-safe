@@ -1,0 +1,274 @@
+#!/usr/bin/env node
+/**
+ * Page publique « Famille » : présentation de l'application iaai safe Famille, en 6 langues :
+ * site/famille/<langue>.html, et site/famille/index.html (copie de la page française, pour iaaisafe.com/famille/).
+ * Source des engagements : CGU v1.0 (articles 4 à 6) et CGV (essai, prix). Une évolution se fait d'abord dans ces
+ * documents (6 langues), puis ici, puis : node outils/page-famille.js
+ *
+ * Jour de la publication des applications : renseigner APP_STORE (adresse apps.apple.com/app/id…) et passer
+ * GOOGLE_PLAY_PUBLIE à true, puis relancer le script. Tant que ce n'est pas fait, le badge est affiché sans lien,
+ * avec la mention « Bientôt disponible » : il ne mène jamais à une fiche introuvable.
+ * Badges : fichiers officiels d'Apple (toolbox.marketingtools.apple.com) et de Google (play.google.com/…/badges),
+ * copiés tels quels dans site/badges/.
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { LANGUES, APPLI_WEB, entete, choixLangue, esc } = require('./navigation');
+
+const APP_STORE = null;                 // ex. 'https://apps.apple.com/app/id1234567890'
+const GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=fr.snouki.iaaisafe.famille';
+const GOOGLE_PLAY_PUBLIE = false;
+const INSCRIPTION = 'https://iaaisafe.com/app/inscription';
+const SORTIE = path.join(__dirname, '..', 'site', 'famille');
+
+const T = {
+  fr: {
+    titre: 'iaai safe Famille — une IA pour les 8-16 ans, dans un cadre protégé',
+    description: "iaai safe Famille : une IA conversationnelle pour les enfants de 8 à 16 ans. Les parents règlent les séances et reçoivent les signaux importants, sans lire les conversations. iPhone, Android et web.",
+    h1: 'iaai safe Famille',
+    chapeau: "Une IA conversationnelle pour les enfants de 8 à 16 ans, dans un cadre protégé. Les parents règlent les séances et reçoivent les signaux importants, <strong>sans jamais lire les conversations</strong>.",
+    as: "Télécharger dans l'App Store", gp: 'Disponible sur Google Play', bientot: 'Bientôt disponible',
+    attente: "Les applications iPhone, iPad et Android arrivent très bientôt. En attendant, tout fonctionne déjà dans l'appli web, sur téléphone, tablette et ordinateur.",
+    essai: "Commencer l'essai gratuit", web: "Ouvrir l'appli web", tarifs: 'Voir les tarifs',
+    offre: "14 jours d'essai gratuit, sans carte bancaire · puis 9,99 € par mois · sans engagement",
+    etapes_t: 'Trois étapes',
+    etapes: [
+      "<strong>Le parent crée son compte</strong>, dans l'appli web ou l'application, avec son adresse e-mail ou par Google, Apple ou LinkedIn. L'enfant n'a pas de compte.",
+      "<strong>Il relie l'appareil de l'enfant</strong> (téléphone, tablette ou ordinateur) avec un code de 8 caractères, puis approuve depuis son espace. À partir de 15 ans, l'adolescent donne aussi son propre accord.",
+      "<strong>L'enfant converse avec l'IA</strong> ; le parent règle la durée des séances et les heures calmes, et reçoit les alertes.",
+    ],
+    cartes: [
+      ["Pour l'enfant", "Une IA qui rappelle qu'elle est une machine, le vouvoie et le laisse chercher d'abord par lui-même."],
+      ['Pour les parents', "Des alertes et des conseils à partir des signaux repérés, sans accès aux conversations. Seule exception : en cas de danger grave, la phrase qui a déclenché l'alerte."],
+      ['En cas de danger', "L'application oriente l'enfant vers les numéros d'aide de son pays, par exemple le 112, le 119 ou le 3114 en France."],
+    ],
+    oui_t: 'Ce que fait iaai safe Famille',
+    oui: ["Il encadre chaque réponse par des règles de ton.", "Il s'appuie, dans les situations sensibles, sur des fiches de réponse validées par des professionnels.", "Il fonctionne sur 3 appareils par enfant : téléphone, tablette, ordinateur.", "Il héberge ses données en France (Scaleway, Paris)."],
+    non_t: 'Ce qu\'il ne fait jamais',
+    non: ["Conserver les conversations : l'historique est effacé de l'appareil à la fin de chaque séance.", "Montrer les conversations aux parents.", "Transmettre à l'IA le nom ou l'adresse e-mail de l'enfant ou du parent.", "Servir à entraîner des modèles d'IA."],
+    bas_note: "iaai safe Famille — Snouki.fr SAS. Les règles de protection sont en cours de validation avec les pouvoirs publics.",
+    liens: ['Tarifs', "Conditions d'utilisation", 'Conditions de vente', 'Confidentialité', 'Mentions légales'],
+  },
+  en: {
+    titre: 'iaai safe Famille — an AI for 8 to 16 year olds, in a protected setting',
+    description: 'iaai safe Famille: a conversational AI for children aged 8 to 16. Parents set the sessions and receive the important signals, without reading the conversations. iPhone, Android and web.',
+    h1: 'iaai safe Famille',
+    chapeau: 'A conversational AI for children aged 8 to 16, in a protected setting. Parents set the sessions and receive the important signals, <strong>without ever reading the conversations</strong>.',
+    as: 'Download on the App Store', gp: 'Get it on Google Play', bientot: 'Coming soon',
+    attente: 'The iPhone, iPad and Android apps are coming very soon. In the meantime, everything already works in the web app, on phone, tablet and computer.',
+    essai: 'Start the free trial', web: 'Open the web app', tarifs: 'See pricing',
+    offre: '14-day free trial, no bank card · then €9.99 a month · no commitment',
+    etapes_t: 'Three steps',
+    etapes: [
+      '<strong>The parent creates an account</strong>, in the web app or the app, with an email address or with Google, Apple or LinkedIn. The child has no account.',
+      "<strong>The parent links the child's device</strong> (phone, tablet or computer) with an 8-character code, then approves it from the parent area. From age 15, the teenager also gives their own consent.",
+      '<strong>The child talks with the AI</strong>; the parent sets the session length and quiet hours, and receives the alerts.',
+    ],
+    cartes: [
+      ['For the child', 'An AI that reminds them it is a machine, speaks to them politely and lets them look for the answer by themselves first.'],
+      ['For parents', 'Alerts and advice based on the signals detected, with no access to the conversations. Only exception: in case of serious danger, the sentence that triggered the alert.'],
+      ['In case of danger', "The app directs the child to the helplines of their country, for example 112, 119 or 3114 in France."],
+    ],
+    oui_t: 'What iaai safe Famille does',
+    oui: ['It frames every answer with rules of tone.', 'In sensitive situations, it relies on response sheets validated by professionals.', 'It works on 3 devices per child: phone, tablet, computer.', 'It hosts its data in France (Scaleway, Paris).'],
+    non_t: 'What it never does',
+    non: ['Keep the conversations: the history is erased from the device at the end of each session.', 'Show the conversations to parents.', "Send the child's or parent's name or email address to the AI.", 'Be used to train AI models.'],
+    bas_note: 'iaai safe Famille — Snouki.fr SAS. The protection rules are being validated with the public authorities.',
+    liens: ['Pricing', 'Terms of use', 'Terms of sale', 'Privacy', 'Legal notice'],
+  },
+  de: {
+    titre: 'iaai safe Famille — eine KI für 8- bis 16-Jährige, in einem geschützten Rahmen',
+    description: 'iaai safe Famille: eine Gesprächs-KI für Kinder von 8 bis 16 Jahren. Eltern legen die Nutzungszeiten fest und erhalten die wichtigen Signale, ohne die Gespräche zu lesen. iPhone, Android und Web.',
+    h1: 'iaai safe Famille',
+    chapeau: 'Eine Gesprächs-KI für Kinder von 8 bis 16 Jahren in einem geschützten Rahmen. Eltern legen die Nutzungszeiten fest und erhalten die wichtigen Signale, <strong>ohne jemals die Gespräche zu lesen</strong>.',
+    as: 'Laden im App Store', gp: 'Jetzt bei Google Play', bientot: 'Demnächst verfügbar',
+    attente: 'Die Apps für iPhone, iPad und Android kommen in Kürze. Bis dahin funktioniert alles bereits in der Web-App, auf Telefon, Tablet und Computer.',
+    essai: 'Kostenlos testen', web: 'Web-App öffnen', tarifs: 'Preise ansehen',
+    offre: '14 Tage kostenlos testen, ohne Bankkarte · danach 9,99 € im Monat · ohne Bindung',
+    etapes_t: 'Drei Schritte',
+    etapes: [
+      '<strong>Ein Elternteil legt ein Konto an</strong>, in der Web-App oder der App, mit E-Mail-Adresse oder über Google, Apple oder LinkedIn. Das Kind hat kein Konto.',
+      '<strong>Es verbindet das Gerät des Kindes</strong> (Telefon, Tablet oder Computer) mit einem 8-stelligen Code und bestätigt es im Elternbereich. Ab 15 Jahren gibt der oder die Jugendliche auch selbst die Zustimmung.',
+      '<strong>Das Kind spricht mit der KI</strong>; die Eltern legen Sitzungsdauer und Ruhezeiten fest und erhalten die Hinweise.',
+    ],
+    cartes: [
+      ['Für das Kind', 'Eine KI, die daran erinnert, dass sie eine Maschine ist, das Kind höflich anspricht und es zuerst selbst nach der Antwort suchen lässt.'],
+      ['Für die Eltern', 'Hinweise und Ratschläge auf Grundlage der erkannten Signale, ohne Zugang zu den Gesprächen. Einzige Ausnahme: bei ernster Gefahr der Satz, der den Hinweis ausgelöst hat.'],
+      ['Bei Gefahr', 'Die App verweist das Kind an die Hilfenummern seines Landes, zum Beispiel 112, 119 oder 3114 in Frankreich.'],
+    ],
+    oui_t: 'Was iaai safe Famille tut',
+    oui: ['Jede Antwort folgt festen Regeln für den Ton.', 'In heiklen Situationen stützt es sich auf Antwortbögen, die von Fachleuten geprüft wurden.', 'Es funktioniert auf 3 Geräten pro Kind: Telefon, Tablet, Computer.', 'Die Daten liegen in Frankreich (Scaleway, Paris).'],
+    non_t: 'Was es niemals tut',
+    non: ['Gespräche speichern: Der Verlauf wird am Ende jeder Sitzung vom Gerät gelöscht.', 'Den Eltern die Gespräche zeigen.', 'Den Namen oder die E-Mail-Adresse des Kindes oder der Eltern an die KI übermitteln.', 'Zum Training von KI-Modellen dienen.'],
+    bas_note: 'iaai safe Famille — Snouki.fr SAS. Die Schutzregeln werden derzeit mit den Behörden abgestimmt.',
+    liens: ['Preise', 'Nutzungsbedingungen', 'Verkaufsbedingungen', 'Datenschutz', 'Impressum'],
+  },
+  es: {
+    titre: 'iaai safe Famille — una IA para niños de 8 a 16 años, en un entorno protegido',
+    description: 'iaai safe Famille: una IA conversacional para niños de 8 a 16 años. Los padres ajustan las sesiones y reciben las señales importantes, sin leer las conversaciones. iPhone, Android y web.',
+    h1: 'iaai safe Famille',
+    chapeau: 'Una IA conversacional para niños de 8 a 16 años, en un entorno protegido. Los padres ajustan las sesiones y reciben las señales importantes, <strong>sin leer nunca las conversaciones</strong>.',
+    as: 'Descargar en el App Store', gp: 'Disponible en Google Play', bientot: 'Próximamente',
+    attente: 'Las aplicaciones para iPhone, iPad y Android llegan muy pronto. Mientras tanto, todo funciona ya en la app web, en teléfono, tableta y ordenador.',
+    essai: 'Empezar la prueba gratis', web: 'Abrir la app web', tarifs: 'Ver los precios',
+    offre: '14 días de prueba gratis, sin tarjeta bancaria · luego 9,99 € al mes · sin permanencia',
+    etapes_t: 'Tres pasos',
+    etapes: [
+      '<strong>El padre o la madre crea su cuenta</strong>, en la app web o en la aplicación, con su correo electrónico o con Google, Apple o LinkedIn. El niño no tiene cuenta.',
+      '<strong>Vincula el dispositivo del niño</strong> (teléfono, tableta u ordenador) con un código de 8 caracteres y lo aprueba desde su espacio. A partir de los 15 años, el adolescente también da su propio consentimiento.',
+      '<strong>El niño conversa con la IA</strong>; los padres ajustan la duración de las sesiones y las horas de calma, y reciben las alertas.',
+    ],
+    cartes: [
+      ['Para el niño', 'Una IA que le recuerda que es una máquina, le habla de usted y le deja buscar primero por sí mismo.'],
+      ['Para los padres', 'Alertas y consejos a partir de las señales detectadas, sin acceso a las conversaciones. Única excepción: en caso de peligro grave, la frase que activó la alerta.'],
+      ['En caso de peligro', 'La aplicación orienta al niño hacia los números de ayuda de su país, por ejemplo el 112, el 119 o el 3114 en Francia.'],
+    ],
+    oui_t: 'Lo que hace iaai safe Famille',
+    oui: ['Enmarca cada respuesta con reglas de tono.', 'En situaciones delicadas, se apoya en fichas de respuesta validadas por profesionales.', 'Funciona en 3 dispositivos por niño: teléfono, tableta, ordenador.', 'Aloja sus datos en Francia (Scaleway, París).'],
+    non_t: 'Lo que nunca hace',
+    non: ['Conservar las conversaciones: el historial se borra del dispositivo al final de cada sesión.', 'Mostrar las conversaciones a los padres.', 'Transmitir a la IA el nombre o el correo electrónico del niño o de los padres.', 'Servir para entrenar modelos de IA.'],
+    bas_note: 'iaai safe Famille — Snouki.fr SAS. Las reglas de protección están en proceso de validación con las autoridades públicas.',
+    liens: ['Precios', 'Condiciones de uso', 'Condiciones de venta', 'Privacidad', 'Aviso legal'],
+  },
+  it: {
+    titre: 'iaai safe Famille — una IA per ragazzi dagli 8 ai 16 anni, in un ambiente protetto',
+    description: "iaai safe Famille: una IA conversazionale per ragazzi dagli 8 ai 16 anni. I genitori regolano le sessioni e ricevono i segnali importanti, senza leggere le conversazioni. iPhone, Android e web.",
+    h1: 'iaai safe Famille',
+    chapeau: "Una IA conversazionale per ragazzi dagli 8 ai 16 anni, in un ambiente protetto. I genitori regolano le sessioni e ricevono i segnali importanti, <strong>senza mai leggere le conversazioni</strong>.",
+    as: "Scarica su App Store", gp: 'Disponibile su Google Play', bientot: 'Prossimamente',
+    attente: "Le app per iPhone, iPad e Android arrivano a breve. Nel frattempo, tutto funziona già nell'app web, su telefono, tablet e computer.",
+    essai: 'Inizia la prova gratuita', web: "Apri l'app web", tarifs: 'Vedi i prezzi',
+    offre: '14 giorni di prova gratuita, senza carta · poi 9,99 € al mese · senza vincoli',
+    etapes_t: 'Tre passaggi',
+    etapes: [
+      "<strong>Il genitore crea il proprio account</strong>, nell'app web o nell'app, con l'indirizzo e-mail oppure con Google, Apple o LinkedIn. Il figlio non ha un account.",
+      "<strong>Collega il dispositivo del figlio</strong> (telefono, tablet o computer) con un codice di 8 caratteri, poi lo approva dalla propria area. Dai 15 anni, anche l'adolescente dà il proprio consenso.",
+      "<strong>Il figlio conversa con l'IA</strong>; il genitore regola la durata delle sessioni e le ore di pausa, e riceve gli avvisi.",
+    ],
+    cartes: [
+      ['Per il figlio', "Una IA che ricorda di essere una macchina, gli dà del Lei e lo lascia cercare prima da solo."],
+      ['Per i genitori', "Avvisi e consigli basati sui segnali rilevati, senza accesso alle conversazioni. Unica eccezione: in caso di pericolo grave, la frase che ha fatto scattare l'avviso."],
+      ['In caso di pericolo', "L'app indirizza il figlio verso i numeri di aiuto del suo paese, per esempio il 112, il 119 o il 3114 in Francia."],
+    ],
+    oui_t: 'Cosa fa iaai safe Famille',
+    oui: ['Inquadra ogni risposta con regole di tono.', 'Nelle situazioni delicate, si basa su schede di risposta validate da professionisti.', 'Funziona su 3 dispositivi per figlio: telefono, tablet, computer.', 'Conserva i dati in Francia (Scaleway, Parigi).'],
+    non_t: 'Cosa non fa mai',
+    non: ["Conservare le conversazioni: la cronologia viene cancellata dal dispositivo alla fine di ogni sessione.", 'Mostrare le conversazioni ai genitori.', "Trasmettere all'IA il nome o l'indirizzo e-mail del figlio o del genitore.", 'Servire ad addestrare modelli di IA.'],
+    bas_note: 'iaai safe Famille — Snouki.fr SAS. Le regole di protezione sono in corso di validazione con le autorità pubbliche.',
+    liens: ['Prezzi', "Condizioni d'uso", 'Condizioni di vendita', 'Privacy', 'Note legali'],
+  },
+  nl: {
+    titre: 'iaai safe Famille — een AI voor kinderen van 8 tot 16 jaar, in een beschermde omgeving',
+    description: 'iaai safe Famille: een conversationele AI voor kinderen van 8 tot 16 jaar. Ouders stellen de sessies in en krijgen de belangrijke signalen, zonder de gesprekken te lezen. iPhone, Android en web.',
+    h1: 'iaai safe Famille',
+    chapeau: 'Een conversationele AI voor kinderen van 8 tot 16 jaar, in een beschermde omgeving. Ouders stellen de sessies in en krijgen de belangrijke signalen, <strong>zonder ooit de gesprekken te lezen</strong>.',
+    as: 'Download in de App Store', gp: 'Ontdek het op Google Play', bientot: 'Binnenkort beschikbaar',
+    attente: 'De apps voor iPhone, iPad en Android komen zeer binnenkort. Tot dan werkt alles al in de web-app, op telefoon, tablet en computer.',
+    essai: 'Gratis proefperiode starten', web: 'Web-app openen', tarifs: 'Prijzen bekijken',
+    offre: '14 dagen gratis proberen, zonder bankkaart · daarna € 9,99 per maand · zonder verplichting',
+    etapes_t: 'Drie stappen',
+    etapes: [
+      '<strong>De ouder maakt een account aan</strong>, in de web-app of de app, met een e-mailadres of via Google, Apple of LinkedIn. Het kind heeft geen account.',
+      '<strong>De ouder koppelt het apparaat van het kind</strong> (telefoon, tablet of computer) met een code van 8 tekens en keurt het goed in de ouderomgeving. Vanaf 15 jaar geeft de jongere ook zelf toestemming.',
+      '<strong>Het kind praat met de AI</strong>; de ouder stelt de sessieduur en de rusttijden in en krijgt de meldingen.',
+    ],
+    cartes: [
+      ['Voor het kind', 'Een AI die eraan herinnert dat ze een machine is, het kind beleefd aanspreekt en het eerst zelf laat zoeken.'],
+      ['Voor ouders', 'Meldingen en adviezen op basis van de opgemerkte signalen, zonder toegang tot de gesprekken. Enige uitzondering: bij ernstig gevaar de zin die de melding veroorzaakte.'],
+      ['Bij gevaar', 'De app verwijst het kind naar de hulpnummers van zijn land, bijvoorbeeld 112, 119 of 3114 in Frankrijk.'],
+    ],
+    oui_t: 'Wat iaai safe Famille doet',
+    oui: ['Elk antwoord volgt vaste regels voor de toon.', 'In gevoelige situaties steunt het op antwoordfiches die door professionals zijn goedgekeurd.', 'Het werkt op 3 apparaten per kind: telefoon, tablet, computer.', 'De gegevens staan in Frankrijk (Scaleway, Parijs).'],
+    non_t: 'Wat het nooit doet',
+    non: ['Gesprekken bewaren: de geschiedenis wordt aan het einde van elke sessie van het apparaat gewist.', 'Gesprekken aan ouders tonen.', 'De naam of het e-mailadres van het kind of de ouder aan de AI doorgeven.', 'Dienen om AI-modellen te trainen.'],
+    bas_note: 'iaai safe Famille — Snouki.fr SAS. De beschermingsregels worden momenteel met de overheid gevalideerd.',
+    liens: ['Prijzen', 'Gebruiksvoorwaarden', 'Verkoopvoorwaarden', 'Privacy', 'Juridische informatie'],
+  },
+};
+
+function badge(href, img, texte, bientot) {
+  const image = `<img src="../badges/${img}" alt="${esc(texte)}" height="48">`;
+  return href ? `<a class="badge" href="${href}">${image}</a>`
+    : `<span class="badge bientot">${image}<small>${esc(bientot)}</small></span>`;
+}
+
+function page(l) {
+  const t = T[l];
+  const publie = APP_STORE && GOOGLE_PLAY_PUBLIE;
+  const pages = ['conditions', 'cgv', 'confidentialite', 'mentions-legales'];
+  return `<!doctype html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https://stats.taomillesimes.com; script-src 'self' https://stats.taomillesimes.com; connect-src https://stats.taomillesimes.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>${esc(t.titre)}</title>
+<meta name="description" content="${esc(t.description)}">
+<link rel="stylesheet" href="../style.css">
+<script src="../stats.js" defer></script>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://iaaisafe.com/famille/${l}.html">
+${Object.keys(LANGUES).map((x) => `<link rel="alternate" hreflang="${x}" href="https://iaaisafe.com/famille/${x}.html">`).join('\n')}
+<meta property="og:title" content="${esc(t.titre)}">
+<meta property="og:description" content="${esc(t.description)}">
+<meta property="og:url" content="https://iaaisafe.com/famille/${l}.html">
+</head>
+<body>
+${entete(l, 'famille', '../', choixLangue(l, (x) => `${x}.html`))}
+<main class="famille">
+  <section class="cadre accroche">
+    <h1>${esc(t.h1)}</h1>
+    <p class="chapeau">${t.chapeau}</p>
+    <div class="badges">
+      ${badge(APP_STORE, `app-store-${l}.svg`, t.as, t.bientot)}
+      ${badge(GOOGLE_PLAY_PUBLIE ? GOOGLE_PLAY : null, `google-play-${l}.png`, t.gp, t.bientot)}
+    </div>${publie ? '' : `
+    <p class="petit">${esc(t.attente)}</p>`}
+    <div class="boutons">
+      <a class="bouton principal" href="${INSCRIPTION}">${esc(t.essai)}</a>
+      <a class="bouton" href="${APPLI_WEB}">${esc(t.web)}</a>
+      <a class="bouton" href="../tarifs/${l}.html">${esc(t.tarifs)}</a>
+    </div>
+    <p class="petit">${esc(t.offre)}</p>
+  </section>
+
+  <section class="cadre">
+    <div class="grille trois">
+${t.cartes.map(([h, p]) => `      <article><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('\n')}
+    </div>
+  </section>
+
+  <section class="cadre">
+    <h2>${esc(t.etapes_t)}</h2>
+    <ol class="etapes">${t.etapes.map((x) => `<li>${x}</li>`).join('')}</ol>
+  </section>
+
+  <section class="cadre deux">
+    <div>
+      <h2>${esc(t.oui_t)}</h2>
+      <ul class="liste oui">${t.oui.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    </div>
+    <div>
+      <h2>${esc(t.non_t)}</h2>
+      <ul class="liste non">${t.non.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    </div>
+  </section>
+</main>
+<footer class="bas">
+  <div class="cadre">
+    <p><a href="../tarifs/${l}.html">${esc(t.liens[0])}</a> · ${pages.map((p, i) => `<a href="../legal/${l}/${p}.html">${esc(t.liens[i + 1])}</a>`).join(' · ')}</p>
+    <p>${esc(t.bas_note)}</p>
+  </div>
+</footer>
+</body>
+</html>
+`;
+}
+
+fs.mkdirSync(SORTIE, { recursive: true });
+for (const l of Object.keys(LANGUES)) fs.writeFileSync(path.join(SORTIE, `${l}.html`), page(l));
+fs.writeFileSync(path.join(SORTIE, 'index.html'), page('fr'));
+console.log(`${Object.keys(LANGUES).length + 1} pages écrites dans site/famille/`);

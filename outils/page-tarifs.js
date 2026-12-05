@@ -9,6 +9,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { entete, choixLangue } = require('./navigation');
 
 const SORTIE = path.join(__dirname, '..', 'site', 'tarifs');
 const INSCRIPTION = 'https://iaaisafe.com/app/inscription';
@@ -201,8 +202,6 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 function page(l, fichier) {
   const t = T[l];
-  const autres = Object.keys(NOMS).map((x) => (x === l ? `<strong lang="${x}">${NOMS[x]}</strong>`
-    : `<a href="${x}.html" lang="${x}" hreflang="${x}">${NOMS[x]}</a>`)).join(' · ');
   const lignes = t.lignes.map(([nom, contenu, p, suffixe]) =>
     `<tr><td><strong>${esc(nom)}</strong></td><td>${esc(contenu)}</td><td class="montant">${esc(t.prix(p))}<span>${esc(suffixe)}</span></td></tr>`).join('\n');
   return `<!doctype html>
@@ -222,12 +221,7 @@ function page(l, fichier) {
 ${Object.keys(NOMS).map((x) => `<link rel="alternate" hreflang="${x}" href="https://iaaisafe.com/tarifs/${x}.html">`).join('\n')}
 </head>
 <body>
-<header class="haut">
-  <div class="cadre barre">
-    <a class="marque" href="../"><img src="../logo.svg" alt="" width="40" height="40"><span>iaai&nbsp;safe</span></a>
-    <nav aria-label="Langue">${autres}</nav>
-  </div>
-</header>
+${entete(l, 'famille', '../', choixLangue(l, (x) => `${x}.html`))}
 <main class="tarifs">
   <section class="cadre accroche">
     <h1>${esc(t.h1)}</h1>

@@ -19,14 +19,22 @@
 <header class="haut">
   <div class="cadre barre">
     <a class="marque" href="./"><img src="logo.svg" alt="" width="40" height="40"><span>iaai&nbsp;safe</span></a>
-    <nav>
+    <nav class="onglets" aria-label="Produits" id="nav-produits"><a href="./">iaai&nbsp;safe</a><a href="famille/fr.html" data-t="nav_famille">Famille</a><a href="mcp.html" aria-current="page">MCP&nbsp;iaai</a></nav>
+    <details class="connexion">
+      <summary data-t="nav_connexion">Se connecter</summary>
+      <div class="menu">
+        <a href="https://iaaisafe.com/app/"><strong>iaai safe Famille</strong><span data-t="nav_app_d">Appli web des parents et des enfants</span></a>
+        <a href="mcp-espace.html"><strong data-t="nav_espace">MCP iaai</strong><span data-t="nav_espace_d">Espace client : licences, postes, factures</span></a>
+      </div>
+    </details>
+  </div>
+  <div class="cadre sous-barre"><nav>
       <select id="langue" aria-label="Langue">
         <option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option>
         <option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option>
       </select>
       <button class="bouton" type="button" id="sortir" hidden data-t="sortir"></button>
-    </nav>
-  </div>
+    </nav></div>
 </header>
 <main class="cadre espace">
   <h1 data-t="titre"></h1>

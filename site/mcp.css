@@ -34,3 +34,4 @@
 .espace [hidden], .haut [hidden] { display: none !important; }
 .espace > section { padding-top: 8px; }
 .espace .qr svg { width: 220px; height: 220px; display: block; margin: 8px 0; }
+.espace { padding-top: 32px; }

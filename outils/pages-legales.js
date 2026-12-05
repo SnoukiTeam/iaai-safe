@@ -11,6 +11,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { entete, choixLangue } = require('./navigation');
 
 const RACINE = path.join(__dirname, '..');
 const SOURCES = path.join(RACINE, 'documentation', 'legal');
@@ -96,8 +97,6 @@ function versHtml(md) {
 }
 
 function page(langue, nom, corps, titre, titres) {
-  const choixLangue = Object.entries(LANGUES).map(([l, n]) => (l === langue
-    ? `<strong lang="${l}">${n}</strong>` : `<a href="../${l}/${nom}.html" lang="${l}" hreflang="${l}">${n}</a>`)).join(' · ');
   const autres = PAGES.map((p) => (p === nom ? `<strong>${echapper(titres[p])}</strong>` : `<a href="${p}.html">${echapper(titres[p])}</a>`)).join(' · ');
   return `<!doctype html>
 <html lang="${langue}">
@@ -112,12 +111,7 @@ function page(langue, nom, corps, titre, titres) {
 ${Object.keys(LANGUES).map((l) => `<link rel="alternate" hreflang="${l}" href="https://iaaisafe.com/legal/${l}/${nom}.html">`).join('\n')}
 </head>
 <body>
-<header class="haut">
-  <div class="cadre barre">
-    <a class="marque" href="../../"><img src="../../logo.svg" alt="" width="40" height="40"><span>iaai&nbsp;safe</span></a>
-    <nav aria-label="Langue">${choixLangue}</nav>
-  </div>
-</header>
+${entete(langue, '', '../../', choixLangue(langue, (l) => `../${l}/${nom}.html`))}
 <main class="cadre legal">
 ${corps}
 </main>

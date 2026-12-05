@@ -10,6 +10,7 @@
   var T = {
     fr: {
       titre: 'Espace client du MCP iaai', sortir: 'Se déconnecter', email: 'Adresse électronique du titulaire',
+      nav_famille: 'Famille', nav_connexion: 'Se connecter', nav_app_d: 'Appli web des parents et des enfants', nav_espace: 'MCP iaai', nav_espace_d: 'Espace client : licences, postes, factures',
       lien_intro: "Saisissez l'adresse utilisée pour votre commande : vous recevrez un lien de connexion valable 15 minutes.",
       lien_bouton: 'Recevoir un lien de connexion',
       enrol_intro: "Première connexion : scannez ce QR code avec votre application d'authentification (Google Authenticator, Microsoft Authenticator, 1Password…), puis saisissez le code à 6 chiffres qu'elle affiche.", qr: "QR code d'enrôlement de l'application d'authentification",
@@ -39,6 +40,7 @@
     },
     en: {
       titre: 'iaai MCP customer area', sortir: 'Sign out', email: 'Licence holder email address',
+      nav_famille: 'Family', nav_connexion: 'Sign in', nav_app_d: 'Web app for parents and children', nav_espace: 'iaai MCP', nav_espace_d: 'Customer area: licences, workstations, invoices',
       lien_intro: 'Enter the address used for your order: you will receive a sign-in link valid for 15 minutes.',
       lien_bouton: 'Send me a sign-in link',
       enrol_intro: 'First sign-in: scan this QR code with your authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…), then enter the 6-digit code it shows.', qr: 'Authenticator app enrolment QR code',
@@ -68,6 +70,7 @@
     },
     de: {
       titre: 'Kundenbereich des iaai MCP', sortir: 'Abmelden', email: 'E-Mail-Adresse des Lizenzinhabers',
+      nav_famille: 'Familie', nav_connexion: 'Anmelden', nav_app_d: 'Web-App für Eltern und Kinder', nav_espace: 'iaai MCP', nav_espace_d: 'Kundenbereich: Lizenzen, Arbeitsplätze, Rechnungen',
       lien_intro: 'Geben Sie die bei der Bestellung verwendete Adresse ein: Sie erhalten einen Anmeldelink, der 15 Minuten gültig ist.',
       lien_bouton: 'Anmeldelink erhalten',
       enrol_intro: 'Erste Anmeldung: Scannen Sie diesen QR-Code mit Ihrer Authentifizierungs-App (Google Authenticator, Microsoft Authenticator, 1Password…) und geben Sie den angezeigten 6-stelligen Code ein.', qr: 'QR-Code zur Einrichtung der Authentifizierungs-App',
@@ -97,6 +100,7 @@
     },
     es: {
       titre: 'Espacio de cliente del MCP iaai', sortir: 'Cerrar sesión', email: 'Dirección de correo del titular',
+      nav_famille: 'Familia', nav_connexion: 'Iniciar sesión', nav_app_d: 'App web para padres e hijos', nav_espace: 'MCP iaai', nav_espace_d: 'Área de cliente: licencias, puestos, facturas',
       lien_intro: 'Introduzca la dirección utilizada en su pedido: recibirá un enlace de conexión válido durante 15 minutos.',
       lien_bouton: 'Recibir un enlace de conexión',
       enrol_intro: 'Primera conexión: escanee este código QR con su aplicación de autenticación (Google Authenticator, Microsoft Authenticator, 1Password…) e introduzca el código de 6 cifras que muestra.', qr: 'Código QR de registro de la aplicación de autenticación',
@@ -126,6 +130,7 @@
     },
     it: {
       titre: "Spazio clienti dell'MCP iaai", sortir: 'Esci', email: 'Indirizzo e-mail del titolare',
+      nav_famille: 'Famiglia', nav_connexion: 'Accedi', nav_app_d: 'App web per genitori e figli', nav_espace: 'MCP iaai', nav_espace_d: 'Area clienti: licenze, postazioni, fatture',
       lien_intro: "Inserite l'indirizzo usato per l'ordine: riceverete un link di accesso valido 15 minuti.",
       lien_bouton: 'Ricevere un link di accesso',
       enrol_intro: "Primo accesso: inquadrate questo codice QR con l'app di autenticazione (Google Authenticator, Microsoft Authenticator, 1Password…), poi inserite il codice a 6 cifre che mostra.", qr: "Codice QR di registrazione dell'app di autenticazione",
@@ -155,6 +160,7 @@
     },
     nl: {
       titre: 'Klantenomgeving van de iaai MCP', sortir: 'Afmelden', email: 'E-mailadres van de licentiehouder',
+      nav_famille: 'Gezin', nav_connexion: 'Inloggen', nav_app_d: 'Web-app voor ouders en kinderen', nav_espace: 'iaai MCP', nav_espace_d: 'Klantenomgeving: licenties, werkplekken, facturen',
       lien_intro: 'Voer het adres in dat u bij uw bestelling gebruikte: u ontvangt een aanmeldlink die 15 minuten geldig is.',
       lien_bouton: 'Aanmeldlink ontvangen',
       enrol_intro: 'Eerste aanmelding: scan deze QR-code met uw authenticatie-app (Google Authenticator, Microsoft Authenticator, 1Password…) en voer de 6-cijferige code in die ze toont.', qr: 'QR-code om de authenticatie-app in te stellen',
@@ -202,6 +208,8 @@
     $('langue').value = langue;
     document.title = t('titre');
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (e) { e.textContent = t(e.dataset.t); });
+    var famille = document.querySelector('#nav-produits [data-t="nav_famille"]');
+    if (famille) famille.href = 'famille/' + langue + '.html';
   }
 
   function vue(id) {
