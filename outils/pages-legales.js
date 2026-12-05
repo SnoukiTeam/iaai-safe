@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Pages légales d'iaai safe Famille : documentation/legal/<langue>/<page>.md → site/legal/<langue>/<page>.html.
+ * Pages légales d'iaai safe Famille et du MCP iaai : documentation/legal/<langue>/<page>.md → site/legal/<langue>/<page>.html.
  * Sans dépendance (petit convertisseur Markdown : titres, paragraphes, listes, tableaux, citations, gras, italique,
  * code, liens). Même feuille de style que la page d'accueil ; aucun script (CSP stricte), aucun cookie.
  * Usage : node outils/pages-legales.js
@@ -17,7 +17,10 @@ const RACINE = path.join(__dirname, '..');
 const SOURCES = path.join(RACINE, 'documentation', 'legal');
 const SORTIE = path.join(RACINE, 'site', 'legal');
 const LANGUES = { fr: 'Français', en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', nl: 'Nederlands' };
-const PAGES = ['conditions', 'cgv', 'confidentialite', 'cookies', 'mentions-legales', 'suppression-compte'];
+const PAGES_FAMILLE = ['conditions', 'cgv', 'confidentialite', 'cookies', 'mentions-legales', 'suppression-compte'];
+const PAGES_MCP = ['cgv-pro', 'licence-mcp'];                       // offre professionnelle : CGV pro et licence
+const PIED_MCP = ['cgv-pro', 'licence-mcp', 'confidentialite', 'mentions-legales'];
+const PAGES = [...PAGES_FAMILLE, ...PAGES_MCP];
 const BAS = {
   fr: 'iaai safe Famille est édité par Snouki.fr SAS. La version française fait foi.',
   en: 'iaai safe Famille is published by Snouki.fr SAS. The French version prevails.',
@@ -25,6 +28,14 @@ const BAS = {
   es: 'iaai safe Famille es editado por Snouki.fr SAS. Prevalece la versión francesa.',
   it: 'iaai safe Famille è pubblicato da Snouki.fr SAS. Fa fede la versione francese.',
   nl: 'iaai safe Famille wordt uitgegeven door Snouki.fr SAS. De Franse versie is rechtsgeldig.',
+};
+const BAS_MCP = {
+  fr: 'Le MCP iaai est édité par Snouki.fr SAS. Contact : contact@iaaisafe.com. La version française fait foi.',
+  en: 'The iaai MCP is published by Snouki.fr SAS. Contact: contact@iaaisafe.com. The French version prevails.',
+  de: 'Der iaai MCP wird von Snouki.fr SAS herausgegeben. Kontakt: contact@iaaisafe.com. Maßgeblich ist die französische Fassung.',
+  es: 'El MCP iaai es editado por Snouki.fr SAS. Contacto: contact@iaaisafe.com. Prevalece la versión francesa.',
+  it: 'Il MCP iaai è pubblicato da Snouki.fr SAS. Contatto: contact@iaaisafe.com. Fa fede la versione francese.',
+  nl: 'De iaai MCP wordt uitgegeven door Snouki.fr SAS. Contact: contact@iaaisafe.com. De Franse versie is rechtsgeldig.',
 };
 
 const echapper = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -90,14 +101,15 @@ function versHtml(md) {
     }
     if (!para.length) { out.push(`<p>${enLigne(l.trim())}</p>`); i++; continue; }
     // deux espaces ou ligne « **Libellé :** valeur » : retour à la ligne conservé
-    const texte = para.map((t, k) => (k === 0 ? '' : /^\*\*[^*]+\*\*/.test(t) ? '\u0001' : ' ') + t).join('');
-    out.push(`<p>${enLigne(texte).replace(/\u0001/g, '<br>')}</p>`);   // gras sur plusieurs lignes : converti d'un bloc
+    const texte = para.map((t, k) => (k === 0 ? '' : /^\*\*[^*]+\*\*/.test(t) && (/^\*\*[^*]+:\*\*/.test(t) || /^\*\*/.test(para[k - 1])) ? '\u0001' : ' ') + t).join('');
+    out.push(`<p>${enLigne(texte).replace(/\u0001/g, '<br>')}</p>`);   // « **Libellé :** » ou suite de lignes en gras : retour à la ligne ; gras en milieu de phrase : rien
   }
   return { html: out.join('\n'), titre };
 }
 
 function page(langue, nom, corps, titre, titres) {
-  const autres = PAGES.map((p) => (p === nom ? `<strong>${echapper(titres[p])}</strong>` : `<a href="${p}.html">${echapper(titres[p])}</a>`)).join(' · ');
+  const mcp = PAGES_MCP.includes(nom);
+  const autres = (mcp ? PIED_MCP : PAGES_FAMILLE).map((p) => (p === nom ? `<strong>${echapper(titres[p])}</strong>` : `<a href="${p}.html">${echapper(titres[p])}</a>`)).join(' · ');
   return `<!doctype html>
 <html lang="${langue}">
 <head>
@@ -106,20 +118,20 @@ function page(langue, nom, corps, titre, titres) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>${echapper(/iaai safe/i.test(titre) ? titre : `${titre} — iaai safe`)}</title>
-<link rel="stylesheet" href="../../style.css?v=2026120503">
+<link rel="stylesheet" href="../../style.css?v=2026120504">
 <link rel="icon" href="../../logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://iaaisafe.com/legal/${langue}/${nom}.html">
 ${Object.keys(LANGUES).map((l) => `<link rel="alternate" hreflang="${l}" href="https://iaaisafe.com/legal/${l}/${nom}.html">`).join('\n')}
 </head>
 <body>
-${entete(langue, '', '../../', choixLangue(langue, (l) => `../${l}/${nom}.html`))}
+${entete(langue, mcp ? 'mcp' : '', '../../', choixLangue(langue, (l) => `../${l}/${nom}.html`))}
 <main class="cadre legal">
 ${corps}
 </main>
 <footer class="bas">
   <div class="cadre">
     <p>${autres}</p>
-    <p>${BAS[langue]}</p>
+    <p>${(mcp ? BAS_MCP : BAS)[langue]}</p>
   </div>
 </footer>
 </body>

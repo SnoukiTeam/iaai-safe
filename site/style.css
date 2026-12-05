@@ -179,7 +179,7 @@ nav a:hover, nav a:focus-visible { color: var(--texte); text-decoration: underli
 .legal hr { border: 0; border-top: 1px solid var(--bord); margin: 28px 0; }
 .tableau { overflow-x: auto; margin: 12px 0; }
 .legal table { border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--surface); }
-.legal th, .legal td { border: 1px solid var(--bord); padding: 8px 10px; text-align: left; vertical-align: top; }
+.legal th, .legal td { border: 1px solid var(--bord); padding: 8px 10px; text-align: left; vertical-align: top; overflow-wrap: break-word; hyphens: auto; }   /* pas « anywhere » : la colonne des termes garde ses mots entiers */
 .legal th { background: var(--encart); }
 
 /* Page Tarifs (site/tarifs/<langue>.html, générée par outils/page-tarifs.js) */
