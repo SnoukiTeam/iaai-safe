@@ -101,3 +101,24 @@ Chaque réponse vaut 1 (maîtrisé), 0,5 (à surveiller) ou 0 (danger), pondér�
 
 Les packs par territoire n'entrent pas dans le score, qui reste comparable d'un pays à l'autre.
 
+
+## iaai safe Famille
+
+Application d'IA conversationnelle pour les enfants de 8 à 16 ans, dans un cadre protégé, éditée par Snouki.fr SAS. Présentation : https://iaaisafe.com/famille/fr.html (aussi en anglais, allemand, espagnol, italien et néerlandais). Appli web : https://iaaisafe.com/app/ ; applications iPhone, iPad et Android (identifiant fr.snouki.iaaisafe.famille).
+
+- Le parent crée le compte (e-mail, ou Google, Apple, LinkedIn). L'enfant n'a pas de compte : son appareil est relié par un code de 8 caractères que le parent approuve. À partir de 15 ans, l'adolescent donne aussi son propre accord.
+- Le parent règle la durée des séances et les heures calmes. Il reçoit des alertes et des conseils à partir des signaux repérés, sans accès aux conversations ; seule exception, en cas de danger grave, la phrase qui a déclenché l'alerte.
+- Les réponses sont encadrées par des règles de ton : l'IA rappelle qu'elle est une machine, vouvoie l'enfant et le laisse chercher d'abord. Dans les situations sensibles, des fiches de réponse validées par des professionnels. En cas de danger, orientation vers les numéros d'aide du pays.
+- Les conversations ne sont pas conservées : l'historique est effacé de l'appareil à la fin de chaque séance. Le nom et l'e-mail ne sont pas transmis à l'IA. Données hébergées en France (Scaleway, Paris).
+- Tarifs (https://iaaisafe.com/tarifs/fr.html) : 14 jours d'essai gratuit sans carte bancaire, puis 9,99 € TTC par mois pour 1 parent et 1 enfant (3 appareils, 120 messages par jour) ; 2,99 € par mois par enfant ou parent en plus ; 2,99 € par mois pour 200 messages par jour. Sans engagement.
+- Conditions : https://iaaisafe.com/legal/fr/conditions.html · Confidentialité : https://iaaisafe.com/legal/fr/confidentialite.html
+
+## MCP iaai
+
+Assistant pour les entreprises, installé sur le poste de la personne qui pilote le projet IA d'un groupe. Présentation et réservation : https://iaaisafe.com/mcp.html ; espace client : https://iaaisafe.com/mcp-espace.html.
+
+- Audite les postes avec iaai safe, puis les besoins de chaque service ; établit un profil d'IA par personne sur l'organigramme, la consommation de tokens et le coût par service, par projet et pour le groupe.
+- Compare des scénarios d'IA selon les priorités de chaque direction, jusqu'au choix de l'IA de chaque personne, avec un tableau pour le comité ; prépare et vérifie les réglages de la passerelle, des droits d'accès et des assistants ; prépare les documents RGPD, AI Act et CSE.
+- Les données du groupe restent sur le poste où le MCP est installé.
+- Offres annuelles, prix hors taxes (offre de lancement −50 % la première année pour les 10 premiers clients) : Essentiel 2 900 € (1 450 €), moins de 250 salariés, 1 entité, 2 postes ; Pro 9 900 € (4 950 €), 250 à 5 000 salariés, jusqu'à 10 entités, 5 postes ; Groupe 24 900 € (12 450 €), plus de 5 000 salariés ou plus de 10 entités, 15 postes. Accompagnement en option : 1 200 € HT par jour.
+- Ce n'est ni un avis juridique ni une certification : les documents sont à faire valider par le DPO ou le juriste.

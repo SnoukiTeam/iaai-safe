@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const { LANGUES, APPLI_WEB, entete, choixLangue, esc } = require('./navigation');
+const { tete, famille } = require('./metadonnees');
 
 const APP_STORE = null;                 // ex. 'https://apps.apple.com/app/id1234567890'
 const GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=fr.snouki.iaaisafe.famille';
@@ -24,6 +25,16 @@ const SORTIE = path.join(__dirname, '..', 'site', 'famille');
 
 const T = {
   fr: {
+    m_aria: "Exemple de séance dans l'application, et carte reçue par le parent",
+    m_statut: 'Séance · 18 min',
+    m_q1: 'Pourquoi la Lune change de forme ?',
+    m_r1: 'Bonne question ! Je suis une IA, donc une machine. Avant de répondre : que voyez-vous quand la Lune est pleine ?',
+    m_q2: 'Elle est toute ronde',
+    m_r2: "Exactement. Et d'où vient sa lumière, d'après vous ?",
+    m_reste: 'Il reste 12 minutes dans la séance',
+    m_fin: 'Séance terminée',
+    m_fin_d: "Léa · 25 minutes · aucun point d'attention",
+    m_ex: 'Exemple',
     titre: 'iaai safe Famille — une IA pour les 8-16 ans, dans un cadre protégé',
     description: "iaai safe Famille : une IA conversationnelle pour les enfants de 8 à 16 ans. Les parents règlent les séances et reçoivent les signaux importants, sans lire les conversations. iPhone, Android et web.",
     h1: 'iaai safe Famille',
@@ -51,6 +62,16 @@ const T = {
     liens: ['Tarifs', "Conditions d'utilisation", 'Conditions de vente', 'Confidentialité', 'Mentions légales'],
   },
   en: {
+    m_aria: 'Example of a session in the app, and the card the parent receives',
+    m_statut: 'Session · 18 min',
+    m_q1: 'Why does the Moon change shape?',
+    m_r1: 'Good question! I am an AI, so a machine. Before I answer: what do you see when the Moon is full?',
+    m_q2: "It's completely round",
+    m_r2: 'Exactly. And where does its light come from, do you think?',
+    m_reste: '12 minutes left in this session',
+    m_fin: 'Session ended',
+    m_fin_d: 'Léa · 25 minutes · no point of attention',
+    m_ex: 'Example',
     titre: 'iaai safe Famille — an AI for 8 to 16 year olds, in a protected setting',
     description: 'iaai safe Famille: a conversational AI for children aged 8 to 16. Parents set the sessions and receive the important signals, without reading the conversations. iPhone, Android and web.',
     h1: 'iaai safe Famille',
@@ -78,6 +99,16 @@ const T = {
     liens: ['Pricing', 'Terms of use', 'Terms of sale', 'Privacy', 'Legal notice'],
   },
   de: {
+    m_aria: 'Beispiel einer Sitzung in der App und der Karte, die die Eltern erhalten',
+    m_statut: 'Sitzung · 18 Min.',
+    m_q1: 'Warum ändert der Mond seine Form?',
+    m_r1: 'Gute Frage! Ich bin eine KI, also eine Maschine. Bevor ich antworte: Was sehen Sie, wenn Vollmond ist?',
+    m_q2: 'Er ist ganz rund',
+    m_r2: 'Genau. Und woher kommt sein Licht, was meinen Sie?',
+    m_reste: 'Noch 12 Minuten in dieser Sitzung',
+    m_fin: 'Sitzung beendet',
+    m_fin_d: 'Léa · 25 Minuten · kein Hinweis',
+    m_ex: 'Beispiel',
     titre: 'iaai safe Famille — eine KI für 8- bis 16-Jährige, in einem geschützten Rahmen',
     description: 'iaai safe Famille: eine Gesprächs-KI für Kinder von 8 bis 16 Jahren. Eltern legen die Nutzungszeiten fest und erhalten die wichtigen Signale, ohne die Gespräche zu lesen. iPhone, Android und Web.',
     h1: 'iaai safe Famille',
@@ -105,6 +136,16 @@ const T = {
     liens: ['Preise', 'Nutzungsbedingungen', 'Verkaufsbedingungen', 'Datenschutz', 'Impressum'],
   },
   es: {
+    m_aria: 'Ejemplo de sesión en la aplicación y tarjeta que reciben los padres',
+    m_statut: 'Sesión · 18 min',
+    m_q1: '¿Por qué la Luna cambia de forma?',
+    m_r1: '¡Buena pregunta! Soy una IA, es decir, una máquina. Antes de responder: ¿qué ve usted cuando hay luna llena?',
+    m_q2: 'Está toda redonda',
+    m_r2: 'Exacto. ¿Y de dónde cree usted que viene su luz?',
+    m_reste: 'Quedan 12 minutos de sesión',
+    m_fin: 'Sesión terminada',
+    m_fin_d: 'Léa · 25 minutos · ningún punto de atención',
+    m_ex: 'Ejemplo',
     titre: 'iaai safe Famille — una IA para niños de 8 a 16 años, en un entorno protegido',
     description: 'iaai safe Famille: una IA conversacional para niños de 8 a 16 años. Los padres ajustan las sesiones y reciben las señales importantes, sin leer las conversaciones. iPhone, Android y web.',
     h1: 'iaai safe Famille',
@@ -132,6 +173,16 @@ const T = {
     liens: ['Precios', 'Condiciones de uso', 'Condiciones de venta', 'Privacidad', 'Aviso legal'],
   },
   it: {
+    m_aria: "Esempio di sessione nell'app e scheda ricevuta dal genitore",
+    m_statut: 'Sessione · 18 min',
+    m_q1: 'Perché la Luna cambia forma?',
+    m_r1: "Bella domanda! Sono un'IA, quindi una macchina. Prima di rispondere: che cosa vede quando c'è la luna piena?",
+    m_q2: 'È tutta rotonda',
+    m_r2: 'Esatto. E da dove viene la sua luce, secondo Lei?',
+    m_reste: 'Restano 12 minuti di sessione',
+    m_fin: 'Sessione terminata',
+    m_fin_d: 'Léa · 25 minuti · nessun punto di attenzione',
+    m_ex: 'Esempio',
     titre: 'iaai safe Famille — una IA per ragazzi dagli 8 ai 16 anni, in un ambiente protetto',
     description: "iaai safe Famille: una IA conversazionale per ragazzi dagli 8 ai 16 anni. I genitori regolano le sessioni e ricevono i segnali importanti, senza leggere le conversazioni. iPhone, Android e web.",
     h1: 'iaai safe Famille',
@@ -159,6 +210,16 @@ const T = {
     liens: ['Prezzi', "Condizioni d'uso", 'Condizioni di vendita', 'Privacy', 'Note legali'],
   },
   nl: {
+    m_aria: 'Voorbeeld van een sessie in de app en de kaart die de ouder krijgt',
+    m_statut: 'Sessie · 18 min',
+    m_q1: 'Waarom verandert de maan van vorm?',
+    m_r1: 'Goede vraag! Ik ben een AI, dus een machine. Voordat ik antwoord: wat ziet u als het volle maan is?',
+    m_q2: 'Hij is helemaal rond',
+    m_r2: 'Precies. En waar komt zijn licht vandaan, denkt u?',
+    m_reste: 'Nog 12 minuten in deze sessie',
+    m_fin: 'Sessie afgelopen',
+    m_fin_d: 'Léa · 25 minuten · geen aandachtspunt',
+    m_ex: 'Voorbeeld',
     titre: 'iaai safe Famille — een AI voor kinderen van 8 tot 16 jaar, in een beschermde omgeving',
     description: 'iaai safe Famille: een conversationele AI voor kinderen van 8 tot 16 jaar. Ouders stellen de sessies in en krijgen de belangrijke signalen, zonder de gesprekken te lezen. iPhone, Android en web.',
     h1: 'iaai safe Famille',
@@ -206,33 +267,44 @@ function page(l) {
 <meta name="referrer" content="no-referrer">
 <title>${esc(t.titre)}</title>
 <meta name="description" content="${esc(t.description)}">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2026120503">
 <script src="../stats.js" defer></script>
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="canonical" href="https://iaaisafe.com/famille/${l}.html">
-${Object.keys(LANGUES).map((x) => `<link rel="alternate" hreflang="${x}" href="https://iaaisafe.com/famille/${x}.html">`).join('\n')}
-<meta property="og:title" content="${esc(t.titre)}">
-<meta property="og:description" content="${esc(t.description)}">
-<meta property="og:url" content="https://iaaisafe.com/famille/${l}.html">
+${tete({ titre: t.titre, description: t.description, chemin: `famille/${l}.html`, langue: l, sujet: 'https://iaaisafe.com/famille/#appli', noeuds: [famille(l)],
+  langues: Object.fromEntries(Object.keys(LANGUES).map((x) => [x, `famille/${x}.html`])) })}
 </head>
 <body>
 ${entete(l, 'famille', '../', choixLangue(l, (x) => `${x}.html`))}
 <main class="famille">
-  <section class="cadre accroche">
-    <h1>${esc(t.h1)}</h1>
-    <p class="chapeau">${t.chapeau}</p>
-    <div class="badges">
-      ${badge(APP_STORE, `app-store-${l}.svg`, t.as, t.bientot)}
-      ${badge(GOOGLE_PLAY_PUBLIE ? GOOGLE_PLAY : null, `google-play-${l}.png`, t.gp, t.bientot)}
-    </div>${publie ? '' : `
-    <p class="petit">${esc(t.attente)}</p>`}
-    <div class="boutons">
-      <a class="bouton principal" href="${INSCRIPTION}">${esc(t.essai)}</a>
-      <a class="bouton" href="${APPLI_WEB}">${esc(t.web)}</a>
-      <a class="bouton" href="../tarifs/${l}.html">${esc(t.tarifs)}</a>
+  <section class="cadre accroche avec-image">
+    <div>
+      <h1>${esc(t.h1)}</h1>
+      <p class="chapeau">${t.chapeau}</p>
+      <div class="badges">
+        ${badge(APP_STORE, `app-store-${l}.svg`, t.as, t.bientot)}
+        ${badge(GOOGLE_PLAY_PUBLIE ? GOOGLE_PLAY : null, `google-play-${l}.png`, t.gp, t.bientot)}
+      </div>${publie ? '' : `
+      <p class="petit">${esc(t.attente)}</p>`}
+      <div class="boutons">
+        <a class="bouton principal" href="${INSCRIPTION}">${esc(t.essai)}</a>
+        <a class="bouton" href="${APPLI_WEB}">${esc(t.web)}</a>
+        <a class="bouton" href="../tarifs/${l}.html">${esc(t.tarifs)}</a>
+      </div>
+      <p class="petit">${esc(t.offre)}</p>
     </div>
-    <p class="petit">${esc(t.offre)}</p>
+    <figure class="scene" aria-label="${esc(t.m_aria)}">
+      <div class="telephone"><div class="ecran">
+        <div class="statut"><span>14:32</span><span>${esc(t.m_statut)}</span></div>
+        <div class="titre-e">iaai safe</div>
+        <div class="bulle enfant">${esc(t.m_q1)}</div>
+        <div class="bulle ia">${esc(t.m_r1)}</div>
+        <div class="bulle enfant">${esc(t.m_q2)}</div>
+        <div class="bulle ia">${esc(t.m_r2)}</div>
+        <div class="reste">${esc(t.m_reste)}</div>
+      </div></div>
+      <div class="carte-parent"><b>${esc(t.m_fin)}</b><span>${esc(t.m_fin_d)}</span></div>
+    </figure>
   </section>
 
   <section class="cadre">

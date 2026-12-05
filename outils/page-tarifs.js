@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { entete, choixLangue } = require('./navigation');
+const { tete, famille } = require('./metadonnees');
 
 const SORTIE = path.join(__dirname, '..', 'site', 'tarifs');
 const INSCRIPTION = 'https://iaaisafe.com/app/inscription';
@@ -213,12 +214,12 @@ function page(l, fichier) {
 <meta name="referrer" content="no-referrer">
 <title>${esc(t.titre)}</title>
 <meta name="description" content="${esc(t.description)}">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2026120503">
 <script src="../stats.js" defer></script>
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="canonical" href="https://iaaisafe.com/tarifs/${l}.html">
-${Object.keys(NOMS).map((x) => `<link rel="alternate" hreflang="${x}" href="https://iaaisafe.com/tarifs/${x}.html">`).join('\n')}
+${tete({ titre: t.titre, description: t.description, chemin: `tarifs/${l}.html`, langue: l, sujet: 'https://iaaisafe.com/famille/#appli', noeuds: [famille(l)],
+  langues: Object.fromEntries(Object.keys(NOMS).map((x) => [x, `tarifs/${x}.html`])) })}
 </head>
 <body>
 ${entete(l, 'famille', '../', choixLangue(l, (x) => `${x}.html`))}
