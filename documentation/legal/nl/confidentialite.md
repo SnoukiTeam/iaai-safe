@@ -1,6 +1,6 @@
 # Privacybeleid — iaai safe Famille
 
-**Versie:** 1.2
+**Versie:** 1.4
 **Van kracht:** vanaf de datum van ingebruikname
 
 > Overeenkomstig de Algemene Verordening Gegevensbescherming (EU) 2016/679 („AVG”) en de gewijzigde Franse wet
@@ -59,7 +59,7 @@ TSA 80715, 75334 Parijs Cedex 07, Frankrijk — `www.cnil.fr`.
 ### 3.2 Gezin en instellingen
 
 - Gekoppelde telefoons: naam die de ouder aan de telefoon geeft (bijvoorbeeld „Telefoon van Lea”), platform (iOS,
-  Android, web), gebruiksdata;
+  Android, web, computer), gebruiksdata;
 - instellingen: duur van de sessies, rusturen, tijdzone.
 
 ### 3.3 Telefoon van het kind
@@ -143,6 +143,17 @@ voor geen enkel ander doel gebruikt.
 
 Details over de opslag in de browser staan in het **Cookiebeleid**.
 
+### 3.10 Browserextensie voor de computer
+
+- De iaai safe-extensie voor de browser van de computer (Chrome, Edge) werkt alleen op de **AI-websites op de lijst die iaai safe publiceert** (bijvoorbeeld ChatGPT, Perplexity, Mistral). Zij leest geen andere pagina en verzamelt de browsegeschiedenis niet.
+- **Op een computer die aan het gezin gekoppeld is** (met de code die de ouder geeft), op de websites van de lijst die zij kan controleren, **leest de extensie de vraag die het kind schrijft en het antwoord van de AI om ze te controleren** met onze server: een gevaarlijke vraag wordt niet naar de website gestuurd en iaai safe antwoordt in haar plaats; een problematisch antwoord wordt vervangen door een gecorrigeerde versie. Voor deze controle kunnen de vraag en het antwoord worden doorgegeven aan onze AI-verwerker (artikel 5.3), **zonder naam of e-mailadres**.
+- **Er wordt niets bewaard**: noch de extensie noch onze server bewaart de vraag of het antwoord, en **ze worden nooit aan de ouders getoond**. Enige uitzondering, net als in de iaai safe-assistent: bij direct gevaar de zin van het kind die de waarschuwing heeft veroorzaakt (artikel 3.5).
+- Net als in de assistent gelden de duur van de sessies, de rusturen en het aantal berichten per dag; alleen tellers zonder inhoud worden bijgehouden.
+- **Op een computer die niet gekoppeld is**, of op een website van de lijst die de extensie niet kan controleren, leest zij niets: zij stuurt het kind door naar de iaai safe-assistent.
+- In de browser bewaart de extensie alleen het token van de computer en de lijst van websites.
+- **De lijst van AI-websites wordt elke maand bijgewerkt.** Een nieuw toegevoegde AI wordt door de extensie **geblokkeerd** zolang het gezin iaai safe geen toestemming heeft gegeven om haar te bewaken (knop ‘Toestaan’ van de extensie). Intussen meldt de extensie aan onze server de **naam (het domein) van deze websites**, en niets anders, zodat de ouders in hun omgeving worden gewaarschuwd.
+- De AI-website ontvangt de vraag die het kind daar schrijft, net als zonder de extensie; zij verwerkt die onder haar eigen verantwoordelijkheid, volgens haar eigen privacybeleid.
+
 ---
 
 ## 4. Waarom verwerken wij deze gegevens? Overzicht van de verwerkingen
@@ -153,6 +164,7 @@ Details over de opslag in de browser staan in het **Cookiebeleid**.
 | Bewijs van aanvaarding van de voorwaarden en van de toestemmingen | Aanvaarding van de Voorwaarden en het beleid en de gegeven toestemmingen aantonen | Datum, aanvaarde versie, toestemming van de ouder, instemming van de jongere van 15 jaar of ouder | Wettelijke verplichting en gerechtvaardigd belang (art. 6, lid 1, c en f) | 5 jaar na het einde van het account |
 | Koppeling en instellingen | De telefoon van het kind koppelen, sessieduur en rusturen toepassen | Koppelcode, naam van de telefoon, platform, gebruiksdata, vingerafdruk van het apparaattoken, instellingen, tijdzone | Uitvoering van de met de ouder gesloten overeenkomst (art. 6, lid 1, b) | Koppelcode: 10 minuten; telefoon en instellingen: tot de telefoon wordt verwijderd of het account wordt verwijderd |
 | Antwoorden van de AI aan het kind | Een antwoord geven dat past bij de leeftijd en de toonregels | Bericht van het kind (zonder naam of e-mail) | Uitvoering van de met de ouder gesloten overeenkomst (art. 6, lid 1, b) | Niet bewaard door iaai safe; versleutelde wachtrij uiterlijk 24 uur daarna gewist; sessiegeschiedenis op de telefoon van het kind: gewist aan het einde van de sessie |
+| Controle op AI-websites (extensie, gekoppelde computer) | De vraag van het kind en het antwoord van een AI van de lijst controleren, zo nodig vervangen, naar hulp verwijzen | Vraag van het kind en antwoord van de AI (zonder naam of e-mail), naam van de website | Uitvoering van de met de ouder gesloten overeenkomst (art. 6, lid 1, b) | Niet bewaard; bij direct gevaar wordt de zin van het kind bij de waarschuwing bewaard (12 maanden) |
 | Waarschuwingen en adviezen aan de ouder | Het kind beschermen: een aandachtspunt melden, naar hulp verwijzen | Soort signaal, datum, adviezen; bij ernstig gevaar de veroorzakende zin | Uitdrukkelijke toestemming van de ouder, verkregen bij de inschrijving (art. 6, lid 1, a, en art. 9, lid 2, a); bij ernstig gevaar bescherming van de vitale belangen van het kind (art. 6, lid 1, d, en art. 9, lid 2, c); DPIA uitgevoerd vóór de ingebruikname (art. 35) | 12 maanden |
 | Facturering en betaling | Abonnement en opties innen, de btw berekenen, de boekhouding voeren | Formule, plaatsen en opties, status en data van het abonnement, klant- en abonnements-ID bij Stripe, factuuradres (bij Stripe), facturen | Uitvoering van de overeenkomst en wettelijke verplichting (art. 6, lid 1, b en c) | Status van het abonnement: looptijd van de overeenkomst; facturen en factuurgegevens: 10 jaar (art. L.123-22 Frans Wetboek van Koophandel) |
 | Bewijs van de bestelling | De aanvaarding van de AVV en het verzoek om de dienst meteen te laten beginnen aantonen (herroepingsrecht) | Datum van de aanvaarding | Wettelijke verplichting en gerechtvaardigd belang (art. 6, lid 1, c en f) | 5 jaar na het einde van het account |
@@ -254,6 +266,7 @@ de modelcontractbepalingen van de Europese Commissie voor Apple.
 | Gesprekken van het kind | **Niet bewaard** door iaai safe |
 | Bericht in verwerking (versleutelde wachtrij) | Uiterlijk 24 uur |
 | Sessiegeschiedenis op de telefoon van het kind | Gewist aan het einde van de sessie (bij het sluiten van de applicatie of wanneer de sessietijd verstreken is) |
+| Vraag en antwoord die de extensie op een AI-website leest (gekoppelde computer) | **Niet bewaard** (behalve de zin van het kind bij direct gevaar, bewaard bij de waarschuwing) |
 | Koppelcode | 10 minuten |
 | Gekoppelde telefoons, vingerafdruk van het token, instellingen | Tot de ouder de telefoon verwijdert of het account wordt verwijderd |
 | Actief account van de ouder | Looptijd van de overeenkomst |
@@ -325,6 +338,7 @@ vertraging (art. 33 en 34 AVG).
 > - Om je te antwoorden, wordt je bericht naar een bedrijf gestuurd dat de kunstmatige intelligentie laat werken
 >   (Anthropic, in de Verenigde Staten). **Wij geven dat bedrijf niet je naam en niet je e-mailadres.** Het gebruikt
 >   je berichten niet om zijn kunstmatige intelligentie te trainen.
+> - Op een **gekoppelde computer** van je gezin **leest** de iaai safe-extensie, als je een AI zoals ChatGPT gebruikt, **je vraag en het antwoord** om te controleren dat ze niet gevaarlijk zijn. **Er wordt niets bewaard en je ouders zien niets**, behalve de zin die laat zien dat je in groot gevaar bent.
 > - Als je iets schrijft waaruit blijkt dat je misschien **in gevaar** bent, krijgen je ouders een waarschuwing met
 >   tips om je te helpen. Ze zien niet het hele gesprek. Alleen als het gevaar heel ernstig is, kunnen ze de zin
 >   zien die de waarschuwing heeft veroorzaakt.
@@ -412,6 +426,8 @@ Zie ook: **Gebruiksvoorwaarden**, **Algemene verkoopvoorwaarden**, **Cookiebelei
 | v1.0 | 02-12-2026 | Eerste versie |
 | v1.1 | 04-12-2026 | Activiteitenlog van het account en beheerconsole met alleen leestoegang (artikelen 3.8, 4, 5.1 en 7) |
 | v1.2 | 04-12-2026 | Betaling via Stripe op het web: bewaarde gegevens, factuuradres en btw, bewijs van de bestelling, één enkele gratis proefperiode en de herinneringen daarvoor (artikelen 3.7, 4, 5.3 en 7); beheerconsole: supportacties (artikel 5.1) |
+| v1.3 | 06-12-2026 | Extensie voor de computer: lezen van de vraag en het antwoord op AI-websites van de lijst, zonder bewaring (artikelen 3.2, 3.10, 4, 7 en 9.2) |
+| v1.4 | 06-12-2026 | Extensie voor de computer: lijst van AI-websites elke maand bijgewerkt, nieuwe AI geblokkeerd tot het gezin toestemming geeft, naam van deze websites naar de server gestuurd om de ouders te waarschuwen (artikel 3.10) |
 
 ---
 

@@ -1,6 +1,6 @@
 # Politique de confidentialité — iaai safe Famille
 
-**Version :** 1.2
+**Version :** 1.4
 **En vigueur :** à la date de mise en service
 
 > Conformément au Règlement général sur la protection des données (UE) 2016/679 — dit « RGPD » — et à la loi
@@ -59,7 +59,7 @@ TSA 80715, 75334 Paris Cedex 07 — `www.cnil.fr`.
 ### 3.2 Famille et réglages
 
 - Téléphones jumelés : nom donné au téléphone par le parent (par exemple « Téléphone de Léa »), plateforme
-  (iOS, Android, web), dates d'usage ;
+  (iOS, Android, web, ordinateur), dates d'usage ;
 - réglages : durée des séances, heures calmes, fuseau horaire.
 
 ### 3.3 Téléphone de l'enfant
@@ -141,6 +141,17 @@ autre fin.
 
 Le détail du stockage dans le navigateur figure dans la **Politique cookies**.
 
+### 3.10 Extension pour ordinateur (navigateur)
+
+- L'extension iaai safe pour le navigateur de l'ordinateur (Chrome, Edge) n'agit que sur les **sites d'IA de la liste publiée par iaai safe** (par exemple ChatGPT, Perplexity, Mistral). Elle ne lit aucune autre page et ne collecte pas l'historique de navigation.
+- **Sur un ordinateur relié à la famille** (par le code donné par le parent), sur les sites de la liste qu'elle sait contrôler, l'extension **lit la question écrite par l'enfant et la réponse de l'IA pour les vérifier** avec notre serveur : une question dangereuse n'est pas envoyée au site et iaai safe y répond à sa place ; une réponse qui pose problème est remplacée par une version corrigée. Pour cette vérification, la question et la réponse peuvent être transmises à notre sous-traitant d'IA (article 5.3), **sans nom ni adresse e-mail**.
+- **Rien n'est gardé** : ni l'extension ni notre serveur ne conservent la question ou la réponse, et **elles ne sont jamais montrées aux parents**. Seule exception, comme dans l'assistant iaai safe : en cas de danger immédiat, la phrase de l'enfant qui a déclenché l'alerte (article 3.5).
+- Comme dans l'assistant, la durée des séances, les heures calmes et le nombre de messages du jour s'appliquent ; seuls des compteurs sans contenu sont tenus.
+- **Sur un ordinateur non relié**, ou sur un site de la liste que l'extension ne sait pas contrôler, elle ne lit rien : elle renvoie l'enfant vers l'assistant iaai safe.
+- Dans le navigateur, l'extension garde seulement le jeton de l'ordinateur et la liste des sites.
+- **La liste des sites d'IA est mise à jour chaque mois.** Une IA nouvellement ajoutée est **bloquée** par l'extension tant que la famille n'a pas autorisé iaai safe à la surveiller (bouton « Autoriser » de l'extension). En attendant, l'extension indique à notre serveur le **nom (domaine) de ces sites**, et rien d'autre, pour prévenir les parents dans leur espace.
+- Le site d'IA reçoit la question que l'enfant y écrit, comme sans l'extension ; il la traite sous sa propre responsabilité, selon sa propre politique de confidentialité.
+
 ---
 
 ## 4. Pourquoi traitons-nous ces données ? Tableau des traitements
@@ -151,6 +162,7 @@ Le détail du stockage dans le navigateur figure dans la **Politique cookies**.
 | Preuve d'acceptation des conditions et des consentements | Prouver l'acceptation des Conditions et de la Politique, et les consentements donnés | Date, version acceptée, consentement du parent, accord de l'adolescent de 15 ans et plus | Obligation légale et intérêt légitime (art. 6.1.c et f) | 5 ans après la fin du compte |
 | Jumelage et réglages | Relier le téléphone de l'enfant, appliquer la durée des séances et les heures calmes | Code de jumelage, nom du téléphone, plateforme, dates d'usage, empreinte du jeton d'appareil, réglages, fuseau horaire | Exécution du contrat conclu avec le parent (art. 6.1.b) | Code de jumelage : 10 minutes ; téléphone et réglages : jusqu'au retrait du téléphone ou à la suppression du compte |
 | Réponses de l'IA à l'enfant | Produire une réponse adaptée à l'âge et aux règles de ton | Message de l'enfant (sans nom ni e-mail) | Exécution du contrat conclu avec le parent (art. 6.1.b) | Non conservé par iaai safe ; file d'attente chiffrée effacée au plus tard 24 h après ; historique de séance sur le téléphone de l'enfant : effacé à la fin de la séance |
+| Vérification sur les sites d'IA (extension, ordinateur relié) | Vérifier la question de l'enfant et la réponse d'une IA de la liste, la remplacer si besoin, orienter vers une aide | Question de l'enfant et réponse de l'IA (sans nom ni e-mail), nom du site | Exécution du contrat conclu avec le parent (art. 6.1.b) | Non conservées ; en cas de danger immédiat, la phrase de l'enfant est gardée avec l'alerte (12 mois) |
 | Alertes et conseils au parent | Protéger l'enfant : signaler un point d'attention, orienter vers une aide | Type de signal, date, conseils ; en cas de danger grave, la phrase déclenchante | Consentement explicite du parent, recueilli à l'inscription (art. 6.1.a et 9.2.a) ; en cas de danger grave, sauvegarde des intérêts vitaux de l'enfant (art. 6.1.d et 9.2.c) ; AIPD menée avant la mise en service (art. 35) | 12 mois |
 | Facturation et paiement | Encaisser l'abonnement et les options, calculer la TVA, tenir la comptabilité | Formule, places et options, état et dates de l'abonnement, identifiants client et abonnement Stripe, adresse de facturation (chez Stripe), factures | Exécution du contrat et obligation légale (art. 6.1.b et c) | État de l'abonnement : durée du contrat ; factures et données de facturation : 10 ans (art. L.123-22 Code de commerce) |
 | Preuve de la commande | Prouver l'acceptation des CGV et la demande de début immédiat du service (droit de rétractation) | Date de l'acceptation | Obligation légale et intérêt légitime (art. 6.1.c et f) | 5 ans après la fin du compte |
@@ -251,6 +263,7 @@ clauses contractuelles types de la Commission européenne pour Apple.
 | Conversations de l'enfant | **Non conservées** par iaai safe |
 | Message en cours de traitement (file d'attente chiffrée) | Au plus tard 24 heures |
 | Historique de séance sur le téléphone de l'enfant | Effacé à la fin de la séance (fermeture de l'application ou fin du temps de séance) |
+| Question et réponse lues par l'extension sur un site d'IA (ordinateur relié) | **Non conservées** (sauf la phrase de l'enfant en cas de danger immédiat, gardée avec l'alerte) |
 | Code de jumelage | 10 minutes |
 | Téléphones jumelés, empreinte du jeton, réglages | Jusqu'au retrait du téléphone par le parent ou à la suppression du compte |
 | Compte parent actif | Durée du contrat |
@@ -320,6 +333,7 @@ dans les 72 heures et, lorsque la loi l'exige, nous vous informons dans les meil
 > - Pour te répondre, ton message est envoyé à une entreprise qui fait fonctionner l'intelligence artificielle
 >   (Anthropic, aux États-Unis). **Nous ne lui donnons ni ton nom, ni ton adresse e-mail.** Elle ne se sert pas de
 >   tes messages pour entraîner son intelligence artificielle.
+> - Sur un **ordinateur relié** à ta famille, si tu utilises une IA comme ChatGPT, l'extension iaai safe **lit ta question et la réponse** pour vérifier qu'elles ne sont pas dangereuses. **Rien n'est gardé et tes parents ne voient rien**, sauf la phrase qui montre que tu es en grand danger.
 > - Si tu écris quelque chose qui montre que tu pourrais être **en danger**, tes parents reçoivent une alerte avec des
 >   conseils pour t'aider. Ils ne voient pas toute la conversation. Seulement si le danger est très grave, ils
 >   peuvent voir la phrase qui a déclenché l'alerte.
@@ -405,6 +419,8 @@ légales** (`https://iaaisafe.com/legal/fr/<page>.html`).
 | v1.0 | 02/12/2026 | Version initiale |
 | v1.1 | 04/12/2026 | Journal d'activité du compte et console d'administration en lecture seule (articles 3.8, 4, 5.1 et 7) |
 | v1.2 | 04/12/2026 | Paiement par Stripe sur le web : données conservées, adresse de facturation et TVA, preuve de la commande, essai gratuit unique et ses rappels (articles 3.7, 4, 5.3 et 7) ; console d'administration : actions de support (article 5.1) |
+| v1.3 | 06/12/2026 | Extension pour ordinateur : lecture de la question et de la réponse sur les sites d'IA de la liste, sans conservation (articles 3.2, 3.10, 4, 7 et 9.2) |
+| v1.4 | 06/12/2026 | Extension pour ordinateur : liste des sites d'IA mise à jour chaque mois, nouvelle IA bloquée jusqu'à l'accord de la famille, nom de ces sites transmis au serveur pour prévenir les parents (article 3.10) |
 
 ---
 

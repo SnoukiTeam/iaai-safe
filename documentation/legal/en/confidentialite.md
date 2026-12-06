@@ -1,6 +1,6 @@
 # Privacy Policy — iaai safe Famille
 
-**Version:** 1.2
+**Version:** 1.4
 **Effective:** from the launch date of the service
 
 > In accordance with the General Data Protection Regulation (EU) 2016/679 ("GDPR") and the French Data Protection Act
@@ -57,7 +57,7 @@ TSA 80715, 75334 Paris Cedex 07, France — `www.cnil.fr`.
 
 ### 3.2 Family and settings
 
-- Paired phones: name given to the phone by the parent (for example "Lea's phone"), platform (iOS, Android, web),
+- Paired phones: name given to the phone by the parent (for example "Lea's phone"), platform (iOS, Android, web, computer),
   dates of use;
 - settings: session length, quiet hours, time zone.
 
@@ -140,6 +140,17 @@ the child**: informing the parent and directing the child to appropriate help. I
 
 Details of storage in the browser are set out in the **Cookie Policy**.
 
+### 3.10 Browser extension for computers
+
+- The iaai safe extension for the computer's browser (Chrome, Edge) only acts on the **AI websites on the list published by iaai safe** (for example ChatGPT, Perplexity, Mistral). It reads no other page and does not collect the browsing history.
+- **On a computer linked to the family** (with the code given by the parent), on the listed websites it knows how to check, the extension **reads the question written by the child and the AI's answer in order to check them** with our server: a dangerous question is not sent to the website and iaai safe answers instead; an answer that raises a problem is replaced with a corrected version. For this check, the question and the answer may be passed to our AI processor (article 5.3), **without any name or e-mail address**.
+- **Nothing is kept**: neither the extension nor our server keeps the question or the answer, and **they are never shown to the parents**. The only exception, as in the iaai safe assistant: in case of immediate danger, the child's sentence that triggered the alert (article 3.5).
+- As in the assistant, session length, quiet hours and the daily number of messages apply; only counters without content are kept.
+- **On a computer that is not linked**, or on a listed website the extension cannot check, it reads nothing: it sends the child to the iaai safe assistant.
+- In the browser, the extension only keeps the computer's token and the list of websites.
+- **The list of AI websites is updated every month.** A newly added AI is **blocked** by the extension until the family has allowed iaai safe to monitor it ("Allow" button in the extension). Until then, the extension tells our server the **name (domain) of these websites**, and nothing else, so that the parents can be informed in their area.
+- The AI website receives the question the child types there, as it would without the extension; it processes it under its own responsibility, according to its own privacy policy.
+
 ---
 
 ## 4. Why do we process this data? Table of processing operations
@@ -150,6 +161,7 @@ Details of storage in the browser are set out in the **Cookie Policy**.
 | Proof of acceptance of the terms and of consents | Prove acceptance of the Terms and the Policy, and the consents given | Date, accepted version, parent's consent, agreement of a teenager aged 15 or over | Legal obligation and legitimate interest (Art. 6(1)(c) and (f)) | 5 years after the account ends |
 | Pairing and settings | Link the child's phone, apply session length and quiet hours | Pairing code, phone name, platform, dates of use, device token fingerprint, settings, time zone | Performance of the contract concluded with the parent (Art. 6(1)(b)) | Pairing code: 10 minutes; phone and settings: until the phone is removed or the account is deleted |
 | AI replies to the child | Produce a reply suited to the child's age and to the tone rules | Child's message (without name or e-mail) | Performance of the contract concluded with the parent (Art. 6(1)(b)) | Not retained by iaai safe; encrypted queue deleted no later than 24 h afterwards; session history on the child's phone: deleted at the end of the session |
+| Checking on AI websites (extension, linked computer) | Check the child's question and the answer of a listed AI, replace it if needed, point to help | Child's question and AI's answer (no name or e-mail), name of the website | Performance of the contract concluded with the parent (Art. 6(1)(b)) | Not kept; in case of immediate danger, the child's sentence is kept with the alert (12 months) |
 | Alerts and advice to the parent | Protect the child: report a point of attention, direct to help | Type of signal, date, advice; in the event of serious danger, the triggering sentence | Explicit consent of the parent, collected at sign-up (Art. 6(1)(a) and 9(2)(a)); in the event of serious danger, protection of the child's vital interests (Art. 6(1)(d) and 9(2)(c)); DPIA carried out before launch (Art. 35) | 12 months |
 | Invoicing and payment | Collect the subscription and options, calculate VAT, keep the accounts | Plan, places and options, subscription status and dates, Stripe customer and subscription identifiers, billing address (held by Stripe), invoices | Performance of the contract and legal obligation (Art. 6(1)(b) and (c)) | Subscription status: term of the contract; invoices and billing data: 10 years (Art. L.123-22 French Commercial Code) |
 | Proof of the order | Prove acceptance of the Terms of Sale and the request for the service to start immediately (right of withdrawal) | Date of acceptance | Legal obligation and legitimate interest (Art. 6(1)(c) and (f)) | 5 years after the account ends |
@@ -248,6 +260,7 @@ for Apple.
 | Child's conversations | **Not retained** by iaai safe |
 | Message being processed (encrypted queue) | No later than 24 hours |
 | Session history on the child's phone | Deleted at the end of the session (when the application is closed or the session time runs out) |
+| Question and answer read by the extension on an AI website (linked computer) | **Not kept** (except the child's sentence in case of immediate danger, kept with the alert) |
 | Pairing code | 10 minutes |
 | Paired phones, token fingerprint, settings | Until the parent removes the phone or the account is deleted |
 | Active parent account | Term of the contract |
@@ -317,6 +330,7 @@ within 72 hours and, where required by law, we inform you without undue delay (A
 > - To answer you, your message is sent to a company that runs the artificial intelligence (Anthropic, in the United
 >   States). **We do not give it your name or your e-mail address.** It does not use your messages to train its
 >   artificial intelligence.
+> - On a **linked computer** in your family, if you use an AI like ChatGPT, the iaai safe extension **reads your question and the answer** to check that they are not dangerous. **Nothing is kept and your parents see nothing**, except the sentence that shows you are in serious danger.
 > - If you write something that shows you might be **in danger**, your parents receive an alert with advice to help
 >   you. They do not see the whole conversation. Only if the danger is very serious can they see the sentence that
 >   triggered the alert.
@@ -401,6 +415,8 @@ See also: **Terms of Use**, **Terms of Sale**, **Cookie Policy**, **Legal Notice
 | v1.0 | 02/12/2026 | Initial version |
 | v1.1 | 04/12/2026 | Account activity log and read-only administration console (articles 3.8, 4, 5.1 and 7) |
 | v1.2 | 04/12/2026 | Payment by Stripe on the web: data kept, billing address and VAT, proof of the order, single free trial and its reminders (articles 3.7, 4, 5.3 and 7); administration console: support actions (article 5.1) |
+| v1.3 | 06/12/2026 | Computer extension: reading of the question and the answer on listed AI websites, nothing kept (articles 3.2, 3.10, 4, 7 and 9.2) |
+| v1.4 | 06/12/2026 | Computer extension: list of AI websites updated every month, new AI blocked until the family allows it, name of these websites sent to the server to inform the parents (article 3.10) |
 
 ---
 

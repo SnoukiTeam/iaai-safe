@@ -118,7 +118,7 @@ if (require.main === module) {
     'index.html': { titre: "iaai safe — Êtes-vous en sécurité avec l'IA ?", chemin: '', langue: 'fr', sujet: `${SITE}/#revue`, noeuds: [REVUE],
       description: "Revue gratuite des risques de l'IA sur votre ordinateur : quelle IA lit vos fichiers, où traînent vos clés, quel agent agit sans demander. Rien n'est envoyé." },
     'mcp.html': { titre: "MCP iaai — mettre l'IA en place dans un groupe", chemin: 'mcp.html', langue: 'fr', sujet: `${SITE}/mcp.html#mcp`, noeuds: [MCP],
-      description: "Le MCP iaai guide pas à pas la mise en place de l'IA dans un groupe : audit des postes et des besoins, scénarios chiffrés, choix de l'IA, réglages préparés. Vos données restent chez vous." },
+      description: "Le MCP iaai guide la mise en place de l'IA dans un groupe : audit des postes et des besoins, scénarios chiffrés, choix de l'IA. Vos données restent chez vous." },
   };
   for (const [f, o] of Object.entries(PAGES)) {
     const p = path.join(__dirname, '..', 'site', f);

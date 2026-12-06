@@ -32,7 +32,7 @@ const T = {
   fr: {
     euros: (n) => `${n.toLocaleString('fr-FR').replace(/ /g, ' ')} €`,
     titre: 'Offres — iaai safe pour les entreprises et les groupes',
-    description: "Offres d'iaai safe pour les entreprises : revue des postes gratuite, licences du MCP iaai de 2 900 à 24 900 € HT par an (−50 % la première année pour les 10 premiers clients), accompagnement et formation par des partenaires.",
+    description: "Offres d'iaai safe pour les entreprises : revue des postes gratuite, MCP iaai de 2 900 à 24 900 € HT par an, −50 % la 1re année pour les 10 premiers clients.",
     onglet: 'Offres',
     surtitre: 'Offres · entreprises et groupes',
     h1: "Mettez l'IA en place, pas à pas, sans que vos données sortent",
@@ -95,7 +95,7 @@ const T = {
   en: {
     euros: (n) => `€${n.toLocaleString('en-GB')}`,
     titre: 'Offers — iaai safe for companies and groups',
-    description: 'iaai safe offers for companies: free workstation review, iaai MCP licences from €2,900 to €24,900 excl. VAT a year (50% off the first year for the first 10 customers), support and training by partners.',
+    description: "iaai safe for companies: free workstation review, iaai MCP licences from €2,900 to €24,900 excl. VAT a year, 50% off year one for the first 10 customers.",
     onglet: 'Offers',
     surtitre: 'Offers · companies and groups',
     h1: 'Roll out AI step by step, without your data leaving',
@@ -158,7 +158,7 @@ const T = {
   de: {
     euros: (n) => `${n.toLocaleString('de-DE')} €`,
     titre: 'Angebote — iaai safe für Unternehmen und Konzerne',
-    description: 'Angebote von iaai safe für Unternehmen: kostenlose Prüfung der Arbeitsplätze, Lizenzen des iaai MCP von 2.900 bis 24.900 € netto pro Jahr (50 % Rabatt im ersten Jahr für die ersten 10 Kunden), Begleitung und Schulung durch Partner.',
+    description: "iaai safe für Unternehmen: kostenlose Prüfung der Rechner, iaai MCP von 2.900 bis 24.900 € netto pro Jahr, 50 % Rabatt im 1. Jahr für die ersten 10 Kunden.",
     onglet: 'Angebote',
     surtitre: 'Angebote · Unternehmen und Konzerne',
     h1: 'KI Schritt für Schritt einführen, ohne dass Ihre Daten das Haus verlassen',
@@ -221,7 +221,7 @@ const T = {
   es: {
     euros: (n) => `${n.toLocaleString('es-ES', { useGrouping: 'always' })} €`,
     titre: 'Ofertas — iaai safe para empresas y grupos',
-    description: 'Ofertas de iaai safe para empresas: revisión gratuita de los puestos, licencias del MCP iaai de 2.900 a 24.900 € sin IVA al año (50 % de descuento el primer año para los 10 primeros clientes), acompañamiento y formación por socios.',
+    description: "iaai safe para empresas: revisión gratuita de los puestos, MCP iaai de 2.900 a 24.900 € sin IVA al año, 50 % menos el primer año para los 10 primeros clientes.",
     onglet: 'Ofertas',
     surtitre: 'Ofertas · empresas y grupos',
     h1: 'Implante la IA paso a paso, sin que sus datos salgan',
@@ -284,7 +284,7 @@ const T = {
   it: {
     euros: (n) => `${n.toLocaleString('it-IT', { useGrouping: 'always' })} €`,
     titre: 'Offerte — iaai safe per aziende e gruppi',
-    description: "Offerte di iaai safe per le aziende: revisione gratuita delle postazioni, licenze dell'MCP iaai da 2.900 a 24.900 € IVA esclusa all'anno (50 % di sconto il primo anno per i primi 10 clienti), accompagnamento e formazione tramite partner.",
+    description: "iaai safe per le aziende: revisione gratuita delle postazioni, MCP iaai da 2.900 a 24.900 € IVA esclusa all'anno, 50 % di sconto il 1° anno ai primi 10 clienti.",
     onglet: 'Offerte',
     surtitre: 'Offerte · aziende e gruppi',
     h1: "Introducete l'IA passo dopo passo, senza che i vostri dati escano",
@@ -347,7 +347,7 @@ const T = {
   nl: {
     euros: (n) => `€ ${n.toLocaleString('nl-NL')}`,
     titre: 'Aanbod — iaai safe voor bedrijven en groepen',
-    description: 'Aanbod van iaai safe voor bedrijven: gratis controle van de werkplekken, licenties voor de iaai MCP van € 2.900 tot € 24.900 excl. btw per jaar (50% korting het eerste jaar voor de eerste 10 klanten), begeleiding en opleiding door partners.',
+    description: "iaai safe voor bedrijven: gratis controle van pc's, iaai MCP van € 2.900 tot € 24.900 excl. btw per jaar, 50% korting in jaar 1 voor de eerste 10 klanten.",
     onglet: 'Aanbod',
     surtitre: 'Aanbod · bedrijven en groepen',
     h1: 'Voer AI stap voor stap in, zonder dat uw gegevens naar buiten gaan',

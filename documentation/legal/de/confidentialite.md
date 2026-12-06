@@ -1,6 +1,6 @@
 # Datenschutzerklärung — iaai safe Famille
 
-**Version:** 1.2
+**Version:** 1.4
 **Gültig:** ab dem Datum der Inbetriebnahme
 
 > Gemäß der Datenschutz-Grundverordnung (EU) 2016/679 („DSGVO“) und dem geänderten französischen Datenschutzgesetz
@@ -58,7 +58,7 @@ TSA 80715, 75334 Paris Cedex 07, Frankreich — `www.cnil.fr`.
 
 ### 3.2 Familie und Einstellungen
 
-- Gekoppelte Telefone: vom Elternteil vergebener Name (zum Beispiel „Telefon von Lea“), Plattform (iOS, Android, Web),
+- Gekoppelte Telefone: vom Elternteil vergebener Name (zum Beispiel „Telefon von Lea“), Plattform (iOS, Android, Web, Computer),
   Nutzungsdaten (Zeitpunkte);
 - Einstellungen: Sitzungsdauer, Ruhezeiten, Zeitzone.
 
@@ -143,6 +143,17 @@ zu keinem anderen Zweck verwendet.
 
 Einzelheiten zur Speicherung im Browser finden Sie in der **Cookie-Richtlinie**.
 
+### 3.10 Browsererweiterung für Computer
+
+- Die iaai-safe-Erweiterung für den Browser des Computers (Chrome, Edge) wirkt nur auf den **KI-Websites der von iaai safe veröffentlichten Liste** (zum Beispiel ChatGPT, Perplexity, Mistral). Sie liest keine andere Seite und erhebt nicht den Browserverlauf.
+- **Auf einem mit der Familie verbundenen Computer** (über den vom Elternteil erhaltenen Code) **liest die Erweiterung** auf den Websites der Liste, die sie prüfen kann, **die vom Kind geschriebene Frage und die Antwort der KI, um sie** mit unserem Server **zu prüfen**: Eine gefährliche Frage wird nicht an die Website gesendet, und iaai safe antwortet an ihrer Stelle; eine problematische Antwort wird durch eine korrigierte Fassung ersetzt. Für diese Prüfung können Frage und Antwort an unseren KI-Auftragsverarbeiter (Artikel 5.3) übermittelt werden, **ohne Namen oder E-Mail-Adresse**.
+- **Nichts wird gespeichert**: Weder die Erweiterung noch unser Server speichern die Frage oder die Antwort, und **sie werden den Eltern nie gezeigt**. Einzige Ausnahme, wie im iaai-safe-Assistenten: bei unmittelbarer Gefahr der Satz des Kindes, der den Warnhinweis ausgelöst hat (Artikel 3.5).
+- Wie im Assistenten gelten Sitzungsdauer, Ruhezeiten und die Zahl der Nachrichten pro Tag; es werden nur Zähler ohne Inhalt geführt.
+- **Auf einem nicht verbundenen Computer** oder auf einer Website der Liste, die die Erweiterung nicht prüfen kann, liest sie nichts: Sie leitet das Kind zum iaai-safe-Assistenten weiter.
+- Im Browser speichert die Erweiterung nur das Token des Computers und die Liste der Websites.
+- **Die Liste der KI-Websites wird jeden Monat aktualisiert.** Eine neu aufgenommene KI wird von der Erweiterung **gesperrt**, bis die Familie iaai safe erlaubt hat, sie zu überwachen (Schaltfläche „Erlauben“ der Erweiterung). Bis dahin teilt die Erweiterung unserem Server den **Namen (die Domain) dieser Websites** mit, und nichts anderes, damit die Eltern in ihrem Bereich informiert werden.
+- Die KI-Website erhält die Frage, die das Kind dort schreibt, wie ohne die Erweiterung; sie verarbeitet sie in eigener Verantwortung nach ihrer eigenen Datenschutzerklärung.
+
 ---
 
 ## 4. Warum verarbeiten wir diese Daten? Übersicht der Verarbeitungen
@@ -153,6 +164,7 @@ Einzelheiten zur Speicherung im Browser finden Sie in der **Cookie-Richtlinie**.
 | Nachweis der Annahme der Bedingungen und der Einwilligungen | Annahme der Bedingungen und der Erklärung sowie die erteilten Einwilligungen nachweisen | Datum, angenommene Version, Einwilligung des Elternteils, Zustimmung von Jugendlichen ab 15 Jahren | Rechtliche Verpflichtung und berechtigtes Interesse (Art. 6 Abs. 1 lit. c und f) | 5 Jahre nach Ende des Kontos |
 | Kopplung und Einstellungen | Telefon des Kindes verbinden, Sitzungsdauer und Ruhezeiten anwenden | Kopplungscode, Telefonname, Plattform, Nutzungsdaten, Fingerabdruck des Geräte-Tokens, Einstellungen, Zeitzone | Erfüllung des mit dem Elternteil geschlossenen Vertrags (Art. 6 Abs. 1 lit. b) | Kopplungscode: 10 Minuten; Telefon und Einstellungen: bis zur Entfernung des Telefons oder zur Löschung des Kontos |
 | Antworten der KI an das Kind | Eine alters- und tonregelgerechte Antwort erzeugen | Nachricht des Kindes (ohne Namen oder E-Mail) | Erfüllung des mit dem Elternteil geschlossenen Vertrags (Art. 6 Abs. 1 lit. b) | Von iaai safe nicht gespeichert; verschlüsselte Warteschlange spätestens 24 Std. danach gelöscht; Sitzungsverlauf auf dem Telefon des Kindes: am Ende der Sitzung gelöscht |
+| Prüfung auf KI-Websites (Erweiterung, verbundener Computer) | Frage des Kindes und Antwort einer KI der Liste prüfen, bei Bedarf ersetzen, auf Hilfe hinweisen | Frage des Kindes und Antwort der KI (ohne Namen oder E-Mail), Name der Website | Erfüllung des mit dem Elternteil geschlossenen Vertrags (Art. 6 Abs. 1 lit. b) | Nicht gespeichert; bei unmittelbarer Gefahr wird der Satz des Kindes mit dem Warnhinweis gespeichert (12 Monate) |
 | Warnhinweise und Ratschläge an den Elternteil | Das Kind schützen: auf einen Aufmerksamkeitspunkt hinweisen, an Hilfe verweisen | Art des Signals, Datum, Ratschläge; bei ernster Gefahr der auslösende Satz | Ausdrückliche Einwilligung des Elternteils, bei der Registrierung eingeholt (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a); bei ernster Gefahr Schutz der lebenswichtigen Interessen des Kindes (Art. 6 Abs. 1 lit. d und Art. 9 Abs. 2 lit. c); DSFA vor der Inbetriebnahme durchgeführt (Art. 35) | 12 Monate |
 | Rechnungsstellung und Zahlung | Abonnement und Optionen abrechnen, MwSt. berechnen, Buchhaltung führen | Tarif, Plätze und Optionen, Status und Daten des Abonnements, Stripe-Kunden- und -Abonnementkennung, Rechnungsadresse (bei Stripe), Rechnungen | Vertragserfüllung und rechtliche Verpflichtung (Art. 6 Abs. 1 lit. b und c) | Status des Abonnements: Vertragsdauer; Rechnungen und Abrechnungsdaten: 10 Jahre (Art. L.123-22 frz. Handelsgesetzbuch) |
 | Nachweis der Bestellung | Die Annahme der AVB und das Verlangen nach sofortigem Beginn der Leistung nachweisen (Widerrufsrecht) | Datum der Annahme | Rechtliche Verpflichtung und berechtigtes Interesse (Art. 6 Abs. 1 lit. c und f) | 5 Jahre nach Ende des Kontos |
@@ -256,6 +268,7 @@ Standardvertragsklauseln der Europäischen Kommission für Apple.
 | Unterhaltungen des Kindes | Von iaai safe **nicht gespeichert** |
 | Nachricht in Verarbeitung (verschlüsselte Warteschlange) | Höchstens 24 Stunden |
 | Sitzungsverlauf auf dem Telefon des Kindes | Am Ende der Sitzung gelöscht (beim Schließen der Anwendung oder wenn die Sitzungszeit abgelaufen ist) |
+| Frage und Antwort, die die Erweiterung auf einer KI-Website liest (verbundener Computer) | **Nicht gespeichert** (außer dem Satz des Kindes bei unmittelbarer Gefahr, der mit dem Warnhinweis gespeichert wird) |
 | Kopplungscode | 10 Minuten |
 | Gekoppelte Telefone, Fingerabdruck des Tokens, Einstellungen | Bis zur Entfernung des Telefons durch den Elternteil oder zur Löschung des Kontos |
 | Aktives Elternkonto | Vertragsdauer |
@@ -328,6 +341,7 @@ vorgeschrieben, unverzüglich (Art. 33 und 34 DSGVO).
 > - Damit du eine Antwort bekommst, wird deine Nachricht an eine Firma geschickt, die die künstliche Intelligenz
 >   betreibt (Anthropic, in den USA). **Wir geben ihr weder deinen Namen noch deine E-Mail-Adresse.** Sie benutzt
 >   deine Nachrichten nicht, um ihre künstliche Intelligenz zu trainieren.
+> - Auf einem **verbundenen Computer** deiner Familie **liest** die iaai-safe-Erweiterung, wenn du eine KI wie ChatGPT benutzt, **deine Frage und die Antwort**, um zu prüfen, dass sie nicht gefährlich sind. **Nichts wird gespeichert, und deine Eltern sehen nichts**, außer dem Satz, der zeigt, dass du in großer Gefahr bist.
 > - Wenn du etwas schreibst, das zeigt, dass du **in Gefahr** sein könntest, bekommen deine Eltern einen Hinweis mit
 >   Ratschlägen, wie sie dir helfen können. Sie sehen nicht die ganze Unterhaltung. Nur wenn die Gefahr sehr ernst
 >   ist, können sie den Satz sehen, der den Hinweis ausgelöst hat.
@@ -415,6 +429,8 @@ Siehe auch: **Nutzungsbedingungen**, **Allgemeine Verkaufsbedingungen**, **Cooki
 | v1.0 | 02.12.2026 | Erstfassung |
 | v1.1 | 04.12.2026 | Aktivitätsprotokoll des Kontos und Verwaltungskonsole mit reinem Lesezugriff (Artikel 3.8, 4, 5.1 und 7) |
 | v1.2 | 04.12.2026 | Zahlung über Stripe im Web: gespeicherte Daten, Rechnungsadresse und MwSt., Nachweis der Bestellung, einmaliger kostenloser Testzeitraum und seine Erinnerungen (Artikel 3.7, 4, 5.3 und 7); Verwaltungskonsole: Support-Aktionen (Artikel 5.1) |
+| v1.3 | 06.12.2026 | Erweiterung für Computer: Lesen der Frage und der Antwort auf KI-Websites der Liste, ohne Speicherung (Artikel 3.2, 3.10, 4, 7 und 9.2) |
+| v1.4 | 06.12.2026 | Erweiterung für Computer: Liste der KI-Websites jeden Monat aktualisiert, neue KI bis zur Zustimmung der Familie gesperrt, Name dieser Websites an den Server übermittelt, um die Eltern zu informieren (Artikel 3.10) |
 
 ---
 

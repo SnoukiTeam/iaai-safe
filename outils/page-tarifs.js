@@ -19,7 +19,7 @@ const NOMS = { fr: 'Français', en: 'English', de: 'Deutsch', es: 'Español', it
 const T = {
   fr: {
     prix: (p) => `${p.replace('.', ',')} €`,
-    titre: 'Tarifs — iaai safe Famille',
+    titre: "Tarifs iaai safe Famille — 9,99 € par mois, 14 jours d'essai",
     description: "Tarifs d'iaai safe Famille : 14 jours d'essai gratuit sans carte, puis 9,99 € par mois pour 1 parent et 1 enfant. Options à 2,99 € par mois. Sans engagement.",
     h1: 'Tarifs iaai safe Famille',
     chapeau: "Une IA conversationnelle pour les enfants de 8 à 16 ans, dans un cadre protégé. Les parents règlent les séances et reçoivent les signaux importants, sans jamais lire les conversations.",
@@ -49,7 +49,7 @@ const T = {
   },
   en: {
     prix: (p) => `€${p}`,
-    titre: 'Pricing — iaai safe Famille',
+    titre: "iaai safe Famille pricing — €9.99 a month, 14-day free trial",
     description: 'iaai safe Famille pricing: 14-day free trial with no card, then €9.99 a month for 1 parent and 1 child. Options at €2.99 a month. No commitment.',
     h1: 'iaai safe Famille pricing',
     chapeau: 'A conversational AI for children aged 8 to 16, in a protected setting. Parents set the sessions and receive the important signals, without ever reading the conversations.',
@@ -79,8 +79,8 @@ const T = {
   },
   de: {
     prix: (p) => `${p.replace('.', ',')} €`,
-    titre: 'Preise — iaai safe Famille',
-    description: 'Preise von iaai safe Famille: 14 Tage kostenlos testen ohne Karte, danach 9,99 € im Monat für 1 Elternteil und 1 Kind. Optionen zu 2,99 € im Monat. Ohne Bindung.',
+    titre: "Preise iaai safe Famille — 9,99 € im Monat, 14 Tage gratis",
+    description: "iaai safe Famille: 14 Tage kostenlos testen ohne Karte, danach 9,99 € im Monat für 1 Elternteil und 1 Kind. Optionen zu 2,99 € im Monat. Ohne Bindung.",
     h1: 'Preise von iaai safe Famille',
     chapeau: 'Eine Gesprächs-KI für Kinder von 8 bis 16 Jahren in einem geschützten Rahmen. Eltern legen die Nutzungszeiten fest und erhalten die wichtigen Signale, ohne jemals die Gespräche zu lesen.',
     essai_t: '14 Tage kostenlos testen',
@@ -109,8 +109,8 @@ const T = {
   },
   es: {
     prix: (p) => `${p.replace('.', ',')} €`,
-    titre: 'Precios — iaai safe Famille',
-    description: 'Precios de iaai safe Famille: 14 días de prueba gratis sin tarjeta, luego 9,99 € al mes para 1 padre o madre y 1 hijo. Opciones a 2,99 € al mes. Sin permanencia.',
+    titre: "Precios de iaai safe Famille — 9,99 € al mes, 14 días gratis",
+    description: "iaai safe Famille: 14 días de prueba gratis sin tarjeta, luego 9,99 € al mes para 1 padre o madre y 1 hijo. Opciones a 2,99 € al mes. Sin permanencia.",
     h1: 'Precios de iaai safe Famille',
     chapeau: 'Una IA conversacional para niños de 8 a 16 años, en un entorno protegido. Los padres ajustan las sesiones y reciben las señales importantes, sin leer nunca las conversaciones.',
     essai_t: '14 días de prueba gratis',
@@ -139,7 +139,7 @@ const T = {
   },
   it: {
     prix: (p) => `${p.replace('.', ',')} €`,
-    titre: 'Prezzi — iaai safe Famille',
+    titre: "Prezzi di iaai safe Famille — 9,99 € al mese, 14 giorni gratis",
     description: 'Prezzi di iaai safe Famille: 14 giorni di prova gratuita senza carta, poi 9,99 € al mese per 1 genitore e 1 figlio. Opzioni a 2,99 € al mese. Senza vincoli.',
     h1: 'Prezzi di iaai safe Famille',
     chapeau: "Un'IA conversazionale per i ragazzi dagli 8 ai 16 anni, in un ambiente protetto. I genitori regolano le sessioni e ricevono i segnali importanti, senza mai leggere le conversazioni.",
@@ -169,8 +169,8 @@ const T = {
   },
   nl: {
     prix: (p) => `€ ${p.replace('.', ',')}`,
-    titre: 'Prijzen — iaai safe Famille',
-    description: 'Prijzen van iaai safe Famille: 14 dagen gratis proberen zonder kaart, daarna € 9,99 per maand voor 1 ouder en 1 kind. Opties voor € 2,99 per maand. Zonder verplichting.',
+    titre: "Prijzen iaai safe Famille — € 9,99 per maand, 14 dagen gratis",
+    description: "iaai safe Famille: 14 dagen gratis proberen zonder kaart, daarna € 9,99 per maand voor 1 ouder en 1 kind. Opties voor € 2,99 per maand. Zonder verplichting.",
     h1: 'Prijzen van iaai safe Famille',
     chapeau: 'Een conversationele AI voor kinderen van 8 tot 16 jaar, in een beschermde omgeving. Ouders stellen de sessies in en krijgen de belangrijke signalen, zonder ooit de gesprekken te lezen.',
     essai_t: '14 dagen gratis proberen',

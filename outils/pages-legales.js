@@ -12,6 +12,8 @@
 const fs = require('fs');
 const path = require('path');
 const { entete, choixLangue } = require('./navigation');
+const { tete } = require('./metadonnees');
+const DESCRIPTIONS = require('./descriptions-legales');
 
 const RACINE = path.join(__dirname, '..');
 const SOURCES = path.join(RACINE, 'documentation', 'legal');
@@ -109,6 +111,8 @@ function versHtml(md) {
 
 function page(langue, nom, corps, titre, titres) {
   const mcp = PAGES_MCP.includes(nom);
+  const titreComplet = /iaai safe/i.test(titre) ? titre : `${titre} — iaai safe`;
+  if (!DESCRIPTIONS[nom] || !DESCRIPTIONS[nom][langue]) throw new Error(`Description absente : ${langue}/${nom} (outils/descriptions-legales.js)`);
   const autres = (mcp ? PIED_MCP : PAGES_FAMILLE).map((p) => (p === nom ? `<strong>${echapper(titres[p])}</strong>` : `<a href="${p}.html">${echapper(titres[p])}</a>`)).join(' · ');
   return `<!doctype html>
 <html lang="${langue}">
@@ -117,11 +121,12 @@ function page(langue, nom, corps, titre, titres) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>${echapper(/iaai safe/i.test(titre) ? titre : `${titre} — iaai safe`)}</title>
+<title>${echapper(titreComplet)}</title>
+<meta name="description" content="${echapper(DESCRIPTIONS[nom][langue])}">
 <link rel="stylesheet" href="../../style.css?v=2026120609">
 <link rel="icon" href="../../logo.svg" type="image/svg+xml">
-<link rel="canonical" href="https://iaaisafe.com/legal/${langue}/${nom}.html">
-${Object.keys(LANGUES).map((l) => `<link rel="alternate" hreflang="${l}" href="https://iaaisafe.com/legal/${l}/${nom}.html">`).join('\n')}
+${tete({ titre: titreComplet, description: DESCRIPTIONS[nom][langue], chemin: `legal/${langue}/${nom}.html`, langue, type: 'article',
+  langues: Object.fromEntries(Object.keys(LANGUES).map((l) => [l, `legal/${l}/${nom}.html`])) })}
 </head>
 <body>
 ${entete(langue, mcp ? 'mcp' : '', '../../', choixLangue(langue, (l) => `../${l}/${nom}.html`))}
