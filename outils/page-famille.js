@@ -23,6 +23,30 @@ const GOOGLE_PLAY_PUBLIE = false;
 const INSCRIPTION = 'https://iaaisafe.com/app/inscription';
 const SORTIE = path.join(__dirname, '..', 'site', 'famille');
 
+// Images d'ambiance (5 décembre 2026) : scènes de famille générées, sans personne réelle, dans site/images/famille/.
+// Grande image sous l'accroche, puis une image par carte (enfant, parents, danger). Textes et descriptions en 6 langues.
+const PHOTOS = {
+  fr: { t: "Dépendance, isolement, bascule : protégez vos enfants face à l'IA", p: "Une IA répond à tout, à toute heure, sans jamais se lasser. Pour un enfant, elle peut devenir le confident qui remplace les amis et les parents : il s'y attache, se replie sur lui-même, et peut basculer sans que personne ne le voie. L'interdire ne suffit pas : vos enfants grandiront avec elle. Mais vous pouvez les accompagner. iaai safe Famille limite la durée des séances, rappelle à l'enfant qu'il parle à une machine, le pousse à réfléchir par lui-même et vous prévient dès qu'un signal mérite votre attention. Et vous n'êtes pas seuls : chaque signal arrive avec des conseils pour en parler avec lui.", n: "Nous sommes parents, nous aussi. Nous l'avons conçu pour accompagner nos enfants, pas pour les surveiller.",
+    alt: 'Une mère et un père assis sur un canapé, tout près de leur fille qui utilise une tablette',
+    cartes: ['Un garçon sourit en lisant sur une tablette à la table de la cuisine', 'Une mère sourit en regardant son téléphone pendant que ses enfants rient en arrière-plan', 'Un père serre sa fille dans ses bras pour la rassurer'] },
+  en: { t: "Dependence, isolation, drifting: protect your children from AI", p: "An AI answers everything, at any hour, and never gets tired. For a child, it can become the confidant that replaces friends and parents: they get attached, withdraw into themselves, and can drift without anyone noticing. Banning it is not enough: your children will grow up with it. But you can guide them. iaai safe Famille limits session time, reminds your child that they are talking to a machine, encourages them to think for themselves and tells you as soon as a signal deserves your attention. And you are not alone: each signal comes with advice on how to talk about it with your child.", n: "We are parents too. We built it to guide our children, not to spy on them.",
+    alt: 'A mother and a father sitting on a sofa, close to their daughter who is using a tablet',
+    cartes: ['A boy smiles as he reads on a tablet at the kitchen table', 'A mother smiles at her phone while her children laugh in the background', 'A father hugs his daughter to reassure her'] },
+  de: { t: "Abhängigkeit, Isolation, Abdriften: Schützen Sie Ihre Kinder vor den Risiken der KI", p: "Eine KI beantwortet alles, zu jeder Stunde, ohne je müde zu werden. Für ein Kind kann sie zur Vertrauten werden, die Freunde und Eltern ersetzt: Es bindet sich an sie, zieht sich zurück und kann abdriften, ohne dass es jemand bemerkt. Ein Verbot reicht nicht: Ihre Kinder werden mit ihr aufwachsen. Aber Sie können sie begleiten. iaai safe Famille begrenzt die Dauer der Sitzungen, erinnert das Kind daran, dass es mit einer Maschine spricht, regt es zum eigenen Nachdenken an und informiert Sie, sobald ein Signal Ihre Aufmerksamkeit verdient. Und Sie sind nicht allein: Zu jedem Signal erhalten Sie Hinweise, wie Sie mit Ihrem Kind darüber sprechen können.", n: "Wir sind selbst Eltern. Wir haben es entwickelt, um unsere Kinder zu begleiten, nicht um sie zu überwachen.",
+    alt: 'Eine Mutter und ein Vater sitzen auf einem Sofa, ganz nah bei ihrer Tochter, die ein Tablet benutzt',
+    cartes: ['Ein Junge lächelt, während er am Küchentisch auf einem Tablet liest', 'Eine Mutter lächelt beim Blick auf ihr Telefon, während ihre Kinder im Hintergrund lachen', 'Ein Vater nimmt seine Tochter tröstend in die Arme'] },
+  es: { t: "Dependencia, aislamiento, deriva: proteja a sus hijos frente a la IA", p: "Una IA responde a todo, a cualquier hora, sin cansarse nunca. Para un niño, puede convertirse en el confidente que sustituye a los amigos y a los padres: se apega a ella, se encierra en sí mismo y puede ir a la deriva sin que nadie lo vea. Prohibirla no basta: sus hijos crecerán con ella. Pero usted puede acompañarlos. iaai safe Famille limita la duración de las sesiones, recuerda al niño que habla con una máquina, le anima a pensar por sí mismo y le avisa en cuanto una señal merece su atención. Y no está solo: cada señal llega con consejos para hablarlo con su hijo.", n: "Nosotros también somos padres. Lo hemos creado para acompañar a nuestros hijos, no para vigilarlos.",
+    alt: 'Una madre y un padre sentados en un sofá, muy cerca de su hija, que usa una tableta',
+    cartes: ['Un niño sonríe mientras lee en una tableta en la mesa de la cocina', 'Una madre sonríe al mirar su teléfono mientras sus hijos ríen al fondo', 'Un padre abraza a su hija para tranquilizarla'] },
+  it: { t: "Dipendenza, isolamento, deriva: proteggete i vostri figli di fronte all'IA", p: "Un'IA risponde a tutto, a qualsiasi ora, senza mai stancarsi. Per un bambino può diventare il confidente che sostituisce amici e genitori: ci si affeziona, si chiude in se stesso e può scivolare alla deriva senza che nessuno se ne accorga. Vietarla non basta: i vostri figli cresceranno con lei. Ma potete accompagnarli. iaai safe Famille limita la durata delle sessioni, ricorda al bambino che sta parlando con una macchina, lo spinge a ragionare da solo e vi avvisa appena un segnale merita la vostra attenzione. E non siete soli: ogni segnale arriva con consigli per parlarne con vostro figlio.", n: "Anche noi siamo genitori. L'abbiamo creato per accompagnare i nostri figli, non per sorvegliarli.",
+    alt: 'Una madre e un padre seduti sul divano, vicinissimi alla figlia che usa un tablet',
+    cartes: ['Un ragazzo sorride mentre legge su un tablet al tavolo della cucina', 'Una madre sorride guardando il telefono mentre i figli ridono sullo sfondo', 'Un padre abbraccia la figlia per rassicurarla'] },
+  nl: { t: "Afhankelijkheid, isolement, ontsporing: bescherm je kinderen tegen de risico's van AI", p: "Een AI beantwoordt alles, op elk uur, zonder ooit moe te worden. Voor een kind kan ze de vertrouweling worden die vrienden en ouders vervangt: het hecht zich eraan, sluit zich af en kan ontsporen zonder dat iemand het ziet. Verbieden is niet genoeg: je kinderen groeien ermee op. Maar je kunt ze begeleiden. iaai safe Famille beperkt de duur van de sessies, herinnert het kind eraan dat het met een machine praat, zet het aan om zelf na te denken en waarschuwt je zodra een signaal je aandacht verdient. En je staat er niet alleen voor: bij elk signaal krijg je tips om erover te praten met je kind.", n: "Wij zijn zelf ook ouders. We hebben het gemaakt om onze kinderen te begeleiden, niet om ze te bespioneren.",
+    alt: 'Een moeder en een vader zitten op een bank, vlak bij hun dochter die een tablet gebruikt',
+    cartes: ['Een jongen glimlacht terwijl hij aan de keukentafel op een tablet leest', 'Een moeder glimlacht naar haar telefoon terwijl haar kinderen op de achtergrond lachen', 'Een vader omhelst zijn dochter om haar gerust te stellen'] },
+};
+const IMAGES_CARTES = ['enfant', 'parents', 'aide'];
+
 const T = {
   fr: {
     m_aria: "Exemple de séance dans l'application, et carte reçue par le parent",
@@ -256,6 +280,7 @@ function badge(href, img, texte, bientot) {
 
 function page(l) {
   const t = T[l];
+  const ph = PHOTOS[l];
   const publie = APP_STORE && GOOGLE_PLAY_PUBLIE;
   const pages = ['conditions', 'cgv', 'confidentialite', 'mentions-legales'];
   return `<!doctype html>
@@ -267,7 +292,7 @@ function page(l) {
 <meta name="referrer" content="no-referrer">
 <title>${esc(t.titre)}</title>
 <meta name="description" content="${esc(t.description)}">
-<link rel="stylesheet" href="../style.css?v=2026120504">
+<link rel="stylesheet" href="../style.css?v=2026120506">
 <script src="../stats.js" defer></script>
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -307,9 +332,18 @@ ${entete(l, 'famille', '../', choixLangue(l, (x) => `${x}.html`))}
     </figure>
   </section>
 
+  <section class="cadre photo-famille">
+    <img src="../images/famille/famille-1600.webp" srcset="../images/famille/famille-900.webp 900w, ../images/famille/famille-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="900" alt="${esc(ph.alt)}" loading="lazy" decoding="async">
+    <div>
+      <h2>${esc(ph.t)}</h2>
+      <p>${esc(ph.p)}</p>
+      <p class="parents-aussi">${esc(ph.n)}</p>
+    </div>
+  </section>
+
   <section class="cadre">
-    <div class="grille trois">
-${t.cartes.map(([h, p]) => `      <article><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('\n')}
+    <div class="grille trois cartes-photo">
+${t.cartes.map(([h, p], i) => `      <article><img src="../images/famille/${IMAGES_CARTES[i]}-800.webp" srcset="../images/famille/${IMAGES_CARTES[i]}-480.webp 480w, ../images/famille/${IMAGES_CARTES[i]}-800.webp 800w" sizes="(max-width: 820px) 100vw, 33vw" width="800" height="600" alt="${esc(ph.cartes[i])}" loading="lazy" decoding="async"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('\n')}
     </div>
   </section>
 

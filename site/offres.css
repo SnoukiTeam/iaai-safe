@@ -1,0 +1,70 @@
+/* Page « Offres » (entreprises et groupes) : complète style.css et mcp.css sans les modifier.
+   Sur-titres en petites capitales, cartes à bord fin, carte recommandée en aplat bleu foncé, section finale sombre. */
+.surtitre { margin: 0 0 8px; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.accroche .surtitre { color: var(--bandeau-discret); }
+.offres-page h2 { letter-spacing: -.02em; }
+
+/* Accroche : trois tuiles de chiffres à droite */
+.tuiles { display: grid; gap: 12px; }
+.tuile { display: grid; gap: 2px; padding: 18px 20px; border-radius: 16px; background: rgba(255, 255, 255, .10); border: 1px solid rgba(255, 255, 255, .28); }
+.tuile span { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--bandeau-discret); }
+.tuile strong { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; color: #ffffff; }
+.tuile small { color: var(--bandeau-discret); font-size: .92rem; }
+.tuile.forte { background: #ffffff; border-color: #ffffff; }
+.tuile.forte span, .tuile.forte small { color: #3d5674; }
+.tuile.forte strong { color: #0b3f7a; }
+
+/* Licences : 4 cartes (Découverte, Essentiel, Pro, Groupe) */
+.licences { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 20px 0 12px; align-items: stretch; }
+@media (max-width: 1060px) { .licences { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .licences { grid-template-columns: minmax(0, 1fr); } }
+.licences .licence { position: relative; display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--bord); border-radius: 16px; padding: 24px 22px; }
+.licences .licence .liste { flex: 1; margin: 4px 0 14px; }
+.licences .licence .liste li { padding-top: 5px; padding-bottom: 5px; font-size: .95rem; }
+.licences .licence .bouton { align-self: stretch; text-align: center; }
+.licences .numero { margin: 0; font-size: .85rem; font-weight: 800; color: var(--discret); letter-spacing: .08em; }
+.licences h3 { margin: 0; font-size: 1.35rem; }
+.licences .cible { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--discret); }
+.licences .prix { margin: 8px 0 6px; font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; color: var(--texte); }
+.licences .prix s { display: block; font-size: .95rem; font-weight: 500; color: var(--discret); }
+.licences .pastille { position: absolute; top: -12px; right: 18px; margin: 0; padding: 4px 12px; border-radius: 999px; background: #ffffff; color: #08447f; font-size: .78rem; font-weight: 800; border: 1px solid #08447f; }
+.licences .recommande { background: #08447f; border-color: #08447f; color: #ffffff; }
+.licences .recommande h3, .licences .recommande .prix { color: #ffffff; }
+.licences .recommande .numero, .licences .recommande .cible, .licences .recommande .prix s { color: #bcd3ec; }
+.licences .recommande .liste li { color: #e8f1fb; }
+.licences .recommande .oui li::before { color: #8fe0b0; }
+.licences .recommande .bouton.principal { background: #ffffff; border-color: #ffffff; color: #08447f; }
+.licences .licence.conseillee { outline: 3px solid var(--accent); outline-offset: 3px; }
+.licences .recommande.conseillee { outline-color: #6cb2f7; }
+
+/* Accompagnement avec des partenaires */
+.bloc-partenaires { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; padding: clamp(22px, 4vw, 40px); border-radius: 20px; background: var(--encart); }
+@media (max-width: 900px) { .bloc-partenaires { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+.forfaits { display: grid; gap: 12px; }
+.forfaits article { padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--bord); }
+.forfaits h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.forfaits p { margin: 0; color: var(--discret); font-size: .95rem; }
+.forfaits .qui { margin-top: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+/* Compris partout */
+.partout { margin-top: 16px; }
+.partout > div { padding: 20px; border-top: 3px solid var(--accent); background: var(--zone); border-radius: 0 0 14px 14px; }
+.partout h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.partout p { margin: 0; color: var(--discret); font-size: .95rem; }
+
+/* Questions */
+.questions details { border-bottom: 1px solid var(--bord); padding: 14px 0; }
+.questions summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; list-style: none; padding-right: 28px; position: relative; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary::after { content: "+"; position: absolute; right: 4px; top: -2px; font-size: 1.3rem; color: var(--accent); }
+.questions details[open] summary::after { content: "−"; }
+.questions details p { margin: 10px 0 0; color: var(--discret); max-width: 62rem; }
+
+/* Point de départ : section sombre */
+.bloc-depart { padding: clamp(28px, 5vw, 56px); border-radius: 20px; background: var(--pied); color: var(--pied-texte); }
+.bloc-depart .surtitre { color: #9ccbfa; }
+.bloc-depart h2 { color: #ffffff; margin-top: 0; }
+.bloc-depart p { color: var(--pied-texte); max-width: 52rem; }
+.bloc-depart a:not(.bouton) { color: #ffffff; }
+.bloc-depart .bouton.principal { background: #ffffff; border-color: #ffffff; color: #0a2540; }
+.bloc-depart .bouton.principal:hover { background: #e6f0fb; }

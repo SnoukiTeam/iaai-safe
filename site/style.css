@@ -208,3 +208,16 @@ nav a:hover, nav a:focus-visible { color: var(--texte); text-decoration: underli
 .badge.bientot img { opacity: .78; }
 .badge.bientot small { font-size: .78rem; color: var(--bandeau-discret); }
 figure.maquette, figure.scene { margin: 0; }
+
+/* Page Famille : grande image de famille sous l'accroche, image en tête de chaque carte */
+.photo-famille { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; align-items: center; }
+.photo-famille img { width: 100%; height: auto; border-radius: 20px; display: block; box-shadow: 0 18px 40px rgba(15, 22, 32, .14); }
+.photo-famille h2 { margin-top: 0; }
+.photo-famille p { color: var(--discret); font-size: 1.08rem; }
+@media (max-width: 900px) { .photo-famille { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+.cartes-photo article { padding: 0; overflow: hidden; }
+.cartes-photo article img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.cartes-photo article h3, .cartes-photo article p { padding: 0 22px; }
+.cartes-photo article h3 { margin-top: 18px; }
+.cartes-photo article p { padding-bottom: 22px; }
+.photo-famille .parents-aussi { color: var(--texte); font-weight: 700; border-left: 3px solid var(--accent); padding-left: 14px; }

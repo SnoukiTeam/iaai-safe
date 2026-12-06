@@ -57,7 +57,7 @@
       offre: $('f-offre').value, mode: mode, societe: $('f-societe').value.trim(), tva: $('f-tva').value.trim(),
       pays: $('f-pays').value, contact_nom: $('f-nom').value.trim(), contact_email: $('f-email').value.trim(),
       effectif: +$('f-effectif').value || 1, entites: +$('f-entites').value || 1,
-      jours_accompagnement: +$('f-jours').value || 0, bon_de_commande: $('f-bdc').value.trim(),
+      bon_de_commande: $('f-bdc').value.trim(),
       langue: 'fr', conditions_acceptees: $('f-conditions').checked
     };
     if (!corps.societe || !corps.contact_nom || !corps.contact_email) {

@@ -20,6 +20,7 @@ L'outil examine une liste fermée et publiée d'emplacements, ne relève que des
 
 ## Autres produits du même éditeur
 - [iaai safe Famille](https://iaaisafe.com/famille/fr.html): IA conversationnelle pour les enfants de 8 à 16 ans, dans un cadre protégé. Les parents règlent les séances et reçoivent les signaux importants, sans lire les conversations. Appli web (https://iaaisafe.com/app/), iPhone, iPad et Android ; 14 jours d'essai gratuit sans carte, puis 9,99 € par mois. Présentation en 6 langues (fr, en, de, es, it, nl).
+- [Offres pour les entreprises et les groupes (licences MCP iaai, accompagnement avec des partenaires)](https://iaaisafe.com/offres/fr.html)
 - [Tarifs d'iaai safe Famille](https://iaaisafe.com/tarifs/fr.html)
 - [MCP iaai](https://iaaisafe.com/mcp.html): assistant installé sur le poste de la personne qui pilote le projet IA d'un groupe : audit des postes et des besoins, scénarios chiffrés, choix de l'IA, réglages préparés. Les données du groupe restent sur le poste où le MCP est installé. Offres annuelles Essentiel, Pro et Groupe.
 - [CGV professionnelles du MCP iaai](https://iaaisafe.com/legal/fr/cgv-pro.html) et [contrat de licence](https://iaaisafe.com/legal/fr/licence-mcp.html) (6 langues, la version française fait foi).

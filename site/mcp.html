@@ -7,10 +7,10 @@
 <meta name="referrer" content="no-referrer">
 <title>MCP iaai — mettre l'IA en place dans un groupe</title>
 <meta name="description" content="Le MCP iaai guide pas à pas la mise en place de l'IA dans un groupe : audit des postes et des besoins, scénarios chiffrés, choix de l'IA, paramétrage généré. Vos données restent chez vous.">
-<link rel="stylesheet" href="style.css?v=2026120504">
-<link rel="stylesheet" href="mcp.css?v=2026120504">
+<link rel="stylesheet" href="style.css?v=2026120506">
+<link rel="stylesheet" href="mcp.css?v=2026120506">
 <script src="stats.js" defer></script>
-<script src="mcp.js" defer></script>
+<script src="mcp.js?v=2026120506" defer></script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- meta:debut -->
@@ -40,7 +40,7 @@
 <header class="haut">
   <div class="cadre barre">
     <a class="marque" href="./"><img src="logo.svg" alt="" width="40" height="40"><span>iaai&nbsp;safe</span></a>
-    <nav class="onglets" aria-label="Produits"><a href="./">iaai&nbsp;safe</a><a href="famille/fr.html">Famille</a><a href="mcp.html" aria-current="page">MCP&nbsp;iaai</a></nav>
+    <nav class="onglets" aria-label="Produits"><a href="./">iaai&nbsp;safe</a><a href="famille/fr.html">Famille</a><a href="mcp.html" aria-current="page">MCP&nbsp;iaai</a><a href="offres/fr.html">Offres</a></nav>
     <details class="connexion">
       <summary>Se connecter</summary>
       <div class="menu">
@@ -107,7 +107,7 @@
         <ul class="liste oui"><li>Tout Pro</li><li>Filiales cloisonnées</li><li>Entités illimitées</li><li>Support prioritaire</li><li>15 postes</li></ul>
       </article>
     </div>
-    <p class="petit">Prix barré : tarif normal, appliqué dès la deuxième année et après les 10 premiers clients. Accompagnement en option : 1 200 € HT par jour (atelier, mise en place, relecture des réglages).</p>
+    <p class="petit">Prix barré : tarif normal, appliqué dès la deuxième année et après les 10 premiers clients. Accompagnement et formation : avec nos partenaires, sur devis, hors commande en ligne (voir <a href="offres/fr.html#licences">les offres</a>).</p>
   </section>
 
   <section class="cadre" id="choisir">
@@ -125,17 +125,16 @@
     <p id="ferme" class="avis" hidden>Les commandes ouvrent très bientôt. Écrivez-nous à <a href="mailto:contact@iaaisafe.com">contact@iaaisafe.com</a> pour être parmi les 10 premiers clients.</p>
     <form id="commande" class="formulaire" novalidate>
       <fieldset>
-        <legend>Offre</legend>
-        <label>Offre
+        <legend>Votre offre</legend>
+        <label>Licence
           <select id="f-offre"><option value="essentiel">Essentiel</option><option value="pro" selected>Pro</option><option value="groupe">Groupe</option></select>
         </label>
-        <label>Jours d'accompagnement (facultatif) <input type="number" id="f-jours" min="0" max="50" value="0" inputmode="numeric"></label>
+        <label>Numéro de bon de commande (facultatif) <input id="f-bdc"></label>
       </fieldset>
       <fieldset>
         <legend>Contact</legend>
         <label>Nom <input id="f-nom" autocomplete="name" required></label>
         <label>Adresse électronique professionnelle <input type="email" id="f-email" autocomplete="email" required></label>
-        <label>Numéro de bon de commande (facultatif) <input id="f-bdc"></label>
       </fieldset>
       <fieldset class="large">
         <legend>Votre organisation</legend>

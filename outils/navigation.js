@@ -1,5 +1,5 @@
 /**
- * En-tête commun du site iaaisafe.com : trois onglets (iaai safe, Famille, MCP iaai) et le menu « Se connecter »
+ * En-tête commun du site iaaisafe.com : quatre onglets (iaai safe, Famille, MCP iaai, Offres) et le menu « Se connecter »
  * (appli web de la famille, espace client du MCP). Utilisé par les générateurs (page-famille.js, page-tarifs.js,
  * pages-legales.js) ; les pages écrites à la main (index.html, mcp*.html) en portent une copie en français : toute
  * évolution de cet en-tête se reporte aussi dans ces pages et dans les clés nav_* de site/mcp-espace.js.
@@ -11,19 +11,19 @@ const LANGUES = { fr: 'Français', en: 'English', de: 'Deutsch', es: 'Español',
 const APPLI_WEB = 'https://iaaisafe.com/app/';
 
 const NAV = {
-  fr: { produits: 'Produits', famille: 'Famille', connexion: 'Se connecter', app: 'iaai safe Famille', app_d: 'Appli web des parents et des enfants', espace: 'MCP iaai', espace_d: 'Espace client : licences, postes, factures', page: 'Dans cette page', langue: 'Langue' },
-  en: { produits: 'Products', famille: 'Family', connexion: 'Sign in', app: 'iaai safe Famille', app_d: 'Web app for parents and children', espace: 'iaai MCP', espace_d: 'Customer area: licences, workstations, invoices', page: 'On this page', langue: 'Language' },
-  de: { produits: 'Produkte', famille: 'Familie', connexion: 'Anmelden', app: 'iaai safe Famille', app_d: 'Web-App für Eltern und Kinder', espace: 'iaai MCP', espace_d: 'Kundenbereich: Lizenzen, Arbeitsplätze, Rechnungen', page: 'Auf dieser Seite', langue: 'Sprache' },
-  es: { produits: 'Productos', famille: 'Familia', connexion: 'Iniciar sesión', app: 'iaai safe Famille', app_d: 'App web para padres e hijos', espace: 'MCP iaai', espace_d: 'Área de cliente: licencias, puestos, facturas', page: 'En esta página', langue: 'Idioma' },
-  it: { produits: 'Prodotti', famille: 'Famiglia', connexion: 'Accedi', app: 'iaai safe Famille', app_d: 'App web per genitori e figli', espace: 'MCP iaai', espace_d: 'Area clienti: licenze, postazioni, fatture', page: 'In questa pagina', langue: 'Lingua' },
-  nl: { produits: 'Producten', famille: 'Gezin', connexion: 'Inloggen', app: 'iaai safe Famille', app_d: 'Web-app voor ouders en kinderen', espace: 'iaai MCP', espace_d: 'Klantenomgeving: licenties, werkplekken, facturen', page: 'Op deze pagina', langue: 'Taal' },
+  fr: { offres: 'Offres', produits: 'Produits', famille: 'Famille', connexion: 'Se connecter', app: 'iaai safe Famille', app_d: 'Appli web des parents et des enfants', espace: 'MCP iaai', espace_d: 'Espace client : licences, postes, factures', page: 'Dans cette page', langue: 'Langue' },
+  en: { offres: 'Offers', produits: 'Products', famille: 'Family', connexion: 'Sign in', app: 'iaai safe Famille', app_d: 'Web app for parents and children', espace: 'iaai MCP', espace_d: 'Customer area: licences, workstations, invoices', page: 'On this page', langue: 'Language' },
+  de: { offres: 'Angebote', produits: 'Produkte', famille: 'Familie', connexion: 'Anmelden', app: 'iaai safe Famille', app_d: 'Web-App für Eltern und Kinder', espace: 'iaai MCP', espace_d: 'Kundenbereich: Lizenzen, Arbeitsplätze, Rechnungen', page: 'Auf dieser Seite', langue: 'Sprache' },
+  es: { offres: 'Ofertas', produits: 'Productos', famille: 'Familia', connexion: 'Iniciar sesión', app: 'iaai safe Famille', app_d: 'App web para padres e hijos', espace: 'MCP iaai', espace_d: 'Área de cliente: licencias, puestos, facturas', page: 'En esta página', langue: 'Idioma' },
+  it: { offres: 'Offerte', produits: 'Prodotti', famille: 'Famiglia', connexion: 'Accedi', app: 'iaai safe Famille', app_d: 'App web per genitori e figli', espace: 'MCP iaai', espace_d: 'Area clienti: licenze, postazioni, fatture', page: 'In questa pagina', langue: 'Lingua' },
+  nl: { offres: 'Aanbod', produits: 'Producten', famille: 'Gezin', connexion: 'Inloggen', app: 'iaai safe Famille', app_d: 'Web-app voor ouders en kinderen', espace: 'iaai MCP', espace_d: 'Klantenomgeving: licenties, werkplekken, facturen', page: 'Op deze pagina', langue: 'Taal' },
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /**
  * @param {string} l       langue de la page
- * @param {string} actif   'safe' | 'famille' | 'mcp' | '' (onglet mis en avant)
+ * @param {string} actif   'safe' | 'famille' | 'mcp' | 'offres' | '' (onglet mis en avant)
  * @param {string} racine  chemin relatif vers la racine du site ('', '../', '../../')
  * @param {string} [sous]  contenu de la seconde ligne (choix de langue, ancres de la page), déjà en HTML
  */
@@ -33,7 +33,7 @@ function entete(l, actif, racine, sous) {
   return `<header class="haut">
   <div class="cadre barre">
     <a class="marque" href="${racine || './'}"><img src="${racine}logo.svg" alt="" width="40" height="40"><span>iaai&nbsp;safe</span></a>
-    <nav class="onglets" aria-label="${esc(t.produits)}">${onglet('safe', racine || './', 'iaai&nbsp;safe')}${onglet('famille', `${racine}famille/${l}.html`, esc(t.famille))}${onglet('mcp', `${racine}mcp.html`, 'MCP&nbsp;iaai')}</nav>
+    <nav class="onglets" aria-label="${esc(t.produits)}">${onglet('safe', racine || './', 'iaai&nbsp;safe')}${onglet('famille', `${racine}famille/${l}.html`, esc(t.famille))}${onglet('mcp', `${racine}mcp.html`, 'MCP&nbsp;iaai')}${onglet('offres', `${racine}offres/${l}.html`, esc(t.offres))}</nav>
     <details class="connexion">
       <summary>${esc(t.connexion)}</summary>
       <div class="menu">
