@@ -85,7 +85,7 @@ const T = {
     dep_sur: 'Point de départ · offert',
     dep_t: '30 minutes pour savoir où vous en êtes',
     dep_p: 'Le résultat de votre revue iaai safe, trois priorités et la licence qui vous convient. Aucune obligation de suite.',
-    dep_b: 'Demander mon créneau par courriel',
+    dep_b: 'Demander mon créneau',
     dep_sujet: 'Point de départ de 30 minutes',
     dep_note: 'Indiquez votre organisation, le nombre de salariés et deux ou trois créneaux qui vous conviennent.',
     commande_fr: '',
@@ -148,7 +148,7 @@ const T = {
     dep_sur: 'Starting point · free',
     dep_t: '30 minutes to know where you stand',
     dep_p: 'The result of your iaai safe review, three priorities and the licence that suits you. No obligation.',
-    dep_b: 'Ask for a slot by email',
+    dep_b: 'Ask for a slot',
     dep_sujet: '30-minute starting point',
     dep_note: 'Give your organisation, the number of employees and two or three slots that suit you.',
     commande_fr: 'Orders are placed on the MCP page, in French for now.',
@@ -211,7 +211,7 @@ const T = {
     dep_sur: 'Erstgespräch · kostenlos',
     dep_t: '30 Minuten, um zu wissen, wo Sie stehen',
     dep_p: 'Das Ergebnis Ihrer Prüfung iaai safe, drei Prioritäten und die passende Lizenz. Unverbindlich.',
-    dep_b: 'Termin per E-Mail anfragen',
+    dep_b: 'Termin anfragen',
     dep_sujet: 'Erstgespräch 30 Minuten',
     dep_note: 'Nennen Sie Ihre Organisation, die Zahl der Beschäftigten und zwei oder drei passende Termine.',
     commande_fr: 'Bestellungen laufen über die MCP-Seite, vorerst auf Französisch.',
@@ -274,7 +274,7 @@ const T = {
     dep_sur: 'Punto de partida · gratis',
     dep_t: '30 minutos para saber dónde está',
     dep_p: 'El resultado de su revisión iaai safe, tres prioridades y la licencia que le conviene. Sin compromiso.',
-    dep_b: 'Pedir una cita por correo',
+    dep_b: 'Pedir una cita',
     dep_sujet: 'Punto de partida de 30 minutos',
     dep_note: 'Indique su organización, el número de empleados y dos o tres franjas que le vengan bien.',
     commande_fr: 'Los pedidos se hacen en la página del MCP, por ahora en francés.',
@@ -337,7 +337,7 @@ const T = {
     dep_sur: 'Punto di partenza · gratuito',
     dep_t: '30 minuti per sapere a che punto siete',
     dep_p: 'Il risultato della vostra revisione iaai safe, tre priorità e la licenza adatta. Senza impegno.',
-    dep_b: 'Chiedere un appuntamento per e-mail',
+    dep_b: 'Chiedere un appuntamento',
     dep_sujet: 'Punto di partenza di 30 minuti',
     dep_note: "Indicate la vostra organizzazione, il numero di dipendenti e due o tre fasce orarie che vi vanno bene.",
     commande_fr: "Gli ordini si fanno sulla pagina dell'MCP, per ora in francese.",
@@ -400,7 +400,7 @@ const T = {
     dep_sur: 'Startgesprek · gratis',
     dep_t: '30 minuten om te weten waar u staat',
     dep_p: 'Het resultaat van uw controle iaai safe, drie prioriteiten en de licentie die bij u past. Vrijblijvend.',
-    dep_b: 'Een afspraak aanvragen per e-mail',
+    dep_b: 'Een afspraak aanvragen',
     dep_sujet: 'Startgesprek van 30 minuten',
     dep_note: 'Vermeld uw organisatie, het aantal medewerkers en twee of drie momenten die u schikken.',
     commande_fr: 'Bestellen gaat via de MCP-pagina, voorlopig in het Frans.',
@@ -427,7 +427,6 @@ function page(l) {
   const pro = LICENCES.find((o) => o.recommande);
   const tuiles = t.tuiles.map(([e, v, p], i) => `<div class="tuile${i === 1 ? ' forte' : ''}"><span>${esc(e)}</span><strong>${esc(v || t.euros(pro.lancement))}</strong><small>${esc(p)}</small></div>`).join('');
   const d = t.decouverte;
-  const mail = `mailto:${CONTACT}?subject=${encodeURIComponent(t.dep_sujet)}`;
   return `<!doctype html>
 <html lang="${l}">
 <head>
@@ -437,8 +436,8 @@ function page(l) {
 <meta name="referrer" content="no-referrer">
 <title>${esc(t.titre)}</title>
 <meta name="description" content="${esc(t.description)}">
-<link rel="stylesheet" href="../style.css?v=2026120506">
-<link rel="stylesheet" href="../mcp.css?v=2026120506">
+<link rel="stylesheet" href="../style.css?v=2026120609">
+<link rel="stylesheet" href="../mcp.css?v=2026120607">
 <link rel="stylesheet" href="../offres.css?v=2026120505">
 <script src="../stats.js" defer></script>
 <script src="../offres.js?v=2026120505" defer></script>
@@ -488,7 +487,7 @@ ${LICENCES.map((o, i) => carteLicence(t, o, i + 2)).join('\n')}
     </div>
   </section>
 
-  <section class="cadre">
+  <section class="cadre" id="accompagnement">
     <div class="bloc-partenaires">
       <div>
         <p class="surtitre">${esc(t.acc_sur)}</p>
@@ -509,7 +508,7 @@ ${t.partout.map(([h, p]) => `      <div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>
     </div>
   </section>
 
-  <section class="cadre questions">
+  <section class="cadre questions" id="questions">
     <h2>${esc(t.faq_t)}</h2>
 ${t.faq.map(([q, r]) => `    <details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
   </section>
@@ -519,7 +518,7 @@ ${t.faq.map(([q, r]) => `    <details><summary>${esc(q)}</summary><p>${esc(r)}</
       <p class="surtitre">${esc(t.dep_sur)}</p>
       <h2>${esc(t.dep_t)}</h2>
       <p>${esc(t.dep_p)}</p>
-      <div class="boutons"><a class="bouton principal" href="${esc(mail)}">${esc(t.dep_b)}</a></div>
+      <div class="boutons"><a class="bouton principal" href="../rendez-vous/${l}.html?sujet=mcp">${esc(t.dep_b)}</a></div>
       <p class="petit">${esc(t.dep_note)} <a href="mailto:${CONTACT}">${CONTACT}</a></p>
     </div>
   </section>

@@ -221,3 +221,32 @@ figure.maquette, figure.scene { margin: 0; }
 .cartes-photo article h3 { margin-top: 18px; }
 .cartes-photo article p { padding-bottom: 22px; }
 .photo-famille .parents-aussi { color: var(--texte); font-weight: 700; border-left: 3px solid var(--accent); padding-left: 14px; }
+
+/* En-tête : « Nous appeler » et « Prendre rendez-vous » collés à gauche de « Se connecter » (même groupe), comme
+   wearekind.ai. Sous 980 px, le groupe passe sur sa propre ligne ; sous 560 px, libellés courts. */
+.contact-rapide { display: flex; align-items: center; gap: 8px; flex: none; }
+.contact-rapide > a { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--bord); font-weight: 600; font-size: .95rem; white-space: nowrap; text-decoration: none; line-height: 1.25; }
+.contact-rapide .appel { color: var(--texte); background: var(--surface); }
+.contact-rapide .appel:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.contact-rapide .rdv { color: var(--accent-texte); background: var(--accent); border-color: var(--accent); }
+.contact-rapide .rdv:hover { background: var(--accent-fonce); border-color: var(--accent-fonce); text-decoration: none; }
+.contact-rapide .court { display: none; }
+/* « Nous appeler » : le clic lance l'appel (lien tel:) ; au survol ou au clavier, le numéro remplace le libellé. Les
+   deux textes occupent la même case : la largeur du bouton ne bouge pas. */
+.contact-rapide .appel { display: inline-grid; }
+.contact-rapide .appel > .long, .contact-rapide .appel > .numero { grid-area: 1 / 1; text-align: center; }
+.contact-rapide .appel > .numero { visibility: hidden; }
+.contact-rapide .appel:hover > .long, .contact-rapide .appel:focus-visible > .long { visibility: hidden; }
+.contact-rapide .appel:hover > .numero, .contact-rapide .appel:focus-visible > .numero { visibility: visible; }
+@media (max-width: 980px) {
+  .barre { flex-wrap: wrap; row-gap: 6px; }
+  .contact-rapide { order: 4; width: 100%; margin: 0 0 8px; }
+  .contact-rapide > a, .contact-rapide .connexion { flex: 1 1 0; }
+  .contact-rapide .connexion summary { text-align: center; }
+}
+@media (max-width: 560px) {
+  .contact-rapide { gap: 6px; }
+  .contact-rapide > a, .contact-rapide .connexion summary { padding: 10px 8px; font-size: .9rem; }
+  .contact-rapide .long, .contact-rapide .appel > .numero { display: none; }
+  .contact-rapide .court { display: inline; }
+}

@@ -7,12 +7,12 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Espace client — MCP iaai</title>
-<link rel="stylesheet" href="style.css?v=2026120506">
-<link rel="stylesheet" href="mcp.css?v=2026120506">
+<link rel="stylesheet" href="style.css?v=2026120609">
+<link rel="stylesheet" href="mcp.css?v=2026120607">
 <!-- Pas de mesure d'audience sur cette page : elle porte le lien de connexion et la session du titulaire. -->
 <!-- qrcode-generator 1.4.4 (Kazuhiko Arase, licence MIT), copié tel quel depuis npm : dessine le QR code d'enrôlement. -->
 <script src="vendor/qrcode-generator-1.4.4.js" defer></script>
-<script src="mcp-espace.js" defer></script>
+<script src="mcp-espace.js?v=2026120608" defer></script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 </head>
 <body>
@@ -20,6 +20,9 @@
   <div class="cadre barre">
     <a class="marque" href="./"><img src="logo.svg" alt="" width="40" height="40"><span>iaai&nbsp;safe</span></a>
     <nav class="onglets" aria-label="Produits" id="nav-produits"><a href="./">iaai&nbsp;safe</a><a href="famille/fr.html" data-t="nav_famille">Famille</a><a href="mcp.html" aria-current="page">MCP&nbsp;iaai</a><a href="offres/fr.html" data-t="nav_offres">Offres</a></nav>
+    <div class="contact-rapide">
+      <a class="appel" href="tel:+33637083708" title="+33 6 37 08 37 08"><span class="long" data-t="nav_appel">Nous appeler</span><span class="numero" aria-hidden="true">+33&nbsp;6&nbsp;37&nbsp;08&nbsp;37&nbsp;08</span><span class="court" data-t="nav_appel_c">Appeler</span></a>
+      <a class="rdv" id="nav-rdv" href="rendez-vous/fr.html"><span class="long" data-t="nav_rdv">Prendre rendez-vous</span><span class="court" data-t="nav_rdv_c">Rendez-vous</span></a>
     <details class="connexion">
       <summary data-t="nav_connexion">Se connecter</summary>
       <div class="menu">
@@ -27,6 +30,7 @@
         <a href="mcp-espace.html"><strong data-t="nav_espace">MCP iaai</strong><span data-t="nav_espace_d">Espace client : licences, postes, factures</span></a>
       </div>
     </details>
+    </div>
   </div>
   <div class="cadre sous-barre"><nav>
       <select id="langue" aria-label="Langue">

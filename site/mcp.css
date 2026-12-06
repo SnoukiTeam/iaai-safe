@@ -57,3 +57,6 @@
 .espace { padding-top: 32px; }
 #commande .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 640px) { #commande .trio { grid-template-columns: minmax(0, 1fr); } }
+
+/* Bloc « Accompagnement, formation et suivi » de mcp.html */
+#accompagnement .grille { margin: 18px 0 16px; }

@@ -118,7 +118,7 @@ function page(langue, nom, corps, titre, titres) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>${echapper(/iaai safe/i.test(titre) ? titre : `${titre} — iaai safe`)}</title>
-<link rel="stylesheet" href="../../style.css?v=2026120506">
+<link rel="stylesheet" href="../../style.css?v=2026120609">
 <link rel="icon" href="../../logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://iaaisafe.com/legal/${langue}/${nom}.html">
 ${Object.keys(LANGUES).map((l) => `<link rel="alternate" hreflang="${l}" href="https://iaaisafe.com/legal/${l}/${nom}.html">`).join('\n')}

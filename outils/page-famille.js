@@ -292,7 +292,7 @@ function page(l) {
 <meta name="referrer" content="no-referrer">
 <title>${esc(t.titre)}</title>
 <meta name="description" content="${esc(t.description)}">
-<link rel="stylesheet" href="../style.css?v=2026120506">
+<link rel="stylesheet" href="../style.css?v=2026120609">
 <script src="../stats.js" defer></script>
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
