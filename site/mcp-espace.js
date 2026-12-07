@@ -23,8 +23,8 @@
       poste: 'Poste', premiere: 'Activé le', derniere: 'Dernier code le', liberer: 'Libérer ce poste',
       liberer_confirmer: 'Libérer ce poste ? Le MCP y cessera de fonctionner à la fin de son code en cours (30 jours au plus).',
       liberations: 'Libérations encore possibles sur 30 jours :',
-      hl_titre: 'Code d\'activation hors ligne',
-      hl_intro: "Pour un poste sans accès à Internet : copiez le défi affiché par le MCP, collez-le ici dans les 10 minutes, puis recopiez le code obtenu dans le MCP.",
+      hl_titre: 'Activer un poste',
+      hl_intro: "Pour activer un nouveau poste, avec ou sans accès à Internet : copiez le défi affiché par le MCP, collez-le ici dans les 10 minutes, puis recopiez le code obtenu dans le MCP.",
       hl_defi: 'Défi affiché par le MCP', hl_bouton: 'Obtenir le code', hl_resultat: 'Code à saisir dans le MCP (usage unique) :',
       copier: 'Copier', copie: 'Copié',
       commandes: 'Réservations et demandes en cours', annuler: 'Annuler la réservation',
@@ -53,8 +53,8 @@
       poste: 'Computer', premiere: 'Activated on', derniere: 'Last code on', liberer: 'Free this computer',
       liberer_confirmer: 'Free this computer? The MCP will stop working there when its current code ends (30 days at most).',
       liberations: 'Releases still possible over 30 days:',
-      hl_titre: 'Offline activation code',
-      hl_intro: 'For a computer without Internet access: copy the challenge shown by the MCP, paste it here within 10 minutes, then copy the resulting code into the MCP.',
+      hl_titre: 'Activate a workstation',
+      hl_intro: 'To activate a new workstation, with or without Internet access: copy the challenge shown by the MCP, paste it here within 10 minutes, then copy the resulting code into the MCP.',
       hl_defi: 'Challenge shown by the MCP', hl_bouton: 'Get the code', hl_resultat: 'Code to enter in the MCP (single use):',
       copier: 'Copy', copie: 'Copied',
       commandes: 'Pending reservations and requests', annuler: 'Cancel the reservation',
@@ -83,8 +83,8 @@
       poste: 'Rechner', premiere: 'Aktiviert am', derniere: 'Letzter Code am', liberer: 'Rechner freigeben',
       liberer_confirmer: 'Diesen Rechner freigeben? Der MCP funktioniert dort nach Ablauf seines aktuellen Codes nicht mehr (höchstens 30 Tage).',
       liberations: 'Noch mögliche Freigaben in 30 Tagen:',
-      hl_titre: 'Offline-Aktivierungscode',
-      hl_intro: 'Für einen Rechner ohne Internetzugang: Kopieren Sie den vom MCP angezeigten Prüfcode, fügen Sie ihn hier innerhalb von 10 Minuten ein und übertragen Sie den erhaltenen Code in den MCP.',
+      hl_titre: 'Rechner aktivieren',
+      hl_intro: 'Um einen neuen Rechner zu aktivieren, mit oder ohne Internetzugang: Kopieren Sie den vom MCP angezeigten Prüfcode, fügen Sie ihn hier innerhalb von 10 Minuten ein und übertragen Sie den erhaltenen Code in den MCP.',
       hl_defi: 'Vom MCP angezeigter Prüfcode', hl_bouton: 'Code erhalten', hl_resultat: 'Im MCP einzugebender Code (einmalig):',
       copier: 'Kopieren', copie: 'Kopiert',
       commandes: 'Laufende Reservierungen und Anfragen', annuler: 'Reservierung stornieren',
@@ -113,8 +113,8 @@
       poste: 'Equipo', premiere: 'Activado el', derniere: 'Último código el', liberer: 'Liberar este equipo',
       liberer_confirmer: '¿Liberar este equipo? El MCP dejará de funcionar en él al terminar su código actual (30 días como máximo).',
       liberations: 'Liberaciones aún posibles en 30 días:',
-      hl_titre: 'Código de activación sin conexión',
-      hl_intro: 'Para un equipo sin acceso a Internet: copie el desafío que muestra el MCP, péguelo aquí en menos de 10 minutos y copie el código obtenido en el MCP.',
+      hl_titre: 'Activar un equipo',
+      hl_intro: 'Para activar un equipo nuevo, con o sin acceso a Internet: copie el desafío que muestra el MCP, péguelo aquí en menos de 10 minutos y copie el código obtenido en el MCP.',
       hl_defi: 'Desafío que muestra el MCP', hl_bouton: 'Obtener el código', hl_resultat: 'Código que debe introducir en el MCP (un solo uso):',
       copier: 'Copiar', copie: 'Copiado',
       commandes: 'Reservas y solicitudes en curso', annuler: 'Anular la reserva',
@@ -143,8 +143,8 @@
       poste: 'Postazione', premiere: 'Attivata il', derniere: 'Ultimo codice il', liberer: 'Liberare questa postazione',
       liberer_confirmer: "Liberare questa postazione? L'MCP smetterà di funzionarvi alla fine del codice in corso (30 giorni al massimo).",
       liberations: 'Liberazioni ancora possibili in 30 giorni:',
-      hl_titre: 'Codice di attivazione offline',
-      hl_intro: "Per una postazione senza accesso a Internet: copiate il codice di verifica mostrato dall'MCP, incollatelo qui entro 10 minuti, poi ricopiate nell'MCP il codice ottenuto.",
+      hl_titre: 'Attivare una postazione',
+      hl_intro: "Per attivare una nuova postazione, con o senza accesso a Internet: copiate il codice di verifica mostrato dall'MCP, incollatelo qui entro 10 minuti, poi ricopiate nell'MCP il codice ottenuto.",
       hl_defi: "Codice di verifica mostrato dall'MCP", hl_bouton: 'Ottenere il codice', hl_resultat: "Codice da inserire nell'MCP (uso singolo):",
       copier: 'Copiare', copie: 'Copiato',
       commandes: 'Prenotazioni e richieste in corso', annuler: 'Annullare la prenotazione',
@@ -173,8 +173,8 @@
       poste: 'Computer', premiere: 'Geactiveerd op', derniere: 'Laatste code op', liberer: 'Deze computer vrijgeven',
       liberer_confirmer: 'Deze computer vrijgeven? De MCP stopt daar wanneer de huidige code afloopt (hoogstens 30 dagen).',
       liberations: 'Nog mogelijke vrijgaven in 30 dagen:',
-      hl_titre: 'Offline activeringscode',
-      hl_intro: 'Voor een computer zonder internettoegang: kopieer de controlecode die de MCP toont, plak ze hier binnen 10 minuten en neem de verkregen code over in de MCP.',
+      hl_titre: 'Een werkplek activeren',
+      hl_intro: 'Om een nieuwe werkplek te activeren, met of zonder internettoegang: kopieer de controlecode die de MCP toont, plak ze hier binnen 10 minuten en neem de verkregen code over in de MCP.',
       hl_defi: 'Controlecode getoond door de MCP', hl_bouton: 'Code ophalen', hl_resultat: 'In de MCP in te voeren code (eenmalig):',
       copier: 'Kopiëren', copie: 'Gekopieerd',
       commandes: 'Lopende reserveringen en aanvragen', annuler: 'Reservering annuleren',
@@ -450,7 +450,11 @@
     $('f-hl').addEventListener('submit', codeHorsLigne);
     $('hl-copier').addEventListener('click', copier);
     $('secours-ok').addEventListener('click', charger);
-    $('sortir').addEventListener('click', deconnecter);
+    // « Se déconnecter » coupe la session côté serveur (toutes les sessions du titulaire), puis localement.
+    $('sortir').addEventListener('click', function () {
+      if (!session) { deconnecter(); return; }
+      appel('/espace/sortir', {}).catch(function () { /* session déjà expirée : rien à couper */ }).then(deconnecter);
+    });
 
     var lien = new URLSearchParams(location.hash.slice(1)).get('lien');
     if (lien) {
