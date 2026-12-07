@@ -1,5 +1,6 @@
 // Espace client du MCP iaai : connexion par lien reçu par courriel + appli d'authentification, puis licences, postes,
-// code d'activation hors ligne, réservations, factures (portail Stripe) et journal.
+// code d'activation hors ligne, réservations, factures (portail Stripe) et journal. Sur la page de connexion : les
+// partenaires de formation réglés dans le back-office.
 // Le lien de connexion arrive dans le fragment (#lien=…), jamais envoyé au serveur du site ; il est retiré de la barre
 // d'adresse aussitôt. La session (2 h) reste dans sessionStorage, effacée à la fermeture de l'onglet.
 (function () {
@@ -13,6 +14,7 @@
       nav_appel: 'Nous appeler', nav_rdv: 'Prendre rendez-vous', nav_appel_c: 'Appeler', nav_rdv_c: 'Rendez-vous', nav_famille: 'Famille', nav_offres: 'Offres', nav_connexion: 'Se connecter', nav_app_d: 'Appli web des parents et des enfants', nav_espace: 'MCP iaai', nav_espace_d: 'Espace client : licences, postes, factures',
       lien_intro: "Saisissez l'adresse utilisée pour votre commande : vous recevrez un lien de connexion valable 15 minutes.",
       lien_bouton: 'Recevoir un lien de connexion',
+      cx_titre: "Connexion sécurisée", cx_e1: "Un lien à usage unique, valable 15 minutes, arrive dans votre boîte de réception.", cx_e2: "Votre appli d'authentification confirme que c'est bien vous : aucun mot de passe à retenir.", cx_e3: "La session dure 2 heures ; « Se déconnecter » la ferme sur tous vos appareils.", ap_titre: "Dans votre espace", ap_1: "Vos licences et leur échéance", ap_2: "Les postes où le MCP iaai est installé, à libérer en un clic", ap_3: "Activer un nouveau poste, avec ou sans accès à Internet", ap_4: "Vos factures et votre moyen de paiement", ap_5: "Le journal de vos licences", ap_pas_client: "Pas encore client ?", ap_offres: "Découvrir le MCP iaai et ses offres", fo_titre: "Se former avec nos partenaires", fo_intro: "Des organismes de formation pour aider vos équipes à adopter l'IA et le MCP iaai.", fo_lien: "Découvrir", fo_note: "Sites externes, ouverts dans un nouvel onglet.",
       enrol_intro: "Première connexion : scannez ce QR code avec votre application d'authentification (Google Authenticator, Microsoft Authenticator, 1Password…), puis saisissez le code à 6 chiffres qu'elle affiche.", qr: "QR code d'enrôlement de l'application d'authentification",
       enrol_lien: "Ouvrir dans l'application (sur téléphone)", enrol_secret: 'Ou saisissez cette clé à la main :',
       code: "Code à 6 chiffres de l'application, ou code de secours", code_bouton: 'Valider',
@@ -39,19 +41,20 @@
       panne: 'Le service ne répond pas. Réessayez dans quelques minutes.'
     },
     en: {
-      titre: 'iaai MCP customer area', sortir: 'Sign out', email: 'Licence holder email address',
-      nav_appel: 'Call us', nav_rdv: 'Book a meeting', nav_appel_c: 'Call', nav_rdv_c: 'Meeting', nav_famille: 'Family', nav_offres: 'Offers', nav_connexion: 'Sign in', nav_app_d: 'Web app for parents and children', nav_espace: 'iaai MCP', nav_espace_d: 'Customer area: licences, workstations, invoices',
+      titre: 'MCP iaai customer area', sortir: 'Sign out', email: 'Licence holder email address',
+      nav_appel: 'Call us', nav_rdv: 'Book a meeting', nav_appel_c: 'Call', nav_rdv_c: 'Meeting', nav_famille: 'Family', nav_offres: 'Offers', nav_connexion: 'Sign in', nav_app_d: 'Web app for parents and children', nav_espace: 'MCP iaai', nav_espace_d: 'Customer area: licences, workstations, invoices',
       lien_intro: 'Enter the address used for your order: you will receive a sign-in link valid for 15 minutes.',
       lien_bouton: 'Send me a sign-in link',
+      cx_titre: "Secure sign-in", cx_e1: "A single-use link, valid for 15 minutes, arrives in your inbox.", cx_e2: "Your authenticator app confirms it is really you: no password to remember.", cx_e3: "The session lasts 2 hours; “Sign out” closes it on all your devices.", ap_titre: "In your customer area", ap_1: "Your licences and their expiry dates", ap_2: "The workstations where the MCP iaai is installed, released in one click", ap_3: "Activate a new workstation, with or without Internet access", ap_4: "Your invoices and payment method", ap_5: "Your licence log", ap_pas_client: "Not a customer yet?", ap_offres: "Discover the MCP iaai and its offers", fo_titre: "Training with our partners", fo_intro: "Training providers to help your teams adopt AI and the MCP iaai.", fo_lien: "Learn more", fo_note: "External websites, opened in a new tab.",
       enrol_intro: 'First sign-in: scan this QR code with your authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…), then enter the 6-digit code it shows.', qr: 'Authenticator app enrolment QR code',
       enrol_lien: 'Open in the app (on a phone)', enrol_secret: 'Or type this key manually:',
       code: 'App 6-digit code, or backup code', code_bouton: 'Confirm',
       secours_intro: 'Here are your 10 backup codes. Each works once, if you lose your phone. Write them down now: they will not be shown again.',
       secours_ok: 'I have saved my codes',
-      licence: 'Licence', numero: 'Number ending in', fin: 'Valid until', postes: 'Computers where the MCP is installed',
-      telecharger: 'Download the iaai MCP', aucun_poste: 'No computer activated yet.',
-      poste: 'Computer', premiere: 'Activated on', derniere: 'Last code on', liberer: 'Free this computer',
-      liberer_confirmer: 'Free this computer? The MCP will stop working there when its current code ends (30 days at most).',
+      licence: 'Licence', numero: 'Number ending in', fin: 'Valid until', postes: 'Workstations where the MCP is installed',
+      telecharger: 'Download the MCP iaai', aucun_poste: 'No workstation activated yet.',
+      poste: 'Workstation', premiere: 'Activated on', derniere: 'Last code on', liberer: 'Release this workstation',
+      liberer_confirmer: 'Release this workstation? The MCP will stop working there when its current code ends (30 days at most).',
       liberations: 'Releases still possible over 30 days:',
       hl_titre: 'Activate a workstation',
       hl_intro: 'To activate a new workstation, with or without Internet access: copy the challenge shown by the MCP, paste it here within 10 minutes, then copy the resulting code into the MCP.',
@@ -64,22 +67,23 @@
       aide: 'A question, a lost phone?', lancement: 'launch price',
       statuts: { active: 'active', resiliee: 'cancelled', suspendue: 'suspended', expiree: 'expired', reservee: 'reserved',
         devis_recu: 'quote requested', annulee: 'cancelled', en_attente: 'payment pending' },
-      evenements: { activation: 'activation', hors_ligne: 'offline code', cle_changee: 'refused: computer reinstalled too often',
-        liberation: 'computer freed', annulation: 'reservation cancelled', connexion: 'sign-in' },
+      evenements: { activation: 'activation', hors_ligne: 'offline code', cle_changee: 'refused: workstation reinstalled too often',
+        liberation: 'workstation released', annulation: 'reservation cancelled', connexion: 'sign-in' },
       panne: 'The service is not responding. Please try again in a few minutes.'
     },
     de: {
-      titre: 'Kundenbereich des iaai MCP', sortir: 'Abmelden', email: 'E-Mail-Adresse des Lizenzinhabers',
-      nav_appel: 'Anrufen', nav_rdv: 'Termin vereinbaren', nav_appel_c: 'Anrufen', nav_rdv_c: 'Termin', nav_famille: 'Familie', nav_offres: 'Angebote', nav_connexion: 'Anmelden', nav_app_d: 'Web-App für Eltern und Kinder', nav_espace: 'iaai MCP', nav_espace_d: 'Kundenbereich: Lizenzen, Arbeitsplätze, Rechnungen',
+      titre: 'Kundenbereich des MCP iaai', sortir: 'Abmelden', email: 'E-Mail-Adresse des Lizenzinhabers',
+      nav_appel: 'Anrufen', nav_rdv: 'Termin vereinbaren', nav_appel_c: 'Anrufen', nav_rdv_c: 'Termin', nav_famille: 'Familie', nav_offres: 'Angebote', nav_connexion: 'Anmelden', nav_app_d: 'Web-App für Eltern und Kinder', nav_espace: 'MCP iaai', nav_espace_d: 'Kundenbereich: Lizenzen, Rechner, Rechnungen',
       lien_intro: 'Geben Sie die bei der Bestellung verwendete Adresse ein: Sie erhalten einen Anmeldelink, der 15 Minuten gültig ist.',
       lien_bouton: 'Anmeldelink erhalten',
+      cx_titre: "Sichere Anmeldung", cx_e1: "Ein Einmal-Link, 15 Minuten gültig, kommt in Ihr Postfach.", cx_e2: "Ihre Authentifizierungs-App bestätigt, dass Sie es sind: kein Passwort, das Sie sich merken müssen.", cx_e3: "Die Sitzung dauert 2 Stunden; „Abmelden“ beendet sie auf allen Ihren Geräten.", ap_titre: "In Ihrem Kundenbereich", ap_1: "Ihre Lizenzen und deren Laufzeit", ap_2: "Die Rechner, auf denen der MCP iaai installiert ist, mit einem Klick freigeben", ap_3: "Einen neuen Rechner aktivieren, mit oder ohne Internetzugang", ap_4: "Ihre Rechnungen und Ihre Zahlungsart", ap_5: "Das Protokoll Ihrer Lizenzen", ap_pas_client: "Noch kein Kunde?", ap_offres: "Den MCP iaai und seine Angebote entdecken", fo_titre: "Weiterbildung mit unseren Partnern", fo_intro: "Schulungsanbieter, die Ihre Teams bei der Einführung von KI und des MCP iaai begleiten.", fo_lien: "Mehr erfahren", fo_note: "Externe Websites, in einem neuen Tab geöffnet.",
       enrol_intro: 'Erste Anmeldung: Scannen Sie diesen QR-Code mit Ihrer Authentifizierungs-App (Google Authenticator, Microsoft Authenticator, 1Password…) und geben Sie den angezeigten 6-stelligen Code ein.', qr: 'QR-Code zur Einrichtung der Authentifizierungs-App',
       enrol_lien: 'In der App öffnen (auf dem Telefon)', enrol_secret: 'Oder geben Sie diesen Schlüssel von Hand ein:',
       code: '6-stelliger Code der App oder Notfallcode', code_bouton: 'Bestätigen',
       secours_intro: 'Hier sind Ihre 10 Notfallcodes. Jeder gilt einmal, falls Sie Ihr Telefon verlieren. Notieren Sie sie jetzt: Sie werden nicht mehr angezeigt.',
       secours_ok: 'Ich habe meine Codes notiert',
       licence: 'Lizenz', numero: 'Nummer endet auf', fin: 'Gültig bis', postes: 'Rechner, auf denen der MCP installiert ist',
-      telecharger: 'iaai MCP herunterladen', aucun_poste: 'Noch kein Rechner aktiviert.',
+      telecharger: 'MCP iaai herunterladen', aucun_poste: 'Noch kein Rechner aktiviert.',
       poste: 'Rechner', premiere: 'Aktiviert am', derniere: 'Letzter Code am', liberer: 'Rechner freigeben',
       liberer_confirmer: 'Diesen Rechner freigeben? Der MCP funktioniert dort nach Ablauf seines aktuellen Codes nicht mehr (höchstens 30 Tage).',
       liberations: 'Noch mögliche Freigaben in 30 Tagen:',
@@ -100,9 +104,10 @@
     },
     es: {
       titre: 'Espacio de cliente del MCP iaai', sortir: 'Cerrar sesión', email: 'Dirección de correo del titular',
-      nav_appel: 'Llamarnos', nav_rdv: 'Pedir cita', nav_appel_c: 'Llamar', nav_rdv_c: 'Cita', nav_famille: 'Familia', nav_offres: 'Ofertas', nav_connexion: 'Iniciar sesión', nav_app_d: 'App web para padres e hijos', nav_espace: 'MCP iaai', nav_espace_d: 'Área de cliente: licencias, puestos, facturas',
+      nav_appel: 'Llamarnos', nav_rdv: 'Pedir cita', nav_appel_c: 'Llamar', nav_rdv_c: 'Cita', nav_famille: 'Familia', nav_offres: 'Ofertas', nav_connexion: 'Iniciar sesión', nav_app_d: 'App web para padres e hijos', nav_espace: 'MCP iaai', nav_espace_d: 'Espacio de cliente: licencias, equipos, facturas',
       lien_intro: 'Introduzca la dirección utilizada en su pedido: recibirá un enlace de conexión válido durante 15 minutos.',
       lien_bouton: 'Recibir un enlace de conexión',
+      cx_titre: "Acceso seguro", cx_e1: "Un enlace de un solo uso, válido 15 minutos, llega a su bandeja de entrada.", cx_e2: "Su aplicación de autenticación confirma que es usted: ninguna contraseña que recordar.", cx_e3: "La sesión dura 2 horas; «Cerrar sesión» la cierra en todos sus dispositivos.", ap_titre: "En su espacio de cliente", ap_1: "Sus licencias y su vencimiento", ap_2: "Los equipos donde está instalado el MCP iaai, que puede liberar con un clic", ap_3: "Activar un nuevo equipo, con o sin acceso a Internet", ap_4: "Sus facturas y su medio de pago", ap_5: "El registro de sus licencias", ap_pas_client: "¿Aún no es cliente?", ap_offres: "Descubrir el MCP iaai y sus ofertas", fo_titre: "Formarse con nuestros socios", fo_intro: "Organismos de formación que ayudan a sus equipos a adoptar la IA y el MCP iaai.", fo_lien: "Descubrir", fo_note: "Sitios externos, abiertos en una pestaña nueva.",
       enrol_intro: 'Primera conexión: escanee este código QR con su aplicación de autenticación (Google Authenticator, Microsoft Authenticator, 1Password…) e introduzca el código de 6 cifras que muestra.', qr: 'Código QR de registro de la aplicación de autenticación',
       enrol_lien: 'Abrir en la aplicación (en el teléfono)', enrol_secret: 'O introduzca esta clave a mano:',
       code: 'Código de 6 cifras de la aplicación o código de respaldo', code_bouton: 'Validar',
@@ -130,13 +135,14 @@
     },
     it: {
       titre: "Spazio clienti dell'MCP iaai", sortir: 'Esci', email: 'Indirizzo e-mail del titolare',
-      nav_appel: 'Chiamateci', nav_rdv: 'Prendere appuntamento', nav_appel_c: 'Chiamare', nav_rdv_c: 'Appuntamento', nav_famille: 'Famiglia', nav_offres: 'Offerte', nav_connexion: 'Accedi', nav_app_d: 'App web per genitori e figli', nav_espace: 'MCP iaai', nav_espace_d: 'Area clienti: licenze, postazioni, fatture',
-      lien_intro: "Inserite l'indirizzo usato per l'ordine: riceverete un link di accesso valido 15 minuti.",
+      nav_appel: 'Ci chiami', nav_rdv: 'Prendere appuntamento', nav_appel_c: 'Chiamare', nav_rdv_c: 'Appuntamento', nav_famille: 'Famiglia', nav_offres: 'Offerte', nav_connexion: 'Accedi', nav_app_d: 'App web per genitori e figli', nav_espace: 'MCP iaai', nav_espace_d: 'Spazio clienti: licenze, postazioni, fatture',
+      lien_intro: "Inserisca l'indirizzo usato per l'ordine: riceverà un link di accesso valido 15 minuti.",
       lien_bouton: 'Ricevere un link di accesso',
-      enrol_intro: "Primo accesso: inquadrate questo codice QR con l'app di autenticazione (Google Authenticator, Microsoft Authenticator, 1Password…), poi inserite il codice a 6 cifre che mostra.", qr: "Codice QR di registrazione dell'app di autenticazione",
-      enrol_lien: "Aprire nell'app (sul telefono)", enrol_secret: 'Oppure inserite questa chiave a mano:',
+      cx_titre: "Accesso sicuro", cx_e1: "Un link monouso, valido 15 minuti, arriva nella Sua casella di posta.", cx_e2: "La Sua app di autenticazione conferma che è proprio Lei: nessuna password da ricordare.", cx_e3: "La sessione dura 2 ore; «Esci» la chiude su tutti i Suoi dispositivi.", ap_titre: "Nel Suo spazio clienti", ap_1: "Le Sue licenze e la loro scadenza", ap_2: "Le postazioni su cui è installato l'MCP iaai, da liberare con un clic", ap_3: "Attivare una nuova postazione, con o senza accesso a Internet", ap_4: "Le Sue fatture e il Suo metodo di pagamento", ap_5: "Il registro delle Sue licenze", ap_pas_client: "Non è ancora cliente?", ap_offres: "Scopra l'MCP iaai e le sue offerte", fo_titre: "Formarsi con i nostri partner", fo_intro: "Enti di formazione che aiutano i Suoi team ad adottare l'IA e l'MCP iaai.", fo_lien: "Scopri", fo_note: "Siti esterni, aperti in una nuova scheda.",
+      enrol_intro: "Primo accesso: inquadri questo codice QR con la Sua app di autenticazione (Google Authenticator, Microsoft Authenticator, 1Password…), poi inserisca il codice a 6 cifre che mostra.", qr: "Codice QR di registrazione dell'app di autenticazione",
+      enrol_lien: "Aprire nell'app (sul telefono)", enrol_secret: 'Oppure inserisca questa chiave a mano:',
       code: "Codice a 6 cifre dell'app o codice di riserva", code_bouton: 'Confermare',
-      secours_intro: 'Ecco i vostri 10 codici di riserva. Ognuno vale una sola volta, se perdete il telefono. Annotateli ora: non saranno più mostrati.',
+      secours_intro: 'Ecco i Suoi 10 codici di riserva. Ognuno vale una sola volta, se perde il telefono. Li annoti ora: non saranno più mostrati.',
       secours_ok: 'Ho annotato i codici',
       licence: 'Licenza', numero: 'Numero che termina con', fin: 'Valida fino al', postes: "Postazioni dove è installato l'MCP",
       telecharger: "Scaricare l'MCP iaai", aucun_poste: 'Nessuna postazione ancora attivata.',
@@ -144,34 +150,35 @@
       liberer_confirmer: "Liberare questa postazione? L'MCP smetterà di funzionarvi alla fine del codice in corso (30 giorni al massimo).",
       liberations: 'Liberazioni ancora possibili in 30 giorni:',
       hl_titre: 'Attivare una postazione',
-      hl_intro: "Per attivare una nuova postazione, con o senza accesso a Internet: copiate il codice di verifica mostrato dall'MCP, incollatelo qui entro 10 minuti, poi ricopiate nell'MCP il codice ottenuto.",
+      hl_intro: "Per attivare una nuova postazione, con o senza accesso a Internet: copi il codice di verifica mostrato dall'MCP, lo incolli qui entro 10 minuti, poi ricopi nell'MCP il codice ottenuto.",
       hl_defi: "Codice di verifica mostrato dall'MCP", hl_bouton: 'Ottenere il codice', hl_resultat: "Codice da inserire nell'MCP (uso singolo):",
       copier: 'Copiare', copie: 'Copiato',
       commandes: 'Prenotazioni e richieste in corso', annuler: 'Annullare la prenotazione',
       annuler_confirmer: 'Annullare questa prenotazione? Il prezzo prenotato non sarà più garantito.',
       factures: 'Fatture e pagamento', ouvrir_factures: 'Vedere le fatture',
-      journal: 'Registro delle vostre licenze', aucun: 'Ancora niente.',
+      journal: 'Registro delle Sue licenze', aucun: 'Ancora niente.',
       aide: 'Una domanda, un telefono perso?', lancement: 'prezzo di lancio',
       statuts: { active: 'attiva', resiliee: 'disdetta', suspendue: 'sospesa', expiree: 'scaduta', reservee: 'prenotata',
         devis_recu: 'preventivo richiesto', annulee: 'annullata', en_attente: 'pagamento in attesa' },
       evenements: { activation: 'attivazione', hors_ligne: 'codice offline', cle_changee: 'rifiuto: postazione reinstallata troppe volte',
         liberation: 'postazione liberata', annulation: 'prenotazione annullata', connexion: 'accesso' },
-      panne: 'Il servizio non risponde. Riprovate tra qualche minuto.'
+      panne: 'Il servizio non risponde. Riprovi tra qualche minuto.'
     },
     nl: {
-      titre: 'Klantenomgeving van de iaai MCP', sortir: 'Afmelden', email: 'E-mailadres van de licentiehouder',
-      nav_appel: 'Bel ons', nav_rdv: 'Afspraak maken', nav_appel_c: 'Bellen', nav_rdv_c: 'Afspraak', nav_famille: 'Gezin', nav_offres: 'Aanbod', nav_connexion: 'Inloggen', nav_app_d: 'Web-app voor ouders en kinderen', nav_espace: 'iaai MCP', nav_espace_d: 'Klantenomgeving: licenties, werkplekken, facturen',
+      titre: 'Klantenomgeving van de MCP iaai', sortir: 'Afmelden', email: 'E-mailadres van de licentiehouder',
+      nav_appel: 'Bel ons', nav_rdv: 'Afspraak maken', nav_appel_c: 'Bellen', nav_rdv_c: 'Afspraak', nav_famille: 'Gezin', nav_offres: 'Aanbod', nav_connexion: 'Inloggen', nav_app_d: 'Web-app voor ouders en kinderen', nav_espace: 'MCP iaai', nav_espace_d: 'Klantenomgeving: licenties, werkplekken, facturen',
       lien_intro: 'Voer het adres in dat u bij uw bestelling gebruikte: u ontvangt een aanmeldlink die 15 minuten geldig is.',
       lien_bouton: 'Aanmeldlink ontvangen',
+      cx_titre: "Veilig aanmelden", cx_e1: "Een eenmalige link, 15 minuten geldig, komt in uw inbox.", cx_e2: "Uw authenticatie-app bevestigt dat u het echt bent: geen wachtwoord om te onthouden.", cx_e3: "De sessie duurt 2 uur; ‘Afmelden’ sluit hem op al uw apparaten.", ap_titre: "In uw klantenomgeving", ap_1: "Uw licenties en hun vervaldatum", ap_2: "De werkplekken waarop de MCP iaai is geïnstalleerd, met één klik vrij te geven", ap_3: "Een nieuwe werkplek activeren, met of zonder internettoegang", ap_4: "Uw facturen en uw betaalmethode", ap_5: "Het logboek van uw licenties", ap_pas_client: "Nog geen klant?", ap_offres: "Ontdek de MCP iaai en het aanbod", fo_titre: "Opleiding bij onze partners", fo_intro: "Opleidingsorganisaties die uw teams helpen AI en de MCP iaai in te voeren.", fo_lien: "Meer weten", fo_note: "Externe websites, geopend in een nieuw tabblad.",
       enrol_intro: 'Eerste aanmelding: scan deze QR-code met uw authenticatie-app (Google Authenticator, Microsoft Authenticator, 1Password…) en voer de 6-cijferige code in die ze toont.', qr: 'QR-code om de authenticatie-app in te stellen',
       enrol_lien: 'Openen in de app (op de telefoon)', enrol_secret: 'Of typ deze sleutel met de hand:',
       code: '6-cijferige code van de app, of reservecode', code_bouton: 'Bevestigen',
       secours_intro: 'Dit zijn uw 10 reservecodes. Elke code werkt één keer, als u uw telefoon verliest. Noteer ze nu: ze worden niet meer getoond.',
       secours_ok: 'Ik heb mijn codes genoteerd',
-      licence: 'Licentie', numero: 'Nummer eindigend op', fin: 'Geldig tot', postes: 'Computers waarop de MCP is geïnstalleerd',
-      telecharger: 'De iaai MCP downloaden', aucun_poste: 'Nog geen computer geactiveerd.',
-      poste: 'Computer', premiere: 'Geactiveerd op', derniere: 'Laatste code op', liberer: 'Deze computer vrijgeven',
-      liberer_confirmer: 'Deze computer vrijgeven? De MCP stopt daar wanneer de huidige code afloopt (hoogstens 30 dagen).',
+      licence: 'Licentie', numero: 'Nummer eindigend op', fin: 'Geldig tot', postes: 'Werkplekken waarop de MCP is geïnstalleerd',
+      telecharger: 'De MCP iaai downloaden', aucun_poste: 'Nog geen werkplek geactiveerd.',
+      poste: 'Werkplek', premiere: 'Geactiveerd op', derniere: 'Laatste code op', liberer: 'Deze werkplek vrijgeven',
+      liberer_confirmer: 'Deze werkplek vrijgeven? De MCP stopt daar wanneer de huidige code afloopt (hoogstens 30 dagen).',
       liberations: 'Nog mogelijke vrijgaven in 30 dagen:',
       hl_titre: 'Een werkplek activeren',
       hl_intro: 'Om een nieuwe werkplek te activeren, met of zonder internettoegang: kopieer de controlecode die de MCP toont, plak ze hier binnen 10 minuten en neem de verkregen code over in de MCP.',
@@ -184,8 +191,8 @@
       aide: 'Een vraag, telefoon kwijt?', lancement: 'introductieprijs',
       statuts: { active: 'actief', resiliee: 'opgezegd', suspendue: 'geschorst', expiree: 'verlopen', reservee: 'gereserveerd',
         devis_recu: 'offerte aangevraagd', annulee: 'geannuleerd', en_attente: 'betaling in behandeling' },
-      evenements: { activation: 'activering', hors_ligne: 'offline code', cle_changee: 'geweigerd: computer te vaak opnieuw geïnstalleerd',
-        liberation: 'computer vrijgegeven', annulation: 'reservering geannuleerd', connexion: 'aanmelding' },
+      evenements: { activation: 'activering', hors_ligne: 'offline code', cle_changee: 'geweigerd: werkplek te vaak opnieuw geïnstalleerd',
+        liberation: 'werkplek vrijgegeven', annulation: 'reservering geannuleerd', connexion: 'aanmelding' },
       panne: 'De dienst antwoordt niet. Probeer het over enkele minuten opnieuw.'
     }
   };
@@ -219,6 +226,42 @@
   function vue(id) {
     ['v-lien', 'v-code', 'v-secours', 'v-espace'].forEach(function (v) { $(v).hidden = v !== id; });
     $('sortir').hidden = id !== 'v-espace';
+    if (id === 'v-lien') partenaires();
+  }
+
+  // ------------------------------------------------------------ partenaires de formation (page de connexion)
+  // Réglés par le root dans le back-office ; le serveur a déjà vérifié lien (https) et logo (PNG/JPEG/WebP). La page
+  // revérifie avant d'afficher et n'écrit que du texte (textContent), jamais du HTML.
+  var RE_LOGO = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
+  function partenaires() {
+    fetch(API + '/partenaires?langue=' + langue).then(function (r) { return r.ok ? r.json() : { partenaires: [] }; })
+      .catch(function () { return { partenaires: [] }; })
+      .then(function (d) {
+        var liste = $('partenaires'), utiles = (d.partenaires || []).filter(function (p) { return /^https:\/\//.test(p.url || ''); });
+        liste.textContent = '';
+        utiles.forEach(function (p) {
+          var li = el('li', null, 'partenaire');
+          var a = el('a');
+          a.href = p.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          if (p.logo && RE_LOGO.test(p.logo)) {
+            var img = el('img');
+            img.src = p.logo;
+            img.alt = '';
+            img.className = 'logo';
+            a.appendChild(img);
+          } else {
+            a.appendChild(el('span', (p.nom || '?').charAt(0).toUpperCase(), 'monogramme'));
+          }
+          a.appendChild(el('strong', p.nom));
+          if (p.texte) a.appendChild(el('span', p.texte, 'texte'));
+          a.appendChild(el('span', t('fo_lien') + ' \u2197', 'suite'));
+          li.appendChild(a);
+          liste.appendChild(li);
+        });
+        $('formations').hidden = !utiles.length;
+      });
   }
 
   function erreur(texte) { $('erreur').textContent = texte || ''; }
@@ -444,6 +487,7 @@
       ecrireStockage('mcp-langue', langue);
       traduire();
       if (session && !$('v-espace').hidden) charger();
+      if (!$('v-lien').hidden) partenaires();
     });
     $('f-lien').addEventListener('submit', demanderLien);
     $('f-code').addEventListener('submit', envoyerCode);

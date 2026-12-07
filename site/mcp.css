@@ -60,3 +60,34 @@
 
 /* Bloc « Accompagnement, formation et suivi » de mcp.html */
 #accompagnement .grille { margin: 18px 0 16px; }
+
+/* Espace client : page de connexion (carte de connexion, aperçu de l'espace, partenaires de formation) */
+.espace .accueil { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; align-items: stretch; margin-top: 8px; }
+@media (max-width: 860px) { .espace .accueil { grid-template-columns: minmax(0, 1fr); } }
+.espace .carte-connexion { background: var(--surface); border: 1px solid var(--bord); border-radius: 20px; padding: 28px 28px 24px; box-shadow: 0 14px 40px rgba(11, 92, 173, .10); }
+.espace .carte-connexion h2, .espace .apercu h2 { font-size: 1.45rem; margin: 0 0 8px; }
+.espace .carte-connexion > p { color: var(--discret); }
+.espace .pastille { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 14px; background: var(--encart); color: var(--accent); }
+.espace .pastille svg { fill: currentColor; }
+.espace .carte-connexion .formulaire .bouton { width: 100%; }
+.espace .carte-connexion .avis { margin: 16px 0 0; }
+.espace .etapes-cx { list-style: none; counter-reset: etape; margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--bord); display: grid; gap: 10px; }
+.espace .etapes-cx li { counter-increment: etape; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; font-size: .95rem; color: var(--discret); }
+.espace .etapes-cx li::before { content: counter(etape); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .85rem; background: var(--accent); color: var(--accent-texte); }
+.espace .apercu { background: var(--zone); border: 1px solid var(--bord); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; }
+.espace .coches { list-style: none; margin: 8px 0 20px; padding: 0; display: grid; gap: 12px; }
+.espace .coches li { position: relative; padding-left: 30px; }
+.espace .coches li::before { content: ""; position: absolute; left: 2px; top: .35em; width: 16px; height: 9px; border-left: 3px solid var(--vert); border-bottom: 3px solid var(--vert); transform: rotate(-45deg); }
+.espace .apercu .petit { margin-top: auto; margin-bottom: 0; }
+.espace .formations { padding-top: 48px; }
+.espace .formations .chapeau { margin-bottom: 20px; }
+.espace .partenaires { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.espace .partenaire a { height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--bord); border-radius: 16px; background: var(--surface); color: var(--texte); text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.espace .partenaire a:hover { border-color: var(--accent); box-shadow: 0 10px 28px rgba(11, 92, 173, .14); transform: translateY(-2px); }
+.espace .partenaire a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .espace .partenaire a { transition: none; } .espace .partenaire a:hover { transform: none; } }
+.espace .partenaire .logo { height: 48px; width: auto; max-width: 160px; object-fit: contain; align-self: flex-start; background: #ffffff; border-radius: 8px; padding: 4px 8px; }
+.espace .partenaire .monogramme { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 1.3rem; background: var(--encart); color: var(--accent); }
+.espace .partenaire strong { font-size: 1.05rem; }
+.espace .partenaire .texte { color: var(--discret); font-size: .95rem; }
+.espace .partenaire .suite { margin-top: auto; color: var(--accent); font-weight: 600; font-size: .95rem; }

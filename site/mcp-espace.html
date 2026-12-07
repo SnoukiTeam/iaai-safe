@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src https://api.iaaisafe.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; script-src 'self'; connect-src https://api.iaaisafe.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Espace client — MCP iaai</title>
 <link rel="stylesheet" href="style.css?v=2026120609">
-<link rel="stylesheet" href="mcp.css?v=2026120607">
+<link rel="stylesheet" href="mcp.css?v=2026120702">
 <!-- Pas de mesure d'audience sur cette page : elle porte le lien de connexion et la session du titulaire. -->
 <!-- qrcode-generator 1.4.4 (Kazuhiko Arase, licence MIT), copié tel quel depuis npm : dessine le QR code d'enrôlement. -->
 <script src="vendor/qrcode-generator-1.4.4.js" defer></script>
-<script src="mcp-espace.js?v=2026120701" defer></script>
+<script src="mcp-espace.js?v=2026120702" defer></script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 </head>
 <body>
@@ -46,12 +46,40 @@
 
   <!-- 1. Demande du lien de connexion -->
   <section id="v-lien" hidden>
-    <p class="chapeau" data-t="lien_intro"></p>
-    <form class="formulaire" id="f-lien" novalidate>
-      <label><span data-t="email"></span> <input type="email" id="email" autocomplete="email" required></label>
-      <button class="bouton principal" type="submit" data-t="lien_bouton"></button>
-    </form>
-    <p class="avis" id="lien-envoye" hidden></p>
+    <div class="accueil">
+      <div class="carte-connexion">
+        <div class="pastille" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm0 6a2.5 2.5 0 0 1 1 4.8V16h-2v-3.2A2.5 2.5 0 0 1 12 8Z"/></svg>
+        </div>
+        <h2 data-t="cx_titre"></h2>
+        <p data-t="lien_intro"></p>
+        <form class="formulaire" id="f-lien" novalidate>
+          <label><span data-t="email"></span> <input type="email" id="email" autocomplete="email" required></label>
+          <button class="bouton principal" type="submit" data-t="lien_bouton"></button>
+        </form>
+        <p class="avis" id="lien-envoye" hidden></p>
+        <ol class="etapes-cx">
+          <li data-t="cx_e1"></li>
+          <li data-t="cx_e2"></li>
+          <li data-t="cx_e3"></li>
+        </ol>
+      </div>
+      <aside class="apercu">
+        <h2 data-t="ap_titre"></h2>
+        <ul class="coches">
+          <li data-t="ap_1"></li><li data-t="ap_2"></li><li data-t="ap_3"></li><li data-t="ap_4"></li><li data-t="ap_5"></li>
+        </ul>
+        <p class="petit"><span data-t="ap_pas_client"></span> <a href="mcp.html" data-t="ap_offres"></a></p>
+      </aside>
+    </div>
+    <!-- Partenaires de formation : réglés dans le back-office (onglet « MCP iaai » → « Partenaires »), lus par
+         GET /api/v1/pro/partenaires. Bloc masqué tant qu'il n'y en a aucun. -->
+    <section class="formations" id="formations" hidden>
+      <h2 data-t="fo_titre"></h2>
+      <p class="chapeau" data-t="fo_intro"></p>
+      <ul class="partenaires" id="partenaires"></ul>
+      <p class="petit" data-t="fo_note"></p>
+    </section>
   </section>
 
   <!-- 2. Appli d'authentification : enrôlement (première fois) ou code -->
