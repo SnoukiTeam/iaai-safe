@@ -1,6 +1,6 @@
 # Privacybeleid — iaai safe Famille
 
-**Versie:** 1.4
+**Versie:** 1.6
 **Van kracht:** vanaf de datum van ingebruikname
 
 > Overeenkomstig de Algemene Verordening Gegevensbescherming (EU) 2016/679 („AVG”) en de gewijzigde Franse wet
@@ -150,9 +150,18 @@ Details over de opslag in de browser staan in het **Cookiebeleid**.
 - **Er wordt niets bewaard**: noch de extensie noch onze server bewaart de vraag of het antwoord, en **ze worden nooit aan de ouders getoond**. Enige uitzondering, net als in de iaai safe-assistent: bij direct gevaar de zin van het kind die de waarschuwing heeft veroorzaakt (artikel 3.5).
 - Net als in de assistent gelden de duur van de sessies, de rusturen en het aantal berichten per dag; alleen tellers zonder inhoud worden bijgehouden.
 - **Op een computer die niet gekoppeld is**, of op een website van de lijst die de extensie niet kan controleren, leest zij niets: zij stuurt het kind door naar de iaai safe-assistent.
-- In de browser bewaart de extensie alleen het token van de computer en de lijst van websites.
+- In de browser bewaart de extensie alleen het token van de computer, de lijst van websites en, voor elk antwoord dat zij heeft vervangen, een **vingerafdruk**: een code van 64 bits, berekend uit het begin van het antwoord, waaruit de tekst niet kan worden teruggehaald. Die zorgt ervoor dat een vervangen antwoord dat in de geschiedenis van de AI-website blijft staan, nooit opnieuw ongewijzigd wordt getoond wanneer het kind het gesprek heropent. Deze vingerafdrukken verlaten de computer niet (ze worden niet naar onze server en niet naar de ouders gestuurd); de extensie bewaart er hoogstens 500 en ze worden gewist wanneer de extensie wordt verwijderd.
 - **De lijst van AI-websites wordt elke maand bijgewerkt.** Een nieuw toegevoegde AI wordt door de extensie **geblokkeerd** zolang het gezin iaai safe geen toestemming heeft gegeven om haar te bewaken (knop ‘Toestaan’ van de extensie). Intussen meldt de extensie aan onze server de **naam (het domein) van deze websites**, en niets anders, zodat de ouders in hun omgeving worden gewaarschuwd.
 - De AI-website ontvangt de vraag die het kind daar schrijft, net als zonder de extensie; zij verwerkt die onder haar eigen verantwoordelijkheid, volgens haar eigen privacybeleid.
+
+### 3.11 Zakelijke klanten en opleidingspartners van MCP iaai
+
+Dit Beleid geldt ook voor het zakelijke aanbod **MCP iaai** (zakelijke algemene verkoopvoorwaarden en licentieovereenkomst).
+
+- **Zakelijke klanten**: naam en e-mailadres van de contactpersoon, bedrijf, btw-nummer, land en personeelsomvang, factuuradres (bij Stripe), bestelling en licenties, geactiveerde werkplekken en aanmeldingen in de klantomgeving (datum, zonder inhoud). De betaling wordt verwerkt door Stripe (artikel 3.7).
+- **Opleidingspartners** (organisaties en zelfstandige trainers die klanten begeleiden en opleiden): naam van de organisatie, SIREN-nummer, contactpersoon, nummer van de activiteitsverklaring en Qualiopi-nummer indien aanwezig, commissiepercentage, en de **stukken van hun dossier**: Kbis-uittreksel, bewijs van beroepsaansprakelijkheidsverzekering, bewijs van activiteitsverklaring, Qualiopi-certificaat, trainerscertificaat, onafhankelijkheidsbijlage en ondertekend contract.
+- De partner uploadt de stukken zelf, via een persoonlijke link die 30 dagen geldig is (of stuurt ze naar Snouki.fr SAS, die ze namens hem uploadt). Ze worden **versleuteld** op onze servers in Frankrijk bewaard en nooit gepubliceerd. Om de controle te ondersteunen wordt hun tekst **automatisch op onze server gelezen** (tekstherkenning), zonder externe dienst en zonder AI: geldigheidsdata, SIREN-nummer, naam. **Elk stuk wordt daarna door een mens** bij Snouki.fr SAS aanvaard of geweigerd; het automatisch lezen beslist niets.
+- Een e-mail waarschuwt de partner 30 dagen voordat een gedateerd stuk (verzekering, Qualiopi) verloopt. Op de website worden alleen de naam, de presentatie, de website en het logo getoond van een partner van wie het dossier volledig en goedgekeurd is.
 
 ---
 
@@ -174,6 +183,8 @@ Details over de opslag in de browser staan in het **Cookiebeleid**.
 | Beveiliging van de dienst | Misbruik en inbraak voorkomen, de werking waarborgen | Technische logs | Gerechtvaardigd belang (art. 6, lid 1, f) | 6 maanden |
 | Activiteitenlog en ondersteuning | Accounts beveiligen, de ouder antwoorden, interne toegang controleren | Datum en code van de actie (registratie, inloggen, koppelen, gewijzigde instellingen, verstuurde waarschuwing…), zonder inhoud of IP-adres | Gerechtvaardigd belang (art. 6, lid 1, f) | 6 maanden |
 | Statistieken van de website `iaaisafe.com` | Het bezoek aan de presentatiewebsite meten | Geanonimiseerde bezoekgegevens (Matomo, zonder cookies) | Gerechtvaardigd belang (art. 6, lid 1, f), binnen de door de CNIL aanvaarde vrijstelling van toestemming | 13 maanden |
+| Zakelijke klanten van MCP iaai | Bestellingen, licenties, facturen, de klantomgeving en ondersteuning beheren | Contactpersoon, bedrijf, btw-nummer, land, personeelsomvang, bestelling, licenties, werkplekken, aanmeldingen in de klantomgeving | Uitvoering van de overeenkomst en wettelijke verplichting (art. 6.1.b en c) | Duur van de zakelijke relatie; facturen: 10 jaar |
+| Dossier van de opleidingspartners | Het bestaan, de verzekering, de kwalificatie en de onafhankelijkheid van partners controleren voordat ze worden voorgesteld | Identiteit van de organisatie, SIREN, contactpersoon, verklarings- en Qualiopi-nummer, stukken van het dossier en hun automatisch gelezen tekst, beslissingen | Uitvoering van de partnerschapsovereenkomst en gerechtvaardigd belang (art. 6.1.b en f) | Duur van het partnerschap, daarna 5 jaar (verjaring); stuk ingetrokken vóór goedkeuring: meteen gewist |
 | Antwoord aan autoriteiten | Ingaan op een wettelijk verzoek | Uitsluitend de gevraagde gegevens | Wettelijke verplichting (art. 6, lid 1, c) | Duur van de procedure |
 
 **Geen reclame, geen commerciële profilering, geen doorverkoop.** De gegevens van gezinnen worden nooit gebruikt om
@@ -428,6 +439,8 @@ Zie ook: **Gebruiksvoorwaarden**, **Algemene verkoopvoorwaarden**, **Cookiebelei
 | v1.2 | 04-12-2026 | Betaling via Stripe op het web: bewaarde gegevens, factuuradres en btw, bewijs van de bestelling, één enkele gratis proefperiode en de herinneringen daarvoor (artikelen 3.7, 4, 5.3 en 7); beheerconsole: supportacties (artikel 5.1) |
 | v1.3 | 06-12-2026 | Extensie voor de computer: lezen van de vraag en het antwoord op AI-websites van de lijst, zonder bewaring (artikelen 3.2, 3.10, 4, 7 en 9.2) |
 | v1.4 | 06-12-2026 | Extensie voor de computer: lijst van AI-websites elke maand bijgewerkt, nieuwe AI geblokkeerd tot het gezin toestemming geeft, naam van deze websites naar de server gestuurd om de ouders te waarschuwen (artikel 3.10) |
+| v1.5 | 07-12-2026 | Extensie voor de computer: vingerafdruk van vervangen antwoorden in de browser bewaard, zonder de tekst, zodat ze niet opnieuw vanuit de geschiedenis van de website worden getoond (artikel 3.10) |
+| v1.6 | 07-12-2026 | Zakelijke klanten en opleidingspartners van MCP iaai: verwerkte gegevens, stukken van het dossier versleuteld en automatisch op onze server gelezen, menselijke beslissing (artikelen 3.11 en 4) |
 
 ---
 

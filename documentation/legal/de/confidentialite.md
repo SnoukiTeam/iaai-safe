@@ -1,6 +1,6 @@
 # Datenschutzerklärung — iaai safe Famille
 
-**Version:** 1.4
+**Version:** 1.6
 **Gültig:** ab dem Datum der Inbetriebnahme
 
 > Gemäß der Datenschutz-Grundverordnung (EU) 2016/679 („DSGVO“) und dem geänderten französischen Datenschutzgesetz
@@ -150,9 +150,18 @@ Einzelheiten zur Speicherung im Browser finden Sie in der **Cookie-Richtlinie**.
 - **Nichts wird gespeichert**: Weder die Erweiterung noch unser Server speichern die Frage oder die Antwort, und **sie werden den Eltern nie gezeigt**. Einzige Ausnahme, wie im iaai-safe-Assistenten: bei unmittelbarer Gefahr der Satz des Kindes, der den Warnhinweis ausgelöst hat (Artikel 3.5).
 - Wie im Assistenten gelten Sitzungsdauer, Ruhezeiten und die Zahl der Nachrichten pro Tag; es werden nur Zähler ohne Inhalt geführt.
 - **Auf einem nicht verbundenen Computer** oder auf einer Website der Liste, die die Erweiterung nicht prüfen kann, liest sie nichts: Sie leitet das Kind zum iaai-safe-Assistenten weiter.
-- Im Browser speichert die Erweiterung nur das Token des Computers und die Liste der Websites.
+- Im Browser speichert die Erweiterung nur das Token des Computers, die Liste der Websites und für jede Antwort, die sie ersetzt hat, einen **Fingerabdruck**: einen 64-Bit-Code, der aus dem Anfang der Antwort berechnet wird und aus dem sich der Text nicht wiederherstellen lässt. Er sorgt dafür, dass eine ersetzte Antwort, die im Verlauf der KI-Website gespeichert bleibt, nie wieder unverändert angezeigt wird, wenn das Kind das Gespräch erneut öffnet. Diese Fingerabdrücke verlassen den Computer nicht (sie werden weder an unseren Server noch an die Eltern gesendet); die Erweiterung speichert höchstens 500 davon, und sie werden gelöscht, wenn die Erweiterung deinstalliert wird.
 - **Die Liste der KI-Websites wird jeden Monat aktualisiert.** Eine neu aufgenommene KI wird von der Erweiterung **gesperrt**, bis die Familie iaai safe erlaubt hat, sie zu überwachen (Schaltfläche „Erlauben“ der Erweiterung). Bis dahin teilt die Erweiterung unserem Server den **Namen (die Domain) dieser Websites** mit, und nichts anderes, damit die Eltern in ihrem Bereich informiert werden.
 - Die KI-Website erhält die Frage, die das Kind dort schreibt, wie ohne die Erweiterung; sie verarbeitet sie in eigener Verantwortung nach ihrer eigenen Datenschutzerklärung.
+
+### 3.11 Geschäftskunden und Schulungspartner des MCP iaai
+
+Diese Erklärung gilt auch für das Geschäftsangebot **MCP iaai** (Allgemeine Verkaufsbedingungen für Unternehmen und Lizenzvertrag).
+
+- **Geschäftskunden**: Name und E-Mail-Adresse der Ansprechperson, Unternehmen, USt-IdNr., Land und Mitarbeiterzahl, Rechnungsadresse (bei Stripe), Bestellung und Lizenzen, aktivierte Arbeitsplätze und Anmeldungen im Kundenbereich (Datum, ohne Inhalt). Die Zahlung wird von Stripe abgewickelt (Artikel 3.7).
+- **Schulungspartner** (Organisationen und selbständige Trainer, die Kunden begleiten und schulen): Name der Organisation, SIREN-Nummer, Ansprechperson, Nummer der Tätigkeitserklärung und gegebenenfalls Qualiopi-Nummer, Provisionssatz sowie die **Unterlagen ihres Dossiers**: Kbis-Auszug, Nachweis der Berufshaftpflichtversicherung, Bescheinigung der Tätigkeitserklärung, Qualiopi-Zertifikat, Trainerzertifikat, Unabhängigkeitsanhang und unterschriebener Vertrag.
+- Die Unterlagen lädt der Partner selbst über einen persönlichen, 30 Tage gültigen Link hoch (oder sendet sie an Snouki.fr SAS, die sie für ihn hochlädt). Sie werden auf unseren Servern in Frankreich **verschlüsselt** und nie veröffentlicht. Zur Unterstützung der Prüfung wird ihr Text **automatisch auf unserem Server gelesen** (Texterkennung), ohne externen Dienst und ohne KI: Gültigkeitsdaten, SIREN-Nummer, Name. **Jede Unterlage wird anschließend von einem Menschen** bei Snouki.fr SAS angenommen oder abgelehnt; das automatische Lesen entscheidet nichts.
+- Eine E-Mail erinnert den Partner 30 Tage vor Ablauf einer befristeten Unterlage (Versicherung, Qualiopi). Auf der Website werden nur Name, Vorstellung, Website und Logo eines Partners gezeigt, dessen Dossier vollständig und bestätigt ist.
 
 ---
 
@@ -174,6 +183,8 @@ Einzelheiten zur Speicherung im Browser finden Sie in der **Cookie-Richtlinie**.
 | Sicherheit des Dienstes | Missbrauch und Angriffe verhindern, Betrieb sicherstellen | Technische Protokolle | Berechtigtes Interesse (Art. 6 Abs. 1 lit. f) | 6 Monate |
 | Aktivitätsprotokoll und Support | Konten sichern, den Eltern antworten, interne Zugriffe kontrollieren | Datum und Code der Aktion (Registrierung, Anmeldung, Kopplung, geänderte Einstellungen, gesendete Warnung …), ohne Inhalt und ohne IP-Adresse | Berechtigtes Interesse (Art. 6 Abs. 1 lit. f) | 6 Monate |
 | Statistiken der Website `iaaisafe.com` | Besucherzahlen der Präsentationswebsite messen | Anonymisierte Besuchsdaten (Matomo, ohne Cookies) | Berechtigtes Interesse (Art. 6 Abs. 1 lit. f), im Rahmen der von der CNIL anerkannten Ausnahme von der Einwilligungspflicht | 13 Monate |
+| Geschäftskunden des MCP iaai | Bestellungen, Lizenzen, Rechnungen, Kundenbereich und Support verwalten | Ansprechperson, Unternehmen, USt-IdNr., Land, Mitarbeiterzahl, Bestellung, Lizenzen, Arbeitsplätze, Anmeldungen im Kundenbereich | Vertragserfüllung und rechtliche Verpflichtung (Art. 6 Abs. 1 lit. b und c) | Dauer der Geschäftsbeziehung; Rechnungen: 10 Jahre |
+| Dossier der Schulungspartner | Existenz, Versicherung, Qualifikation und Unabhängigkeit der Partner prüfen, bevor sie vorgestellt werden | Identität der Organisation, SIREN, Ansprechperson, Erklärungs- und Qualiopi-Nummer, Unterlagen des Dossiers und ihr automatisch gelesener Text, Entscheidungen | Erfüllung des Partnerschaftsvertrags und berechtigtes Interesse (Art. 6 Abs. 1 lit. b und f) | Dauer der Partnerschaft, danach 5 Jahre (Verjährung); vor der Bestätigung zurückgezogene Unterlage: sofort gelöscht |
 | Auskünfte an Behörden | Einer rechtmäßigen Anfrage nachkommen | Ausschließlich die angeforderten Daten | Rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c) | Dauer des Verfahrens |
 
 **Keine Werbung, kein kommerzielles Profiling, kein Weiterverkauf.** Die Daten der Familien werden niemals für
@@ -431,6 +442,8 @@ Siehe auch: **Nutzungsbedingungen**, **Allgemeine Verkaufsbedingungen**, **Cooki
 | v1.2 | 04.12.2026 | Zahlung über Stripe im Web: gespeicherte Daten, Rechnungsadresse und MwSt., Nachweis der Bestellung, einmaliger kostenloser Testzeitraum und seine Erinnerungen (Artikel 3.7, 4, 5.3 und 7); Verwaltungskonsole: Support-Aktionen (Artikel 5.1) |
 | v1.3 | 06.12.2026 | Erweiterung für Computer: Lesen der Frage und der Antwort auf KI-Websites der Liste, ohne Speicherung (Artikel 3.2, 3.10, 4, 7 und 9.2) |
 | v1.4 | 06.12.2026 | Erweiterung für Computer: Liste der KI-Websites jeden Monat aktualisiert, neue KI bis zur Zustimmung der Familie gesperrt, Name dieser Websites an den Server übermittelt, um die Eltern zu informieren (Artikel 3.10) |
+| v1.5 | 07.12.2026 | Erweiterung für Computer: Fingerabdruck ersetzter Antworten im Browser gespeichert, ohne den Text, damit sie nicht aus dem Verlauf der Website erneut angezeigt werden (Artikel 3.10) |
+| v1.6 | 07.12.2026 | Geschäftskunden und Schulungspartner des MCP iaai: verarbeitete Daten, Unterlagen des Dossiers verschlüsselt und automatisch auf unserem Server gelesen, Entscheidung durch einen Menschen (Artikel 3.11 und 4) |
 
 ---
 

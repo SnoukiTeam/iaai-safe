@@ -1,6 +1,6 @@
 # Política de privacidad — iaai safe Famille
 
-**Versión:** 1.4
+**Versión:** 1.6
 **En vigor:** a partir de la fecha de puesta en servicio
 
 > De conformidad con el Reglamento General de Protección de Datos (UE) 2016/679 («RGPD») y con la Ley francesa de
@@ -149,9 +149,18 @@ El detalle del almacenamiento en el navegador figura en la **Política de cookie
 - **No se guarda nada**: ni la extensión ni nuestro servidor conservan la pregunta o la respuesta, y **nunca se muestran a los padres**. Única excepción, como en el asistente iaai safe: en caso de peligro inmediato, la frase del niño que desencadenó la alerta (artículo 3.5).
 - Como en el asistente, se aplican la duración de las sesiones, las horas de calma y el número de mensajes del día; solo se llevan contadores sin contenido.
 - **En un ordenador no emparejado**, o en un sitio de la lista que la extensión no sabe comprobar, no lee nada: redirige al niño al asistente iaai safe.
-- En el navegador, la extensión solo guarda el token del ordenador y la lista de sitios.
+- En el navegador, la extensión solo guarda el token del ordenador, la lista de sitios y, por cada respuesta que ha sustituido, una **huella**: un código de 64 bits calculado a partir del comienzo de la respuesta, que no permite recuperar el texto. Sirve para que una respuesta sustituida, que sigue en el historial del sitio de IA, no vuelva a mostrarse tal cual cuando el niño reabre la conversación. Estas huellas no salen del ordenador (no se envían ni a nuestro servidor ni a los padres); la extensión guarda como máximo 500 y se borran al desinstalar la extensión.
 - **La lista de sitios de IA se actualiza cada mes.** Una IA recién añadida queda **bloqueada** por la extensión hasta que la familia haya autorizado a iaai safe a supervisarla (botón «Autorizar» de la extensión). Mientras tanto, la extensión indica a nuestro servidor el **nombre (dominio) de esos sitios**, y nada más, para avisar a los padres en su espacio.
 - El sitio de IA recibe la pregunta que el niño escribe en él, igual que sin la extensión; la trata bajo su propia responsabilidad, según su propia política de privacidad.
+
+### 3.11 Clientes profesionales y socios de formación del MCP iaai
+
+Esta Política cubre también la oferta profesional **MCP iaai** (condiciones generales de venta profesionales y contrato de licencia).
+
+- **Clientes profesionales**: nombre y dirección de correo electrónico del contacto, empresa, NIF-IVA, país y plantilla, dirección de facturación (en Stripe), pedido y licencias, puestos activados y conexiones al espacio cliente (fecha, sin contenido). El pago lo gestiona Stripe (artículo 3.7).
+- **Socios de formación** (organismos y formadores independientes que acompañan y forman a los clientes): nombre de la entidad, número SIREN, contacto, número de declaración de actividad y número Qualiopi si lo hay, porcentaje de comisión, y los **documentos de su expediente**: extracto Kbis, certificado de seguro de responsabilidad civil profesional, certificado de declaración de actividad, certificado Qualiopi, certificado de formador, anexo de independencia y contrato firmado.
+- Los documentos los sube el propio socio, mediante un enlace personal válido 30 días (o los envía a Snouki.fr SAS, que los sube por él). Se guardan **cifrados** en nuestros servidores en Francia y nunca se publican. Para ayudar a verificarlos, su texto se **lee automáticamente en nuestro servidor** (reconocimiento de caracteres), sin servicio externo ni IA: fechas de validez, número SIREN, nombre. **Cada documento lo acepta o rechaza después una persona** de Snouki.fr SAS; la lectura automática no decide nada.
+- Un correo avisa al socio 30 días antes de que caduque un documento con fecha (seguro, Qualiopi). En el sitio solo se muestran el nombre, la presentación, el sitio web y el logotipo de un socio cuyo expediente está completo y validado.
 
 ---
 
@@ -173,6 +182,8 @@ El detalle del almacenamiento en el navegador figura en la **Política de cookie
 | Seguridad del servicio | Prevenir abusos e intrusiones, garantizar el funcionamiento | Registros técnicos | Interés legítimo (art. 6.1.f) | 6 meses |
 | Registro de actividad y soporte | Proteger las cuentas, responder al progenitor, controlar los accesos internos | Fecha y código de la acción (registro, inicio de sesión, vinculación, ajustes modificados, alerta enviada…), sin contenido ni dirección IP | Interés legítimo (art. 6.1.f) | 6 meses |
 | Estadísticas del sitio `iaaisafe.com` | Medir la afluencia al sitio de presentación | Datos de visita anonimizados (Matomo, sin cookies) | Interés legítimo (art. 6.1.f), en el marco de la exención de consentimiento admitida por la CNIL | 13 meses |
+| Clientes profesionales del MCP iaai | Gestionar pedidos, licencias, facturas, el espacio cliente y el soporte | Contacto, empresa, NIF-IVA, país, plantilla, pedido, licencias, puestos, conexiones al espacio cliente | Ejecución del contrato y obligación legal (art. 6.1.b y c) | Duración de la relación comercial; facturas: 10 años |
+| Expediente de los socios de formación | Verificar la existencia, el seguro, la cualificación y la independencia de los socios antes de presentarlos | Identidad de la entidad, SIREN, contacto, números de declaración y Qualiopi, documentos del expediente y su texto leído automáticamente, decisiones | Ejecución del contrato de colaboración e interés legítimo (art. 6.1.b y f) | Duración de la colaboración y después 5 años (prescripción); documento retirado antes de la validación: borrado de inmediato |
 | Respuesta a las autoridades | Atender una solicitud legal | Únicamente los datos solicitados | Obligación legal (art. 6.1.c) | Duración del procedimiento |
 
 **Sin publicidad, sin elaboración de perfiles comerciales, sin reventa.** Los datos de las familias nunca se utilizan
@@ -427,6 +438,8 @@ Véase también: **Condiciones de uso**, **Condiciones generales de venta**, **P
 | v1.2 | 04/12/2026 | Pago con Stripe en la web: datos conservados, dirección de facturación e IVA, prueba del pedido, prueba gratuita única y sus avisos (artículos 3.7, 4, 5.3 y 7); consola de administración: acciones de soporte (artículo 5.1) |
 | v1.3 | 06/12/2026 | Extensión para ordenador: lectura de la pregunta y de la respuesta en los sitios de IA de la lista, sin conservación (artículos 3.2, 3.10, 4, 7 y 9.2) |
 | v1.4 | 06/12/2026 | Extensión para ordenador: lista de sitios de IA actualizada cada mes, nueva IA bloqueada hasta la autorización de la familia, nombre de esos sitios enviado al servidor para avisar a los padres (artículo 3.10) |
+| v1.5 | 07/12/2026 | Extensión para ordenador: huella de las respuestas sustituidas guardada en el navegador, sin el texto, para que no vuelvan a mostrarse desde el historial del sitio (artículo 3.10) |
+| v1.6 | 07/12/2026 | Clientes profesionales y socios de formación del MCP iaai: datos tratados, documentos del expediente cifrados y leídos automáticamente en nuestro servidor, decisión humana (artículos 3.11 y 4) |
 
 ---
 

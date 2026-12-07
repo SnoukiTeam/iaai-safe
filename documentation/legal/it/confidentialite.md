@@ -1,6 +1,6 @@
 # Informativa sulla privacy — iaai safe Famille
 
-**Versione:** 1.4
+**Versione:** 1.6
 **In vigore:** dalla data di messa in servizio
 
 > Ai sensi del Regolamento generale sulla protezione dei dati (UE) 2016/679 («GDPR») e della legge francese
@@ -150,9 +150,18 @@ Il dettaglio della memorizzazione nel browser è riportato nella **Cookie policy
 - **Non viene conservato nulla**: né l'estensione né il nostro server conservano la domanda o la risposta, e **non vengono mai mostrate ai genitori**. Unica eccezione, come nell'assistente iaai safe: in caso di pericolo immediato, la frase del bambino che ha fatto scattare l'avviso (articolo 3.5).
 - Come nell'assistente, si applicano la durata delle sessioni, le ore di quiete e il numero di messaggi del giorno; si tengono solo contatori senza contenuto.
 - **Su un computer non abbinato**, o su un sito dell'elenco che l'estensione non sa controllare, non legge nulla: rimanda il bambino all'assistente iaai safe.
-- Nel browser, l'estensione conserva solo il token del computer e l'elenco dei siti.
+- Nel browser, l'estensione conserva solo il token del computer, l'elenco dei siti e, per ogni risposta che ha sostituito, un'**impronta**: un codice di 64 bit calcolato a partire dall'inizio della risposta, che non permette di ricostruire il testo. Serve a evitare che una risposta sostituita, rimasta nella cronologia del sito di IA, venga mostrata di nuovo così com'era quando il bambino riapre la conversazione. Queste impronte non lasciano il computer (non vengono inviate né al nostro server né ai genitori); l'estensione ne conserva al massimo 500 e vengono cancellate quando l'estensione viene disinstallata.
 - **L'elenco dei siti di IA viene aggiornato ogni mese.** Un'IA aggiunta di recente viene **bloccata** dall'estensione finché la famiglia non ha autorizzato iaai safe a sorvegliarla (pulsante «Autorizza» dell'estensione). Nel frattempo, l'estensione comunica al nostro server il **nome (dominio) di questi siti**, e nient'altro, per avvisare i genitori nel loro spazio.
 - Il sito di IA riceve la domanda che il bambino vi scrive, come senza l'estensione; la tratta sotto la propria responsabilità, secondo la propria informativa sulla privacy.
+
+### 3.11 Clienti professionali e partner di formazione dell'MCP iaai
+
+La presente Informativa riguarda anche l'offerta professionale **MCP iaai** (condizioni generali di vendita professionali e contratto di licenza).
+
+- **Clienti professionali**: nome e indirizzo e-mail del referente, società, partita IVA, paese e organico, indirizzo di fatturazione (presso Stripe), ordine e licenze, postazioni attivate e accessi all'area clienti (data, senza contenuto). Il pagamento è gestito da Stripe (articolo 3.7).
+- **Partner di formazione** (organismi e formatori indipendenti che accompagnano e formano i clienti): nome della struttura, numero SIREN, referente, numero di dichiarazione di attività e numero Qualiopi se presente, percentuale di commissione, e i **documenti del loro fascicolo**: visura Kbis, attestato di assicurazione di responsabilità civile professionale, attestato di dichiarazione di attività, certificato Qualiopi, certificato di formatore, allegato di indipendenza e contratto firmato.
+- I documenti sono caricati dal partner stesso, tramite un link personale valido 30 giorni (oppure inviati a Snouki.fr SAS, che li carica per suo conto). Sono **cifrati** sui nostri server in Francia e mai pubblicati. Per aiutare a verificarli, il loro testo viene **letto automaticamente sul nostro server** (riconoscimento dei caratteri), senza servizi esterni né IA: date di validità, numero SIREN, nome. **Ogni documento viene poi accettato o rifiutato da una persona** di Snouki.fr SAS; la lettura automatica non decide nulla.
+- Un'e-mail avvisa il partner 30 giorni prima della scadenza di un documento datato (assicurazione, Qualiopi). Sul sito sono mostrati solo il nome, la presentazione, il sito e il logo di un partner il cui fascicolo è completo e convalidato.
 
 ---
 
@@ -174,6 +183,8 @@ Il dettaglio della memorizzazione nel browser è riportato nella **Cookie policy
 | Sicurezza del servizio | Prevenire abusi e intrusioni, garantire il funzionamento | Registri tecnici | Legittimo interesse (art. 6, par. 1, lett. f) | 6 mesi |
 | Registro delle attività e assistenza | Proteggere gli account, rispondere al genitore, controllare gli accessi interni | Data e codice dell'azione (iscrizione, accesso, abbinamento, impostazioni modificate, allerta inviata…), senza contenuto né indirizzo IP | Legittimo interesse (art. 6, par. 1, lett. f) | 6 mesi |
 | Statistiche del sito `iaaisafe.com` | Misurare l'affluenza al sito di presentazione | Dati di visita anonimizzati (Matomo, senza cookie) | Legittimo interesse (art. 6, par. 1, lett. f), nell'ambito dell'esenzione dal consenso ammessa dalla CNIL | 13 mesi |
+| Clienti professionali dell'MCP iaai | Gestire ordini, licenze, fatture, l'area clienti e l'assistenza | Referente, società, partita IVA, paese, organico, ordine, licenze, postazioni, accessi all'area clienti | Esecuzione del contratto e obbligo legale (art. 6.1.b e c) | Durata del rapporto commerciale; fatture: 10 anni |
+| Fascicolo dei partner di formazione | Verificare esistenza, assicurazione, qualifica e indipendenza dei partner prima di presentarli | Identità della struttura, SIREN, referente, numeri di dichiarazione e Qualiopi, documenti del fascicolo e loro testo letto automaticamente, decisioni | Esecuzione del contratto di partnership e interesse legittimo (art. 6.1.b e f) | Durata della partnership, poi 5 anni (prescrizione); documento ritirato prima della convalida: cancellato subito |
 | Risposta alle autorità | Rispondere a una richiesta legittima | Solo i dati richiesti | Obbligo legale (art. 6, par. 1, lett. c) | Durata del procedimento |
 
 **Nessuna pubblicità, nessuna profilazione commerciale, nessuna rivendita.** I dati delle famiglie non sono mai
@@ -428,6 +439,8 @@ Vedere anche: **Condizioni d'uso**, **Condizioni generali di vendita**, **Cookie
 | v1.2 | 04/12/2026 | Pagamento tramite Stripe sul web: dati conservati, indirizzo di fatturazione e IVA, prova dell'ordine, prova gratuita unica e relativi promemoria (articoli 3.7, 4, 5.3 e 7); console di amministrazione: azioni di supporto (articolo 5.1) |
 | v1.3 | 06/12/2026 | Estensione per computer: lettura della domanda e della risposta sui siti di IA dell'elenco, senza conservazione (articoli 3.2, 3.10, 4, 7 e 9.2) |
 | v1.4 | 06/12/2026 | Estensione per computer: elenco dei siti di IA aggiornato ogni mese, nuova IA bloccata fino all'autorizzazione della famiglia, nome di questi siti inviato al server per avvisare i genitori (articolo 3.10) |
+| v1.5 | 07/12/2026 | Estensione per computer: impronta delle risposte sostituite conservata nel browser, senza il testo, perché non vengano mostrate di nuovo dalla cronologia del sito (articolo 3.10) |
+| v1.6 | 07/12/2026 | Clienti professionali e partner di formazione dell'MCP iaai: dati trattati, documenti del fascicolo cifrati e letti automaticamente sul nostro server, decisione umana (articoli 3.11 e 4) |
 
 ---
 

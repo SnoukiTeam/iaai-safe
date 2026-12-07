@@ -1,6 +1,6 @@
 # Privacy Policy — iaai safe Famille
 
-**Version:** 1.4
+**Version:** 1.6
 **Effective:** from the launch date of the service
 
 > In accordance with the General Data Protection Regulation (EU) 2016/679 ("GDPR") and the French Data Protection Act
@@ -147,9 +147,18 @@ Details of storage in the browser are set out in the **Cookie Policy**.
 - **Nothing is kept**: neither the extension nor our server keeps the question or the answer, and **they are never shown to the parents**. The only exception, as in the iaai safe assistant: in case of immediate danger, the child's sentence that triggered the alert (article 3.5).
 - As in the assistant, session length, quiet hours and the daily number of messages apply; only counters without content are kept.
 - **On a computer that is not linked**, or on a listed website the extension cannot check, it reads nothing: it sends the child to the iaai safe assistant.
-- In the browser, the extension only keeps the computer's token and the list of websites.
+- In the browser, the extension only keeps the computer's token, the list of websites and, for each answer it has replaced, a **fingerprint**: a 64-bit code computed from the beginning of the answer, from which the text cannot be recovered. It ensures that a replaced answer, still stored in the AI website's history, is never displayed again as it was when the child reopens the conversation. These fingerprints never leave the computer (they are sent neither to our server nor to the parents); the extension keeps at most 500 of them, and they are deleted when the extension is uninstalled.
 - **The list of AI websites is updated every month.** A newly added AI is **blocked** by the extension until the family has allowed iaai safe to monitor it ("Allow" button in the extension). Until then, the extension tells our server the **name (domain) of these websites**, and nothing else, so that the parents can be informed in their area.
 - The AI website receives the question the child types there, as it would without the extension; it processes it under its own responsibility, according to its own privacy policy.
+
+### 3.11 Business customers and training partners of MCP iaai
+
+This Policy also covers the **MCP iaai** business offer (business terms of sale and licence agreement).
+
+- **Business customers**: name and email address of the contact, company, VAT number, country and headcount, billing address (held by Stripe), order and licences, activated workstations and logins to the customer area (date, no content). Payment is processed by Stripe (article 3.7).
+- **Training partners** (organisations and independent trainers who support and train customers): name of the organisation, SIREN number, contact, training activity declaration number and Qualiopi number if any, commission rate, and the **documents in their file**: Kbis extract, professional liability insurance certificate, activity declaration certificate, Qualiopi certificate, trainer certificate, independence annex and signed contract.
+- Documents are uploaded by the partner themselves, through a personal link valid for 30 days (or sent to Snouki.fr SAS, which uploads them on their behalf). They are **encrypted** on our servers in France and never published. To help check them, their text is **read automatically on our server** (character recognition), with no external service and no AI: validity dates, SIREN number, name. **Each document is then accepted or refused by a person** at Snouki.fr SAS; the automatic reading decides nothing.
+- An email warns the partner 30 days before a dated document (insurance, Qualiopi) expires. On the website, only the name, presentation, website and logo of a partner whose file is complete and approved are shown.
 
 ---
 
@@ -171,6 +180,8 @@ Details of storage in the browser are set out in the **Cookie Policy**.
 | Security of the service | Prevent abuse and intrusions, ensure operation | Technical logs | Legitimate interest (Art. 6(1)(f)) | 6 months |
 | Activity log and support | Secure accounts, answer the parent, control internal access | Date and code of the action (sign-up, sign-in, pairing, settings changed, alert sent…), with no content or IP address | Legitimate interest (Art. 6(1)(f)) | 6 months |
 | Statistics of the `iaaisafe.com` website | Measure traffic on the presentation website | Anonymised visit data (Matomo, without cookies) | Legitimate interest (Art. 6(1)(f)), within the consent exemption accepted by the CNIL | 13 months |
+| MCP iaai business customers | Manage orders, licences, invoices, the customer area and support | Contact, company, VAT number, country, headcount, order, licences, workstations, logins to the customer area | Performance of the contract and legal obligation (art. 6.1.b and c) | Duration of the business relationship; invoices: 10 years |
+| Training partners' file | Check partners' existence, insurance, qualification and independence before presenting them | Organisation identity, SIREN, contact, declaration and Qualiopi numbers, file documents and their automatically read text, decisions | Performance of the partnership contract and legitimate interest (art. 6.1.b and f) | Duration of the partnership, then 5 years (limitation period); document withdrawn before approval: deleted immediately |
 | Responses to authorities | Respond to a lawful request | Only the data requested | Legal obligation (Art. 6(1)(c)) | Duration of the proceedings |
 
 **No advertising, no commercial profiling, no resale.** Families' data is never used to show advertising, either to
@@ -417,6 +428,8 @@ See also: **Terms of Use**, **Terms of Sale**, **Cookie Policy**, **Legal Notice
 | v1.2 | 04/12/2026 | Payment by Stripe on the web: data kept, billing address and VAT, proof of the order, single free trial and its reminders (articles 3.7, 4, 5.3 and 7); administration console: support actions (article 5.1) |
 | v1.3 | 06/12/2026 | Computer extension: reading of the question and the answer on listed AI websites, nothing kept (articles 3.2, 3.10, 4, 7 and 9.2) |
 | v1.4 | 06/12/2026 | Computer extension: list of AI websites updated every month, new AI blocked until the family allows it, name of these websites sent to the server to inform the parents (article 3.10) |
+| v1.5 | 07/12/2026 | Computer extension: fingerprint of replaced answers kept in the browser, without the text, so that they are not displayed again from the website's history (article 3.10) |
+| v1.6 | 07/12/2026 | MCP iaai business customers and training partners: data processed, file documents encrypted and read automatically on our server, human decision (articles 3.11 and 4) |
 
 ---
 
