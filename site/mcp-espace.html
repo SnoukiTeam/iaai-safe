@@ -8,11 +8,11 @@
 <meta name="robots" content="noindex">
 <title>Espace client — MCP iaai</title>
 <link rel="stylesheet" href="style.css?v=2026120609">
-<link rel="stylesheet" href="mcp.css?v=2026120703">
+<link rel="stylesheet" href="mcp.css?v=2026120801">
 <!-- Pas de mesure d'audience sur cette page : elle porte le lien de connexion et la session du titulaire. -->
 <!-- qrcode-generator 1.4.4 (Kazuhiko Arase, licence MIT), copié tel quel depuis npm : dessine le QR code d'enrôlement. -->
 <script src="vendor/qrcode-generator-1.4.4.js" defer></script>
-<script src="mcp-espace.js?v=2026120703" defer></script>
+<script src="mcp-espace.js?v=2026120801" defer></script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 </head>
 <body>
@@ -109,6 +109,12 @@
     <div id="licences"></div>
     <h2 data-t="hl_titre"></h2>
     <p data-t="hl_intro"></p>
+    <ol class="etapes-cx etapes-hl">
+      <li data-t="hl_e1"></li>
+      <li data-t="hl_e2"></li>
+      <li data-t="hl_e3"></li>
+      <li data-t="hl_e4"></li>
+    </ol>
     <form class="formulaire" id="f-hl" novalidate>
       <label><span data-t="hl_defi"></span> <textarea id="defi" rows="4" spellcheck="false" required></textarea></label>
       <button class="bouton principal" type="submit" data-t="hl_bouton"></button>

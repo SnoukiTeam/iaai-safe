@@ -172,3 +172,6 @@
 .dossier .bloc > .bouton { min-width: 220px; }
 .dossier #soumis { margin-top: 16px; }
 @media (max-width: 480px) { .dossier .bloc > .bouton, .dossier .formulaire > .bouton { width: 100%; } }
+/* Déroulé d'activation d'un poste (8 déc. 2026) : étapes lisibles, au-dessus du champ du défi. */
+.espace .etapes-hl { border-top: 0; padding-top: 0; margin: 6px 0 16px; }
+.espace .etapes-hl li { color: var(--texte); }
