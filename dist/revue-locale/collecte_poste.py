@@ -10,6 +10,7 @@ Usage :
   python3 collecte_poste.py --plan              # affiche ce qui serait regardé, sans rien lire
   python3 collecte_poste.py --sortie inventaire.json
   python3 collecte_poste.py --parc /partage/diagnostic-ia --cle-parc <clé de l'entreprise>   # mode parc
+  python3 collecte_poste.py --parc /partage/diagnostic-ia --service "Comptabilité"          # avec l'étiquette du service
   python3 collecte_poste.py --home /chemin/test  # pour les tests uniquement
 
 Bibliothèque standard uniquement. Python 3.8 ou plus.
@@ -25,6 +26,7 @@ import plistlib
 import re
 import shutil
 import sys
+import unicodedata
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 LONGUEUR_MAX = 60
@@ -451,6 +453,29 @@ def plan(home, sys_id, liste):
     return "\n".join(lignes)
 
 
+SERVICE_PONCTUATION = "_ .&'()/-"
+
+
+def _caractere_service(c):
+    # Lettres, chiffres et marques (accents décomposés) de toute écriture : comme [\p{L}\p{N}\p{M}] en JavaScript et .NET.
+    return c.isalnum() or c in SERVICE_PONCTUATION or unicodedata.category(c).startswith("M")
+
+
+def etiquette_service(texte):
+    """Étiquette de service donnée par le déploiement (groupe Intune, Jamf, unité d'organisation) :
+    espaces resserrés, 60 caractères au plus, lettres, chiffres et . & ' ( ) / - _ seulement.
+    Renvoie None si elle est absente, lève ValueError si elle est refusée.
+    C'est le nom d'un service, jamais celui d'une personne."""
+    if texte is None:
+        return None
+    e = " ".join(str(texte).split())
+    if not e:
+        return None
+    if len(e) > 60 or not all(_caractere_service(c) for c in e):
+        raise ValueError(e)
+    return e
+
+
 def identifiant_poste(cle, machine, utilisateur):
     """Identifiant pseudonymisé et stable d'une session (machine + utilisateur).
     Sans la clé de l'entreprise, impossible de retrouver la machine ou la personne ;
@@ -468,6 +493,7 @@ def main(argv=None):
     p.add_argument("--sortie", help="fichier JSON de sortie (sinon : affichage)")
     p.add_argument("--parc", metavar="DOSSIER", help="mode parc : dépose inventaire-<identifiant>.json dans ce dossier (partage de l'entreprise)")
     p.add_argument("--cle-parc", help="clé de pseudonymisation de l'entreprise (sinon : variable d'environnement DIAG_IA_CLE_PARC)")
+    p.add_argument("--service", help="étiquette du service (groupe de déploiement), sinon variable DIAG_IA_SERVICE ; jamais un nom de personne")
     p.add_argument("--identifiant-pour", nargs=2, metavar=("MACHINE", "UTILISATEUR"), help="calculer l'identifiant pseudonymisé d'un poste (service informatique)")
     p.add_argument("--home", help="dossier personnel à utiliser (tests)")
     p.add_argument("--systeme", choices=["macos", "windows", "linux"], help="forcer le système (tests)")
@@ -479,6 +505,11 @@ def main(argv=None):
             return 2
         print(identifiant_poste(cle, a.identifiant_pour[0], a.identifiant_pour[1]))
         return 0
+    try:
+        service = etiquette_service(a.service if a.service is not None else os.environ.get("DIAG_IA_SERVICE"))
+    except ValueError:
+        print("Étiquette de service refusée : 60 caractères au plus, lettres, chiffres, espaces et . & ' ( ) / - _ seulement.", file=sys.stderr)
+        return 2
     home = os.path.abspath(a.home) if a.home else os.path.expanduser("~")
     sys_id = a.systeme or systeme()
     liste = charger_liste()
@@ -486,6 +517,8 @@ def main(argv=None):
         print(plan(home, sys_id, liste))
         return 0
     inv = collecter(home, sys_id, liste)
+    if service:
+        inv["service"] = service
     sortie = a.sortie
     if a.parc:
         if not cle or len(cle) < 16:

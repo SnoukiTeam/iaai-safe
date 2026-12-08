@@ -5,13 +5,67 @@
 (function (racine) {
   'use strict';
   // ---------- calcul ----------
+  // Un service n'est détaillé qu'à partir de ce nombre de postes : en dessous, ses chiffres désigneraient presque une
+  // personne. Les petits services sont regroupés (« autres services ») ; même seuil que les 5 répondants du MCP iaai.
+  var SEUIL_SERVICE = 5;
+
+  function statsGroupe(groupe) {
+    var scores = groupe.map(function (p) { return p.r.score; }).filter(function (s) { return s !== null; }).sort(function (a, b) { return a - b; });
+    var dangers = {}, outils = {};
+    groupe.forEach(function (p) {
+      p.r.constats.filter(function (c) { return c.source === 'auto'; }).forEach(function (c) {
+        var d = dangers[c.id] || (dangers[c.id] = { id: c.id, gravite: c.gravite, postes: 0 });
+        d.postes++;
+      });
+      var vus = {};
+      (p.r.automatique.acces || []).forEach(function (a) {
+        if (vus[a.outil]) return;
+        vus[a.outil] = true;
+        var o = outils[a.outil] || (outils[a.outil] = { outil: a.outil, postes: 0 });
+        o.postes++;
+      });
+    });
+    var ordre = function (a, b) { return a.gravite === b.gravite ? b.postes - a.postes : (a.gravite === 'rouge' ? -1 : 1); };
+    return {
+      postes: groupe.length,
+      postesSansRouge: groupe.filter(function (p) { return !p.r.constats.some(function (c) { return c.gravite === 'rouge' && c.source === 'auto'; }); }).length,
+      scoreMedian: scores.length ? scores[Math.floor((scores.length - 1) / 2)] : null,
+      dangers: Object.keys(dangers).map(function (k) { return dangers[k]; }).sort(ordre),
+      outils: Object.keys(outils).map(function (k) { return outils[k]; }).sort(function (a, b) { return b.postes - a.postes; })
+    };
+  }
+
+  // Regroupement par étiquette de service (donnée par le déploiement, jamais un nom de personne).
+  function syntheseServices(postes, seuil) {
+    var parService = {}, sansEtiquette = [];
+    postes.forEach(function (p) {
+      if (p.service) (parService[p.service] || (parService[p.service] = [])).push(p);
+      else sansEtiquette.push(p);
+    });
+    var noms = Object.keys(parService).sort(function (a, b) { return parService[b].length - parService[a].length || (a < b ? -1 : 1); });
+    var detail = function (groupe, extra) {
+      var st = statsGroupe(groupe);
+      if (groupe.length < seuil) st = { postes: groupe.length, postesSansRouge: null, scoreMedian: null, dangers: [], outils: [], trop_petit: true };
+      return Object.assign(extra, st);
+    };
+    var services = noms.filter(function (n) { return parService[n].length >= seuil; }).map(function (n) { return detail(parService[n], { service: n }); });
+    var petits = noms.filter(function (n) { return parService[n].length < seuil; });
+    if (petits.length) {
+      var groupe = [];
+      petits.forEach(function (n) { groupe = groupe.concat(parService[n]); });
+      services.push(detail(groupe, { service: null, regroupe: true, services: petits.length }));
+    }
+    if (sansEtiquette.length && noms.length) services.push(detail(sansEtiquette, { service: null, sans_etiquette: true }));
+    return { seuil: seuil, etiquetes: postes.length - sansEtiquette.length, liste: noms.length ? services : [] };
+  }
+
   function syntheseParc(Moteur, REF, inventaires, organisation) {
     const org = organisation || {};
     const postes = inventaires.map((inv, i) => {
       const id = inv.id_poste || `poste-${i + 1}`;
       // Chaque poste est jugé sur ce qui a été trouvé sur lui ; les réponses de l'organisation sont traitées à part.
       const r = Moteur.evaluer(REF, { profil: org.profil || {}, inventaire: inv });
-      return { id, systeme: inv.systeme || null, r };
+      return { id, systeme: inv.systeme || null, service: typeof inv.service === 'string' && inv.service.trim() ? inv.service.trim() : null, r };
     });
     const n = postes.length;
     const pct = (k) => (n ? Math.round((100 * k) / n) : 0);
@@ -47,6 +101,7 @@
     // Postes à corriger en priorité.
     const prioritaires = postes.map((p) => ({
       id: p.id,
+      service: p.service,
       score: p.r.score,
       rouges: p.r.constats.filter((c) => c.source === 'auto' && c.gravite === 'rouge').map((c) => c.id),
       oranges: p.r.constats.filter((c) => c.source === 'auto' && c.gravite === 'orange').length
@@ -78,6 +133,7 @@
       organisation: { reponses: Object.keys(org.reponses || {}).length, pays: rOrg.profil.pays, pack: rOrg.pack.id, maturite: rOrg.pack.maturite,
         constats: rOrg.constats.filter((c) => c.source === 'question').map((c) => ({ id: c.id, gravite: c.gravite, action: c.action })) },
       obligations,
+      services: syntheseServices(postes, org.seuilService > SEUIL_SERVICE ? org.seuilService : SEUIL_SERVICE),
       pilotage: rOrg.pilotage
     };
   }
@@ -152,11 +208,14 @@
       l.push('');
     }
 
+    sectionServices(l, REF, P, s, L, ctl);
+
     l.push(`## ${P.prioritaires_titre}`, '', P.prioritaires_aide, '');
+    const avecService = s.prioritaires.some((p) => p.service);
     if (!s.prioritaires.length) l.push(P.aucun_prioritaire, '');
     else {
-      l.push(`| ${P.col_poste} | ${t.score} | ${P.col_dangers} |`, '|---|---|---|');
-      s.prioritaires.slice(0, 50).forEach((p) => l.push(`| ${p.id} | ${p.score ?? '—'} | ${p.rouges.map(ctl).join(' ; ') || P.oranges.replace('{n}', p.oranges)} |`));
+      l.push(`| ${P.col_poste} |${avecService ? ` ${P.col_service} |` : ''} ${t.score} | ${P.col_dangers} |`, avecService ? '|---|---|---|---|' : '|---|---|---|');
+      s.prioritaires.slice(0, 50).forEach((p) => l.push(`| ${p.id} |${avecService ? ` ${p.service || '—'} |` : ''} ${p.score ?? '—'} | ${p.rouges.map(ctl).join(' ; ') || P.oranges.replace('{n}', p.oranges)} |`));
       if (s.prioritaires.length > 50) l.push('', P.et_autres.replace('{n}', s.prioritaires.length - 50));
       l.push('');
     }
@@ -192,6 +251,26 @@
     return l.join('\n') + '\n';
   }
 
+  function nomService(P, x) {
+    if (x.service) return x.service;
+    if (x.regroupe) return P.autres_services.replace('{k}', x.services);
+    return P.sans_etiquette;
+  }
+
+  function sectionServices(l, REF, P, s, L, ctl) {
+    const sv = s.services;
+    if (!sv || !sv.liste.length) return;
+    l.push(`## ${P.services_titre}`, '', P.services_aide.replace('{s}', sv.seuil), '');
+    l.push(`| ${P.col_service} | ${P.col_postes} | ${P.col_sans_rouge} | ${P.col_score_median} | ${P.col_dangers_principaux} | ${P.col_outils} |`, '|---|---|---|---|---|---|');
+    sv.liste.forEach((x) => {
+      if (x.trop_petit) { l.push(`| ${nomService(P, x)} | ${x.postes} | ${P.trop_petit} | — | — | — |`); return; }
+      const dangers = x.dangers.slice(0, 2).map((d) => `${d.gravite === 'rouge' ? '⛔' : '⚠'} ${ctl(d.id)} (${d.postes})`).join(' ; ') || '—';
+      const outils = x.outils.slice(0, 3).map((o) => `${o.outil} (${o.postes})`).join(', ') || '—';
+      l.push(`| ${nomService(P, x)} | ${x.postes} | ${x.postesSansRouge} | ${x.scoreMedian ?? '—'} | ${dangers} | ${outils} |`);
+    });
+    l.push('');
+  }
+
   function directionParc(REF, TX, s, langue, dateTexte) {
     const t = TX[langue];
     const P = t.parc;
@@ -203,6 +282,11 @@
     const top = s.dangers.slice(0, 3);
     if (!top.length) l.push(`- ${P.aucun_danger}`);
     top.forEach((d) => l.push(`- ${d.gravite === 'rouge' ? '⛔' : '⚠'} ${ctl(d.id)} — ${d.pourcentage} % ${P.des_postes}`));
+    const parService = (s.services && s.services.liste || []).filter((x) => !x.trop_petit);
+    if (parService.length) {
+      l.push('', `## ${P.services_titre}`, '');
+      parService.forEach((x) => l.push(`- ${nomService(P, x)} — ${P.direction_service.replace('{k}', x.postesSansRouge).replace('{n}', x.postes)}`));
+    }
     l.push('', `## ${P.decisions_titre}`, '');
     const dec = [];
     if (s.dangers.some((d) => d.gravite === 'rouge')) dec.push(P.dec_corriger.replace('{n}', s.prioritaires.filter((p) => p.rouges.length).length));
@@ -213,7 +297,7 @@
     return l.join('\n') + '\n';
   }
 
-  var Parc = { syntheseParc: syntheseParc, comparerParc: comparerParc, rapportParc: rapportParc, directionParc: directionParc, dateDuJour: dateDuJour };
+  var Parc = { SEUIL_SERVICE: SEUIL_SERVICE, nomService: nomService, syntheseParc: syntheseParc, comparerParc: comparerParc, rapportParc: rapportParc, directionParc: directionParc, dateDuJour: dateDuJour };
   if (typeof module !== 'undefined' && module.exports) module.exports = Parc;
   else racine.Parc = Parc;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -6,6 +6,7 @@
 //   osascript -l JavaScript collecte_poste_macos.js --plan
 //   osascript -l JavaScript collecte_poste_macos.js --sortie inventaire.json
 //   osascript -l JavaScript collecte_poste_macos.js --parc /Volumes/diagnostic-ia --cle-parc <clé>
+//   osascript -l JavaScript collecte_poste_macos.js --parc /Volumes/diagnostic-ia --service "Comptabilité"
 //   osascript -l JavaScript collecte_poste_macos.js --identifiant-pour <MACHINE> <utilisateur> --cle-parc <clé>
 ObjC.import('Foundation');
 
@@ -379,6 +380,15 @@ function hmacHex(cle, message) {
   var externe = sha256(k.map(function (x) { return x ^ 0x5c; }).concat(interne));
   return externe.map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
 }
+// Étiquette de service (groupe de déploiement) : même règle que etiquette_service() de collecte_poste.py.
+var SERVICE_AUTORISE = /^[\p{L}\p{N}\p{M}_ .&'()\/-]{1,60}$/u;
+function etiquetteService(texte) {
+  if (texte === undefined || texte === null) return null;
+  var e = String(texte).split(/\s+/).filter(function (x) { return x; }).join(' ');
+  if (!e) return null;
+  if (!SERVICE_AUTORISE.test(e) || e.indexOf('@') >= 0) throw new Error("Étiquette de service refusée : 60 caractères au plus, lettres, chiffres, espaces et . & ' ( ) / - _ seulement.");
+  return e;
+}
 function identifiantPoste(cle, machine, utilisateur) {
   var court = String(machine || '').split('.')[0];
   return 'P-' + hmacHex(cle, (court + '\n' + String(utilisateur || '')).toLowerCase()).slice(0, 12);
@@ -393,6 +403,7 @@ function run(argv) {
     else if (x === '--sortie') a.sortie = argv[++i];
     else if (x === '--parc') a.parc = argv[++i];
     else if (x === '--cle-parc') a.cle = argv[++i];
+    else if (x === '--service') a.service = argv[++i];
     else if (x === '--home') a.home = argv[++i];
     else if (x === '--systeme') a.systeme = argv[++i];
     else if (x === '--identifiant-pour') { a.idMachine = argv[++i]; a.idUtilisateur = argv[++i]; }
@@ -402,11 +413,13 @@ function run(argv) {
     if (!cle) return 'Clé de parc requise (--cle-parc ou DIAG_IA_CLE_PARC).';
     return identifiantPoste(cle, a.idMachine, a.idUtilisateur);
   }
+  var service = etiquetteService(a.service !== undefined ? a.service : ENV.DIAG_IA_SERVICE);
   var home = a.home ? absolu(a.home) : ENV.HOME;
   var sys = a.systeme || 'macos';
   var liste = JSON.parse(lire(dossierDuScript() + '/chemins-poste.json'));
   if (a.plan) return plan(home, sys, liste);
   var inv = collecter(home, sys, liste);
+  if (service) inv.service = service;
   var sortie = a.sortie;
   if (a.parc) {
     if (!cle || cle.length < 16) throw new Error("Mode parc : une clé d'au moins 16 caractères est requise (--cle-parc ou DIAG_IA_CLE_PARC).");

@@ -421,6 +421,46 @@ test('parc : postes jugés sur eux-mêmes, organisation à part, pseudonymisatio
   assert.strictEqual(ev.sansRougeApres, 3);
   assert.ok(ev.dangers.some((d) => d.id === 'AUTO-ACCES-TOTAL' && d.avant === 1 && d.apres === 0));
 });
+test('parc : regroupement par service, petits services regroupés, aucun service sous le seuil détaillé', () => {
+  const Parc = require('../moteur/parc');
+  const TX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'page', 'textes.json'), 'utf8'));
+  const inv = (id, service, o) => Object.assign({ format: 'inventaire-poste/1', id_poste: id, mode: 'parc', systeme: 'windows', nom_poste: null, service,
+    applications: [{ id: 'chatgpt', nom: 'ChatGPT', grand_public: true }], commandes: [], configurations: [], reglages_agents: [], variables_cles: [] }, o);
+  const risque = { configurations: [{ id: 'claude-desktop', outil: 'Claude Desktop', fichier: '~/x.json', trois_elements: true, serveurs: [
+    { nom: 'filesystem', type: 'local', categories: ['donnees-privees'], lanceur: true, version_epinglee: false, portee_fichiers: 'dossier-personnel', chemins_autorises: [], variables: [], entetes: [] }] }] };
+  const invs = [];
+  for (let i = 0; i < 6; i++) invs.push(inv('P-c' + i, 'Comptabilité', i < 2 ? risque : {}));
+  for (let i = 0; i < 5; i++) invs.push(inv('P-v' + i, 'Ventes'));
+  invs.push(inv('P-j1', 'Juridique'), inv('P-j2', 'Juridique'), inv('P-d1', 'Direction', risque), inv('P-x1', undefined));
+  const s = Parc.syntheseParc(Moteur, ref, invs, { profil: { pays: 'FR' } });
+  const sv = s.services;
+  assert.strictEqual(sv.seuil, 5);
+  assert.strictEqual(sv.etiquetes, 14);
+  const compta = sv.liste.find((x) => x.service === 'Comptabilité');
+  assert.strictEqual(compta.postes, 6);
+  assert.strictEqual(compta.postesSansRouge, 4);
+  assert.ok(compta.dangers.some((d) => d.id === 'AUTO-ACCES-TOTAL' && d.postes === 2));
+  assert.strictEqual(compta.outils.find((o) => o.outil === 'ChatGPT').postes, 6);
+  assert.ok(sv.liste.find((x) => x.service === 'Ventes'));
+  assert.ok(!sv.liste.some((x) => x.service === 'Juridique' || x.service === 'Direction'), 'un service de moins de 5 postes n\'est jamais nommé');
+  const autres = sv.liste.find((x) => x.regroupe);
+  assert.strictEqual(autres.services, 2);
+  assert.strictEqual(autres.postes, 3);
+  assert.ok(autres.trop_petit, 'regroupement sous le seuil : chiffres non détaillés');
+  assert.ok(sv.liste.find((x) => x.sans_etiquette && x.postes === 1 && x.trop_petit));
+  const md = Parc.rapportParc(ref, TX, s, 'fr', null, '8 décembre 2026');
+  assert.ok(md.includes('## Par service') && md.includes('| Comptabilité | 6 | 4 |'));
+  assert.ok(!md.split('## Par service')[1].split('## ')[0].includes('Juridique'));
+  const dir = Parc.directionParc(ref, TX, s, 'fr', '8 décembre 2026');
+  assert.ok(dir.includes('Comptabilité — 4 poste(s) sur 6 sans danger rouge'));
+  assert.ok(!dir.includes('Juridique') && !dir.includes('P-c0'));
+  const en = Parc.rapportParc(ref, TX, s, 'en', null, '8 December 2026');
+  assert.ok(en.includes('## By department'));
+  // Sans aucune étiquette : pas de section par service.
+  const sans = Parc.syntheseParc(Moteur, ref, [inv('P-1'), inv('P-2')], {});
+  assert.strictEqual(sans.services.liste.length, 0);
+  assert.ok(!Parc.rapportParc(ref, TX, sans, 'fr', null, 'x').includes('## Par service'));
+});
 test('inventaire au mauvais format : ignoré', () => {
   const r = Moteur.evaluer(ref, { inventaire: { format: 'autre' } });
   assert.strictEqual(r.automatique.poste, false);

@@ -201,6 +201,25 @@ class TestPariteMacos(unittest.TestCase):
             self.assertEqual(a, b)
             self.assertNotIn(SECRET, json.dumps(b))
 
+    def test_meme_etiquette_de_service(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = construire_poste_fictif(d)
+            py, js = os.path.join(d, "py.json"), os.path.join(d, "js.json")
+            env = env_parite()
+            env["DIAG_IA_SERVICE"] = "  Contrôle   de gestion (R&D) "
+            r1 = subprocess.run([sys.executable, "-I", os.path.join(RACINE, "collecteurs", "collecte_poste.py"), "--home", home, "--systeme", "macos", "--sortie", py], capture_output=True, text=True, env=env)
+            r2 = subprocess.run(["osascript", "-l", "JavaScript", os.path.join(RACINE, "collecteurs", "collecte_poste_macos.js"), "--home", home, "--systeme", "macos", "--sortie", js], capture_output=True, text=True, env=env)
+            self.assertEqual(r1.returncode, 0, r1.stderr)
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            with open(py, encoding="utf-8") as f:
+                a = json.load(f)
+            with open(js, encoding="utf-8") as f:
+                b = json.load(f)
+            self.assertEqual(a["service"], "Contrôle de gestion (R&D)")
+            self.assertEqual(a["service"], b["service"])
+            r3 = subprocess.run(["osascript", "-l", "JavaScript", os.path.join(RACINE, "collecteurs", "collecte_poste_macos.js"), "--home", home, "--service", "<b>x</b>", "--sortie", js], capture_output=True, text=True)
+            self.assertNotEqual(r3.returncode, 0)
+
     def test_meme_identifiant_de_parc(self):
         cle = "cle-entreprise-tres-secrete-123"
         r = subprocess.run(["osascript", "-l", "JavaScript", os.path.join(RACINE, "collecteurs", "collecte_poste_macos.js"), "--identifiant-pour", "MacBook-Pro.local", "Paul", "--cle-parc", cle], capture_output=True, text=True)
@@ -267,7 +286,7 @@ class TestPariteWindows(unittest.TestCase):
             home = construire_poste_fictif(d)
             depot = os.path.join(d, "partage")
             os.makedirs(depot)
-            r = self.lancer_ps("--home", home, "--parc", depot, "--cle-parc", "cle-entreprise-tres-secrete-123", env=env_parite())
+            r = self.lancer_ps("--home", home, "--parc", depot, "--cle-parc", "cle-entreprise-tres-secrete-123", "--service", "  Comptabilité   & Paie ", env=env_parite())
             self.assertEqual(r.returncode, 0, r.stderr)
             fichiers = os.listdir(depot)
             self.assertEqual(len(fichiers), 1)
@@ -275,6 +294,9 @@ class TestPariteWindows(unittest.TestCase):
                 inv = json.load(f)
             self.assertIsNone(inv["nom_poste"])
             self.assertEqual(inv["mode"], "parc")
+            self.assertEqual(inv["service"], "Comptabilité & Paie")
+            r2 = self.lancer_ps("--home", home, "--parc", depot, "--cle-parc", "cle-entreprise-tres-secrete-123", "--service", "jean@exemple.fr", env=env_parite())
+            self.assertEqual(r2.returncode, 2)
 
 
 class TestModeParc(unittest.TestCase):
@@ -301,6 +323,27 @@ class TestModeParc(unittest.TestCase):
             # Sans clé suffisante, refus.
             r2 = subprocess.run([sys.executable, "-I", os.path.join(RACINE, "collecteurs", "collecte_poste.py"),
                                  "--home", home, "--systeme", "linux", "--parc", depot, "--cle-parc", "courte"], capture_output=True, text=True)
+            self.assertEqual(r2.returncode, 2)
+
+    def test_etiquette_de_service(self):
+        e = collecte_poste.etiquette_service
+        self.assertEqual(e("  Comptabilité   & Paie "), "Comptabilité & Paie")
+        self.assertIsNone(e(None))
+        self.assertIsNone(e("   "))
+        for refuse in ["jean.dupont@exemple.fr", "a" * 61, "<script>", "Paie; rm -rf"]:
+            with self.assertRaises(ValueError):
+                e(refuse)
+        with tempfile.TemporaryDirectory() as d:
+            home, depot = os.path.join(d, "jean"), os.path.join(d, "partage")
+            os.makedirs(home)
+            os.makedirs(depot)
+            base = [sys.executable, "-I", os.path.join(RACINE, "collecteurs", "collecte_poste.py"), "--home", home, "--systeme", "linux",
+                    "--parc", depot, "--cle-parc", "cle-entreprise-tres-secrete-123"]
+            r = subprocess.run(base + ["--service", "Ventes"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            with open(os.path.join(depot, os.listdir(depot)[0]), encoding="utf-8") as f:
+                self.assertEqual(json.load(f)["service"], "Ventes")
+            r2 = subprocess.run(base + ["--service", "jean@exemple.fr"], capture_output=True, text=True)
             self.assertEqual(r2.returncode, 2)
 
     def test_identifiant_stable_et_dependant_de_la_cle(self):

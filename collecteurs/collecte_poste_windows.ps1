@@ -6,6 +6,7 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --plan
 #   powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --sortie inventaire.json
 #   powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --parc \\serveur\diagnostic-ia$ --cle-parc <clé>
+#   powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --parc \\serveur\diagnostic-ia$ --service "Comptabilité"
 #   powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1 --identifiant-pour <MACHINE> <utilisateur> --cle-parc <clé>
 # Mode restreint de PowerShell (« Constrained Language », imposé par AppLocker ou WDAC aux scripts
 # non autorisés) : le script s'arrête proprement et explique quoi faire, sans rien lire.
@@ -402,10 +403,19 @@ function IdentifiantPoste([string]$cle, [string]$machine, [string]$utilisateur) 
   return 'P-' + ((($octets | ForEach-Object { $_.ToString('x2') }) -join '').Substring(0, 12))
 }
 
+# Étiquette de service (groupe de déploiement) : même règle que etiquette_service() de collecte_poste.py.
+function EtiquetteService($texte) {
+  if ($null -eq $texte) { return $null }
+  $e = (([string]$texte).Trim() -split '\s+') -join ' '
+  if (-not $e) { return $null }
+  if ($e.Length -gt 60 -or $e -notmatch "^[\p{L}\p{N}\p{M}_ .&'()/-]+$") { return $false }
+  return $e
+}
+
 # ---------- point d'entrée ----------
 $argv = @($args)
 $a = @{ plan = $false }
-$noms = @{ '--sortie' = 'sortie'; '--parc' = 'parc'; '--cle-parc' = 'cle'; '--home' = 'home'; '--systeme' = 'systeme' }
+$noms = @{ '--sortie' = 'sortie'; '--parc' = 'parc'; '--cle-parc' = 'cle'; '--service' = 'service'; '--home' = 'home'; '--systeme' = 'systeme' }
 for ($i = 0; $i -lt $argv.Count; $i++) {
   $o = [string]$argv[$i]
   if ($o -ceq '--plan') { $a.plan = $true }
@@ -420,6 +430,8 @@ if ($a.ContainsKey('idMachine')) {
   Write-Output (IdentifiantPoste $cle $a.idMachine $a.idUtilisateur)
   exit 0
 }
+$service = EtiquetteService $(if ($a.ContainsKey('service')) { $a.service } else { $env:DIAG_IA_SERVICE })
+if ($service -is [bool]) { [Console]::Error.WriteLine("Étiquette de service refusée : 60 caractères au plus, lettres, chiffres, espaces et . & ' ( ) / - _ seulement."); exit 2 }
 $script:Perso = if ($a.ContainsKey('home')) { Normaliser $a.home } else { $env:USERPROFILE.TrimEnd('\') }
 $sys = if ($a.ContainsKey('systeme')) { $a.systeme } else { 'windows' }
 $liste = Lire (Join-Path $PSScriptRoot 'chemins-poste.json') | ConvertFrom-Json
@@ -436,6 +448,7 @@ if ($a.ContainsKey('guide')) {
   $a.sortie = Join-Path $PSScriptRoot 'inventaire.json'
 }
 $inv = Collecter $sys $liste
+if ($service) { $inv.service = $service }
 $sortie = if ($a.ContainsKey('sortie')) { $a.sortie } else { $null }
 if ($a.ContainsKey('parc')) {
   if (-not $cle -or $cle.Length -lt 16) { [Console]::Error.WriteLine("Mode parc : une clé d'au moins 16 caractères est requise (--cle-parc ou DIAG_IA_CLE_PARC)."); exit 2 }

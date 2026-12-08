@@ -1309,6 +1309,18 @@
           return h('tr', null, [h('td', null, [pastille(d.gravite), ' ' + ctl(d.id)]), h('td', { texte: String(d.postes) }), h('td', { texte: d.pourcentage + ' %' })]);
         }))
       ]));
+      if (s.services && s.services.liste.length) {
+        resultat.appendChild(h('h3', { texte: P.services_ecran }));
+        resultat.appendChild(h('p', { classe: 'aide', texte: P.services_aide.replace('{s}', s.services.seuil) }));
+        resultat.appendChild(h('table', null, [
+          h('thead', null, [h('tr', null, [h('th', { texte: P.col_service }), h('th', { texte: P.col_postes }), h('th', { texte: P.col_sans_rouge }), h('th', { texte: P.col_dangers_principaux })])]),
+          h('tbody', null, s.services.liste.map(function (x) {
+            var dangers = x.trop_petit ? P.trop_petit : (x.dangers.slice(0, 2).map(function (d) { return ctl(d.id) + ' (' + d.postes + ')'; }).join(' ; ') || '—');
+            return h('tr', null, [h('td', { texte: Parc.nomService(P, x) }), h('td', { texte: String(x.postes) }),
+              h('td', { texte: x.trop_petit ? '—' : String(x.postesSansRouge) }), h('td', { texte: dangers })]);
+          }))
+        ]));
+      }
       if (s.prioritaires.length) {
         resultat.appendChild(h('h3', { texte: P.prioritaires_ecran }));
         resultat.appendChild(h('ul', null, s.prioritaires.slice(0, 10).map(function (p) {

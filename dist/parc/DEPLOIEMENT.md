@@ -54,15 +54,23 @@ osascript -l JavaScript collecte_poste_macos.js --cle-parc "<clé>" --identifian
 
 Les configurations d'IA sont rangées dans le dossier de chaque utilisateur : le script doit tourner **en tant qu'utilisateur connecté**, pas en administrateur parcourant tous les dossiers.
 
+### L'étiquette de service (facultative, recommandée)
+
+Pour obtenir les chiffres **par service** (Ventes, Comptabilité…), donnez à chaque poste l'étiquette du groupe de déploiement auquel il appartient : option `--service "<nom>"` ou variable d'environnement `DIAG_IA_SERVICE`. Prenez le nom de groupe que votre outil connaît déjà : groupe Intune, groupe intelligent Jamf, unité d'organisation de l'annuaire. L'étiquette fait 60 caractères au plus (lettres, chiffres, espaces et `. & ' ( ) / - _`) ; une étiquette refusée arrête le script avec le code 2, sans rien déposer.
+
+- **Jamais un nom de personne** : l'étiquette est celle d'un groupe, la même pour tous ses postes.
+- **Seuil de 5 postes** : la synthèse ne nomme un service que s'il compte au moins 5 postes ; les plus petits sont regroupés sous « autres services ». Ainsi, aucun chiffre ne permet de remonter à une personne.
+- Sans étiquette, tout fonctionne comme avant : les chiffres restent globaux.
+
 ### macOS avec Jamf Pro
 
-Politique avec un script (les scripts Jamf tournent en root : on bascule vers l'utilisateur connecté ; la clé est passée en paramètre 4) :
+Politique avec un script (les scripts Jamf tournent en root : on bascule vers l'utilisateur connecté ; la clé est passée en paramètre 4, l'étiquette de service en paramètre 5 — une politique par groupe intelligent) :
 
 ```bash
 #!/bin/bash
 UTILISATEUR=$(stat -f%Su /dev/console)
 [ "$UTILISATEUR" = "root" ] && exit 0
-sudo -u "$UTILISATEUR" env DIAG_IA_CLE_PARC="$4" /usr/bin/osascript -l JavaScript \
+sudo -u "$UTILISATEUR" env DIAG_IA_CLE_PARC="$4" DIAG_IA_SERVICE="$5" /usr/bin/osascript -l JavaScript \
   "/Library/Application Support/diagnostic-ia/collecte_poste_macos.js" --parc "/Volumes/diagnostic-ia"
 ```
 
@@ -73,8 +81,10 @@ Script shell (Appareils › macOS › Scripts), réglage **« Exécuter le scrip
 ```bash
 #!/bin/bash
 DIAG_IA_CLE_PARC="<clé>" /usr/bin/osascript -l JavaScript \
-  "/Library/Application Support/diagnostic-ia/collecte_poste_macos.js" --parc "/Volumes/diagnostic-ia"
+  "/Library/Application Support/diagnostic-ia/collecte_poste_macos.js" --parc "/Volumes/diagnostic-ia" --service "<groupe Intune>"
 ```
+
+(Un script par groupe Intune, chacun avec son étiquette.)
 
 ### Windows avec Intune
 
@@ -82,18 +92,18 @@ Script PowerShell (Appareils › Windows › Scripts), réglage **« Exécuter c
 
 ```powershell
 $env:DIAG_IA_CLE_PARC = "<clé>"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Program Files\diagnostic-ia\collecte_poste_windows.ps1" --parc "\\serveur\diagnostic-ia$"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Program Files\diagnostic-ia\collecte_poste_windows.ps1" --parc "\\serveur\diagnostic-ia$" --service "<groupe Intune>"
 ```
 
 `-ExecutionPolicy Bypass` ne vaut que pour ce lancement et ne change aucun réglage du poste. Si votre politique impose des scripts signés, signez `collecte_poste_windows.ps1` avec le certificat de code de l'entreprise (`Set-AuthenticodeSignature`) et retirez cette option.
 
 ### Windows avec une stratégie de groupe
 
-Script d'ouverture de session : Configuration utilisateur › Stratégies › Paramètres Windows › Scripts (ouverture/fermeture de session) › onglet « Scripts PowerShell », avec le script `collecte_poste_windows.ps1` et les paramètres `--parc \\serveur\diagnostic-ia$` ; la clé est fournie par la variable d'environnement `DIAG_IA_CLE_PARC` (préférences de stratégie de groupe › Environnement).
+Script d'ouverture de session : Configuration utilisateur › Stratégies › Paramètres Windows › Scripts (ouverture/fermeture de session) › onglet « Scripts PowerShell », avec le script `collecte_poste_windows.ps1` et les paramètres `--parc \\serveur\diagnostic-ia$` ; la clé est fournie par la variable d'environnement `DIAG_IA_CLE_PARC` (préférences de stratégie de groupe › Environnement). Pour l'étiquette, une stratégie par unité d'organisation, avec `--service "<nom de l'unité>"` dans les paramètres ou la variable `DIAG_IA_SERVICE`.
 
 ### Linux
 
-Tâche lancée dans la session de chaque utilisateur (par exemple un service utilisateur systemd ou votre outil de gestion de configuration), avec la même commande `python3 … --parc <partage>`.
+Tâche lancée dans la session de chaque utilisateur (par exemple un service utilisateur systemd ou votre outil de gestion de configuration), avec la même commande `python3 … --parc <partage> --service "<groupe>"`.
 
 ## 4. La synthèse du parc
 
@@ -102,10 +112,12 @@ Sur le poste d'analyse, une fois les inventaires déposés, **ouvrez `diagnostic
 1. **Choisir le dossier des inventaires** : le dossier du partage (ou une copie). Seuls les fichiers `inventaire-P-….json` sont retenus.
 2. Facultatif : **les réponses de l'organisation** (`organisation.json` : pays et réponses aux 5 questions clés, valables pour toute l'organisation ; modèle dans `modeles/organisation.json`).
 3. Facultatif, à partir de la deuxième campagne : **la synthèse précédente** (`parc-resultat.json`) pour voir l'évolution.
-4. **Calculer la synthèse** : les chiffres clés, les dangers par nombre de postes et les postes à corriger s'affichent. Trois boutons enregistrent :
+4. **Calculer la synthèse** : les chiffres clés, les dangers par nombre de postes, le tableau par service (si les postes portent une étiquette) et les postes à corriger s'affichent. Trois boutons enregistrent :
    - `parc.md` : rapport complet pour l'équipe sécurité (dangers, outils d'IA du parc, postes à corriger sous leur identifiant, plan d'action, obligations, ce qui n'a pas été vérifié) ;
    - `direction-parc.md` : une page pour la direction, sans aucun poste nommé ;
    - `parc-resultat.json` : à garder pour la campagne suivante.
+
+**Projet IA accompagné par le MCP iaai** : le fichier `parc-resultat.json` peut être transmis tel quel à l'assistant, qui l'importe (outil `importer_revue_parc`) pour l'état des lieux du projet et la comparaison des revues. Seuls les noms d'outils, les contrôles et les nombres sont repris : jamais un identifiant de poste, et jamais un service de moins de 5 postes.
 
 Tout est calculé dans le navigateur : la page n'a aucun accès réseau (sa politique de sécurité l'interdit) et ne fait que lire les fichiers choisis.
 
@@ -133,5 +145,6 @@ node rapport.js --inventaire /chemin/du/partage/inventaire-P-xxxxxxxxxxxx.json -
 2. Deploy `collecteur/` to each computer (nothing to install: macOS uses `osascript`, Windows uses built-in PowerShell 5.1, Linux uses Python); create a drop-only share.
 3. Generate a company key; pass it as `DIAG_IA_CLE_PARC`.
 4. Run the collector with `--parc <share>` **as the signed-in user** (Jamf: `sudo -u` the console user; Intune: "run as signed-in user"; GPO: logon script):
+   add `--service "<deployment group>"` (or `DIAG_IA_SERVICE`) for per-department figures — a group name, never a person; departments under 5 computers are grouped;
    macOS `osascript -l JavaScript collecte_poste_macos.js`, Windows `powershell -NoProfile -ExecutionPolicy Bypass -File collecte_poste_windows.ps1`, Linux `python3 collecte_poste.py`.
 5. On the analysis computer, open `diagnostic.html` › "IT team: summary of a fleet of computers", choose the share folder (plus `organisation.json` and the previous result if any) and save the three reports. Nothing to install; `node parc.js` remains available for automation.
