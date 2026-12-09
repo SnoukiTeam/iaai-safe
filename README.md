@@ -1,4 +1,4 @@
-<img src="site/logo.svg" alt="iaai safe" width="96" align="right">
+<img src="logo.svg" alt="iaai safe" width="96" align="right">
 
 # iaai safe
 
